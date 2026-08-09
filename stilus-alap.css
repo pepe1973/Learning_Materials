@@ -1,0 +1,44 @@
+@import url('./valtozok.css');
+
+body {
+    font-family: var(--rubik);
+}
+
+#tarto {
+    display: flex;
+    flex-direction: column;
+    gap: 2em;
+    margin: 1em auto;
+    width: 80%;
+}
+
+#tarto ol {
+    list-style-position: inside;
+}
+
+#tarto ol li {
+    align-items: center;
+    display: flex;
+    gap: 0.5em;
+    margin-bottom: 1em;
+}
+
+#tarto ol li a {
+    color: blue;
+    text-decoration: none;
+}
+
+img {
+    cursor: pointer;
+}
+
+.lenyilo p {
+    border-bottom: 1px solid #ccc;
+    margin-bottom: 1em;
+    padding-bottom: 1em;
+}
+
+.lenyilo a {
+    color: blue;
+    text-decoration: none;
+}

@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-style="technical" data-wrap-code="on" style="--mdv-content-max: 1750px;">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>kerdes_11_valasz.md</title>
+<style>
+:root{--mdv-space-1: 4px;--mdv-space-2: 8px;--mdv-space-3: 12px;--mdv-space-4: 16px;--mdv-space-5: 20px;--mdv-space-6: 24px;--mdv-space-8: 32px;--mdv-font-sans: system-ui, -apple-system, blinkmacsystemfont, "Segoe UI", "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK JP", "Noto Sans CJK KR", "PingFang SC", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";--mdv-font-serif: "Iowan Old Style", "Palatino Linotype", palatino, "URW Palladio L", georgia, cambria, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK SC", "Noto Serif CJK JP";--mdv-font-mono: ui-monospace, sfmono-regular, "SF Mono", menlo, consolas, "Liberation Mono", "Courier New", monospace, "Noto Sans Mono CJK SC", fangsong, stfangsong;--mdv-font-body: var(--mdv-font-sans);--mdv-font-heading: var(--mdv-font-sans);--mdv-font-code: var(--mdv-font-mono);--mdv-radius-sm: 4px;--mdv-radius-md: 6px;--mdv-radius-lg: 12px;--mdv-radius-pill: 999px;--mdv-duration-fast: .12s}:root,:root[data-theme=light]{--mdv-color-bg: #fff;--mdv-color-text: #1f2937;--mdv-color-text-muted: #4b5563;--mdv-color-surface: #f3f4f6;--mdv-color-surface-hover: #e5e7eb;--mdv-color-border: #e5e7eb;--mdv-color-code-inline-bg: #e4e7eb;--mdv-color-table-stripe: #f8f9fa;--mdv-color-menu-bg: #f3f4f6;--mdv-color-icon: #dadee3;--mdv-color-icon-active: #bcc2cb;--mdv-color-icon-bg: #f4f5f6;--mdv-color-icon-bg-active: color-mix(in srgb, #f4f5f6 78%, transparent);--mdv-color-toc-bg: #f3f4f6;--mdv-color-accent: #3949ab;--mdv-color-accent-hover: #303f9f;--mdv-color-accent-contrast: #fff;--mdv-color-accent-soft: #e8eaf6;--mdv-color-danger: #dc2626;--mdv-color-danger-contrast: #fff;--mdv-color-focus-ring: #3949ab;--mdv-color-mark-bg: rgb(255 240 138 / .7);--mdv-color-warning-bg: #fff7ed;--mdv-color-warning-border: #f59e0b;--mdv-color-info-bg: #e8eaf6;--mdv-color-info-border: #3949ab;--mdv-color-tip-bg: #ecfdf5;--mdv-color-tip-border: #10b981;--mdv-color-danger-bg: #fef2f2;--mdv-color-note-bg: #f3f4f6}@media screen{:root[data-theme=dark]{--mdv-color-bg: #101013;--mdv-color-toc-bg: #06080a;--mdv-color-text: #e5e7eb;--mdv-color-text-muted: #9ca3af;--mdv-color-surface: #262626;--mdv-color-surface-hover: #3f3f46;--mdv-color-border: #3f3f46;--mdv-color-code-inline-bg: #3a3a42;--mdv-color-table-stripe: #262626;--mdv-color-menu-bg: #1e1e1e;--mdv-color-icon: #4b5563;--mdv-color-icon-active: #6b7280;--mdv-color-icon-bg: #2a2a30;--mdv-color-icon-bg-active: color-mix(in srgb, #2a2a30 78%, transparent);--mdv-color-accent: #7986cb;--mdv-color-accent-hover: #9fa8da;--mdv-color-accent-contrast: #1e1e1e;--mdv-color-accent-soft: #2c2f4a;--mdv-color-danger: #ef4444;--mdv-color-danger-contrast: #000;--mdv-color-focus-ring: #9fa8da;--mdv-color-mark-bg: rgb(250 204 21 / .35);--mdv-color-warning-bg: #3a2e15;--mdv-color-warning-border: #d97706;--mdv-color-info-bg: #252b48;--mdv-color-info-border: #7986cb;--mdv-color-tip-bg: #15331f;--mdv-color-tip-border: #34d399;--mdv-color-danger-bg: #4a1c1c;--mdv-color-note-bg: #26262e}}
+:root,:root[data-theme=light]{--mdv-syntax-comment: slategray;--mdv-syntax-punctuation: #999;--mdv-syntax-keyword: #07a;--mdv-syntax-string: #690;--mdv-syntax-number: #905;--mdv-syntax-function: #dd4a68;--mdv-syntax-class-name: #dd4a68;--mdv-syntax-tag: #905;--mdv-syntax-attr-name: #690;--mdv-syntax-attr-value: #07a;--mdv-syntax-operator: #9a6e3a;--mdv-syntax-variable: #e90;--mdv-syntax-property: #905;--mdv-syntax-builtin: #690;--mdv-syntax-regex: #e90;--mdv-syntax-deleted: #905;--mdv-syntax-inserted: #690}@media screen{:root[data-theme=dark]{--mdv-syntax-comment: hsl(30deg 20% 50%);--mdv-syntax-punctuation: inherit;--mdv-syntax-keyword: hsl(350deg 40% 70%);--mdv-syntax-string: hsl(75deg 70% 60%);--mdv-syntax-number: hsl(350deg 40% 70%);--mdv-syntax-function: inherit;--mdv-syntax-class-name: inherit;--mdv-syntax-tag: hsl(350deg 40% 70%);--mdv-syntax-attr-name: hsl(75deg 70% 60%);--mdv-syntax-attr-value: hsl(350deg 40% 70%);--mdv-syntax-operator: hsl(40deg 90% 60%);--mdv-syntax-variable: hsl(40deg 90% 60%);--mdv-syntax-property: hsl(350deg 40% 70%);--mdv-syntax-builtin: hsl(75deg 70% 60%);--mdv-syntax-regex: #e90;--mdv-syntax-deleted: red;--mdv-syntax-inserted: hsl(75deg 70% 60%)}}.mdv-root .token.comment,.mdv-root .token.prolog,.mdv-root .token.doctype,.mdv-root .token.cdata{font-style:italic;color:var(--mdv-syntax-comment)}.mdv-root .token.punctuation{color:var(--mdv-syntax-punctuation)}.mdv-root .token.namespace{opacity:.7}.mdv-root .token.property,.mdv-root .token.symbol{color:var(--mdv-syntax-property)}.mdv-root .token.boolean,.mdv-root .token.number,.mdv-root .token.constant{color:var(--mdv-syntax-number)}.mdv-root .token.selector,.mdv-root .token.string,.mdv-root .token.char,.mdv-root .token.attr-value{color:var(--mdv-syntax-string)}.mdv-root .token.atrule,.mdv-root .token.keyword,.mdv-root .token.important{color:var(--mdv-syntax-keyword)}.mdv-root .token.operator,.mdv-root .token.entity{color:var(--mdv-syntax-operator)}.mdv-root .token.url{color:var(--mdv-syntax-string)}.mdv-root .token.builtin{color:var(--mdv-syntax-builtin)}.mdv-root .token.function{color:var(--mdv-syntax-function)}.mdv-root .token.class-name{color:var(--mdv-syntax-class-name)}.mdv-root .token.regex{color:var(--mdv-syntax-regex)}.mdv-root .token.tag{color:var(--mdv-syntax-tag)}.mdv-root .token.attr-name{color:var(--mdv-syntax-attr-name)}.mdv-root .token.variable{color:var(--mdv-syntax-variable)}.mdv-root .token.deleted{color:var(--mdv-syntax-deleted)}.mdv-root .token.inserted{color:var(--mdv-syntax-inserted)}.mdv-root .token.important,.mdv-root .token.bold{font-weight:700}.mdv-root .token.italic{font-style:italic}
+:root[data-style=business]{--mdv-font-body: "Aptos", "Calibri", "Helvetica Neue", helvetica, arial, system-ui, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";--mdv-font-heading: "Aptos Display", "Aptos", "Calibri", "Helvetica Neue", helvetica, arial, system-ui, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC", sans-serif;--mdv-font-code: var(--mdv-font-mono)}:root[data-style=technical]{--mdv-font-body: var(--mdv-font-sans);--mdv-font-heading: var(--mdv-font-sans);--mdv-font-code: var(--mdv-font-mono)}:root[data-style=academic]{--mdv-font-body: "Charter", "Bitstream Charter", "Sitka Text", cambria, "Liberation Serif", georgia, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Noto Serif CJK SC";--mdv-font-heading: "Charter", "Bitstream Charter", "Sitka Text", cambria, "Liberation Serif", georgia, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Noto Serif CJK SC";--mdv-font-code: var(--mdv-font-mono)}:root[data-style=palatino]{--mdv-font-body: "Palatino", "Palatino Linotype", "Book Antiqua", "URW Palladio L", georgia, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Noto Serif CJK SC";--mdv-font-heading: "Palatino", "Palatino Linotype", "Book Antiqua", "URW Palladio L", georgia, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Noto Serif CJK SC";--mdv-font-code: var(--mdv-font-mono)}:root[data-style=heiti]{--mdv-font-body: "Heiti SC", "黑体", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", sans-serif, system-ui, "Apple Color Emoji", "Segoe UI Emoji";--mdv-font-heading: "Heiti SC", "黑体", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", sans-serif, system-ui;--mdv-font-code: var(--mdv-font-mono)}:root[data-style=mixed]{--mdv-font-body: -apple-system, blinkmacsystemfont, "Segoe UI", helvetica, arial, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", "Noto Sans CJK SC", "PingFang SC", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";--mdv-font-heading: -apple-system, blinkmacsystemfont, "Segoe UI", helvetica, arial, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", "Noto Sans CJK SC", "PingFang SC", sans-serif;--mdv-font-code: var(--mdv-font-mono)}:root[data-style=typewriter]{--mdv-font-body: "Courier Prime", "American Typewriter", "Courier New", courier, var(--mdv-font-mono), "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC";--mdv-font-heading: "Courier Prime", "American Typewriter", "Courier New", courier, var(--mdv-font-mono), "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC";--mdv-font-code: var(--mdv-font-mono)}:root[data-style=handwritten]{--mdv-font-body: "Caveat", "Bradley Hand", "Segoe Script", "Ink Free", "Marker Felt", "Comic Sans MS", cursive, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC";--mdv-font-heading: "Caveat", "Bradley Hand", "Segoe Script", "Ink Free", "Marker Felt", "Comic Sans MS", cursive, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC";--mdv-font-code: var(--mdv-font-mono)}
+html,body{margin:0;background-color:var(--mdv-color-bg)}html{--mdv-toc-width: 0;--mdv-gutter-left-offset: 0;--mdv-content-max: 800px}.mdv-root{box-sizing:border-box;margin-block:0;font-family:var(--mdv-font-body);font-size:calc(16px * var(--mdv-zoom, 1));line-height:1.6;color:var(--mdv-color-text);background-color:var(--mdv-color-bg)}.mdv-root .mdv-content{inline-size:min(100%,var(--mdv-content-max, 800px));margin-inline:auto;padding-block:2rem;padding-inline:1.5rem}.mdv-root *:not(:where(pre.mermaid *)),.mdv-root *:not(:where(pre.mermaid *)):before,.mdv-root *:not(:where(pre.mermaid *)):after{box-sizing:inherit}.mdv-root h1:not(:where(pre.mermaid *)),.mdv-root h2:not(:where(pre.mermaid *)),.mdv-root h3:not(:where(pre.mermaid *)),.mdv-root h4:not(:where(pre.mermaid *)),.mdv-root h5:not(:where(pre.mermaid *)),.mdv-root h6:not(:where(pre.mermaid *)){position:relative;margin-block:1.5em .5em;font-family:var(--mdv-font-heading);font-weight:600;line-height:1.25}.mdv-root h1:not(:where(pre.mermaid *)){font-size:2em}.mdv-root h2:not(:where(pre.mermaid *)){padding-block-end:.3em;font-size:1.5em;border-block-end:1px solid var(--mdv-color-border)}.mdv-root h3:not(:where(pre.mermaid *)){font-size:1.25em}.mdv-root h4:not(:where(pre.mermaid *)){font-size:1em}.mdv-root h5:not(:where(pre.mermaid *)){font-size:.875em}.mdv-root h6:not(:where(pre.mermaid *)){font-size:.85em;color:var(--mdv-color-text-muted)}.mdv-root p:not(:where(pre.mermaid *)),.mdv-root ul:not(:where(pre.mermaid *)),.mdv-root ol:not(:where(pre.mermaid *)),.mdv-root blockquote:not(:where(pre.mermaid *)){margin-block:0 1em}.mdv-root ul:not(:where(pre.mermaid *)),.mdv-root ol:not(:where(pre.mermaid *)){padding-inline-start:2em}.mdv-root li:not(:where(pre.mermaid *))+li:not(:where(pre.mermaid *)){margin-block-start:.25em}.mdv-root ol:not(:where(pre.mermaid *)) ol:not(:where(pre.mermaid *)){list-style-type:lower-roman}.mdv-root ol:not(:where(pre.mermaid *)) ol:not(:where(pre.mermaid *)) ol:not(:where(pre.mermaid *)){list-style-type:lower-alpha}.mdv-root blockquote:not(:where(pre.mermaid *)){margin-inline-start:0;padding-inline-start:1em;color:var(--mdv-color-text-muted);border-inline-start:.25em solid var(--mdv-color-border)}.mdv-root a:not(:where(pre.mermaid *)){color:var(--mdv-color-accent);text-decoration:none}.mdv-root a:not(:where(pre.mermaid *)):hover{text-decoration:underline}.mdv-root code:not(:where(pre.mermaid *)){padding-block:.2em;padding-inline:.4em;font-family:var(--mdv-font-code);font-size:85%;background-color:var(--mdv-color-code-inline-bg);border-radius:var(--mdv-radius-md)}.mdv-root pre:not(:where(pre.mermaid *)){position:relative;overflow:auto;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-code);font-size:85%;line-height:1.45;background-color:var(--mdv-color-surface);border-radius:var(--mdv-radius-md)}.mdv-root .mdv-code-block>pre:not(:where(pre.mermaid *)){padding-block-start:2em}.mdv-root pre:not(:where(pre.mermaid *)) code:not(:where(pre.mermaid *)){padding:0;font-size:100%;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;background-color:transparent;border-radius:0}.mdv-root .mdv-code-block{position:relative;display:block}.mdv-root ol+.mdv-code-block:has(+ol),.mdv-root ol+.mdv-code-block:has(+ul),.mdv-root ul+.mdv-code-block:has(+ol),.mdv-root ul+.mdv-code-block:has(+ul),.mdv-root ol+pre:not(.mermaid):has(+ol),.mdv-root ol+pre:not(.mermaid):has(+ul),.mdv-root ul+pre:not(.mermaid):has(+ol),.mdv-root ul+pre:not(.mermaid):has(+ul){margin-inline-start:2em}.mdv-root .mdv-code-block[data-lang]:before{position:absolute;z-index:1;inset-block-start:.5em;inset-inline-end:.5em;content:attr(data-lang);pointer-events:none;font-family:var(--mdv-font-sans);font-size:11px;font-weight:500;line-height:1;color:var(--mdv-color-text-muted);letter-spacing:.02em;text-transform:none}.mdv-root .mdv-code-block>.mdv-code-copy{position:absolute;inset-block-end:.5em;inset-inline-end:.5em;display:inline-flex;align-items:center;justify-content:center;inline-size:28px;block-size:28px;padding:0;color:var(--mdv-color-text-muted);cursor:pointer;background-color:var(--mdv-color-bg);border:1px solid var(--mdv-color-border);border-radius:var(--mdv-radius-md);opacity:0;transition:opacity var(--mdv-duration-fast) ease,color var(--mdv-duration-fast) ease,background-color var(--mdv-duration-fast) ease}.mdv-root .mdv-code-block:hover>.mdv-code-copy,.mdv-root .mdv-code-block>.mdv-code-copy:focus-visible{opacity:1}.mdv-root .mdv-code-block>.mdv-code-copy:hover{color:var(--mdv-color-text);background-color:var(--mdv-color-surface-hover)}.mdv-root .mdv-code-block>.mdv-code-copy:focus-visible{outline:2px solid var(--mdv-color-focus-ring);outline-offset:2px}.mdv-root .mdv-code-block>.mdv-code-copy.is-copied{color:var(--mdv-color-accent);border-color:var(--mdv-color-accent)}.mdv-root .mdv-code-block>.mdv-code-copy.is-failed{color:var(--mdv-color-danger);border-color:var(--mdv-color-danger)}.mdv-root .mdv-code-block>.mdv-code-copy svg{display:block}@media (hover: none){.mdv-root .mdv-code-block>.mdv-code-copy{opacity:1}}[data-wrap-code=off] .mdv-root pre:not(:where(pre.mermaid *)) code:not(:where(pre.mermaid *)){white-space:pre;overflow-wrap:normal;word-break:normal}.mdv-root table:not(:where(pre.mermaid *)){display:block;overflow:auto;margin-block-end:1em;border-collapse:collapse;border-spacing:0}.mdv-root table:not(:where(pre.mermaid *)) th:not(:where(pre.mermaid *)),.mdv-root table:not(:where(pre.mermaid *)) td:not(:where(pre.mermaid *)){padding-block:.4em;padding-inline:.75em;border:1px solid var(--mdv-color-border)}.mdv-root table:not(:where(pre.mermaid *)) th:not(:where(pre.mermaid *)){font-weight:600}.mdv-root tbody:not(:where(pre.mermaid *)) tr:not(:where(pre.mermaid *)):nth-child(2n){background-color:var(--mdv-color-table-stripe)}.mdv-root hr:not(:where(pre.mermaid *)){block-size:1px;margin-block:1.5em;background-color:var(--mdv-color-border);border:0}.mdv-root img:not(:where(pre.mermaid *)){max-inline-size:100%;block-size:auto}.mdv-root svg.mdv-inline-svg{max-inline-size:100%;block-size:auto}.mdv-root .mdv-broken-image{display:inline-flex;flex-direction:column;gap:var(--mdv-space-1);align-items:center;max-inline-size:100%;padding-block:var(--mdv-space-3);padding-inline:var(--mdv-space-4);font-family:var(--mdv-font-sans);color:var(--mdv-color-text-muted);text-align:center;vertical-align:middle;background-color:var(--mdv-color-surface);border:1px dashed var(--mdv-color-border);border-radius:var(--mdv-radius-md)}.mdv-root .mdv-broken-image__icon{display:inline-flex;color:var(--mdv-color-text-muted)}.mdv-root .mdv-broken-image__label{font-size:.85em;font-weight:600}.mdv-root .mdv-broken-image__alt{font-size:.85em;font-style:italic}.mdv-root .mdv-broken-image__url{max-inline-size:100%;overflow-wrap:anywhere;font-family:var(--mdv-font-code, monospace);font-size:.75em;opacity:.85}.mdv-root .mdv-heading-anchor{position:absolute;inset-inline-end:100%;display:inline-block;padding-inline-end:.25em;font-family:inherit;font-size:inherit;font-style:inherit;font-weight:inherit;line-height:inherit;color:#e5e7eb;text-decoration:none;vertical-align:baseline;background:transparent;opacity:0;transition:opacity var(--mdv-duration-fast) ease}.mdv-root .mdv-heading-anchor:hover{opacity:1}.mdv-root .mdv-heading-anchor:hover,.mdv-root .mdv-heading-anchor:focus,.mdv-root .mdv-heading-anchor:active,.mdv-root .mdv-heading-anchor:visited{color:#e5e7eb;text-decoration:none;background:transparent;outline:none}.mdv-root .mdv-heading-anchor:focus-visible{outline:2px solid var(--mdv-color-focus-ring);outline-offset:2px}[data-theme=dark] .mdv-root .mdv-heading-anchor{color:#3f3f46}.mdv-root h1:hover .mdv-heading-anchor,.mdv-root h2:hover .mdv-heading-anchor,.mdv-root h3:hover .mdv-heading-anchor,.mdv-root h4:hover .mdv-heading-anchor,.mdv-root h5:hover .mdv-heading-anchor,.mdv-root h6:hover .mdv-heading-anchor{opacity:1}[data-theme=dark] .mdv-root .mdv-heading-anchor:hover,[data-theme=dark] .mdv-root .mdv-heading-anchor:focus,[data-theme=dark] .mdv-root .mdv-heading-anchor:active,[data-theme=dark] .mdv-root .mdv-heading-anchor:visited{color:#3f3f46}.mdv-root .md-task-list-item{list-style:none;padding-inline-start:0;margin-inline-start:-1.25em}.mdv-root .md-task-marker{display:inline-block;inline-size:14px;block-size:14px;margin-inline-end:.5em;vertical-align:-2px;background-color:transparent;border:1px solid var(--mdv-color-border);border-radius:3px}.mdv-root .md-task-marker--checked{position:relative;background-color:var(--mdv-color-accent);border-color:var(--mdv-color-accent)}.mdv-root .md-task-marker--checked:after{position:absolute;inset-block-start:1px;inset-inline-start:4px;inline-size:4px;block-size:8px;content:"";border-block-end:2px solid var(--mdv-color-accent-contrast);border-inline-end:2px solid var(--mdv-color-accent-contrast);transform:rotate(45deg)}.mdv-root mark:not(:where(pre.mermaid *)){padding-inline:.15em;color:inherit;background-color:var(--mdv-color-mark-bg);border-radius:2px}.mdv-root ins:not(:where(pre.mermaid *)){text-decoration:underline;text-decoration-color:currentcolor}.mdv-root kbd:not(:where(pre.mermaid *)){padding-block:.1em;padding-inline:.4em;font-family:var(--mdv-font-code);font-size:.85em;background-color:var(--mdv-color-surface);border:1px solid var(--mdv-color-border);border-radius:3px}.mdv-root sub:not(:where(pre.mermaid *)),.mdv-root sup:not(:where(pre.mermaid *)){font-size:.75em;line-height:0}.mdv-root sub:not(:where(pre.mermaid *)){vertical-align:sub}.mdv-root sup:not(:where(pre.mermaid *)){vertical-align:super}.mdv-root abbr:not(:where(pre.mermaid *))[title]{cursor:help;text-decoration:underline dotted}.mdv-root dl:not(:where(pre.mermaid *)){margin-block:0 1em}.mdv-root dt:not(:where(pre.mermaid *)){margin-block-start:.5em;font-weight:600}.mdv-root dd:not(:where(pre.mermaid *)){margin-block-start:.25em;margin-inline-start:1.5em}.mdv-root details:not(:where(pre.mermaid *)){margin-block:1em}.mdv-root summary:not(:where(pre.mermaid *)){font-weight:600;cursor:pointer}.mdv-root .footnotes{padding-block-start:1em;margin-block-start:2em;font-size:.9em;color:var(--mdv-color-text-muted);border-block-start:1px solid var(--mdv-color-border)}.mdv-root .footnotes-sep{display:none}.mdv-root .footnotes-list{padding-inline-start:0;margin-block:0;list-style:none}.mdv-root .footnote-item{padding-inline-start:0}.mdv-root .footnote-item>p:not(:where(pre.mermaid *)){margin-block:0 .5em}.mdv-root .footnote-backref{color:var(--mdv-color-accent);text-decoration:none}.mdv-root .footnote-backref:hover{text-decoration:none}.mdv-root .md-container{padding-block:.5em;padding-inline:1.25em;margin-block:1em;border-inline-start:4px solid var(--mdv-color-border);border-radius:var(--mdv-radius-md)}.mdv-root .md-container>:first-child{margin-block-start:0}.mdv-root .md-container>:last-child{margin-block-end:0}.mdv-root .md-container:before{display:inline-flex;margin-inline-end:.4em;font-weight:600}.mdv-root .md-container__title{display:inline-block;margin:0 0 .5em;font-weight:600}.mdv-root .md-container:not(:has(.md-container__title))>:first-child{margin-block-start:.5em}.mdv-root .md-container--warning{background-color:var(--mdv-color-warning-bg);border-inline-start-color:var(--mdv-color-warning-border)}.mdv-root .md-container--warning:before{content:"⚠️"}.mdv-root .md-container--info{background-color:var(--mdv-color-info-bg);border-inline-start-color:var(--mdv-color-info-border)}.mdv-root .md-container--info:before{content:"ℹ️"}.mdv-root .md-container--tip{background-color:var(--mdv-color-tip-bg);border-inline-start-color:var(--mdv-color-tip-border)}.mdv-root .md-container--tip:before{content:"💡"}.mdv-root .md-container--danger{background-color:var(--mdv-color-danger-bg);border-inline-start-color:var(--mdv-color-danger)}.mdv-root .md-container--danger:before{content:"🚨"}.mdv-root .md-container--note{background-color:var(--mdv-color-note-bg);border-inline-start-color:var(--mdv-color-text-muted)}.mdv-root .md-container--note:before{content:"📝"}.mdv-root .mdv-frontmatter>summary:not(:where(pre.mermaid *)){font-weight:400}.mdv-root .mdv-footnote-highlight{padding-block:4px;padding-inline:8px;margin-block:-4px;margin-inline:-8px;border-radius:var(--mdv-radius-md);box-shadow:0 0 0 2px var(--mdv-color-accent);transition:box-shadow var(--mdv-duration-fast) ease}
+.mdv-root *:not(pre.mermaid *){box-sizing:border-box}.mdv-root pre.mermaid[data-processed=true]{margin-block:1.5rem;padding:0;font-family:initial;line-height:initial;letter-spacing:initial;text-align:center;background:none;cursor:zoom-in}.mdv-root pre.mermaid[data-processed=true] svg{display:block;max-inline-size:100%;block-size:auto;margin-inline:auto}.mdv-root .mdv-mermaid-error{margin-block:.5em 0;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-body);text-align:start;background-color:var(--mdv-color-danger-bg, rgb(255 103 103 / .08));border:1px solid var(--mdv-color-danger, #ff6767);border-radius:var(--mdv-radius-md, 6px);cursor:default}.mdv-root .mdv-mermaid-error pre{margin-block:.5em 0;padding:0;font-family:var(--mdv-font-code, monospace);font-size:.85em;white-space:pre-wrap;background:none}
+.mdv-root pre.mdv-graphviz[data-processed=true]{margin-block:1.5rem;padding:0;font-family:initial;line-height:initial;letter-spacing:initial;text-align:center;background:none;cursor:zoom-in}.mdv-root pre.mdv-graphviz[data-processed=true] svg{display:block;max-inline-size:100%;block-size:auto;margin-inline:auto}.mdv-root .mdv-graphviz-error{margin-block:.5em 0;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-body);text-align:start;background-color:var(--mdv-color-danger-bg, rgb(255 103 103 / .08));border:1px solid var(--mdv-color-danger, #ff6767);border-radius:var(--mdv-radius-md, 6px);cursor:default}.mdv-root .mdv-graphviz-error pre{margin-block:.5em 0;padding:0;font-family:var(--mdv-font-code, monospace);font-size:.85em;white-space:pre-wrap;background:none}
+.mdv-root pre.mdv-vega[data-processed=true],.mdv-root pre.mdv-vega-lite[data-processed=true]{margin-block:1.5rem;padding:0;font-family:initial;line-height:initial;letter-spacing:initial;text-align:center;background:none;cursor:zoom-in}.mdv-root pre.mdv-vega[data-processed=true] svg,.mdv-root pre.mdv-vega-lite[data-processed=true] svg{display:block;max-inline-size:100%;block-size:auto;margin-inline:auto}.mdv-root .mdv-vega-error,.mdv-root .mdv-vega-lite-error{margin-block:.5em 0;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-body);text-align:start;background-color:var(--mdv-color-danger-bg, rgb(255 103 103 / .08));border:1px solid var(--mdv-color-danger, #ff6767);border-radius:var(--mdv-radius-md, 6px);cursor:default}.mdv-root .mdv-vega-error pre,.mdv-root .mdv-vega-lite-error pre{margin-block:.5em 0;padding:0;font-family:var(--mdv-font-code, monospace);font-size:.85em;white-space:pre-wrap;background:none}
+.mdv-root span.mdv-math-inline{display:inline-block;overflow:visible;color:var(--mdv-color-text);padding-inline-end:.3em;font-family:var(--mdv-font-code, monospace)}.mdv-root span.mdv-math-inline[data-processed=true]{font-family:inherit}.mdv-root pre.mdv-math-block{display:block;margin-block:1.5rem;padding:0;padding-inline-end:.5em;overflow:visible;font-family:var(--mdv-font-code, monospace);font-size:1.1em;line-height:1.4;color:var(--mdv-color-text);text-align:center;background:none}.mdv-root pre.mdv-math-block[data-processed=true]{font-family:inherit;cursor:zoom-in}.mdv-root div.mdv-math-mathml{display:block;margin-block:1.5rem;overflow:visible;font-size:1.1em;color:var(--mdv-color-text);text-align:center}.mdv-root div.mdv-math-mathml[data-processed=true]{cursor:zoom-in}.mdv-root span.mdv-math-inline svg{display:inline-block;max-inline-size:100%;block-size:auto;overflow:visible}.mdv-root pre.mdv-math-block svg,.mdv-root div.mdv-math-mathml svg{display:block;max-inline-size:100%;block-size:auto;margin-inline:auto}.mdv-root mjx-container{overflow:visible;font-family:inherit;color:inherit}.mdv-root mjx-container[display=true]{display:block;margin-inline:auto}.mdv-root span.mdv-math-inline:empty,.mdv-root pre.mdv-math-block:empty,.mdv-root div.mdv-math-mathml:empty{display:none}.mdv-root .mdv-math-error{margin-block:.5em 0;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-body);text-align:start;background-color:var(--mdv-color-danger-bg, rgb(255 103 103 / .08));border:1px solid var(--mdv-color-danger, #ff6767);border-radius:var(--mdv-radius-md, 6px);cursor:default}.mdv-root .mdv-math-error pre{margin-block:.5em 0;padding:0;font-family:var(--mdv-font-code, monospace);font-size:.85em;white-space:pre-wrap;background:none}
+@media print{@page{size:a4 portrait}.viewer,.viewer.has-sidebar{display:block;padding-inline:0!important;padding-block:0!important;min-block-size:0;--mdv-toc-width: 0 !important;--mdv-gutter-left-offset: 0 !important}.viewer>*:not(#mdv-root){display:none!important}.gutter,.toolbar,.menu,.submenu,.overlay,.toc,nav.toc,.resize-handle,.anchor{display:none!important}.mdv-heading-anchor,.mdv-code-copy{display:none!important}.mdv-root,#mdv-root{inline-size:auto}.mdv-content{--mdv-content-max: none;inline-size:100%!important;max-inline-size:none!important;margin-inline:0!important}}
+
+/* I-25 export-only: click-to-zoom неработоспособен в самодостаточном файле
+   (нет SW/JS), поэтому возвращаем диаграммам/формулам обычный курсор. */
+.mdv-root .mdv-mermaid[data-processed='true'],
+.mdv-root pre.mermaid[data-processed='true'],
+.mdv-root pre.mdv-graphviz[data-processed='true'],
+.mdv-root pre.mdv-vega[data-processed='true'],
+.mdv-root pre.mdv-vega-lite[data-processed='true'],
+.mdv-root pre.mdv-math-block[data-processed='true'],
+.mdv-root div.mdv-math-mathml[data-processed='true'],
+.mdv-root .mdv-mermaid[data-processed='true'] svg,
+.mdv-root pre.mermaid[data-processed='true'] svg,
+.mdv-root pre.mdv-graphviz[data-processed='true'] svg,
+.mdv-root pre.mdv-vega[data-processed='true'] svg,
+.mdv-root pre.mdv-vega-lite[data-processed='true'] svg,
+.mdv-root pre.mdv-math-block[data-processed='true'] svg,
+.mdv-root div.mdv-math-mathml[data-processed='true'] svg {
+  cursor: default !important;
+}
+</style>
+</head>
+<body>
+<article class="mdv-root"><div class="mdv-content"><h1 id="mit-lehet-tudni-a-foreach-vezérlési-szerkezetről-c-esetén">Mit lehet tudni a <code>foreach vezérlési szerkezetről</code> <code>C#</code> esetén?</h1>
+<h1 id="a-foreach-vezérlési-szerkezet-c-ban">A <code>foreach</code> vezérlési szerkezet C#-ban</h1>
+<p>A <code>foreach</code> egy <strong>iterációs vezérlési szerkezet</strong>, amelyet elsősorban <strong>kollekciók (gyűjtemények) elemeinek egymás utáni bejárására</strong> használunk.</p>
+<p>Segítségével egy tömb, lista vagy más bejárható adatszerkezet minden elemét feldolgozhatjuk anélkül, hogy nekünk kellene az indexekkel foglalkoznunk.</p>
+<p>A <code>foreach</code> jelentése leegyszerűsítve:</p>
+<blockquote>
+<p><strong>Menj végig a kollekció minden elemén, és minden elemre hajtsd végre a megadott utasításokat.</strong></p>
+</blockquote>
+<hr>
+<h1 id="1-a-foreach-alapvető-felépítése">1. A <code>foreach</code> alapvető felépítése</h1>
+<p>A szintaxisa:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token keyword">foreach</span> <span class="token punctuation">(</span>típus változó <span class="token keyword">in</span> kollekció<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token comment">// végrehajtandó utasítások</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>Például egy tömb esetén:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">int</span><span class="token punctuation">[</span><span class="token punctuation">]</span></span> szamok <span class="token operator">=</span> <span class="token punctuation">{</span> <span class="token number">10</span><span class="token punctuation">,</span> <span class="token number">20</span><span class="token punctuation">,</span> <span class="token number">30</span><span class="token punctuation">,</span> <span class="token number">40</span><span class="token punctuation">,</span> <span class="token number">50</span> <span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+<span class="token keyword">foreach</span> <span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">int</span></span> szam <span class="token keyword">in</span> szamok<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span>szam<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>Eredmény:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">10
+20
+30
+40
+50
+</code></pre></div>
+<p>A <code>foreach</code> automatikusan végigmegy a tömb összes elemén.</p>
+<hr>
+<h1 id="2-hogyan-működik">2. Hogyan működik?</h1>
+<p>Ha van egy tömbünk:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">int</span><span class="token punctuation">[</span><span class="token punctuation">]</span></span> szamok <span class="token operator">=</span> <span class="token punctuation">{</span> <span class="token number">10</span><span class="token punctuation">,</span> <span class="token number">20</span><span class="token punctuation">,</span> <span class="token number">30</span> <span class="token punctuation">}</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>akkor:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token keyword">foreach</span> <span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">int</span></span> szam <span class="token keyword">in</span> szamok<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span>szam<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>nagyjából ezt jelenti:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">1. elem → szam = 10
+2. elem → szam = 20
+3. elem → szam = 30
+</code></pre></div>
+<p>A ciklus minden iterációjában a <code>szam</code> változó az aktuális elemet tartalmazza.</p>
+<hr>
+<h1 id="3-a-foreach-részei">3. A <code>foreach</code> részei</h1>
+<p>Nézzük meg:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token keyword">foreach</span> <span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">int</span></span> szam <span class="token keyword">in</span> szamok<span class="token punctuation">)</span>
+</code></pre></div>
+<p>Ennek három fontos része van.</p>
+<h3 id="int"><code>int</code></h3>
+<p>Az aktuális elem típusa.</p>
+<h3 id="szam"><code>szam</code></h3>
+<p>Az aktuális elemhez tartozó változó.</p>
+<h3 id="in-szamok"><code>in szamok</code></h3>
+<p>Megadja, hogy melyik kollekción kell végigmenni.</p>
+<p>Tehát:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">foreach (típus változó in kollekció)
+</code></pre></div>
+<hr>
+<h1 id="4-a-foreach-nem-használ-indexet">4. A <code>foreach</code> nem használ indexet</h1>
+<p>A <code>for</code> ciklusnál gyakran szükségünk van indexre:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">int</span><span class="token punctuation">[</span><span class="token punctuation">]</span></span> szamok <span class="token operator">=</span> <span class="token punctuation">{</span> <span class="token number">10</span><span class="token punctuation">,</span> <span class="token number">20</span><span class="token punctuation">,</span> <span class="token number">30</span> <span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+<span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">int</span></span> i <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> i <span class="token operator">&lt;</span> szamok<span class="token punctuation">.</span>Length<span class="token punctuation">;</span> i<span class="token operator">++</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span>szamok<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p><code>foreach</code> esetén nincs szükségünk erre:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token keyword">foreach</span> <span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">int</span></span> szam <span class="token keyword">in</span> szamok<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span>szam<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>Ezért a <code>foreach</code> sok esetben <strong>egyszerűbb és olvashatóbb</strong>.</p>
+<hr>
+<h1 id="5-for-és-foreach-összehasonlítása">5. <code>for</code> és <code>foreach</code> összehasonlítása</h1>
+<p>Ugyanaz a feladat <code>for</code> segítségével:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">int</span><span class="token punctuation">[</span><span class="token punctuation">]</span></span> szamok <span class="token operator">=</span> <span class="token punctuation">{</span> <span class="token number">10</span><span class="token punctuation">,</span> <span class="token number">20</span><span class="token punctuation">,</span> <span class="token number">30</span><span class="token punctuation">,</span> <span class="token number">40</span> <span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+<span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">int</span></span> i <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> i <span class="token operator">&lt;</span> szamok<span class="token punctuation">.</span>Length<span class="token punctuation">;</span> i<span class="token operator">++</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span>szamok<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p><code>foreach</code> segítségével:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token keyword">foreach</span> <span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">int</span></span> szam <span class="token keyword">in</span> szamok<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span>szam<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>A <code>foreach</code> változatban nem kell foglalkoznunk:</p>
+<ul>
+<li>az indexszel;</li>
+<li>a <code>Length</code> tulajdonsággal;</li>
+<li>a ciklusváltozó növelésével.</li>
+</ul>
+<hr>
+<h1 id="6-mikor-előnyös-a-foreach">6. Mikor előnyös a <code>foreach</code>?</h1>
+<p>A <code>foreach</code> különösen akkor kényelmes, amikor:</p>
+<ul>
+<li>minden elemet fel akarunk dolgozni;</li>
+<li>nincs szükségünk az elem indexére;</li>
+<li>csak olvasni szeretnénk az elemeket;</li>
+<li>egyszerűbb, olvashatóbb kódot szeretnénk.</li>
+</ul>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">string</span><span class="token punctuation">[</span><span class="token punctuation">]</span></span> nevek <span class="token operator">=</span> <span class="token punctuation">{</span> <span class="token string">"Péter"</span><span class="token punctuation">,</span> <span class="token string">"Anna"</span><span class="token punctuation">,</span> <span class="token string">"János"</span> <span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+<span class="token keyword">foreach</span> <span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">string</span></span> nev <span class="token keyword">in</span> nevek<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span><span class="token interpolation-string"><span class="token string">$"Üdvözöllek, </span><span class="token interpolation"><span class="token punctuation">{</span><span class="token expression language-csharp">nev</span><span class="token punctuation">}</span></span><span class="token string">!"</span></span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<hr>
+<h1 id="7-tömb-bejárása">7. Tömb bejárása</h1>
+<p>A <code>foreach</code> egyik leggyakoribb felhasználása a tömbök bejárása.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">double</span><span class="token punctuation">[</span><span class="token punctuation">]</span></span> arak <span class="token operator">=</span> <span class="token punctuation">{</span> <span class="token number">1290.50</span><span class="token punctuation">,</span> <span class="token number">2490.00</span><span class="token punctuation">,</span> <span class="token number">899.99</span> <span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+<span class="token keyword">foreach</span> <span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">double</span></span> ar <span class="token keyword">in</span> arak<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span>ar<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>A <code>foreach</code> minden elemet egymás után átad az <code>ar</code> változónak.</p>
+<hr>
+<h1 id="8-string-bejárása">8. String bejárása</h1>
+<p>A <code>string</code> is bejárható karakterenként.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">string</span></span> szoveg <span class="token operator">=</span> <span class="token string">"Hello"</span><span class="token punctuation">;</span>
+
+<span class="token keyword">foreach</span> <span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">char</span></span> karakter <span class="token keyword">in</span> szoveg<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span>karakter<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>Eredmény:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">H
+e
+l
+l
+o
+</code></pre></div>
+<p>Ez hasznos lehet például karakterek vizsgálatánál.</p>
+<hr>
+<h1 id="9-lista-bejárása">9. Lista bejárása</h1>
+<p>A <code>foreach</code> nagyon gyakran használható <code>List&lt;T&gt;</code> esetén is.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name">List<span class="token punctuation">&lt;</span><span class="token keyword">string</span><span class="token punctuation">&gt;</span></span> nevek <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token constructor-invocation class-name">List<span class="token punctuation">&lt;</span><span class="token keyword">string</span><span class="token punctuation">&gt;</span></span>
+<span class="token punctuation">{</span>
+    <span class="token string">"Péter"</span><span class="token punctuation">,</span>
+    <span class="token string">"Anna"</span><span class="token punctuation">,</span>
+    <span class="token string">"János"</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+<span class="token keyword">foreach</span> <span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">string</span></span> nev <span class="token keyword">in</span> nevek<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span>nev<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>Az eredmény:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Péter
+Anna
+János
+</code></pre></div>
+<hr>
+<h1 id="10-var-használata">10. <code>var</code> használata</h1>
+<p>A típus helyett használhatjuk a <code>var</code> kulcsszót is:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token keyword">foreach</span> <span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">var</span></span> nev <span class="token keyword">in</span> nevek<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span>nev<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>A C# a kollekció eleme alapján meghatározza az <code>nev</code> változó típusát.</p>
+<p>Például ha:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp">List<span class="token operator">&lt;</span><span class="token keyword">string</span><span class="token operator">&gt;</span> nevek
+</code></pre></div>
+<p>akkor a <code>var</code> esetén az aktuális elem típusa <code>string</code>.</p>
+<hr>
+<h1 id="11-objektumok-bejárása">11. Objektumok bejárása</h1>
+<p>A <code>foreach</code> saját osztályok példányainál is használható.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token keyword">class</span> <span class="token class-name">Book</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword">public</span> <span class="token return-type class-name"><span class="token keyword">string</span></span> Cim <span class="token punctuation">{</span> <span class="token keyword">get</span><span class="token punctuation">;</span> <span class="token keyword">set</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
+    <span class="token keyword">public</span> <span class="token return-type class-name"><span class="token keyword">string</span></span> Szerzo <span class="token punctuation">{</span> <span class="token keyword">get</span><span class="token punctuation">;</span> <span class="token keyword">set</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>Ezután:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name">List<span class="token punctuation">&lt;</span>Book<span class="token punctuation">&gt;</span></span> books <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token constructor-invocation class-name">List<span class="token punctuation">&lt;</span>Book<span class="token punctuation">&gt;</span></span>
+<span class="token punctuation">{</span>
+    <span class="token keyword">new</span> <span class="token constructor-invocation class-name">Book</span> <span class="token punctuation">{</span> Cim <span class="token operator">=</span> <span class="token string">"Az arany ember"</span><span class="token punctuation">,</span> Szerzo <span class="token operator">=</span> <span class="token string">"Jókai Mór"</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token keyword">new</span> <span class="token constructor-invocation class-name">Book</span> <span class="token punctuation">{</span> Cim <span class="token operator">=</span> <span class="token string">"Egri csillagok"</span><span class="token punctuation">,</span> Szerzo <span class="token operator">=</span> <span class="token string">"Gárdonyi Géza"</span> <span class="token punctuation">}</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>A könyvek bejárása:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token keyword">foreach</span> <span class="token punctuation">(</span><span class="token class-name">Book</span> book <span class="token keyword">in</span> books<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span><span class="token interpolation-string"><span class="token string">$"</span><span class="token interpolation"><span class="token punctuation">{</span><span class="token expression language-csharp">book<span class="token punctuation">.</span>Cim</span><span class="token punctuation">}</span></span><span class="token string"> - </span><span class="token interpolation"><span class="token punctuation">{</span><span class="token expression language-csharp">book<span class="token punctuation">.</span>Szerzo</span><span class="token punctuation">}</span></span><span class="token string">"</span></span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<hr>
+<h1 id="12-a-foreach-változója">12. A <code>foreach</code> változója</h1>
+<p>Fontos megérteni, hogy:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token keyword">foreach</span> <span class="token punctuation">(</span><span class="token class-name">Book</span> book <span class="token keyword">in</span> books<span class="token punctuation">)</span>
+</code></pre></div>
+<p>esetén a <code>book</code> mindig <strong>az aktuálisan feldolgozott elemre hivatkozik</strong>.</p>
+<p>Az első iterációban:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">book → Az arany ember
+</code></pre></div>
+<p>A másodikban:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">book → Egri csillagok
+</code></pre></div>
+<hr>
+<h1 id="13-a-foreach-változót-általában-nem-módosítjuk">13. A <code>foreach</code> változót általában nem módosítjuk</h1>
+<p>A ciklusváltozó az aktuális elem elérésére szolgál.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token keyword">foreach</span> <span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">int</span></span> szam <span class="token keyword">in</span> szamok<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    szam <span class="token operator">=</span> szam <span class="token operator">*</span> <span class="token number">2</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>Ez nem megengedett, mert a <code>foreach</code> iterációs változója <strong>nem írható felül</strong>.</p>
+<p>Helyette, ha a kollekció elemeit ténylegesen módosítani szeretnénk, gyakran <code>for</code> ciklusra van szükség.</p>
+<p>Például tömb esetén:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">int</span></span> i <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> i <span class="token operator">&lt;</span> szamok<span class="token punctuation">.</span>Length<span class="token punctuation">;</span> i<span class="token operator">++</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    szamok<span class="token punctuation">[</span>i<span class="token punctuation">]</span> <span class="token operator">*=</span> <span class="token number">2</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<hr>
+<h1 id="14-referencia-típusú-elemek-módosítása">14. Referencia típusú elemek módosítása</h1>
+<p>Van azonban egy fontos különbség.</p>
+<p>Ha a kollekció referencia típusú objektumokat tartalmaz, akkor az objektum <strong>tulajdonságait módosíthatjuk</strong>.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token keyword">foreach</span> <span class="token punctuation">(</span><span class="token class-name">Book</span> book <span class="token keyword">in</span> books<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    book<span class="token punctuation">.</span>Cim <span class="token operator">=</span> book<span class="token punctuation">.</span>Cim<span class="token punctuation">.</span><span class="token function">ToUpper</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>Itt nem a <code>book</code> változót cseréljük le, hanem az általa hivatkozott <code>Book</code> objektum tulajdonságát módosítjuk.</p>
+<hr>
+<h1 id="15-break-használata">15. <code>break</code> használata</h1>
+<p>A <code>foreach</code> ciklusból is kiléphetünk <code>break</code> segítségével.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">int</span><span class="token punctuation">[</span><span class="token punctuation">]</span></span> szamok <span class="token operator">=</span> <span class="token punctuation">{</span> <span class="token number">10</span><span class="token punctuation">,</span> <span class="token number">20</span><span class="token punctuation">,</span> <span class="token number">30</span><span class="token punctuation">,</span> <span class="token number">40</span><span class="token punctuation">,</span> <span class="token number">50</span> <span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+<span class="token keyword">foreach</span> <span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">int</span></span> szam <span class="token keyword">in</span> szamok<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span>szam <span class="token operator">==</span> <span class="token number">30</span><span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        <span class="token keyword">break</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span>szam<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>Eredmény:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">10
+20
+</code></pre></div>
+<p>Amikor a program eléri a <code>30</code> értéket, a <code>break</code> megszakítja a ciklust.</p>
+<hr>
+<h1 id="16-continue-használata">16. <code>continue</code> használata</h1>
+<p>A <code>continue</code> a <code>foreach</code> esetén is használható.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">int</span><span class="token punctuation">[</span><span class="token punctuation">]</span></span> szamok <span class="token operator">=</span> <span class="token punctuation">{</span> <span class="token number">10</span><span class="token punctuation">,</span> <span class="token number">20</span><span class="token punctuation">,</span> <span class="token number">30</span><span class="token punctuation">,</span> <span class="token number">40</span><span class="token punctuation">,</span> <span class="token number">50</span> <span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+<span class="token keyword">foreach</span> <span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">int</span></span> szam <span class="token keyword">in</span> szamok<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span>szam <span class="token operator">==</span> <span class="token number">30</span><span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        <span class="token keyword">continue</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span>szam<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>Eredmény:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">10
+20
+40
+50
+</code></pre></div>
+<p>A <code>30</code> feldolgozása kimarad, de a ciklus folytatódik.</p>
+<hr>
+<h1 id="17-break-és-continue">17. <code>break</code> és <code>continue</code></h1>
+<table>
+<thead>
+<tr>
+<th>Utasítás</th>
+<th>Hatás</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>break</code></td>
+<td>Kilép a teljes <code>foreach</code> ciklusból</td>
+</tr>
+<tr>
+<td><code>continue</code></td>
+<td>Kihagyja az aktuális iterációt</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h1 id="18-null-értékek-kezelése">18. Null értékek kezelése</h1>
+<p>Ha egy kollekció <code>null</code> elemeket is tartalmazhat, ezeket kezelni kell.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name">List<span class="token punctuation">&lt;</span><span class="token keyword">string</span><span class="token punctuation">?</span><span class="token punctuation">&gt;</span></span> nevek <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token constructor-invocation class-name">List<span class="token punctuation">&lt;</span><span class="token keyword">string</span><span class="token punctuation">?</span><span class="token punctuation">&gt;</span></span>
+<span class="token punctuation">{</span>
+    <span class="token string">"Péter"</span><span class="token punctuation">,</span>
+    <span class="token keyword">null</span><span class="token punctuation">,</span>
+    <span class="token string">"Anna"</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+<span class="token keyword">foreach</span> <span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">string</span><span class="token punctuation">?</span></span> nev <span class="token keyword">in</span> nevek<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span>nev <span class="token operator">!=</span> <span class="token keyword">null</span><span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span>nev<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>Így a <code>null</code> érték nem okoz problémát a feldolgozás során.</p>
+<hr>
+<h1 id="19-többdimenziós-tömb">19. Többdimenziós tömb</h1>
+<p>A <code>foreach</code> többdimenziós tömbök esetén is használható.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">int</span><span class="token punctuation">[</span><span class="token punctuation">,</span><span class="token punctuation">]</span></span> matrix <span class="token operator">=</span>
+<span class="token punctuation">{</span>
+    <span class="token punctuation">{</span> <span class="token number">1</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">,</span> <span class="token number">3</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token punctuation">{</span> <span class="token number">4</span><span class="token punctuation">,</span> <span class="token number">5</span><span class="token punctuation">,</span> <span class="token number">6</span> <span class="token punctuation">}</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+<span class="token keyword">foreach</span> <span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">int</span></span> szam <span class="token keyword">in</span> matrix<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span>szam<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>Eredmény:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">1
+2
+3
+4
+5
+6
+</code></pre></div>
+<p>A <code>foreach</code> ilyenkor nem nekünk kell kezelni a sor- és oszlopindexeket.</p>
+<hr>
+<h1 id="20-mikor-jobb-a-for-mint-a-foreach">20. Mikor jobb a <code>for</code>, mint a <code>foreach</code>?</h1>
+<p>A <code>foreach</code> nem minden esetben jobb.</p>
+<p>Ha szükségünk van az <strong>indexre</strong>, akkor gyakran a <code>for</code> a megfelelőbb.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">string</span><span class="token punctuation">[</span><span class="token punctuation">]</span></span> nevek <span class="token operator">=</span> <span class="token punctuation">{</span> <span class="token string">"Péter"</span><span class="token punctuation">,</span> <span class="token string">"Anna"</span><span class="token punctuation">,</span> <span class="token string">"János"</span> <span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+<span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">int</span></span> i <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> i <span class="token operator">&lt;</span> nevek<span class="token punctuation">.</span>Length<span class="token punctuation">;</span> i<span class="token operator">++</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span><span class="token interpolation-string"><span class="token string">$"</span><span class="token interpolation"><span class="token punctuation">{</span><span class="token expression language-csharp">i</span><span class="token punctuation">}</span></span><span class="token string">: </span><span class="token interpolation"><span class="token punctuation">{</span><span class="token expression language-csharp">nevek<span class="token punctuation">[</span>i<span class="token punctuation">]</span></span><span class="token punctuation">}</span></span><span class="token string">"</span></span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p><code>foreach</code> esetén az indexet külön kellene előállítanunk.</p>
+<hr>
+<h1 id="21-mikor-használjuk-a-foreach-t">21. Mikor használjuk a <code>foreach</code>-t?</h1>
+<p>Általános szabályként:</p>
+<h3 id="használj-foreach-t-ha">Használj <code>foreach</code>-t, ha:</h3>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">"Csak végig akarok menni az elemeken."
+</code></pre></div>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token keyword">foreach</span> <span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">var</span></span> book <span class="token keyword">in</span> books<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span>book<span class="token punctuation">.</span>Cim<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<h3 id="használj-for-t-ha">Használj <code>for</code>-t, ha:</h3>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">"Szükségem van az indexre vagy az elem pozíciójára."
+</code></pre></div>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">int</span></span> i <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> i <span class="token operator">&lt;</span> books<span class="token punctuation">.</span>Count<span class="token punctuation">;</span> i<span class="token operator">++</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span><span class="token interpolation-string"><span class="token string">$"</span><span class="token interpolation"><span class="token punctuation">{</span><span class="token expression language-csharp">i</span><span class="token punctuation">}</span></span><span class="token string">: </span><span class="token interpolation"><span class="token punctuation">{</span><span class="token expression language-csharp">books<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">.</span>Cim</span><span class="token punctuation">}</span></span><span class="token string">"</span></span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<hr>
+<h1 id="22-mi-történik-a-háttérben">22. Mi történik a háttérben?</h1>
+<p>A <code>foreach</code> nem egyszerűen egy rövidebb <code>for</code> ciklus.</p>
+<p>A C# a <code>foreach</code> mögött egy <strong>enumerációs mechanizmust</strong> használ. A kollekciónak lehetővé kell tennie, hogy az elemein sorban végig lehessen haladni.</p>
+<p>Ehhez kapcsolódik az:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp">IEnumerable
+</code></pre></div>
+<p>és generikus változata:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp">IEnumerable<span class="token operator">&lt;</span>T<span class="token operator">&gt;</span>
+</code></pre></div>
+<p>interfész.</p>
+<p>Ezért működik a <code>foreach</code> nagyon sok különböző adatszerkezettel.</p>
+<hr>
+<h1 id="23-ienumerablet">23. <code>IEnumerable&lt;T&gt;</code></h1>
+<p>Például egy:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp">List<span class="token operator">&lt;</span><span class="token keyword">string</span><span class="token operator">&gt;</span>
+</code></pre></div>
+<p>bejárható <code>foreach</code> segítségével, mert megvalósítja az <code>IEnumerable&lt;T&gt;</code> interfészt.</p>
+<p>Ez teszi lehetővé az olyan kódot, mint:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token keyword">foreach</span> <span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">string</span></span> nev <span class="token keyword">in</span> nevek<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span>nev<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>Az <code>IEnumerable&lt;T&gt;</code> fogalmával később különösen fontos lesz megismerkedni, amikor a <strong>LINQ</strong> használatát tanuljuk.</p>
+<hr>
+<h1 id="24-foreach-és-linq">24. <code>foreach</code> és LINQ</h1>
+<p>A <code>foreach</code> és a LINQ jól kiegészítheti egymást.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">var</span></span> eredmenyek <span class="token operator">=</span> szamok
+    <span class="token punctuation">.</span><span class="token function">Where</span><span class="token punctuation">(</span>x <span class="token operator">=&gt;</span> x <span class="token operator">&gt;</span> <span class="token number">10</span><span class="token punctuation">)</span>
+    <span class="token punctuation">.</span><span class="token function">OrderBy</span><span class="token punctuation">(</span>x <span class="token operator">=&gt;</span> x<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Ezután:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token keyword">foreach</span> <span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">var</span></span> szam <span class="token keyword">in</span> eredmenyek<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span>szam<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>A <code>foreach</code> tehát nem csak tömbök és listák feldolgozásánál használható, hanem gyakorlatilag bármilyen megfelelően bejárható adatszerkezetnél.</p>
+<hr>
+<h1 id="25-foreach-és-dictionary">25. <code>foreach</code> és <code>Dictionary</code></h1>
+<p>A <code>Dictionary&lt;TKey, TValue&gt;</code> elemei kulcs-érték párok.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name">Dictionary<span class="token punctuation">&lt;</span><span class="token keyword">string</span><span class="token punctuation">,</span> <span class="token keyword">int</span><span class="token punctuation">&gt;</span></span> pontszamok <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token constructor-invocation class-name">Dictionary<span class="token punctuation">&lt;</span><span class="token keyword">string</span><span class="token punctuation">,</span> <span class="token keyword">int</span><span class="token punctuation">&gt;</span></span>
+<span class="token punctuation">{</span>
+    <span class="token punctuation">{</span> <span class="token string">"Péter"</span><span class="token punctuation">,</span> <span class="token number">85</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token punctuation">{</span> <span class="token string">"Anna"</span><span class="token punctuation">,</span> <span class="token number">92</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token punctuation">{</span> <span class="token string">"János"</span><span class="token punctuation">,</span> <span class="token number">78</span> <span class="token punctuation">}</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Bejárhatjuk így:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token keyword">foreach</span> <span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">var</span></span> elem <span class="token keyword">in</span> pontszamok<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span><span class="token interpolation-string"><span class="token string">$"</span><span class="token interpolation"><span class="token punctuation">{</span><span class="token expression language-csharp">elem<span class="token punctuation">.</span>Key</span><span class="token punctuation">}</span></span><span class="token string">: </span><span class="token interpolation"><span class="token punctuation">{</span><span class="token expression language-csharp">elem<span class="token punctuation">.</span>Value</span><span class="token punctuation">}</span></span><span class="token string">"</span></span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>Az <code>elem</code> egy <code>KeyValuePair&lt;TKey, TValue&gt;</code> objektum.</p>
+<p>Külön is kezelhetjük a kulcsot és az értéket:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token keyword">foreach</span> <span class="token punctuation">(</span><span class="token keyword">var</span> <span class="token punctuation">(</span>nev<span class="token punctuation">,</span> pont<span class="token punctuation">)</span> <span class="token keyword">in</span> pontszamok<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span><span class="token interpolation-string"><span class="token string">$"</span><span class="token interpolation"><span class="token punctuation">{</span><span class="token expression language-csharp">nev</span><span class="token punctuation">}</span></span><span class="token string">: </span><span class="token interpolation"><span class="token punctuation">{</span><span class="token expression language-csharp">pont</span><span class="token punctuation">}</span></span><span class="token string">"</span></span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>Ez a modern C# egyik kényelmesebb megoldása.</p>
+<hr>
+<h1 id="26-összehasonlítás">26. Összehasonlítás</h1>
+<table>
+<thead>
+<tr>
+<th>Tulajdonság</th>
+<th><code>for</code></th>
+<th><code>foreach</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Index elérése</td>
+<td>Igen</td>
+<td>Közvetlenül nem</td>
+</tr>
+<tr>
+<td>Minden elem bejárása</td>
+<td>Igen</td>
+<td>Igen</td>
+</tr>
+<tr>
+<td>Egyszerű szintaxis</td>
+<td>Közepes</td>
+<td>Igen</td>
+</tr>
+<tr>
+<td>Tömb bejárása</td>
+<td>Igen</td>
+<td>Igen</td>
+</tr>
+<tr>
+<td>Lista bejárása</td>
+<td>Igen</td>
+<td>Igen</td>
+</tr>
+<tr>
+<td><code>Dictionary</code> bejárása</td>
+<td>Igen</td>
+<td>Igen</td>
+</tr>
+<tr>
+<td>Elemsorrend kezelése</td>
+<td>Rugalmasabb</td>
+<td>Automatikus</td>
+</tr>
+<tr>
+<td>Elemcsere</td>
+<td>Könnyebb</td>
+<td>Korlátozott</td>
+</tr>
+<tr>
+<td>Olvashatóság</td>
+<td>Jó</td>
+<td>Általában nagyon jó</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h1 id="összefoglalás">Összefoglalás</h1>
+<p>A <code>foreach</code> egy olyan ciklus, amely egy <strong>bejárható kollekció minden elemén végigmegy</strong>.</p>
+<p>Alapvető szintaxisa:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token keyword">foreach</span> <span class="token punctuation">(</span>tí<span class="token class-name">pus</span> elem <span class="token keyword">in</span> kollekció<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token comment">// feldolgozás</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">int</span><span class="token punctuation">[</span><span class="token punctuation">]</span></span> szamok <span class="token operator">=</span> <span class="token punctuation">{</span> <span class="token number">10</span><span class="token punctuation">,</span> <span class="token number">20</span><span class="token punctuation">,</span> <span class="token number">30</span><span class="token punctuation">,</span> <span class="token number">40</span> <span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+<span class="token keyword">foreach</span> <span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">int</span></span> szam <span class="token keyword">in</span> szamok<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span>szam<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>A <code>foreach</code> legfontosabb előnye, hogy <strong>nem kell az indexekkel foglalkoznunk</strong>.</p>
+<p>A <code>for</code> inkább akkor előnyös, ha:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">szükségünk van az indexre
+</code></pre></div>
+<p>A <code>foreach</code> pedig akkor, ha:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">egyszerűen végig akarunk menni a kollekció elemein
+</code></pre></div>
+<p>A <code>foreach</code> használható többek között:</p>
+<ul>
+<li>tömbökkel;</li>
+<li><code>List&lt;T&gt;</code> kollekciókkal;</li>
+<li><code>Dictionary&lt;TKey,TValue&gt;</code> típusokkal;</li>
+<li><code>string</code> karaktereivel;</li>
+<li>saját objektumok kollekcióival;</li>
+<li>többdimenziós tömbökkel;</li>
+<li>általában <code>IEnumerable&lt;T&gt;</code> típusú bejárható adatszerkezetekkel.</li>
+</ul>
+<hr>
+<h1 id="gyakorlófeladatok-megoldás-nélkül">Gyakorlófeladatok – megoldás nélkül</h1>
+<h2 id="1-számok-kiírása">1. Számok kiírása</h2>
+<p>Hozz létre egy egész számokat tartalmazó tömböt, majd <code>foreach</code> segítségével írd ki az összes elemét.</p>
+<hr>
+<h2 id="2-nevek-kiírása">2. Nevek kiírása</h2>
+<p>Hozz létre egy <code>string</code> tömböt legalább öt névvel.</p>
+<p><code>foreach</code> segítségével írd ki a neveket egymás alá.</p>
+<hr>
+<h2 id="3-összegzés">3. Összegzés</h2>
+<p>Hozz létre egy egész számokat tartalmazó tömböt.</p>
+<p><code>foreach</code> segítségével számítsd ki az elemek összegét.</p>
+<hr>
+<h2 id="4-átlag-számítása">4. Átlag számítása</h2>
+<p>Hozz létre egy <code>double</code> értékeket tartalmazó tömböt.</p>
+<p><code>foreach</code> segítségével számítsd ki az elemek átlagát.</p>
+<hr>
+<h2 id="5-páros-számok">5. Páros számok</h2>
+<p>Hozz létre egy egész számokat tartalmazó tömböt.</p>
+<p><code>foreach</code> és <code>if</code> segítségével írd ki csak a páros számokat.</p>
+<hr>
+<h2 id="6-páratlan-számok">6. Páratlan számok</h2>
+<p>Az előző feladathoz hasonlóan írd ki csak a páratlan számokat.</p>
+<hr>
+<h2 id="7-legnagyobb-elem">7. Legnagyobb elem</h2>
+<p>Hozz létre egy egész számokat tartalmazó tömböt.</p>
+<p><code>foreach</code> segítségével keresd meg a legnagyobb értéket.</p>
+<p>A <code>Max()</code> metódust ne használd.</p>
+<hr>
+<h2 id="8-legkisebb-elem">8. Legkisebb elem</h2>
+<p>Hozz létre egy egész számokat tartalmazó tömböt.</p>
+<p><code>foreach</code> segítségével keresd meg a legkisebb értéket.</p>
+<p>A <code>Min()</code> metódust ne használd.</p>
+<hr>
+<h2 id="9-pozitív-számok">9. Pozitív számok</h2>
+<p>Hozz létre egy tömböt, amely negatív, nulla és pozitív számokat is tartalmaz.</p>
+<p><code>foreach</code> segítségével írd ki csak a pozitív számokat.</p>
+<hr>
+<h2 id="10-negatív-számok-összege">10. Negatív számok összege</h2>
+<p>Hozz létre egy egész számokat tartalmazó tömböt.</p>
+<p><code>foreach</code> segítségével számítsd ki a negatív számok összegét.</p>
+<hr>
+<h2 id="11-karakterek-kiírása">11. Karakterek kiírása</h2>
+<p>Kérj be egy szöveget.</p>
+<p><code>foreach</code> segítségével írd ki a szöveg minden karakterét külön sorba.</p>
+<hr>
+<h2 id="12-magánhangzók-megszámlálása">12. Magánhangzók megszámlálása</h2>
+<p>Kérj be egy szöveget.</p>
+<p><code>foreach</code> segítségével számold meg, hány magánhangzó található benne.</p>
+<p>A feladatot kis- és nagybetűkre is kezeld.</p>
+<hr>
+<h2 id="13-szóközök-megszámlálása">13. Szóközök megszámlálása</h2>
+<p>Kérj be egy szöveget.</p>
+<p><code>foreach</code> segítségével számold meg, hány szóköz található benne.</p>
+<hr>
+<h2 id="14-könyvek-listája">14. Könyvek listája</h2>
+<p>Hozz létre egy <code>Book</code> osztályt legalább az alábbi tulajdonságokkal:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Cim
+Szerzo
+</code></pre></div>
+<p>Hozz létre több könyvből álló listát.</p>
+<p><code>foreach</code> segítségével írd ki minden könyv címét és szerzőjét.</p>
+<hr>
+<h2 id="15-könyvek-szűrése">15. Könyvek szűrése</h2>
+<p>Az előző feladatban létrehozott könyvlistából <code>foreach</code> segítségével írd ki csak azokat a könyveket, amelyek szerzőjének neve megfelel egy általad meghatározott feltételnek.</p>
+<hr>
+<h2 id="16-árlista">16. Árlista</h2>
+<p>Hozz létre egy <code>double</code> értékeket tartalmazó árlistát.</p>
+<p><code>foreach</code> segítségével:</p>
+<ul>
+<li>írd ki az árakat;</li>
+<li>számítsd ki az összértéket;</li>
+<li>számítsd ki az átlagárat.</li>
+</ul>
+<hr>
+<h2 id="17-dictionary-feldolgozása">17. <code>Dictionary</code> feldolgozása</h2>
+<p>Hozz létre egy <code>Dictionary&lt;string, int&gt;</code> kollekciót, amely személyek nevét és pontszámát tartalmazza.</p>
+<p><code>foreach</code> segítségével írd ki:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Név: pontszám
+</code></pre></div>
+<p>formában az összes elemet.</p>
+<hr>
+<h2 id="18-break-használata">18. <code>break</code> használata</h2>
+<p>Hozz létre egy egész számokat tartalmazó tömböt.</p>
+<p><code>foreach</code> segítségével keresd meg egy adott szám első előfordulását.</p>
+<p>Ha megtaláltad, <code>break</code> segítségével állítsd le a ciklust.</p>
+<hr>
+<h2 id="19-continue-használata">19. <code>continue</code> használata</h2>
+<p>Hozz létre egy egész számokat tartalmazó tömböt.</p>
+<p><code>foreach</code> segítségével írd ki az összes elemet, <strong>kivéve a negatív számokat</strong>.</p>
+<p>A negatív értékek kihagyásához használj <code>continue</code> utasítást.</p>
+<hr>
+<h2 id="20-komplex-feladat-könyvlista">20. Komplex feladat – könyvlista</h2>
+<p>Hozz létre egy <code>Book</code> osztályt:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Cim
+Szerzo
+Ar
+</code></pre></div>
+<p>Hozz létre legalább 8 könyvből álló listát.</p>
+<p><code>foreach</code> segítségével készíts programot, amely:</p>
+<ol>
+<li>kiírja az összes könyvet;</li>
+<li>kiírja az 5000 Ft-nál drágább könyveket;</li>
+<li>kiszámítja a könyvek átlagárát;</li>
+<li>megkeresi a legdrágább könyvet;</li>
+<li>megszámolja, hány könyv van a listában;</li>
+<li>kiírja azokat a könyveket, amelyek címe egy megadott szöveggel kezdődik.</li>
+</ol>
+<p>A feladatot <strong><code>foreach</code> használatával</strong> oldd meg.</p>
+</div></article>
+</body>
+</html>

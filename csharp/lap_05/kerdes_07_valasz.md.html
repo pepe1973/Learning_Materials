@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-style="technical" data-wrap-code="on" style="--mdv-content-max: 1750px;">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>kerdes_15_valasz.md</title>
+<style>
+:root{--mdv-space-1: 4px;--mdv-space-2: 8px;--mdv-space-3: 12px;--mdv-space-4: 16px;--mdv-space-5: 20px;--mdv-space-6: 24px;--mdv-space-8: 32px;--mdv-font-sans: system-ui, -apple-system, blinkmacsystemfont, "Segoe UI", "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK JP", "Noto Sans CJK KR", "PingFang SC", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";--mdv-font-serif: "Iowan Old Style", "Palatino Linotype", palatino, "URW Palladio L", georgia, cambria, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK SC", "Noto Serif CJK JP";--mdv-font-mono: ui-monospace, sfmono-regular, "SF Mono", menlo, consolas, "Liberation Mono", "Courier New", monospace, "Noto Sans Mono CJK SC", fangsong, stfangsong;--mdv-font-body: var(--mdv-font-sans);--mdv-font-heading: var(--mdv-font-sans);--mdv-font-code: var(--mdv-font-mono);--mdv-radius-sm: 4px;--mdv-radius-md: 6px;--mdv-radius-lg: 12px;--mdv-radius-pill: 999px;--mdv-duration-fast: .12s}:root,:root[data-theme=light]{--mdv-color-bg: #fff;--mdv-color-text: #1f2937;--mdv-color-text-muted: #4b5563;--mdv-color-surface: #f3f4f6;--mdv-color-surface-hover: #e5e7eb;--mdv-color-border: #e5e7eb;--mdv-color-code-inline-bg: #e4e7eb;--mdv-color-table-stripe: #f8f9fa;--mdv-color-menu-bg: #f3f4f6;--mdv-color-icon: #dadee3;--mdv-color-icon-active: #bcc2cb;--mdv-color-icon-bg: #f4f5f6;--mdv-color-icon-bg-active: color-mix(in srgb, #f4f5f6 78%, transparent);--mdv-color-toc-bg: #f3f4f6;--mdv-color-accent: #3949ab;--mdv-color-accent-hover: #303f9f;--mdv-color-accent-contrast: #fff;--mdv-color-accent-soft: #e8eaf6;--mdv-color-danger: #dc2626;--mdv-color-danger-contrast: #fff;--mdv-color-focus-ring: #3949ab;--mdv-color-mark-bg: rgb(255 240 138 / .7);--mdv-color-warning-bg: #fff7ed;--mdv-color-warning-border: #f59e0b;--mdv-color-info-bg: #e8eaf6;--mdv-color-info-border: #3949ab;--mdv-color-tip-bg: #ecfdf5;--mdv-color-tip-border: #10b981;--mdv-color-danger-bg: #fef2f2;--mdv-color-note-bg: #f3f4f6}@media screen{:root[data-theme=dark]{--mdv-color-bg: #101013;--mdv-color-toc-bg: #06080a;--mdv-color-text: #e5e7eb;--mdv-color-text-muted: #9ca3af;--mdv-color-surface: #262626;--mdv-color-surface-hover: #3f3f46;--mdv-color-border: #3f3f46;--mdv-color-code-inline-bg: #3a3a42;--mdv-color-table-stripe: #262626;--mdv-color-menu-bg: #1e1e1e;--mdv-color-icon: #4b5563;--mdv-color-icon-active: #6b7280;--mdv-color-icon-bg: #2a2a30;--mdv-color-icon-bg-active: color-mix(in srgb, #2a2a30 78%, transparent);--mdv-color-accent: #7986cb;--mdv-color-accent-hover: #9fa8da;--mdv-color-accent-contrast: #1e1e1e;--mdv-color-accent-soft: #2c2f4a;--mdv-color-danger: #ef4444;--mdv-color-danger-contrast: #000;--mdv-color-focus-ring: #9fa8da;--mdv-color-mark-bg: rgb(250 204 21 / .35);--mdv-color-warning-bg: #3a2e15;--mdv-color-warning-border: #d97706;--mdv-color-info-bg: #252b48;--mdv-color-info-border: #7986cb;--mdv-color-tip-bg: #15331f;--mdv-color-tip-border: #34d399;--mdv-color-danger-bg: #4a1c1c;--mdv-color-note-bg: #26262e}}
+:root,:root[data-theme=light]{--mdv-syntax-comment: slategray;--mdv-syntax-punctuation: #999;--mdv-syntax-keyword: #07a;--mdv-syntax-string: #690;--mdv-syntax-number: #905;--mdv-syntax-function: #dd4a68;--mdv-syntax-class-name: #dd4a68;--mdv-syntax-tag: #905;--mdv-syntax-attr-name: #690;--mdv-syntax-attr-value: #07a;--mdv-syntax-operator: #9a6e3a;--mdv-syntax-variable: #e90;--mdv-syntax-property: #905;--mdv-syntax-builtin: #690;--mdv-syntax-regex: #e90;--mdv-syntax-deleted: #905;--mdv-syntax-inserted: #690}@media screen{:root[data-theme=dark]{--mdv-syntax-comment: hsl(30deg 20% 50%);--mdv-syntax-punctuation: inherit;--mdv-syntax-keyword: hsl(350deg 40% 70%);--mdv-syntax-string: hsl(75deg 70% 60%);--mdv-syntax-number: hsl(350deg 40% 70%);--mdv-syntax-function: inherit;--mdv-syntax-class-name: inherit;--mdv-syntax-tag: hsl(350deg 40% 70%);--mdv-syntax-attr-name: hsl(75deg 70% 60%);--mdv-syntax-attr-value: hsl(350deg 40% 70%);--mdv-syntax-operator: hsl(40deg 90% 60%);--mdv-syntax-variable: hsl(40deg 90% 60%);--mdv-syntax-property: hsl(350deg 40% 70%);--mdv-syntax-builtin: hsl(75deg 70% 60%);--mdv-syntax-regex: #e90;--mdv-syntax-deleted: red;--mdv-syntax-inserted: hsl(75deg 70% 60%)}}.mdv-root .token.comment,.mdv-root .token.prolog,.mdv-root .token.doctype,.mdv-root .token.cdata{font-style:italic;color:var(--mdv-syntax-comment)}.mdv-root .token.punctuation{color:var(--mdv-syntax-punctuation)}.mdv-root .token.namespace{opacity:.7}.mdv-root .token.property,.mdv-root .token.symbol{color:var(--mdv-syntax-property)}.mdv-root .token.boolean,.mdv-root .token.number,.mdv-root .token.constant{color:var(--mdv-syntax-number)}.mdv-root .token.selector,.mdv-root .token.string,.mdv-root .token.char,.mdv-root .token.attr-value{color:var(--mdv-syntax-string)}.mdv-root .token.atrule,.mdv-root .token.keyword,.mdv-root .token.important{color:var(--mdv-syntax-keyword)}.mdv-root .token.operator,.mdv-root .token.entity{color:var(--mdv-syntax-operator)}.mdv-root .token.url{color:var(--mdv-syntax-string)}.mdv-root .token.builtin{color:var(--mdv-syntax-builtin)}.mdv-root .token.function{color:var(--mdv-syntax-function)}.mdv-root .token.class-name{color:var(--mdv-syntax-class-name)}.mdv-root .token.regex{color:var(--mdv-syntax-regex)}.mdv-root .token.tag{color:var(--mdv-syntax-tag)}.mdv-root .token.attr-name{color:var(--mdv-syntax-attr-name)}.mdv-root .token.variable{color:var(--mdv-syntax-variable)}.mdv-root .token.deleted{color:var(--mdv-syntax-deleted)}.mdv-root .token.inserted{color:var(--mdv-syntax-inserted)}.mdv-root .token.important,.mdv-root .token.bold{font-weight:700}.mdv-root .token.italic{font-style:italic}
+:root[data-style=business]{--mdv-font-body: "Aptos", "Calibri", "Helvetica Neue", helvetica, arial, system-ui, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";--mdv-font-heading: "Aptos Display", "Aptos", "Calibri", "Helvetica Neue", helvetica, arial, system-ui, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC", sans-serif;--mdv-font-code: var(--mdv-font-mono)}:root[data-style=technical]{--mdv-font-body: var(--mdv-font-sans);--mdv-font-heading: var(--mdv-font-sans);--mdv-font-code: var(--mdv-font-mono)}:root[data-style=academic]{--mdv-font-body: "Charter", "Bitstream Charter", "Sitka Text", cambria, "Liberation Serif", georgia, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Noto Serif CJK SC";--mdv-font-heading: "Charter", "Bitstream Charter", "Sitka Text", cambria, "Liberation Serif", georgia, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Noto Serif CJK SC";--mdv-font-code: var(--mdv-font-mono)}:root[data-style=palatino]{--mdv-font-body: "Palatino", "Palatino Linotype", "Book Antiqua", "URW Palladio L", georgia, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Noto Serif CJK SC";--mdv-font-heading: "Palatino", "Palatino Linotype", "Book Antiqua", "URW Palladio L", georgia, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Noto Serif CJK SC";--mdv-font-code: var(--mdv-font-mono)}:root[data-style=heiti]{--mdv-font-body: "Heiti SC", "黑体", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", sans-serif, system-ui, "Apple Color Emoji", "Segoe UI Emoji";--mdv-font-heading: "Heiti SC", "黑体", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", sans-serif, system-ui;--mdv-font-code: var(--mdv-font-mono)}:root[data-style=mixed]{--mdv-font-body: -apple-system, blinkmacsystemfont, "Segoe UI", helvetica, arial, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", "Noto Sans CJK SC", "PingFang SC", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";--mdv-font-heading: -apple-system, blinkmacsystemfont, "Segoe UI", helvetica, arial, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", "Noto Sans CJK SC", "PingFang SC", sans-serif;--mdv-font-code: var(--mdv-font-mono)}:root[data-style=typewriter]{--mdv-font-body: "Courier Prime", "American Typewriter", "Courier New", courier, var(--mdv-font-mono), "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC";--mdv-font-heading: "Courier Prime", "American Typewriter", "Courier New", courier, var(--mdv-font-mono), "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC";--mdv-font-code: var(--mdv-font-mono)}:root[data-style=handwritten]{--mdv-font-body: "Caveat", "Bradley Hand", "Segoe Script", "Ink Free", "Marker Felt", "Comic Sans MS", cursive, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC";--mdv-font-heading: "Caveat", "Bradley Hand", "Segoe Script", "Ink Free", "Marker Felt", "Comic Sans MS", cursive, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC";--mdv-font-code: var(--mdv-font-mono)}
+html,body{margin:0;background-color:var(--mdv-color-bg)}html{--mdv-toc-width: 0;--mdv-gutter-left-offset: 0;--mdv-content-max: 800px}.mdv-root{box-sizing:border-box;margin-block:0;font-family:var(--mdv-font-body);font-size:calc(16px * var(--mdv-zoom, 1));line-height:1.6;color:var(--mdv-color-text);background-color:var(--mdv-color-bg)}.mdv-root .mdv-content{inline-size:min(100%,var(--mdv-content-max, 800px));margin-inline:auto;padding-block:2rem;padding-inline:1.5rem}.mdv-root *:not(:where(pre.mermaid *)),.mdv-root *:not(:where(pre.mermaid *)):before,.mdv-root *:not(:where(pre.mermaid *)):after{box-sizing:inherit}.mdv-root h1:not(:where(pre.mermaid *)),.mdv-root h2:not(:where(pre.mermaid *)),.mdv-root h3:not(:where(pre.mermaid *)),.mdv-root h4:not(:where(pre.mermaid *)),.mdv-root h5:not(:where(pre.mermaid *)),.mdv-root h6:not(:where(pre.mermaid *)){position:relative;margin-block:1.5em .5em;font-family:var(--mdv-font-heading);font-weight:600;line-height:1.25}.mdv-root h1:not(:where(pre.mermaid *)){font-size:2em}.mdv-root h2:not(:where(pre.mermaid *)){padding-block-end:.3em;font-size:1.5em;border-block-end:1px solid var(--mdv-color-border)}.mdv-root h3:not(:where(pre.mermaid *)){font-size:1.25em}.mdv-root h4:not(:where(pre.mermaid *)){font-size:1em}.mdv-root h5:not(:where(pre.mermaid *)){font-size:.875em}.mdv-root h6:not(:where(pre.mermaid *)){font-size:.85em;color:var(--mdv-color-text-muted)}.mdv-root p:not(:where(pre.mermaid *)),.mdv-root ul:not(:where(pre.mermaid *)),.mdv-root ol:not(:where(pre.mermaid *)),.mdv-root blockquote:not(:where(pre.mermaid *)){margin-block:0 1em}.mdv-root ul:not(:where(pre.mermaid *)),.mdv-root ol:not(:where(pre.mermaid *)){padding-inline-start:2em}.mdv-root li:not(:where(pre.mermaid *))+li:not(:where(pre.mermaid *)){margin-block-start:.25em}.mdv-root ol:not(:where(pre.mermaid *)) ol:not(:where(pre.mermaid *)){list-style-type:lower-roman}.mdv-root ol:not(:where(pre.mermaid *)) ol:not(:where(pre.mermaid *)) ol:not(:where(pre.mermaid *)){list-style-type:lower-alpha}.mdv-root blockquote:not(:where(pre.mermaid *)){margin-inline-start:0;padding-inline-start:1em;color:var(--mdv-color-text-muted);border-inline-start:.25em solid var(--mdv-color-border)}.mdv-root a:not(:where(pre.mermaid *)){color:var(--mdv-color-accent);text-decoration:none}.mdv-root a:not(:where(pre.mermaid *)):hover{text-decoration:underline}.mdv-root code:not(:where(pre.mermaid *)){padding-block:.2em;padding-inline:.4em;font-family:var(--mdv-font-code);font-size:85%;background-color:var(--mdv-color-code-inline-bg);border-radius:var(--mdv-radius-md)}.mdv-root pre:not(:where(pre.mermaid *)){position:relative;overflow:auto;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-code);font-size:85%;line-height:1.45;background-color:var(--mdv-color-surface);border-radius:var(--mdv-radius-md)}.mdv-root .mdv-code-block>pre:not(:where(pre.mermaid *)){padding-block-start:2em}.mdv-root pre:not(:where(pre.mermaid *)) code:not(:where(pre.mermaid *)){padding:0;font-size:100%;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;background-color:transparent;border-radius:0}.mdv-root .mdv-code-block{position:relative;display:block}.mdv-root ol+.mdv-code-block:has(+ol),.mdv-root ol+.mdv-code-block:has(+ul),.mdv-root ul+.mdv-code-block:has(+ol),.mdv-root ul+.mdv-code-block:has(+ul),.mdv-root ol+pre:not(.mermaid):has(+ol),.mdv-root ol+pre:not(.mermaid):has(+ul),.mdv-root ul+pre:not(.mermaid):has(+ol),.mdv-root ul+pre:not(.mermaid):has(+ul){margin-inline-start:2em}.mdv-root .mdv-code-block[data-lang]:before{position:absolute;z-index:1;inset-block-start:.5em;inset-inline-end:.5em;content:attr(data-lang);pointer-events:none;font-family:var(--mdv-font-sans);font-size:11px;font-weight:500;line-height:1;color:var(--mdv-color-text-muted);letter-spacing:.02em;text-transform:none}.mdv-root .mdv-code-block>.mdv-code-copy{position:absolute;inset-block-end:.5em;inset-inline-end:.5em;display:inline-flex;align-items:center;justify-content:center;inline-size:28px;block-size:28px;padding:0;color:var(--mdv-color-text-muted);cursor:pointer;background-color:var(--mdv-color-bg);border:1px solid var(--mdv-color-border);border-radius:var(--mdv-radius-md);opacity:0;transition:opacity var(--mdv-duration-fast) ease,color var(--mdv-duration-fast) ease,background-color var(--mdv-duration-fast) ease}.mdv-root .mdv-code-block:hover>.mdv-code-copy,.mdv-root .mdv-code-block>.mdv-code-copy:focus-visible{opacity:1}.mdv-root .mdv-code-block>.mdv-code-copy:hover{color:var(--mdv-color-text);background-color:var(--mdv-color-surface-hover)}.mdv-root .mdv-code-block>.mdv-code-copy:focus-visible{outline:2px solid var(--mdv-color-focus-ring);outline-offset:2px}.mdv-root .mdv-code-block>.mdv-code-copy.is-copied{color:var(--mdv-color-accent);border-color:var(--mdv-color-accent)}.mdv-root .mdv-code-block>.mdv-code-copy.is-failed{color:var(--mdv-color-danger);border-color:var(--mdv-color-danger)}.mdv-root .mdv-code-block>.mdv-code-copy svg{display:block}@media (hover: none){.mdv-root .mdv-code-block>.mdv-code-copy{opacity:1}}[data-wrap-code=off] .mdv-root pre:not(:where(pre.mermaid *)) code:not(:where(pre.mermaid *)){white-space:pre;overflow-wrap:normal;word-break:normal}.mdv-root table:not(:where(pre.mermaid *)){display:block;overflow:auto;margin-block-end:1em;border-collapse:collapse;border-spacing:0}.mdv-root table:not(:where(pre.mermaid *)) th:not(:where(pre.mermaid *)),.mdv-root table:not(:where(pre.mermaid *)) td:not(:where(pre.mermaid *)){padding-block:.4em;padding-inline:.75em;border:1px solid var(--mdv-color-border)}.mdv-root table:not(:where(pre.mermaid *)) th:not(:where(pre.mermaid *)){font-weight:600}.mdv-root tbody:not(:where(pre.mermaid *)) tr:not(:where(pre.mermaid *)):nth-child(2n){background-color:var(--mdv-color-table-stripe)}.mdv-root hr:not(:where(pre.mermaid *)){block-size:1px;margin-block:1.5em;background-color:var(--mdv-color-border);border:0}.mdv-root img:not(:where(pre.mermaid *)){max-inline-size:100%;block-size:auto}.mdv-root svg.mdv-inline-svg{max-inline-size:100%;block-size:auto}.mdv-root .mdv-broken-image{display:inline-flex;flex-direction:column;gap:var(--mdv-space-1);align-items:center;max-inline-size:100%;padding-block:var(--mdv-space-3);padding-inline:var(--mdv-space-4);font-family:var(--mdv-font-sans);color:var(--mdv-color-text-muted);text-align:center;vertical-align:middle;background-color:var(--mdv-color-surface);border:1px dashed var(--mdv-color-border);border-radius:var(--mdv-radius-md)}.mdv-root .mdv-broken-image__icon{display:inline-flex;color:var(--mdv-color-text-muted)}.mdv-root .mdv-broken-image__label{font-size:.85em;font-weight:600}.mdv-root .mdv-broken-image__alt{font-size:.85em;font-style:italic}.mdv-root .mdv-broken-image__url{max-inline-size:100%;overflow-wrap:anywhere;font-family:var(--mdv-font-code, monospace);font-size:.75em;opacity:.85}.mdv-root .mdv-heading-anchor{position:absolute;inset-inline-end:100%;display:inline-block;padding-inline-end:.25em;font-family:inherit;font-size:inherit;font-style:inherit;font-weight:inherit;line-height:inherit;color:#e5e7eb;text-decoration:none;vertical-align:baseline;background:transparent;opacity:0;transition:opacity var(--mdv-duration-fast) ease}.mdv-root .mdv-heading-anchor:hover{opacity:1}.mdv-root .mdv-heading-anchor:hover,.mdv-root .mdv-heading-anchor:focus,.mdv-root .mdv-heading-anchor:active,.mdv-root .mdv-heading-anchor:visited{color:#e5e7eb;text-decoration:none;background:transparent;outline:none}.mdv-root .mdv-heading-anchor:focus-visible{outline:2px solid var(--mdv-color-focus-ring);outline-offset:2px}[data-theme=dark] .mdv-root .mdv-heading-anchor{color:#3f3f46}.mdv-root h1:hover .mdv-heading-anchor,.mdv-root h2:hover .mdv-heading-anchor,.mdv-root h3:hover .mdv-heading-anchor,.mdv-root h4:hover .mdv-heading-anchor,.mdv-root h5:hover .mdv-heading-anchor,.mdv-root h6:hover .mdv-heading-anchor{opacity:1}[data-theme=dark] .mdv-root .mdv-heading-anchor:hover,[data-theme=dark] .mdv-root .mdv-heading-anchor:focus,[data-theme=dark] .mdv-root .mdv-heading-anchor:active,[data-theme=dark] .mdv-root .mdv-heading-anchor:visited{color:#3f3f46}.mdv-root .md-task-list-item{list-style:none;padding-inline-start:0;margin-inline-start:-1.25em}.mdv-root .md-task-marker{display:inline-block;inline-size:14px;block-size:14px;margin-inline-end:.5em;vertical-align:-2px;background-color:transparent;border:1px solid var(--mdv-color-border);border-radius:3px}.mdv-root .md-task-marker--checked{position:relative;background-color:var(--mdv-color-accent);border-color:var(--mdv-color-accent)}.mdv-root .md-task-marker--checked:after{position:absolute;inset-block-start:1px;inset-inline-start:4px;inline-size:4px;block-size:8px;content:"";border-block-end:2px solid var(--mdv-color-accent-contrast);border-inline-end:2px solid var(--mdv-color-accent-contrast);transform:rotate(45deg)}.mdv-root mark:not(:where(pre.mermaid *)){padding-inline:.15em;color:inherit;background-color:var(--mdv-color-mark-bg);border-radius:2px}.mdv-root ins:not(:where(pre.mermaid *)){text-decoration:underline;text-decoration-color:currentcolor}.mdv-root kbd:not(:where(pre.mermaid *)){padding-block:.1em;padding-inline:.4em;font-family:var(--mdv-font-code);font-size:.85em;background-color:var(--mdv-color-surface);border:1px solid var(--mdv-color-border);border-radius:3px}.mdv-root sub:not(:where(pre.mermaid *)),.mdv-root sup:not(:where(pre.mermaid *)){font-size:.75em;line-height:0}.mdv-root sub:not(:where(pre.mermaid *)){vertical-align:sub}.mdv-root sup:not(:where(pre.mermaid *)){vertical-align:super}.mdv-root abbr:not(:where(pre.mermaid *))[title]{cursor:help;text-decoration:underline dotted}.mdv-root dl:not(:where(pre.mermaid *)){margin-block:0 1em}.mdv-root dt:not(:where(pre.mermaid *)){margin-block-start:.5em;font-weight:600}.mdv-root dd:not(:where(pre.mermaid *)){margin-block-start:.25em;margin-inline-start:1.5em}.mdv-root details:not(:where(pre.mermaid *)){margin-block:1em}.mdv-root summary:not(:where(pre.mermaid *)){font-weight:600;cursor:pointer}.mdv-root .footnotes{padding-block-start:1em;margin-block-start:2em;font-size:.9em;color:var(--mdv-color-text-muted);border-block-start:1px solid var(--mdv-color-border)}.mdv-root .footnotes-sep{display:none}.mdv-root .footnotes-list{padding-inline-start:0;margin-block:0;list-style:none}.mdv-root .footnote-item{padding-inline-start:0}.mdv-root .footnote-item>p:not(:where(pre.mermaid *)){margin-block:0 .5em}.mdv-root .footnote-backref{color:var(--mdv-color-accent);text-decoration:none}.mdv-root .footnote-backref:hover{text-decoration:none}.mdv-root .md-container{padding-block:.5em;padding-inline:1.25em;margin-block:1em;border-inline-start:4px solid var(--mdv-color-border);border-radius:var(--mdv-radius-md)}.mdv-root .md-container>:first-child{margin-block-start:0}.mdv-root .md-container>:last-child{margin-block-end:0}.mdv-root .md-container:before{display:inline-flex;margin-inline-end:.4em;font-weight:600}.mdv-root .md-container__title{display:inline-block;margin:0 0 .5em;font-weight:600}.mdv-root .md-container:not(:has(.md-container__title))>:first-child{margin-block-start:.5em}.mdv-root .md-container--warning{background-color:var(--mdv-color-warning-bg);border-inline-start-color:var(--mdv-color-warning-border)}.mdv-root .md-container--warning:before{content:"⚠️"}.mdv-root .md-container--info{background-color:var(--mdv-color-info-bg);border-inline-start-color:var(--mdv-color-info-border)}.mdv-root .md-container--info:before{content:"ℹ️"}.mdv-root .md-container--tip{background-color:var(--mdv-color-tip-bg);border-inline-start-color:var(--mdv-color-tip-border)}.mdv-root .md-container--tip:before{content:"💡"}.mdv-root .md-container--danger{background-color:var(--mdv-color-danger-bg);border-inline-start-color:var(--mdv-color-danger)}.mdv-root .md-container--danger:before{content:"🚨"}.mdv-root .md-container--note{background-color:var(--mdv-color-note-bg);border-inline-start-color:var(--mdv-color-text-muted)}.mdv-root .md-container--note:before{content:"📝"}.mdv-root .mdv-frontmatter>summary:not(:where(pre.mermaid *)){font-weight:400}.mdv-root .mdv-footnote-highlight{padding-block:4px;padding-inline:8px;margin-block:-4px;margin-inline:-8px;border-radius:var(--mdv-radius-md);box-shadow:0 0 0 2px var(--mdv-color-accent);transition:box-shadow var(--mdv-duration-fast) ease}
+.mdv-root *:not(pre.mermaid *){box-sizing:border-box}.mdv-root pre.mermaid[data-processed=true]{margin-block:1.5rem;padding:0;font-family:initial;line-height:initial;letter-spacing:initial;text-align:center;background:none;cursor:zoom-in}.mdv-root pre.mermaid[data-processed=true] svg{display:block;max-inline-size:100%;block-size:auto;margin-inline:auto}.mdv-root .mdv-mermaid-error{margin-block:.5em 0;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-body);text-align:start;background-color:var(--mdv-color-danger-bg, rgb(255 103 103 / .08));border:1px solid var(--mdv-color-danger, #ff6767);border-radius:var(--mdv-radius-md, 6px);cursor:default}.mdv-root .mdv-mermaid-error pre{margin-block:.5em 0;padding:0;font-family:var(--mdv-font-code, monospace);font-size:.85em;white-space:pre-wrap;background:none}
+.mdv-root pre.mdv-graphviz[data-processed=true]{margin-block:1.5rem;padding:0;font-family:initial;line-height:initial;letter-spacing:initial;text-align:center;background:none;cursor:zoom-in}.mdv-root pre.mdv-graphviz[data-processed=true] svg{display:block;max-inline-size:100%;block-size:auto;margin-inline:auto}.mdv-root .mdv-graphviz-error{margin-block:.5em 0;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-body);text-align:start;background-color:var(--mdv-color-danger-bg, rgb(255 103 103 / .08));border:1px solid var(--mdv-color-danger, #ff6767);border-radius:var(--mdv-radius-md, 6px);cursor:default}.mdv-root .mdv-graphviz-error pre{margin-block:.5em 0;padding:0;font-family:var(--mdv-font-code, monospace);font-size:.85em;white-space:pre-wrap;background:none}
+.mdv-root pre.mdv-vega[data-processed=true],.mdv-root pre.mdv-vega-lite[data-processed=true]{margin-block:1.5rem;padding:0;font-family:initial;line-height:initial;letter-spacing:initial;text-align:center;background:none;cursor:zoom-in}.mdv-root pre.mdv-vega[data-processed=true] svg,.mdv-root pre.mdv-vega-lite[data-processed=true] svg{display:block;max-inline-size:100%;block-size:auto;margin-inline:auto}.mdv-root .mdv-vega-error,.mdv-root .mdv-vega-lite-error{margin-block:.5em 0;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-body);text-align:start;background-color:var(--mdv-color-danger-bg, rgb(255 103 103 / .08));border:1px solid var(--mdv-color-danger, #ff6767);border-radius:var(--mdv-radius-md, 6px);cursor:default}.mdv-root .mdv-vega-error pre,.mdv-root .mdv-vega-lite-error pre{margin-block:.5em 0;padding:0;font-family:var(--mdv-font-code, monospace);font-size:.85em;white-space:pre-wrap;background:none}
+.mdv-root span.mdv-math-inline{display:inline-block;overflow:visible;color:var(--mdv-color-text);padding-inline-end:.3em;font-family:var(--mdv-font-code, monospace)}.mdv-root span.mdv-math-inline[data-processed=true]{font-family:inherit}.mdv-root pre.mdv-math-block{display:block;margin-block:1.5rem;padding:0;padding-inline-end:.5em;overflow:visible;font-family:var(--mdv-font-code, monospace);font-size:1.1em;line-height:1.4;color:var(--mdv-color-text);text-align:center;background:none}.mdv-root pre.mdv-math-block[data-processed=true]{font-family:inherit;cursor:zoom-in}.mdv-root div.mdv-math-mathml{display:block;margin-block:1.5rem;overflow:visible;font-size:1.1em;color:var(--mdv-color-text);text-align:center}.mdv-root div.mdv-math-mathml[data-processed=true]{cursor:zoom-in}.mdv-root span.mdv-math-inline svg{display:inline-block;max-inline-size:100%;block-size:auto;overflow:visible}.mdv-root pre.mdv-math-block svg,.mdv-root div.mdv-math-mathml svg{display:block;max-inline-size:100%;block-size:auto;margin-inline:auto}.mdv-root mjx-container{overflow:visible;font-family:inherit;color:inherit}.mdv-root mjx-container[display=true]{display:block;margin-inline:auto}.mdv-root span.mdv-math-inline:empty,.mdv-root pre.mdv-math-block:empty,.mdv-root div.mdv-math-mathml:empty{display:none}.mdv-root .mdv-math-error{margin-block:.5em 0;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-body);text-align:start;background-color:var(--mdv-color-danger-bg, rgb(255 103 103 / .08));border:1px solid var(--mdv-color-danger, #ff6767);border-radius:var(--mdv-radius-md, 6px);cursor:default}.mdv-root .mdv-math-error pre{margin-block:.5em 0;padding:0;font-family:var(--mdv-font-code, monospace);font-size:.85em;white-space:pre-wrap;background:none}
+@media print{@page{size:a4 portrait}.viewer,.viewer.has-sidebar{display:block;padding-inline:0!important;padding-block:0!important;min-block-size:0;--mdv-toc-width: 0 !important;--mdv-gutter-left-offset: 0 !important}.viewer>*:not(#mdv-root){display:none!important}.gutter,.toolbar,.menu,.submenu,.overlay,.toc,nav.toc,.resize-handle,.anchor{display:none!important}.mdv-heading-anchor,.mdv-code-copy{display:none!important}.mdv-root,#mdv-root{inline-size:auto}.mdv-content{--mdv-content-max: none;inline-size:100%!important;max-inline-size:none!important;margin-inline:0!important}}
+
+/* I-25 export-only: click-to-zoom неработоспособен в самодостаточном файле
+   (нет SW/JS), поэтому возвращаем диаграммам/формулам обычный курсор. */
+.mdv-root .mdv-mermaid[data-processed='true'],
+.mdv-root pre.mermaid[data-processed='true'],
+.mdv-root pre.mdv-graphviz[data-processed='true'],
+.mdv-root pre.mdv-vega[data-processed='true'],
+.mdv-root pre.mdv-vega-lite[data-processed='true'],
+.mdv-root pre.mdv-math-block[data-processed='true'],
+.mdv-root div.mdv-math-mathml[data-processed='true'],
+.mdv-root .mdv-mermaid[data-processed='true'] svg,
+.mdv-root pre.mermaid[data-processed='true'] svg,
+.mdv-root pre.mdv-graphviz[data-processed='true'] svg,
+.mdv-root pre.mdv-vega[data-processed='true'] svg,
+.mdv-root pre.mdv-vega-lite[data-processed='true'] svg,
+.mdv-root pre.mdv-math-block[data-processed='true'] svg,
+.mdv-root div.mdv-math-mathml[data-processed='true'] svg {
+  cursor: default !important;
+}
+</style>
+</head>
+<body>
+<article class="mdv-root"><div class="mdv-content"><h1 id="mit-értünk-rekurzió-alatt-c-esetén">Mit értünk <code>rekurzió</code> alatt <code>C#</code> esetén?</h1>
+<h1 id="a-rekurzió-c-ban">A rekurzió C#-ban</h1>
+<p>A <strong>rekurzió</strong> olyan programozási technika, amikor egy <strong>metódus saját magát hívja meg</strong> egy probléma megoldása érdekében.</p>
+<p>Egyszerűen:</p>
+<blockquote>
+<p><strong>Egy metódus önmagát hívja meg egy kisebb vagy egyszerűbb részproblémára.</strong></p>
+</blockquote>
+<p>A rekurziót főleg olyan problémák esetén használjuk, amelyek <strong>önmagukhoz hasonló kisebb problémákra bonthatók</strong>.</p>
+<hr>
+<h1 id="1-a-legegyszerűbb-rekurzív-metódus">1. A legegyszerűbb rekurzív metódus</h1>
+<p>Nézzünk egy egyszerű példát:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">Szamol</span><span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">int</span></span> szam<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span>szam <span class="token operator">==</span> <span class="token number">0</span><span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        <span class="token keyword">return</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span>szam<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token function">Szamol</span><span class="token punctuation">(</span>szam <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>Meghívás:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token function">Szamol</span><span class="token punctuation">(</span><span class="token number">5</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Eredmény:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">5
+4
+3
+2
+1
+</code></pre></div>
+<p>Mi történik?</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Szamol(5)
+    ↓
+Szamol(4)
+    ↓
+Szamol(3)
+    ↓
+Szamol(2)
+    ↓
+Szamol(1)
+    ↓
+Szamol(0)
+</code></pre></div>
+<p>Amikor elérjük a <code>0</code> értéket, a metódus nem hívja meg újra saját magát.</p>
+<hr>
+<h1 id="2-a-rekurzió-két-alapvető-része">2. A rekurzió két alapvető része</h1>
+<p>Egy jól működő rekurzív algoritmusnak általában két fontos része van:</p>
+<h3 id="1-báziseset">1. Báziseset</h3>
+<p>Ez határozza meg, <strong>mikor kell befejezni a rekurziót</strong>.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token keyword">if</span> <span class="token punctuation">(</span>szam <span class="token operator">==</span> <span class="token number">0</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword">return</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<h3 id="2-rekurzív-eset">2. Rekurzív eset</h3>
+<p>Itt a metódus <strong>újra meghívja saját magát</strong>, általában egy egyszerűbb problémával.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token function">Szamol</span><span class="token punctuation">(</span>szam <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Ezért:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">rekurzió =
+    báziseset
+    +
+    rekurzív hívás
+</code></pre></div>
+<hr>
+<h1 id="3-miért-van-szükség-bázisesetre">3. Miért van szükség bázisesetre?</h1>
+<p>Ha a metódus soha nem hagyná abba saját maga meghívását, akkor a program végtelen rekurzióba kerülne.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">Hibas</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token function">Hibas</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>Ha meghívjuk:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token function">Hibas</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>akkor:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Hibas()
+   ↓
+Hibas()
+   ↓
+Hibas()
+   ↓
+Hibas()
+   ↓
+...
+</code></pre></div>
+<p>A metódus soha nem ér véget.</p>
+<p>Ennek következtében előbb-utóbb <strong>stack overflow</strong> következik be.</p>
+<hr>
+<h1 id="4-mi-az-a-stack-overflow">4. Mi az a stack overflow?</h1>
+<p>Minden metódushívásnak szüksége van memóriára a <strong>hívási veremben (call stack)</strong>.</p>
+<p>Ha egy metódus újra és újra meghívja saját magát, minden újabb hívás újabb helyet foglal a veremben.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Szamol(5)
+Szamol(4)
+Szamol(3)
+Szamol(2)
+Szamol(1)
+Szamol(0)
+</code></pre></div>
+<p>Ezek egymásra kerülnek a call stackben.</p>
+<p>Ha túl sok hívás történik, a rendelkezésre álló stack megtelik, és a program <code>StackOverflowException</code> kivételbe futhat.</p>
+<hr>
+<h1 id="5-a-faktoriális-klasszikus-rekurzív-példája">5. A faktoriális klasszikus rekurzív példája</h1>
+<p>A matematikai faktoriális:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">5! = 5 × 4 × 3 × 2 × 1
+</code></pre></div>
+<p>Tehát:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">5! = 120
+</code></pre></div>
+<p>A faktoriális rekurzívan így definiálható:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">n! = n × (n-1)!
+</code></pre></div>
+<p>A báziseset:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">0! = 1
+</code></pre></div>
+<p>C#-ban:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token return-type class-name"><span class="token keyword">long</span></span> <span class="token function">Faktorialis</span><span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">int</span></span> n<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span>n <span class="token operator">==</span> <span class="token number">0</span><span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        <span class="token keyword">return</span> <span class="token number">1</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token keyword">return</span> n <span class="token operator">*</span> <span class="token function">Faktorialis</span><span class="token punctuation">(</span>n <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>Használata:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp">Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span><span class="token function">Faktorialis</span><span class="token punctuation">(</span><span class="token number">5</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Eredmény:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">120
+</code></pre></div>
+<hr>
+<h1 id="6-mi-történik-a-faktorialis5-hívásakor">6. Mi történik a <code>Faktorialis(5)</code> hívásakor?</h1>
+<p>A hívások:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Faktorialis(5)
+↓
+5 × Faktorialis(4)
+↓
+5 × 4 × Faktorialis(3)
+↓
+5 × 4 × 3 × Faktorialis(2)
+↓
+5 × 4 × 3 × 2 × Faktorialis(1)
+↓
+5 × 4 × 3 × 2 × 1 × Faktorialis(0)
+</code></pre></div>
+<p>A <code>Faktorialis(0)</code> eredménye <code>1</code>.</p>
+<p>Ezután a hívások visszafelé értékelődnek ki:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Faktorialis(0) = 1
+Faktorialis(1) = 1
+Faktorialis(2) = 2
+Faktorialis(3) = 6
+Faktorialis(4) = 24
+Faktorialis(5) = 120
+</code></pre></div>
+<p>Ez nagyon jól szemlélteti a rekurzió működését.</p>
+<hr>
+<h1 id="7-rekurzió-és-ciklus">7. Rekurzió és ciklus</h1>
+<p>Sok rekurzív algoritmus ciklussal is megvalósítható.</p>
+<p>A faktoriális például:</p>
+<h3 id="rekurzívan">Rekurzívan</h3>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token return-type class-name"><span class="token keyword">long</span></span> <span class="token function">Faktorialis</span><span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">int</span></span> n<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span>n <span class="token operator">==</span> <span class="token number">0</span><span class="token punctuation">)</span>
+        <span class="token keyword">return</span> <span class="token number">1</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">return</span> n <span class="token operator">*</span> <span class="token function">Faktorialis</span><span class="token punctuation">(</span>n <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<h3 id="ciklussal">Ciklussal</h3>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token return-type class-name"><span class="token keyword">long</span></span> <span class="token function">Faktorialis</span><span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">int</span></span> n<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token class-name"><span class="token keyword">long</span></span> eredmeny <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">int</span></span> i <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">;</span> i <span class="token operator">&lt;=</span> n<span class="token punctuation">;</span> i<span class="token operator">++</span><span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        eredmeny <span class="token operator">*=</span> i<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token keyword">return</span> eredmeny<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>Mindkettő ugyanazt az eredményt adja.</p>
+<p>Ezért fontos:</p>
+<blockquote>
+<p><strong>A rekurzió nem minden esetben jobb, mint egy ciklus.</strong></p>
+</blockquote>
+<hr>
+<h1 id="8-mikor-érdemes-rekurziót-használni">8. Mikor érdemes rekurziót használni?</h1>
+<p>A rekurzió különösen hasznos olyan problémák esetén, amelyek természetes módon rekurzívak.</p>
+<p>Például:</p>
+<ul>
+<li>fa struktúrák bejárása;</li>
+<li>mappastruktúrák feldolgozása;</li>
+<li>gráfok bizonyos bejárásai;</li>
+<li>matematikai algoritmusok;</li>
+<li>oszd meg és uralkodj algoritmusok;</li>
+<li>kombinatorikai problémák;</li>
+<li>backtracking algoritmusok;</li>
+<li>keresési problémák.</li>
+</ul>
+<hr>
+<h1 id="9-fájl-és-mappastruktúra">9. Fájl- és mappastruktúra</h1>
+<p>Egy könyvtár tartalmazhat fájlokat és további könyvtárakat:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Projekt
+├── dokumentum.txt
+├── kep.jpg
+├── src
+│   ├── Program.cs
+│   └── Models
+│       └── Book.cs
+└── images
+    ├── a.jpg
+    └── b.jpg
+</code></pre></div>
+<p>Ezt természetesen lehet rekurzívan feldolgozni.</p>
+<p>Egy mappa feldolgozása:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">mappa feldolgozása
+    ↓
+fájlok feldolgozása
+    ↓
+almappák feldolgozása
+    ↓
+    minden almappára újra
+    ↓
+        mappa feldolgozása
+</code></pre></div>
+<p>Ez pontosan olyan probléma, amelyre jól illeszkedik a rekurzió.</p>
+<hr>
+<h1 id="10-rekurzív-mappa-bejárás-c-ban">10. Rekurzív mappa-bejárás C#-ban</h1>
+<p>Egyszerű példa:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">MappaBejaras</span><span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">string</span></span> utvonal<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword">foreach</span> <span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">string</span></span> fajl <span class="token keyword">in</span> Directory<span class="token punctuation">.</span><span class="token function">GetFiles</span><span class="token punctuation">(</span>utvonal<span class="token punctuation">)</span><span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span>fajl<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token keyword">foreach</span> <span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">string</span></span> mappa <span class="token keyword">in</span> Directory<span class="token punctuation">.</span><span class="token function">GetDirectories</span><span class="token punctuation">(</span>utvonal<span class="token punctuation">)</span><span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        <span class="token function">MappaBejaras</span><span class="token punctuation">(</span>mappa<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>A metódus:</p>
+<ol>
+<li>kiírja az aktuális mappa fájljait;</li>
+<li>megkeresi az almappákat;</li>
+<li>minden almappára meghívja saját magát.</li>
+</ol>
+<hr>
+<h1 id="11-rekurzív-gondolkodás">11. Rekurzív gondolkodás</h1>
+<p>A rekurzív problémamegoldás során általában ezt a kérdést tesszük fel:</p>
+<blockquote>
+<p><strong>Hogyan tudom ugyanazt a problémát egy kisebb változatára visszavezetni?</strong></p>
+</blockquote>
+<p>Például a faktoriálisnál:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">5!
+</code></pre></div>
+<p>helyett megoldjuk:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">5 × 4!
+</code></pre></div>
+<p>A <code>4!</code> helyett:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">4 × 3!
+</code></pre></div>
+<p>és így tovább.</p>
+<p>A probléma egyre kisebb lesz:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">5!
+↓
+4!
+↓
+3!
+↓
+2!
+↓
+1!
+↓
+0!
+</code></pre></div>
+<p>A <code>0!</code> a báziseset.</p>
+<hr>
+<h1 id="12-rekurzív-számösszegzés">12. Rekurzív számösszegzés</h1>
+<p>Készíthetünk metódust, amely kiszámítja az <code>1</code> és <code>n</code> közötti számok összegét:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token return-type class-name"><span class="token keyword">int</span></span> <span class="token function">Osszeg</span><span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">int</span></span> n<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span>n <span class="token operator">==</span> <span class="token number">0</span><span class="token punctuation">)</span>
+        <span class="token keyword">return</span> <span class="token number">0</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">return</span> n <span class="token operator">+</span> <span class="token function">Osszeg</span><span class="token punctuation">(</span>n <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp">Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span><span class="token function">Osszeg</span><span class="token punctuation">(</span><span class="token number">5</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>A háttérben:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">5 + 4 + 3 + 2 + 1 + 0
+</code></pre></div>
+<p>Eredmény:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">15
+</code></pre></div>
+<hr>
+<h1 id="13-rekurzív-visszaszámlálás">13. Rekurzív visszaszámlálás</h1>
+<p>Egy másik egyszerű példa:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">Visszaszamlalas</span><span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">int</span></span> n<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span>n <span class="token operator">==</span> <span class="token number">0</span><span class="token punctuation">)</span>
+        <span class="token keyword">return</span><span class="token punctuation">;</span>
+
+    Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span>n<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token function">Visszaszamlalas</span><span class="token punctuation">(</span>n <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>Meghívás:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token function">Visszaszamlalas</span><span class="token punctuation">(</span><span class="token number">5</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Eredmény:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">5
+4
+3
+2
+1
+</code></pre></div>
+<hr>
+<h1 id="14-a-sorrend-nagyon-fontos">14. A sorrend nagyon fontos</h1>
+<p>Nézzük ezt:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">Szamol</span><span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">int</span></span> n<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span>n <span class="token operator">==</span> <span class="token number">0</span><span class="token punctuation">)</span>
+        <span class="token keyword">return</span><span class="token punctuation">;</span>
+
+    Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span>n<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token function">Szamol</span><span class="token punctuation">(</span>n <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>Eredmény:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">5
+4
+3
+2
+1
+</code></pre></div>
+<p>Ha viszont a kiírást a rekurzív hívás <strong>után</strong> tesszük:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">Szamol</span><span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">int</span></span> n<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span>n <span class="token operator">==</span> <span class="token number">0</span><span class="token punctuation">)</span>
+        <span class="token keyword">return</span><span class="token punctuation">;</span>
+
+    <span class="token function">Szamol</span><span class="token punctuation">(</span>n <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span>n<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>akkor:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">1
+2
+3
+4
+5
+</code></pre></div>
+<p>Ez azért történik, mert a program először lemegy a rekurzió legaljára, majd a visszatéréskor hajtja végre a <code>Console.WriteLine()</code> utasításokat.</p>
+<hr>
+<h1 id="15-fibonacci-sorozat">15. Fibonacci-sorozat</h1>
+<p>A rekurzió egyik híres példája a Fibonacci-sorozat.</p>
+<p>A sorozat:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">0, 1, 1, 2, 3, 5, 8, 13, 21, ...
+</code></pre></div>
+<p>A szabály:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">F(n) = F(n-1) + F(n-2)
+</code></pre></div>
+<p>Egyszerű rekurzív megvalósítása:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token return-type class-name"><span class="token keyword">int</span></span> <span class="token function">Fibonacci</span><span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">int</span></span> n<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span>n <span class="token operator">&lt;=</span> <span class="token number">1</span><span class="token punctuation">)</span>
+        <span class="token keyword">return</span> n<span class="token punctuation">;</span>
+
+    <span class="token keyword">return</span> <span class="token function">Fibonacci</span><span class="token punctuation">(</span>n <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">)</span> <span class="token operator">+</span> <span class="token function">Fibonacci</span><span class="token punctuation">(</span>n <span class="token operator">-</span> <span class="token number">2</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp">Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span><span class="token function">Fibonacci</span><span class="token punctuation">(</span><span class="token number">7</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Eredmény:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">13
+</code></pre></div>
+<hr>
+<h1 id="16-a-fibonacci-példa-problémája">16. A Fibonacci-példa problémája</h1>
+<p>A fenti megoldás jól szemlélteti a rekurziót, de nagy <code>n</code> értékeknél <strong>nagyon lassú</strong>.</p>
+<p>Ennek oka, hogy ugyanazokat a részproblémákat sokszor újra kiszámolja.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Fibonacci(5)
+├── Fibonacci(4)
+│   ├── Fibonacci(3)
+│   └── Fibonacci(2)
+└── Fibonacci(3)
+    ├── Fibonacci(2)
+    └── Fibonacci(1)
+</code></pre></div>
+<p>A <code>Fibonacci(3)</code> például többször is kiszámításra kerül.</p>
+<p>Ezért a rekurzív megoldás nem automatikusan hatékony megoldás.</p>
+<hr>
+<h1 id="17-rekurzió-paraméterrel">17. Rekurzió paraméterrel</h1>
+<p>A rekurzív metódus általában valamilyen paramétert módosít.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">Kiir</span><span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">int</span></span> n<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span>n <span class="token operator">==</span> <span class="token number">0</span><span class="token punctuation">)</span>
+        <span class="token keyword">return</span><span class="token punctuation">;</span>
+
+    Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span>n<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token function">Kiir</span><span class="token punctuation">(</span>n <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>A paraméter:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">5
+4
+3
+2
+1
+0
+</code></pre></div>
+<p>egyre közelebb kerül a bázisesethez.</p>
+<p>Ez nagyon fontos:</p>
+<blockquote>
+<p>A rekurzív hívásnak általában közelednie kell a bázisesethez.</p>
+</blockquote>
+<hr>
+<h1 id="18-mi-történik-ha-nem-közeledünk-a-bázisesethez">18. Mi történik, ha nem közeledünk a bázisesethez?</h1>
+<p>Hibás:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">Hibas</span><span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">int</span></span> n<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span>n <span class="token operator">==</span> <span class="token number">0</span><span class="token punctuation">)</span>
+        <span class="token keyword">return</span><span class="token punctuation">;</span>
+
+    <span class="token function">Hibas</span><span class="token punctuation">(</span>n <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>Ha:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token function">Hibas</span><span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>akkor:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">1
+2
+3
+4
+5
+6
+...
+</code></pre></div>
+<p>A <code>0</code> soha nem érhető el.</p>
+<p>Ez végtelen rekurzióhoz vezethet.</p>
+<hr>
+<h1 id="19-rekurzió-string-feldolgozására">19. Rekurzió <code>string</code> feldolgozására</h1>
+<p>A rekurzió szövegek feldolgozására is használható.</p>
+<p>Például egy karakterlánc visszafelé történő kiírása:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">Visszafele</span><span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">string</span></span> szoveg<span class="token punctuation">,</span> <span class="token class-name"><span class="token keyword">int</span></span> index<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span>index <span class="token operator">&lt;</span> <span class="token number">0</span><span class="token punctuation">)</span>
+        <span class="token keyword">return</span><span class="token punctuation">;</span>
+
+    Console<span class="token punctuation">.</span><span class="token function">Write</span><span class="token punctuation">(</span>szoveg<span class="token punctuation">[</span>index<span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token function">Visszafele</span><span class="token punctuation">(</span>szoveg<span class="token punctuation">,</span> index <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>Használat:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">string</span></span> szoveg <span class="token operator">=</span> <span class="token string">"CSharp"</span><span class="token punctuation">;</span>
+
+<span class="token function">Visszafele</span><span class="token punctuation">(</span>szoveg<span class="token punctuation">,</span> szoveg<span class="token punctuation">.</span>Length <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Eredmény:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">prahSC
+</code></pre></div>
+<hr>
+<h1 id="20-rekurzió-előnyei-és-hátrányai">20. Rekurzió előnyei és hátrányai</h1>
+<h3 id="előnyök">Előnyök</h3>
+<ul>
+<li>bizonyos problémák természetes módon megfogalmazhatók vele;</li>
+<li>fa- és hierarchikus adatszerkezeteknél különösen hasznos;</li>
+<li>egyes algoritmusok kódja egyszerűbb és áttekinthetőbb lehet;</li>
+<li>jól illeszkedik az oszd meg és uralkodj típusú algoritmusokhoz.</li>
+</ul>
+<h3 id="hátrányok">Hátrányok</h3>
+<ul>
+<li>nagy mélység esetén stack overflow történhet;</li>
+<li>gyakran több memóriát használ, mint egy ciklus;</li>
+<li>egy rosszul megírt rekurzió végtelenül futhat;</li>
+<li>bizonyos algoritmusoknál jelentősen lassabb lehet;</li>
+<li>néha egy egyszerű ciklus jobb és hatékonyabb megoldás.</li>
+</ul>
+<hr>
+<h1 id="21-rekurzió-vagy-ciklus">21. Rekurzió vagy ciklus?</h1>
+<p>Nem minden ciklusos feladatot érdemes rekurzívan megoldani.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">int</span></span> Osszeg <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>
+
+<span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">int</span></span> i <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">;</span> i <span class="token operator">&lt;=</span> <span class="token number">100</span><span class="token punctuation">;</span> i<span class="token operator">++</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    Osszeg <span class="token operator">+=</span> i<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>egyszerűbb, mint rekurzívan:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token return-type class-name"><span class="token keyword">int</span></span> <span class="token function">Osszeg</span><span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">int</span></span> n<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span>n <span class="token operator">==</span> <span class="token number">0</span><span class="token punctuation">)</span>
+        <span class="token keyword">return</span> <span class="token number">0</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">return</span> n <span class="token operator">+</span> <span class="token function">Osszeg</span><span class="token punctuation">(</span>n <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>A rekurzió akkor válik igazán érdekessé, amikor a probléma szerkezete maga is rekurzív.</p>
+<hr>
+<h1 id="22-a-rekurzió-három-fontos-kérdése">22. A rekurzió három fontos kérdése</h1>
+<p>Amikor rekurzív metódust írunk, három dolgot érdemes meghatározni:</p>
+<h3 id="1-mi-a-báziseset">1. Mi a báziseset?</h3>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token keyword">if</span> <span class="token punctuation">(</span>n <span class="token operator">==</span> <span class="token number">0</span><span class="token punctuation">)</span>
+    <span class="token keyword">return</span><span class="token punctuation">;</span>
+</code></pre></div>
+<h3 id="2-mi-a-kisebb-részprobléma">2. Mi a kisebb részprobléma?</h3>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp">n <span class="token operator">-</span> <span class="token number">1</span>
+</code></pre></div>
+<h3 id="3-hogyan-jutunk-el-a-bázisesethez">3. Hogyan jutunk el a bázisesethez?</h3>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">5 → 4 → 3 → 2 → 1 → 0
+</code></pre></div>
+<p>Ha ezekre nincs megfelelő válaszunk, könnyen hibás rekurzív algoritmust írhatunk.</p>
+<hr>
+<h1 id="összefoglalás">Összefoglalás</h1>
+<p>A <strong>rekurzió</strong> olyan programozási technika, amikor egy metódus <strong>saját magát hívja meg</strong>.</p>
+<p>Egy tipikus rekurzív metódus:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token return-type class-name"><span class="token keyword">int</span></span> <span class="token function">Muvelet</span><span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">int</span></span> n<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span>báziseset<span class="token punctuation">)</span>
+        <span class="token keyword">return</span> eredmény<span class="token punctuation">;</span>
+
+    <span class="token keyword">return</span> <span class="token range operator">..</span><span class="token punctuation">.</span> <span class="token function">Muvelet</span><span class="token punctuation">(</span>kisebb_probléma<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>A rekurzió két legfontosabb eleme:</p>
+<ul>
+<li><strong>báziseset</strong> → megállítja a rekurziót;</li>
+<li><strong>rekurzív hívás</strong> → a metódus újra meghívja saját magát.</li>
+</ul>
+<p>A legfontosabb gondolat:</p>
+<blockquote>
+<p><strong>A rekurzív megoldás egy problémát ugyanannak a problémának egy kisebb változatára vezet vissza.</strong></p>
+</blockquote>
+<p>A rekurziót különösen érdemes megtanulni <strong>fa-, könyvtár- és hierarchikus adatszerkezetek</strong>, valamint <strong>keresési, kombinatorikai és algoritmikai problémák</strong> kapcsán.</p>
+<hr>
+<h1 id="gyakorlófeladatok-megoldás-nélkül">Gyakorlófeladatok – megoldás nélkül</h1>
+<h2 id="1-visszaszámlálás">1. Visszaszámlálás</h2>
+<p>Írj rekurzív metódust, amely egy pozitív egész számot kap paraméterként, és kiírja a számokat attól az értéktől <code>1</code>-ig.</p>
+<p>Például <code>5</code> esetén:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">5
+4
+3
+2
+1
+</code></pre></div>
+<hr>
+<h2 id="2-növekvő-számlálás">2. Növekvő számlálás</h2>
+<p>Írj rekurzív metódust, amely <code>1</code>-től egy megadott <code>n</code> értékig írja ki a számokat.</p>
+<hr>
+<h2 id="3-számok-összege">3. Számok összege</h2>
+<p>Írj rekurzív metódust, amely kiszámítja az <code>1</code> és <code>n</code> közötti egész számok összegét.</p>
+<hr>
+<h2 id="4-faktoriális">4. Faktoriális</h2>
+<p>Írj rekurzív metódust egy egész szám faktoriálisának kiszámítására.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">5! = 120
+</code></pre></div>
+<hr>
+<h2 id="5-hatványozás">5. Hatványozás</h2>
+<p>Írj rekurzív metódust, amely kiszámítja:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">alap^kitevő
+</code></pre></div>
+<p>értékét.</p>
+<p>A megoldásban ne használj <code>Math.Pow()</code> metódust.</p>
+<hr>
+<h2 id="6-fibonacci">6. Fibonacci</h2>
+<p>Írj rekurzív metódust a Fibonacci-sorozat <code>n</code>-edik elemének meghatározására.</p>
+<hr>
+<h2 id="7-tömb-elemeinek-összege">7. Tömb elemeinek összege</h2>
+<p>Készíts egy egész számokat tartalmazó tömböt.</p>
+<p>Írj rekurzív metódust, amely kiszámítja a tömb elemeinek összegét.</p>
+<hr>
+<h2 id="8-tömb-maximuma">8. Tömb maximuma</h2>
+<p>Írj rekurzív metódust, amely egy egész számokat tartalmazó tömbben meghatározza a legnagyobb értéket.</p>
+<hr>
+<h2 id="9-tömb-minimuma">9. Tömb minimuma</h2>
+<p>Az előző feladat mintájára készíts rekurzív metódust, amely meghatározza a legkisebb értéket.</p>
+<hr>
+<h2 id="10-karakterlánc-visszafelé">10. Karakterlánc visszafelé</h2>
+<p>Írj rekurzív metódust, amely egy <code>string</code> karaktereit fordított sorrendben írja ki.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">CSharp
+</code></pre></div>
+<p>eredménye:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">prahSC
+</code></pre></div>
+<hr>
+<h2 id="11-karakterek-száma">11. Karakterek száma</h2>
+<p>Írj rekurzív metódust, amely megszámolja egy szöveg karaktereinek számát.</p>
+<p>A megoldásban ne használd közvetlenül a <code>Length</code> tulajdonságot a végeredmény meghatározására.</p>
+<hr>
+<h2 id="12-magánhangzók-száma">12. Magánhangzók száma</h2>
+<p>Írj rekurzív metódust, amely megszámolja, hogy egy szövegben hány magánhangzó található.</p>
+<hr>
+<h2 id="13-számjegyek-száma">13. Számjegyek száma</h2>
+<p>Írj rekurzív metódust, amely meghatározza, hogy egy pozitív egész szám hány számjegyből áll.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">123456 → 6
+</code></pre></div>
+<hr>
+<h2 id="14-számjegyek-összege">14. Számjegyek összege</h2>
+<p>Írj rekurzív metódust, amely egy egész szám számjegyeinek összegét határozza meg.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">12345 → 15
+</code></pre></div>
+<hr>
+<h2 id="15-palindrom-vizsgálata">15. Palindrom vizsgálata</h2>
+<p>Írj rekurzív metódust, amely eldönti egy szövegről, hogy palindrom-e.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">görög
+</code></pre></div>
+<p>A program vegye figyelembe a kis- és nagybetűket is megfelelően.</p>
+<hr>
+<h2 id="16-legnagyobb-közös-osztó">16. Legnagyobb közös osztó</h2>
+<p>Valósítsd meg rekurzívan az <strong>Euklideszi algoritmust</strong>, amellyel két pozitív egész szám legnagyobb közös osztója határozható meg.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">24 és 36 → 12
+</code></pre></div>
+<hr>
+<h2 id="17-bináris-számrendszer">17. Bináris számrendszer</h2>
+<p>Írj rekurzív metódust, amely egy pozitív egész számot bináris formában ír ki.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">10 → 1010
+</code></pre></div>
+<hr>
+<h2 id="18-könyvtárstruktúra-bejárása">18. Könyvtárstruktúra bejárása</h2>
+<p>Készíts programot, amely rekurzió segítségével bejár egy megadott könyvtárat.</p>
+<p>A program írja ki:</p>
+<ul>
+<li>a fájlok nevét;</li>
+<li>az alkönyvtárakat;</li>
+<li>az alkönyvtárakban található fájlokat is.</li>
+</ul>
+<hr>
+<h2 id="19-beágyazott-tömb-keresése">19. Beágyazott tömb keresése</h2>
+<p>Készíts egy olyan adatszerkezetet, amelyben további adatszerkezetek találhatók.</p>
+<p>Írj rekurzív algoritmust, amely megkeres egy megadott számot, bárhol is legyen az adatszerkezetben.</p>
+<hr>
+<h2 id="20-komplex-feladat-labirintus">20. Komplex feladat – labirintus</h2>
+<p>Készíts egy egyszerű kétdimenziós labirintust tömb segítségével.</p>
+<p>A programban:</p>
+<ul>
+<li>legyen kezdőpont;</li>
+<li>legyen célpont;</li>
+<li>legyenek járható és nem járható mezők;</li>
+<li>rekurzív algoritmus segítségével keresd meg, hogy van-e út a kezdőponttól a célig.</li>
+</ul>
+<p>A program jelezze:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Van út.
+</code></pre></div>
+<p>vagy:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Nincs út.
+</code></pre></div>
+<p>A feladat célja a <strong>rekurzió, a kétdimenziós tömbök és a visszalépéses keresés (backtracking)</strong> együttes gyakorlása.</p>
+</div></article>
+</body>
+</html>

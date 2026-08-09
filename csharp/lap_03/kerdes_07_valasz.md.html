@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-style="technical" data-wrap-code="on" style="--mdv-content-max: 1750px;">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>kerdes_07_valasz.md</title>
+<style>
+:root{--mdv-space-1: 4px;--mdv-space-2: 8px;--mdv-space-3: 12px;--mdv-space-4: 16px;--mdv-space-5: 20px;--mdv-space-6: 24px;--mdv-space-8: 32px;--mdv-font-sans: system-ui, -apple-system, blinkmacsystemfont, "Segoe UI", "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK JP", "Noto Sans CJK KR", "PingFang SC", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";--mdv-font-serif: "Iowan Old Style", "Palatino Linotype", palatino, "URW Palladio L", georgia, cambria, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK SC", "Noto Serif CJK JP";--mdv-font-mono: ui-monospace, sfmono-regular, "SF Mono", menlo, consolas, "Liberation Mono", "Courier New", monospace, "Noto Sans Mono CJK SC", fangsong, stfangsong;--mdv-font-body: var(--mdv-font-sans);--mdv-font-heading: var(--mdv-font-sans);--mdv-font-code: var(--mdv-font-mono);--mdv-radius-sm: 4px;--mdv-radius-md: 6px;--mdv-radius-lg: 12px;--mdv-radius-pill: 999px;--mdv-duration-fast: .12s}:root,:root[data-theme=light]{--mdv-color-bg: #fff;--mdv-color-text: #1f2937;--mdv-color-text-muted: #4b5563;--mdv-color-surface: #f3f4f6;--mdv-color-surface-hover: #e5e7eb;--mdv-color-border: #e5e7eb;--mdv-color-code-inline-bg: #e4e7eb;--mdv-color-table-stripe: #f8f9fa;--mdv-color-menu-bg: #f3f4f6;--mdv-color-icon: #dadee3;--mdv-color-icon-active: #bcc2cb;--mdv-color-icon-bg: #f4f5f6;--mdv-color-icon-bg-active: color-mix(in srgb, #f4f5f6 78%, transparent);--mdv-color-toc-bg: #f3f4f6;--mdv-color-accent: #3949ab;--mdv-color-accent-hover: #303f9f;--mdv-color-accent-contrast: #fff;--mdv-color-accent-soft: #e8eaf6;--mdv-color-danger: #dc2626;--mdv-color-danger-contrast: #fff;--mdv-color-focus-ring: #3949ab;--mdv-color-mark-bg: rgb(255 240 138 / .7);--mdv-color-warning-bg: #fff7ed;--mdv-color-warning-border: #f59e0b;--mdv-color-info-bg: #e8eaf6;--mdv-color-info-border: #3949ab;--mdv-color-tip-bg: #ecfdf5;--mdv-color-tip-border: #10b981;--mdv-color-danger-bg: #fef2f2;--mdv-color-note-bg: #f3f4f6}@media screen{:root[data-theme=dark]{--mdv-color-bg: #101013;--mdv-color-toc-bg: #06080a;--mdv-color-text: #e5e7eb;--mdv-color-text-muted: #9ca3af;--mdv-color-surface: #262626;--mdv-color-surface-hover: #3f3f46;--mdv-color-border: #3f3f46;--mdv-color-code-inline-bg: #3a3a42;--mdv-color-table-stripe: #262626;--mdv-color-menu-bg: #1e1e1e;--mdv-color-icon: #4b5563;--mdv-color-icon-active: #6b7280;--mdv-color-icon-bg: #2a2a30;--mdv-color-icon-bg-active: color-mix(in srgb, #2a2a30 78%, transparent);--mdv-color-accent: #7986cb;--mdv-color-accent-hover: #9fa8da;--mdv-color-accent-contrast: #1e1e1e;--mdv-color-accent-soft: #2c2f4a;--mdv-color-danger: #ef4444;--mdv-color-danger-contrast: #000;--mdv-color-focus-ring: #9fa8da;--mdv-color-mark-bg: rgb(250 204 21 / .35);--mdv-color-warning-bg: #3a2e15;--mdv-color-warning-border: #d97706;--mdv-color-info-bg: #252b48;--mdv-color-info-border: #7986cb;--mdv-color-tip-bg: #15331f;--mdv-color-tip-border: #34d399;--mdv-color-danger-bg: #4a1c1c;--mdv-color-note-bg: #26262e}}
+:root,:root[data-theme=light]{--mdv-syntax-comment: slategray;--mdv-syntax-punctuation: #999;--mdv-syntax-keyword: #07a;--mdv-syntax-string: #690;--mdv-syntax-number: #905;--mdv-syntax-function: #dd4a68;--mdv-syntax-class-name: #dd4a68;--mdv-syntax-tag: #905;--mdv-syntax-attr-name: #690;--mdv-syntax-attr-value: #07a;--mdv-syntax-operator: #9a6e3a;--mdv-syntax-variable: #e90;--mdv-syntax-property: #905;--mdv-syntax-builtin: #690;--mdv-syntax-regex: #e90;--mdv-syntax-deleted: #905;--mdv-syntax-inserted: #690}@media screen{:root[data-theme=dark]{--mdv-syntax-comment: hsl(30deg 20% 50%);--mdv-syntax-punctuation: inherit;--mdv-syntax-keyword: hsl(350deg 40% 70%);--mdv-syntax-string: hsl(75deg 70% 60%);--mdv-syntax-number: hsl(350deg 40% 70%);--mdv-syntax-function: inherit;--mdv-syntax-class-name: inherit;--mdv-syntax-tag: hsl(350deg 40% 70%);--mdv-syntax-attr-name: hsl(75deg 70% 60%);--mdv-syntax-attr-value: hsl(350deg 40% 70%);--mdv-syntax-operator: hsl(40deg 90% 60%);--mdv-syntax-variable: hsl(40deg 90% 60%);--mdv-syntax-property: hsl(350deg 40% 70%);--mdv-syntax-builtin: hsl(75deg 70% 60%);--mdv-syntax-regex: #e90;--mdv-syntax-deleted: red;--mdv-syntax-inserted: hsl(75deg 70% 60%)}}.mdv-root .token.comment,.mdv-root .token.prolog,.mdv-root .token.doctype,.mdv-root .token.cdata{font-style:italic;color:var(--mdv-syntax-comment)}.mdv-root .token.punctuation{color:var(--mdv-syntax-punctuation)}.mdv-root .token.namespace{opacity:.7}.mdv-root .token.property,.mdv-root .token.symbol{color:var(--mdv-syntax-property)}.mdv-root .token.boolean,.mdv-root .token.number,.mdv-root .token.constant{color:var(--mdv-syntax-number)}.mdv-root .token.selector,.mdv-root .token.string,.mdv-root .token.char,.mdv-root .token.attr-value{color:var(--mdv-syntax-string)}.mdv-root .token.atrule,.mdv-root .token.keyword,.mdv-root .token.important{color:var(--mdv-syntax-keyword)}.mdv-root .token.operator,.mdv-root .token.entity{color:var(--mdv-syntax-operator)}.mdv-root .token.url{color:var(--mdv-syntax-string)}.mdv-root .token.builtin{color:var(--mdv-syntax-builtin)}.mdv-root .token.function{color:var(--mdv-syntax-function)}.mdv-root .token.class-name{color:var(--mdv-syntax-class-name)}.mdv-root .token.regex{color:var(--mdv-syntax-regex)}.mdv-root .token.tag{color:var(--mdv-syntax-tag)}.mdv-root .token.attr-name{color:var(--mdv-syntax-attr-name)}.mdv-root .token.variable{color:var(--mdv-syntax-variable)}.mdv-root .token.deleted{color:var(--mdv-syntax-deleted)}.mdv-root .token.inserted{color:var(--mdv-syntax-inserted)}.mdv-root .token.important,.mdv-root .token.bold{font-weight:700}.mdv-root .token.italic{font-style:italic}
+:root[data-style=business]{--mdv-font-body: "Aptos", "Calibri", "Helvetica Neue", helvetica, arial, system-ui, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";--mdv-font-heading: "Aptos Display", "Aptos", "Calibri", "Helvetica Neue", helvetica, arial, system-ui, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC", sans-serif;--mdv-font-code: var(--mdv-font-mono)}:root[data-style=technical]{--mdv-font-body: var(--mdv-font-sans);--mdv-font-heading: var(--mdv-font-sans);--mdv-font-code: var(--mdv-font-mono)}:root[data-style=academic]{--mdv-font-body: "Charter", "Bitstream Charter", "Sitka Text", cambria, "Liberation Serif", georgia, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Noto Serif CJK SC";--mdv-font-heading: "Charter", "Bitstream Charter", "Sitka Text", cambria, "Liberation Serif", georgia, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Noto Serif CJK SC";--mdv-font-code: var(--mdv-font-mono)}:root[data-style=palatino]{--mdv-font-body: "Palatino", "Palatino Linotype", "Book Antiqua", "URW Palladio L", georgia, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Noto Serif CJK SC";--mdv-font-heading: "Palatino", "Palatino Linotype", "Book Antiqua", "URW Palladio L", georgia, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Noto Serif CJK SC";--mdv-font-code: var(--mdv-font-mono)}:root[data-style=heiti]{--mdv-font-body: "Heiti SC", "黑体", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", sans-serif, system-ui, "Apple Color Emoji", "Segoe UI Emoji";--mdv-font-heading: "Heiti SC", "黑体", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", sans-serif, system-ui;--mdv-font-code: var(--mdv-font-mono)}:root[data-style=mixed]{--mdv-font-body: -apple-system, blinkmacsystemfont, "Segoe UI", helvetica, arial, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", "Noto Sans CJK SC", "PingFang SC", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";--mdv-font-heading: -apple-system, blinkmacsystemfont, "Segoe UI", helvetica, arial, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", "Noto Sans CJK SC", "PingFang SC", sans-serif;--mdv-font-code: var(--mdv-font-mono)}:root[data-style=typewriter]{--mdv-font-body: "Courier Prime", "American Typewriter", "Courier New", courier, var(--mdv-font-mono), "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC";--mdv-font-heading: "Courier Prime", "American Typewriter", "Courier New", courier, var(--mdv-font-mono), "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC";--mdv-font-code: var(--mdv-font-mono)}:root[data-style=handwritten]{--mdv-font-body: "Caveat", "Bradley Hand", "Segoe Script", "Ink Free", "Marker Felt", "Comic Sans MS", cursive, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC";--mdv-font-heading: "Caveat", "Bradley Hand", "Segoe Script", "Ink Free", "Marker Felt", "Comic Sans MS", cursive, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC";--mdv-font-code: var(--mdv-font-mono)}
+html,body{margin:0;background-color:var(--mdv-color-bg)}html{--mdv-toc-width: 0;--mdv-gutter-left-offset: 0;--mdv-content-max: 800px}.mdv-root{box-sizing:border-box;margin-block:0;font-family:var(--mdv-font-body);font-size:calc(16px * var(--mdv-zoom, 1));line-height:1.6;color:var(--mdv-color-text);background-color:var(--mdv-color-bg)}.mdv-root .mdv-content{inline-size:min(100%,var(--mdv-content-max, 800px));margin-inline:auto;padding-block:2rem;padding-inline:1.5rem}.mdv-root *:not(:where(pre.mermaid *)),.mdv-root *:not(:where(pre.mermaid *)):before,.mdv-root *:not(:where(pre.mermaid *)):after{box-sizing:inherit}.mdv-root h1:not(:where(pre.mermaid *)),.mdv-root h2:not(:where(pre.mermaid *)),.mdv-root h3:not(:where(pre.mermaid *)),.mdv-root h4:not(:where(pre.mermaid *)),.mdv-root h5:not(:where(pre.mermaid *)),.mdv-root h6:not(:where(pre.mermaid *)){position:relative;margin-block:1.5em .5em;font-family:var(--mdv-font-heading);font-weight:600;line-height:1.25}.mdv-root h1:not(:where(pre.mermaid *)){font-size:2em}.mdv-root h2:not(:where(pre.mermaid *)){padding-block-end:.3em;font-size:1.5em;border-block-end:1px solid var(--mdv-color-border)}.mdv-root h3:not(:where(pre.mermaid *)){font-size:1.25em}.mdv-root h4:not(:where(pre.mermaid *)){font-size:1em}.mdv-root h5:not(:where(pre.mermaid *)){font-size:.875em}.mdv-root h6:not(:where(pre.mermaid *)){font-size:.85em;color:var(--mdv-color-text-muted)}.mdv-root p:not(:where(pre.mermaid *)),.mdv-root ul:not(:where(pre.mermaid *)),.mdv-root ol:not(:where(pre.mermaid *)),.mdv-root blockquote:not(:where(pre.mermaid *)){margin-block:0 1em}.mdv-root ul:not(:where(pre.mermaid *)),.mdv-root ol:not(:where(pre.mermaid *)){padding-inline-start:2em}.mdv-root li:not(:where(pre.mermaid *))+li:not(:where(pre.mermaid *)){margin-block-start:.25em}.mdv-root ol:not(:where(pre.mermaid *)) ol:not(:where(pre.mermaid *)){list-style-type:lower-roman}.mdv-root ol:not(:where(pre.mermaid *)) ol:not(:where(pre.mermaid *)) ol:not(:where(pre.mermaid *)){list-style-type:lower-alpha}.mdv-root blockquote:not(:where(pre.mermaid *)){margin-inline-start:0;padding-inline-start:1em;color:var(--mdv-color-text-muted);border-inline-start:.25em solid var(--mdv-color-border)}.mdv-root a:not(:where(pre.mermaid *)){color:var(--mdv-color-accent);text-decoration:none}.mdv-root a:not(:where(pre.mermaid *)):hover{text-decoration:underline}.mdv-root code:not(:where(pre.mermaid *)){padding-block:.2em;padding-inline:.4em;font-family:var(--mdv-font-code);font-size:85%;background-color:var(--mdv-color-code-inline-bg);border-radius:var(--mdv-radius-md)}.mdv-root pre:not(:where(pre.mermaid *)){position:relative;overflow:auto;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-code);font-size:85%;line-height:1.45;background-color:var(--mdv-color-surface);border-radius:var(--mdv-radius-md)}.mdv-root .mdv-code-block>pre:not(:where(pre.mermaid *)){padding-block-start:2em}.mdv-root pre:not(:where(pre.mermaid *)) code:not(:where(pre.mermaid *)){padding:0;font-size:100%;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;background-color:transparent;border-radius:0}.mdv-root .mdv-code-block{position:relative;display:block}.mdv-root ol+.mdv-code-block:has(+ol),.mdv-root ol+.mdv-code-block:has(+ul),.mdv-root ul+.mdv-code-block:has(+ol),.mdv-root ul+.mdv-code-block:has(+ul),.mdv-root ol+pre:not(.mermaid):has(+ol),.mdv-root ol+pre:not(.mermaid):has(+ul),.mdv-root ul+pre:not(.mermaid):has(+ol),.mdv-root ul+pre:not(.mermaid):has(+ul){margin-inline-start:2em}.mdv-root .mdv-code-block[data-lang]:before{position:absolute;z-index:1;inset-block-start:.5em;inset-inline-end:.5em;content:attr(data-lang);pointer-events:none;font-family:var(--mdv-font-sans);font-size:11px;font-weight:500;line-height:1;color:var(--mdv-color-text-muted);letter-spacing:.02em;text-transform:none}.mdv-root .mdv-code-block>.mdv-code-copy{position:absolute;inset-block-end:.5em;inset-inline-end:.5em;display:inline-flex;align-items:center;justify-content:center;inline-size:28px;block-size:28px;padding:0;color:var(--mdv-color-text-muted);cursor:pointer;background-color:var(--mdv-color-bg);border:1px solid var(--mdv-color-border);border-radius:var(--mdv-radius-md);opacity:0;transition:opacity var(--mdv-duration-fast) ease,color var(--mdv-duration-fast) ease,background-color var(--mdv-duration-fast) ease}.mdv-root .mdv-code-block:hover>.mdv-code-copy,.mdv-root .mdv-code-block>.mdv-code-copy:focus-visible{opacity:1}.mdv-root .mdv-code-block>.mdv-code-copy:hover{color:var(--mdv-color-text);background-color:var(--mdv-color-surface-hover)}.mdv-root .mdv-code-block>.mdv-code-copy:focus-visible{outline:2px solid var(--mdv-color-focus-ring);outline-offset:2px}.mdv-root .mdv-code-block>.mdv-code-copy.is-copied{color:var(--mdv-color-accent);border-color:var(--mdv-color-accent)}.mdv-root .mdv-code-block>.mdv-code-copy.is-failed{color:var(--mdv-color-danger);border-color:var(--mdv-color-danger)}.mdv-root .mdv-code-block>.mdv-code-copy svg{display:block}@media (hover: none){.mdv-root .mdv-code-block>.mdv-code-copy{opacity:1}}[data-wrap-code=off] .mdv-root pre:not(:where(pre.mermaid *)) code:not(:where(pre.mermaid *)){white-space:pre;overflow-wrap:normal;word-break:normal}.mdv-root table:not(:where(pre.mermaid *)){display:block;overflow:auto;margin-block-end:1em;border-collapse:collapse;border-spacing:0}.mdv-root table:not(:where(pre.mermaid *)) th:not(:where(pre.mermaid *)),.mdv-root table:not(:where(pre.mermaid *)) td:not(:where(pre.mermaid *)){padding-block:.4em;padding-inline:.75em;border:1px solid var(--mdv-color-border)}.mdv-root table:not(:where(pre.mermaid *)) th:not(:where(pre.mermaid *)){font-weight:600}.mdv-root tbody:not(:where(pre.mermaid *)) tr:not(:where(pre.mermaid *)):nth-child(2n){background-color:var(--mdv-color-table-stripe)}.mdv-root hr:not(:where(pre.mermaid *)){block-size:1px;margin-block:1.5em;background-color:var(--mdv-color-border);border:0}.mdv-root img:not(:where(pre.mermaid *)){max-inline-size:100%;block-size:auto}.mdv-root svg.mdv-inline-svg{max-inline-size:100%;block-size:auto}.mdv-root .mdv-broken-image{display:inline-flex;flex-direction:column;gap:var(--mdv-space-1);align-items:center;max-inline-size:100%;padding-block:var(--mdv-space-3);padding-inline:var(--mdv-space-4);font-family:var(--mdv-font-sans);color:var(--mdv-color-text-muted);text-align:center;vertical-align:middle;background-color:var(--mdv-color-surface);border:1px dashed var(--mdv-color-border);border-radius:var(--mdv-radius-md)}.mdv-root .mdv-broken-image__icon{display:inline-flex;color:var(--mdv-color-text-muted)}.mdv-root .mdv-broken-image__label{font-size:.85em;font-weight:600}.mdv-root .mdv-broken-image__alt{font-size:.85em;font-style:italic}.mdv-root .mdv-broken-image__url{max-inline-size:100%;overflow-wrap:anywhere;font-family:var(--mdv-font-code, monospace);font-size:.75em;opacity:.85}.mdv-root .mdv-heading-anchor{position:absolute;inset-inline-end:100%;display:inline-block;padding-inline-end:.25em;font-family:inherit;font-size:inherit;font-style:inherit;font-weight:inherit;line-height:inherit;color:#e5e7eb;text-decoration:none;vertical-align:baseline;background:transparent;opacity:0;transition:opacity var(--mdv-duration-fast) ease}.mdv-root .mdv-heading-anchor:hover{opacity:1}.mdv-root .mdv-heading-anchor:hover,.mdv-root .mdv-heading-anchor:focus,.mdv-root .mdv-heading-anchor:active,.mdv-root .mdv-heading-anchor:visited{color:#e5e7eb;text-decoration:none;background:transparent;outline:none}.mdv-root .mdv-heading-anchor:focus-visible{outline:2px solid var(--mdv-color-focus-ring);outline-offset:2px}[data-theme=dark] .mdv-root .mdv-heading-anchor{color:#3f3f46}.mdv-root h1:hover .mdv-heading-anchor,.mdv-root h2:hover .mdv-heading-anchor,.mdv-root h3:hover .mdv-heading-anchor,.mdv-root h4:hover .mdv-heading-anchor,.mdv-root h5:hover .mdv-heading-anchor,.mdv-root h6:hover .mdv-heading-anchor{opacity:1}[data-theme=dark] .mdv-root .mdv-heading-anchor:hover,[data-theme=dark] .mdv-root .mdv-heading-anchor:focus,[data-theme=dark] .mdv-root .mdv-heading-anchor:active,[data-theme=dark] .mdv-root .mdv-heading-anchor:visited{color:#3f3f46}.mdv-root .md-task-list-item{list-style:none;padding-inline-start:0;margin-inline-start:-1.25em}.mdv-root .md-task-marker{display:inline-block;inline-size:14px;block-size:14px;margin-inline-end:.5em;vertical-align:-2px;background-color:transparent;border:1px solid var(--mdv-color-border);border-radius:3px}.mdv-root .md-task-marker--checked{position:relative;background-color:var(--mdv-color-accent);border-color:var(--mdv-color-accent)}.mdv-root .md-task-marker--checked:after{position:absolute;inset-block-start:1px;inset-inline-start:4px;inline-size:4px;block-size:8px;content:"";border-block-end:2px solid var(--mdv-color-accent-contrast);border-inline-end:2px solid var(--mdv-color-accent-contrast);transform:rotate(45deg)}.mdv-root mark:not(:where(pre.mermaid *)){padding-inline:.15em;color:inherit;background-color:var(--mdv-color-mark-bg);border-radius:2px}.mdv-root ins:not(:where(pre.mermaid *)){text-decoration:underline;text-decoration-color:currentcolor}.mdv-root kbd:not(:where(pre.mermaid *)){padding-block:.1em;padding-inline:.4em;font-family:var(--mdv-font-code);font-size:.85em;background-color:var(--mdv-color-surface);border:1px solid var(--mdv-color-border);border-radius:3px}.mdv-root sub:not(:where(pre.mermaid *)),.mdv-root sup:not(:where(pre.mermaid *)){font-size:.75em;line-height:0}.mdv-root sub:not(:where(pre.mermaid *)){vertical-align:sub}.mdv-root sup:not(:where(pre.mermaid *)){vertical-align:super}.mdv-root abbr:not(:where(pre.mermaid *))[title]{cursor:help;text-decoration:underline dotted}.mdv-root dl:not(:where(pre.mermaid *)){margin-block:0 1em}.mdv-root dt:not(:where(pre.mermaid *)){margin-block-start:.5em;font-weight:600}.mdv-root dd:not(:where(pre.mermaid *)){margin-block-start:.25em;margin-inline-start:1.5em}.mdv-root details:not(:where(pre.mermaid *)){margin-block:1em}.mdv-root summary:not(:where(pre.mermaid *)){font-weight:600;cursor:pointer}.mdv-root .footnotes{padding-block-start:1em;margin-block-start:2em;font-size:.9em;color:var(--mdv-color-text-muted);border-block-start:1px solid var(--mdv-color-border)}.mdv-root .footnotes-sep{display:none}.mdv-root .footnotes-list{padding-inline-start:0;margin-block:0;list-style:none}.mdv-root .footnote-item{padding-inline-start:0}.mdv-root .footnote-item>p:not(:where(pre.mermaid *)){margin-block:0 .5em}.mdv-root .footnote-backref{color:var(--mdv-color-accent);text-decoration:none}.mdv-root .footnote-backref:hover{text-decoration:none}.mdv-root .md-container{padding-block:.5em;padding-inline:1.25em;margin-block:1em;border-inline-start:4px solid var(--mdv-color-border);border-radius:var(--mdv-radius-md)}.mdv-root .md-container>:first-child{margin-block-start:0}.mdv-root .md-container>:last-child{margin-block-end:0}.mdv-root .md-container:before{display:inline-flex;margin-inline-end:.4em;font-weight:600}.mdv-root .md-container__title{display:inline-block;margin:0 0 .5em;font-weight:600}.mdv-root .md-container:not(:has(.md-container__title))>:first-child{margin-block-start:.5em}.mdv-root .md-container--warning{background-color:var(--mdv-color-warning-bg);border-inline-start-color:var(--mdv-color-warning-border)}.mdv-root .md-container--warning:before{content:"⚠️"}.mdv-root .md-container--info{background-color:var(--mdv-color-info-bg);border-inline-start-color:var(--mdv-color-info-border)}.mdv-root .md-container--info:before{content:"ℹ️"}.mdv-root .md-container--tip{background-color:var(--mdv-color-tip-bg);border-inline-start-color:var(--mdv-color-tip-border)}.mdv-root .md-container--tip:before{content:"💡"}.mdv-root .md-container--danger{background-color:var(--mdv-color-danger-bg);border-inline-start-color:var(--mdv-color-danger)}.mdv-root .md-container--danger:before{content:"🚨"}.mdv-root .md-container--note{background-color:var(--mdv-color-note-bg);border-inline-start-color:var(--mdv-color-text-muted)}.mdv-root .md-container--note:before{content:"📝"}.mdv-root .mdv-frontmatter>summary:not(:where(pre.mermaid *)){font-weight:400}.mdv-root .mdv-footnote-highlight{padding-block:4px;padding-inline:8px;margin-block:-4px;margin-inline:-8px;border-radius:var(--mdv-radius-md);box-shadow:0 0 0 2px var(--mdv-color-accent);transition:box-shadow var(--mdv-duration-fast) ease}
+.mdv-root *:not(pre.mermaid *){box-sizing:border-box}.mdv-root pre.mermaid[data-processed=true]{margin-block:1.5rem;padding:0;font-family:initial;line-height:initial;letter-spacing:initial;text-align:center;background:none;cursor:zoom-in}.mdv-root pre.mermaid[data-processed=true] svg{display:block;max-inline-size:100%;block-size:auto;margin-inline:auto}.mdv-root .mdv-mermaid-error{margin-block:.5em 0;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-body);text-align:start;background-color:var(--mdv-color-danger-bg, rgb(255 103 103 / .08));border:1px solid var(--mdv-color-danger, #ff6767);border-radius:var(--mdv-radius-md, 6px);cursor:default}.mdv-root .mdv-mermaid-error pre{margin-block:.5em 0;padding:0;font-family:var(--mdv-font-code, monospace);font-size:.85em;white-space:pre-wrap;background:none}
+.mdv-root pre.mdv-graphviz[data-processed=true]{margin-block:1.5rem;padding:0;font-family:initial;line-height:initial;letter-spacing:initial;text-align:center;background:none;cursor:zoom-in}.mdv-root pre.mdv-graphviz[data-processed=true] svg{display:block;max-inline-size:100%;block-size:auto;margin-inline:auto}.mdv-root .mdv-graphviz-error{margin-block:.5em 0;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-body);text-align:start;background-color:var(--mdv-color-danger-bg, rgb(255 103 103 / .08));border:1px solid var(--mdv-color-danger, #ff6767);border-radius:var(--mdv-radius-md, 6px);cursor:default}.mdv-root .mdv-graphviz-error pre{margin-block:.5em 0;padding:0;font-family:var(--mdv-font-code, monospace);font-size:.85em;white-space:pre-wrap;background:none}
+.mdv-root pre.mdv-vega[data-processed=true],.mdv-root pre.mdv-vega-lite[data-processed=true]{margin-block:1.5rem;padding:0;font-family:initial;line-height:initial;letter-spacing:initial;text-align:center;background:none;cursor:zoom-in}.mdv-root pre.mdv-vega[data-processed=true] svg,.mdv-root pre.mdv-vega-lite[data-processed=true] svg{display:block;max-inline-size:100%;block-size:auto;margin-inline:auto}.mdv-root .mdv-vega-error,.mdv-root .mdv-vega-lite-error{margin-block:.5em 0;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-body);text-align:start;background-color:var(--mdv-color-danger-bg, rgb(255 103 103 / .08));border:1px solid var(--mdv-color-danger, #ff6767);border-radius:var(--mdv-radius-md, 6px);cursor:default}.mdv-root .mdv-vega-error pre,.mdv-root .mdv-vega-lite-error pre{margin-block:.5em 0;padding:0;font-family:var(--mdv-font-code, monospace);font-size:.85em;white-space:pre-wrap;background:none}
+.mdv-root span.mdv-math-inline{display:inline-block;overflow:visible;color:var(--mdv-color-text);padding-inline-end:.3em;font-family:var(--mdv-font-code, monospace)}.mdv-root span.mdv-math-inline[data-processed=true]{font-family:inherit}.mdv-root pre.mdv-math-block{display:block;margin-block:1.5rem;padding:0;padding-inline-end:.5em;overflow:visible;font-family:var(--mdv-font-code, monospace);font-size:1.1em;line-height:1.4;color:var(--mdv-color-text);text-align:center;background:none}.mdv-root pre.mdv-math-block[data-processed=true]{font-family:inherit;cursor:zoom-in}.mdv-root div.mdv-math-mathml{display:block;margin-block:1.5rem;overflow:visible;font-size:1.1em;color:var(--mdv-color-text);text-align:center}.mdv-root div.mdv-math-mathml[data-processed=true]{cursor:zoom-in}.mdv-root span.mdv-math-inline svg{display:inline-block;max-inline-size:100%;block-size:auto;overflow:visible}.mdv-root pre.mdv-math-block svg,.mdv-root div.mdv-math-mathml svg{display:block;max-inline-size:100%;block-size:auto;margin-inline:auto}.mdv-root mjx-container{overflow:visible;font-family:inherit;color:inherit}.mdv-root mjx-container[display=true]{display:block;margin-inline:auto}.mdv-root span.mdv-math-inline:empty,.mdv-root pre.mdv-math-block:empty,.mdv-root div.mdv-math-mathml:empty{display:none}.mdv-root .mdv-math-error{margin-block:.5em 0;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-body);text-align:start;background-color:var(--mdv-color-danger-bg, rgb(255 103 103 / .08));border:1px solid var(--mdv-color-danger, #ff6767);border-radius:var(--mdv-radius-md, 6px);cursor:default}.mdv-root .mdv-math-error pre{margin-block:.5em 0;padding:0;font-family:var(--mdv-font-code, monospace);font-size:.85em;white-space:pre-wrap;background:none}
+@media print{@page{size:a4 portrait}.viewer,.viewer.has-sidebar{display:block;padding-inline:0!important;padding-block:0!important;min-block-size:0;--mdv-toc-width: 0 !important;--mdv-gutter-left-offset: 0 !important}.viewer>*:not(#mdv-root){display:none!important}.gutter,.toolbar,.menu,.submenu,.overlay,.toc,nav.toc,.resize-handle,.anchor{display:none!important}.mdv-heading-anchor,.mdv-code-copy{display:none!important}.mdv-root,#mdv-root{inline-size:auto}.mdv-content{--mdv-content-max: none;inline-size:100%!important;max-inline-size:none!important;margin-inline:0!important}}
+
+/* I-25 export-only: click-to-zoom неработоспособен в самодостаточном файле
+   (нет SW/JS), поэтому возвращаем диаграммам/формулам обычный курсор. */
+.mdv-root .mdv-mermaid[data-processed='true'],
+.mdv-root pre.mermaid[data-processed='true'],
+.mdv-root pre.mdv-graphviz[data-processed='true'],
+.mdv-root pre.mdv-vega[data-processed='true'],
+.mdv-root pre.mdv-vega-lite[data-processed='true'],
+.mdv-root pre.mdv-math-block[data-processed='true'],
+.mdv-root div.mdv-math-mathml[data-processed='true'],
+.mdv-root .mdv-mermaid[data-processed='true'] svg,
+.mdv-root pre.mermaid[data-processed='true'] svg,
+.mdv-root pre.mdv-graphviz[data-processed='true'] svg,
+.mdv-root pre.mdv-vega[data-processed='true'] svg,
+.mdv-root pre.mdv-vega-lite[data-processed='true'] svg,
+.mdv-root pre.mdv-math-block[data-processed='true'] svg,
+.mdv-root div.mdv-math-mathml[data-processed='true'] svg {
+  cursor: default !important;
+}
+</style>
+</head>
+<body>
+<article class="mdv-root"><div class="mdv-content"><h1 id="mit-értünk-c-esetén-típuskonverzió-alatt">Mit értünk <code>C#</code> esetén <code>típuskonverzió</code> alatt?</h1>
+<h1 id="típuskonverzió-c-ban">Típuskonverzió C#-ban</h1>
+<p><strong>Típuskonverzió</strong> alatt azt értjük, amikor egy értéket az egyik adattípusból egy másik adattípusba alakítunk át.</p>
+<p>Erre azért van szükség, mert egy programban gyakran találkozunk különböző típusú adatokkal, és ezek között kapcsolatot kell teremtenünk.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">int</span></span> szam <span class="token operator">=</span> <span class="token number">10</span><span class="token punctuation">;</span>
+<span class="token class-name"><span class="token keyword">double</span></span> eredmeny <span class="token operator">=</span> szam<span class="token punctuation">;</span>
+</code></pre></div>
+<p>Itt az <code>int</code> típusú <code>10</code> értékből <code>double</code> érték lesz.</p>
+<hr>
+<h1 id="1-miért-van-szükség-típuskonverzióra">1. Miért van szükség típuskonverzióra?</h1>
+<p>Különböző adattípusokkal különböző műveleteket végzünk.</p>
+<p>Például egy felhasználó által beírt adat mindig szövegként érkezik:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">string</span></span> szoveg <span class="token operator">=</span> <span class="token string">"123"</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Ha ezzel matematikai műveletet szeretnénk végezni, előbb számmá kell alakítani:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">int</span></span> szam <span class="token operator">=</span> <span class="token keyword">int</span><span class="token punctuation">.</span><span class="token function">Parse</span><span class="token punctuation">(</span>szoveg<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Ez típuskonverzió.</p>
+<hr>
+<h1 id="2-implicit-típuskonverzió">2. Implicit típuskonverzió</h1>
+<p>Az <strong>implicit konverzió</strong> olyan átalakítás, amelyet a C# automatikusan el tud végezni.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">int</span></span> szam <span class="token operator">=</span> <span class="token number">100</span><span class="token punctuation">;</span>
+
+<span class="token class-name"><span class="token keyword">double</span></span> eredmeny <span class="token operator">=</span> szam<span class="token punctuation">;</span>
+</code></pre></div>
+<p>A C# automatikusan átalakítja:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">int
+ ↓
+double
+</code></pre></div>
+<p>Azért lehetséges ez, mert a <code>double</code> képes az <code>int</code> értékét reprezentálni.</p>
+<p>Ezt nevezhetjük <strong>szélesítő konverziónak</strong> is.</p>
+<hr>
+<h1 id="3-néhány-tipikus-implicit-konverzió">3. Néhány tipikus implicit konverzió</h1>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token keyword">int</span> → <span class="token keyword">long</span>
+<span class="token keyword">int</span> → <span class="token keyword">float</span>
+<span class="token keyword">int</span> → <span class="token keyword">double</span>
+<span class="token keyword">long</span> → <span class="token keyword">double</span>
+<span class="token keyword">float</span> → <span class="token keyword">double</span>
+</code></pre></div>
+<p>Egy egyszerű példa:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">int</span></span> a <span class="token operator">=</span> <span class="token number">25</span><span class="token punctuation">;</span>
+<span class="token class-name"><span class="token keyword">long</span></span> b <span class="token operator">=</span> a<span class="token punctuation">;</span>
+<span class="token class-name"><span class="token keyword">double</span></span> c <span class="token operator">=</span> b<span class="token punctuation">;</span>
+</code></pre></div>
+<p>Itt mindhárom átalakítás automatikusan történik.</p>
+<hr>
+<h1 id="4-explicit-típuskonverzió">4. Explicit típuskonverzió</h1>
+<p>Előfordul, hogy a C# nem végzi el automatikusan az átalakítást.</p>
+<p>Ilyenkor <strong>explicit konverziót</strong>, vagyis <strong>típuscastot</strong> kell alkalmaznunk.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">double</span></span> szam <span class="token operator">=</span> <span class="token number">12.8</span><span class="token punctuation">;</span>
+
+<span class="token class-name"><span class="token keyword">int</span></span> eredmeny <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token keyword">int</span><span class="token punctuation">)</span>szam<span class="token punctuation">;</span>
+</code></pre></div>
+<p>Az eredmény:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">12
+</code></pre></div>
+<p>A <code>(int)</code> jelzi a C# számára, hogy az értéket <code>int</code> típusra szeretnénk alakítani.</p>
+<hr>
+<h1 id="5-mi-történik-tört-értéknél">5. Mi történik tört értéknél?</h1>
+<p>Fontos, hogy az explicit konverzió <strong>nem kerekít</strong>.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">double</span></span> szam <span class="token operator">=</span> <span class="token number">12.9</span><span class="token punctuation">;</span>
+
+<span class="token class-name"><span class="token keyword">int</span></span> eredmeny <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token keyword">int</span><span class="token punctuation">)</span>szam<span class="token punctuation">;</span>
+</code></pre></div>
+<p>Az eredmény:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">12
+</code></pre></div>
+<p>Tehát a törtrész elveszik.</p>
+<p>Ugyanez:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">double</span></span> szam <span class="token operator">=</span> <span class="token operator">-</span><span class="token number">12.9</span><span class="token punctuation">;</span>
+
+<span class="token class-name"><span class="token keyword">int</span></span> eredmeny <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token keyword">int</span><span class="token punctuation">)</span>szam<span class="token punctuation">;</span>
+</code></pre></div>
+<p>eredménye:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">-12
+</code></pre></div>
+<p>A konverzió tehát a nullához közelítve elhagyja a törtrészt.</p>
+<hr>
+<h1 id="6-szűkítő-konverzió">6. Szűkítő konverzió</h1>
+<p>Az explicit konverziót gyakran <strong>szűkítő konverziónak</strong> nevezzük.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">double
+  ↓
+int
+</code></pre></div>
+<p>A <code>double</code> többféle értéket tud reprezentálni, mint az <code>int</code>, ezért az átalakítás során információ veszhet el.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">double</span></span> szam <span class="token operator">=</span> <span class="token number">123.45</span><span class="token punctuation">;</span>
+
+<span class="token class-name"><span class="token keyword">int</span></span> eredmeny <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token keyword">int</span><span class="token punctuation">)</span>szam<span class="token punctuation">;</span>
+</code></pre></div>
+<p>A <code>0.45</code> elveszik.</p>
+<hr>
+<h1 id="7-túlcsordulás-explicit-konverziónál">7. Túlcsordulás explicit konverziónál</h1>
+<p>A szűkítő konverzió másik veszélye, hogy az érték kívül eshet a cél típus tartományán.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">int</span></span> szam <span class="token operator">=</span> <span class="token number">300</span><span class="token punctuation">;</span>
+
+<span class="token class-name"><span class="token keyword">byte</span></span> eredmeny <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token keyword">byte</span><span class="token punctuation">)</span>szam<span class="token punctuation">;</span>
+</code></pre></div>
+<p>A <code>byte</code> csak:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">0–255
+</code></pre></div>
+<p>közötti értékeket tud tárolni.</p>
+<p>Ilyen esetekben az eredmény nem feltétlenül az lesz, amit várnánk.</p>
+<hr>
+<h1 id="8-a-checked-használata">8. A <code>checked</code> használata</h1>
+<p>A túlcsordulás ellenőrzésére használhatjuk a <code>checked</code> kulcsszót:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">int</span></span> szam <span class="token operator">=</span> <span class="token number">300</span><span class="token punctuation">;</span>
+
+<span class="token class-name"><span class="token keyword">byte</span></span> eredmeny <span class="token operator">=</span> <span class="token keyword">checked</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token keyword">byte</span><span class="token punctuation">)</span>szam<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Ilyenkor túlcsordulás esetén kivétel keletkezik.</p>
+<p>Ez hasznos lehet olyan programokban, ahol fontos, hogy az értékvesztést ne hagyjuk észrevétlenül.</p>
+<hr>
+<h1 id="9-típuskonverzió-a-convert-osztállyal">9. Típuskonverzió a <code>Convert</code> osztállyal</h1>
+<p>A C# rendelkezik egy <code>Convert</code> osztállyal is.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">string</span></span> szoveg <span class="token operator">=</span> <span class="token string">"123"</span><span class="token punctuation">;</span>
+
+<span class="token class-name"><span class="token keyword">int</span></span> szam <span class="token operator">=</span> Convert<span class="token punctuation">.</span><span class="token function">ToInt32</span><span class="token punctuation">(</span>szoveg<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Vagy:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">double</span></span> szam <span class="token operator">=</span> <span class="token number">12.7</span><span class="token punctuation">;</span>
+
+<span class="token class-name"><span class="token keyword">int</span></span> eredmeny <span class="token operator">=</span> Convert<span class="token punctuation">.</span><span class="token function">ToInt32</span><span class="token punctuation">(</span>szam<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>A <code>Convert</code> több adattípus közötti átalakításra is használható.</p>
+<hr>
+<h1 id="10-parse-és-típuskonverzió">10. <code>Parse()</code> és típuskonverzió</h1>
+<p>Szöveg számértékké alakítására használhatjuk a <code>Parse()</code> metódust:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">string</span></span> szoveg <span class="token operator">=</span> <span class="token string">"123"</span><span class="token punctuation">;</span>
+
+<span class="token class-name"><span class="token keyword">int</span></span> szam <span class="token operator">=</span> <span class="token keyword">int</span><span class="token punctuation">.</span><span class="token function">Parse</span><span class="token punctuation">(</span>szoveg<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Itt:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">string
+   ↓
+Parse()
+   ↓
+int
+</code></pre></div>
+<p>Fontos, hogy a <code>Parse()</code> hibás szöveg esetén kivételt okozhat.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">int</span></span> szam <span class="token operator">=</span> <span class="token keyword">int</span><span class="token punctuation">.</span><span class="token function">Parse</span><span class="token punctuation">(</span><span class="token string">"alma"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Ez hibát eredményez.</p>
+<hr>
+<h1 id="11-tryparse">11. <code>TryParse()</code></h1>
+<p>Ha a bemenet bizonytalan, például a felhasználótól származik, használhatjuk a <code>TryParse()</code> metódust:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">string</span></span> szoveg <span class="token operator">=</span> <span class="token string">"123"</span><span class="token punctuation">;</span>
+
+<span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token keyword">int</span><span class="token punctuation">.</span><span class="token function">TryParse</span><span class="token punctuation">(</span>szoveg<span class="token punctuation">,</span> <span class="token keyword">out</span> <span class="token class-name"><span class="token keyword">int</span></span> szam<span class="token punctuation">)</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span>szam<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+<span class="token keyword">else</span>
+<span class="token punctuation">{</span>
+    Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span><span class="token string">"Hibás szám."</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>A <code>TryParse()</code> előnye, hogy sikertelen konverzió esetén nem kivétellel jelzi a hibát.</p>
+<hr>
+<h1 id="12-string-int">12. <code>string</code> → <code>int</code></h1>
+<p>Ez az egyik leggyakoribb típuskonverzió:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">string</span></span> szoveg <span class="token operator">=</span> <span class="token string">"25"</span><span class="token punctuation">;</span>
+
+<span class="token class-name"><span class="token keyword">int</span></span> szam <span class="token operator">=</span> <span class="token keyword">int</span><span class="token punctuation">.</span><span class="token function">Parse</span><span class="token punctuation">(</span>szoveg<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>vagy biztonságosabban:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token keyword">int</span><span class="token punctuation">.</span><span class="token function">TryParse</span><span class="token punctuation">(</span>szoveg<span class="token punctuation">,</span> <span class="token keyword">out</span> <span class="token class-name"><span class="token keyword">int</span></span> szam<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<hr>
+<h1 id="13-int-string">13. <code>int</code> → <code>string</code></h1>
+<p>Fordított irányban:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">int</span></span> szam <span class="token operator">=</span> <span class="token number">25</span><span class="token punctuation">;</span>
+
+<span class="token class-name"><span class="token keyword">string</span></span> szoveg <span class="token operator">=</span> szam<span class="token punctuation">.</span><span class="token function">ToString</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Eredmény:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">"25"
+</code></pre></div>
+<p>Ez is típuskonverzió.</p>
+<p>Gyakran használjuk például akkor, amikor egy számot ki akarunk írni vagy szöveggel szeretnénk összekapcsolni.</p>
+<hr>
+<h1 id="14-double-int">14. <code>double</code> → <code>int</code></h1>
+<p>Explicit konverzió:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">double</span></span> szam <span class="token operator">=</span> <span class="token number">15.75</span><span class="token punctuation">;</span>
+
+<span class="token class-name"><span class="token keyword">int</span></span> eredmeny <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token keyword">int</span><span class="token punctuation">)</span>szam<span class="token punctuation">;</span>
+</code></pre></div>
+<p>Eredmény:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">15
+</code></pre></div>
+<p>A törtrész elveszik.</p>
+<hr>
+<h1 id="15-int-double">15. <code>int</code> → <code>double</code></h1>
+<p>Ez általában implicit konverzió:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">int</span></span> szam <span class="token operator">=</span> <span class="token number">15</span><span class="token punctuation">;</span>
+
+<span class="token class-name"><span class="token keyword">double</span></span> eredmeny <span class="token operator">=</span> szam<span class="token punctuation">;</span>
+</code></pre></div>
+<p>Eredmény:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">15.0
+</code></pre></div>
+<hr>
+<h1 id="16-karakter-és-szám">16. Karakter és szám</h1>
+<p>A <code>char</code> típus egyetlen karaktert tárol.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">char</span></span> karakter <span class="token operator">=</span> <span class="token char">'A'</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>A karakterhez tartozó numerikus érték explicit konverzióval lekérhető:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">int</span></span> kod <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token keyword">int</span><span class="token punctuation">)</span>karakter<span class="token punctuation">;</span>
+</code></pre></div>
+<p>Az eredmény az adott karakter Unicode kódpontja.</p>
+<p>Fordítva:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">int</span></span> kod <span class="token operator">=</span> <span class="token number">65</span><span class="token punctuation">;</span>
+
+<span class="token class-name"><span class="token keyword">char</span></span> karakter <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token keyword">char</span><span class="token punctuation">)</span>kod<span class="token punctuation">;</span>
+</code></pre></div>
+<hr>
+<h1 id="17-bool-és-számok">17. <code>bool</code> és számok</h1>
+<p>A C# nem engedi meg automatikusan, hogy <code>bool</code> értéket számmá alakítsunk:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">bool</span></span> igaz <span class="token operator">=</span> <span class="token boolean">true</span><span class="token punctuation">;</span>
+
+<span class="token comment">// int szam = (int)igaz;  // nem megengedett</span>
+</code></pre></div>
+<p>Ha például <code>true → 1</code> és <code>false → 0</code> átalakítást szeretnénk, azt nekünk kell megvalósítanunk:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">bool</span></span> igaz <span class="token operator">=</span> <span class="token boolean">true</span><span class="token punctuation">;</span>
+
+<span class="token class-name"><span class="token keyword">int</span></span> szam <span class="token operator">=</span> igaz <span class="token punctuation">?</span> <span class="token number">1</span> <span class="token punctuation">:</span> <span class="token number">0</span><span class="token punctuation">;</span>
+</code></pre></div>
+<hr>
+<h1 id="18-típuskonverzió-és-öröklődés">18. Típuskonverzió és öröklődés</h1>
+<p>Referencia típusoknál is beszélhetünk típuskonverzióról.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token keyword">class</span> <span class="token class-name">Allat</span>
+<span class="token punctuation">{</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword">class</span> <span class="token class-name">Kutya</span> <span class="token punctuation">:</span> <span class="token type-list"><span class="token class-name">Allat</span></span>
+<span class="token punctuation">{</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>Ekkor:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name">Kutya</span> kutya <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token constructor-invocation class-name">Kutya</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token class-name">Allat</span> allat <span class="token operator">=</span> kutya<span class="token punctuation">;</span>
+</code></pre></div>
+<p>Ez <strong>implicit referencia-konverzió</strong>.</p>
+<p>Az objektum továbbra is <code>Kutya</code>, csak egy <code>Allat</code> típusú változón keresztül hivatkozunk rá.</p>
+<hr>
+<h1 id="19-downcasting">19. Downcasting</h1>
+<p>Fordított irányban explicit konverzióra lehet szükség:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name">Allat</span> allat <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token constructor-invocation class-name">Kutya</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token class-name">Kutya</span> kutya <span class="token operator">=</span> <span class="token punctuation">(</span>Kutya<span class="token punctuation">)</span>allat<span class="token punctuation">;</span>
+</code></pre></div>
+<p>Ezt <strong>downcastingnak</strong> nevezzük.</p>
+<p>Ha az objektum valójában nem <code>Kutya</code>, a cast kivételt okozhat.</p>
+<p>Ezért ilyen esetekben gyakran használjuk az <code>is</code> vagy <code>as</code> operátort is.</p>
+<hr>
+<h1 id="20-az-is-operátor">20. Az <code>is</code> operátor</h1>
+<p>Az <code>is</code> segítségével megvizsgálhatjuk, hogy egy objektum egy adott típushoz tartozik-e:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token keyword">if</span> <span class="token punctuation">(</span>allat <span class="token keyword">is</span> <span class="token class-name">Kutya</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span><span class="token string">"Az objektum egy kutya."</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>Modern C#-ban ezt gyakran típusmintával együtt használjuk:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token keyword">if</span> <span class="token punctuation">(</span>allat <span class="token keyword">is</span> <span class="token class-name">Kutya</span> kutya<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    kutya<span class="token punctuation">.</span><span class="token function">Vakkant</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<hr>
+<h1 id="21-az-as-operátor">21. Az <code>as</code> operátor</h1>
+<p>Referencia típusoknál használható az <code>as</code> operátor:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name">Kutya</span> kutya <span class="token operator">=</span> allat <span class="token keyword">as</span> <span class="token class-name">Kutya</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Ha az átalakítás sikerül, <code>kutya</code> egy <code>Kutya</code> objektumra fog hivatkozni.</p>
+<p>Ha nem sikerül, az eredmény:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">null
+</code></pre></div>
+<p>lesz.</p>
+<p>Ez különbözik a hagyományos casttól:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name">Kutya</span> kutya <span class="token operator">=</span> <span class="token punctuation">(</span>Kutya<span class="token punctuation">)</span>allat<span class="token punctuation">;</span>
+</code></pre></div>
+<p>mert sikertelen cast esetén ez kivételt okozhat.</p>
+<hr>
+<h1 id="22-boxing">22. Boxing</h1>
+<p>A típuskonverzióhoz kapcsolódó fontos fogalom a <strong>boxing</strong>.</p>
+<p>Egy értéktípust <code>object</code> típusú referencia mögé helyezhetünk:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">int</span></span> szam <span class="token operator">=</span> <span class="token number">100</span><span class="token punctuation">;</span>
+
+<span class="token class-name"><span class="token keyword">object</span></span> objektum <span class="token operator">=</span> szam<span class="token punctuation">;</span>
+</code></pre></div>
+<p>Itt az <code>int</code> érték bekerül egy objektumba.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">int
+ ↓
+boxing
+ ↓
+object
+</code></pre></div>
+<hr>
+<h1 id="23-unboxing">23. Unboxing</h1>
+<p>Az <code>object</code> mögött lévő értéktípus visszanyerése az <strong>unboxing</strong>:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">object</span></span> objektum <span class="token operator">=</span> <span class="token number">100</span><span class="token punctuation">;</span>
+
+<span class="token class-name"><span class="token keyword">int</span></span> szam <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token keyword">int</span><span class="token punctuation">)</span>objektum<span class="token punctuation">;</span>
+</code></pre></div>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">object
+   ↓
+unboxing
+   ↓
+int
+</code></pre></div>
+<p>Az unboxingnál a megfelelő típusra kell visszaalakítani az értéket.</p>
+<hr>
+<h1 id="24-típuskonverzió-összefoglalása">24. Típuskonverzió összefoglalása</h1>
+<p>A C#-ban többféle módon történhet konverzió:</p>
+<table>
+<thead>
+<tr>
+<th>Módszer</th>
+<th>Példa</th>
+<th>Jellemző</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Implicit konverzió</td>
+<td><code>int → double</code></td>
+<td>automatikus</td>
+</tr>
+<tr>
+<td>Explicit cast</td>
+<td><code>double → int</code></td>
+<td><code>(int)</code></td>
+</tr>
+<tr>
+<td><code>Parse()</code></td>
+<td><code>string → int</code></td>
+<td>hibánál kivétel</td>
+</tr>
+<tr>
+<td><code>TryParse()</code></td>
+<td><code>string → int</code></td>
+<td><code>true/false</code></td>
+</tr>
+<tr>
+<td><code>Convert</code></td>
+<td><code>string → int</code></td>
+<td>általános konverzió</td>
+</tr>
+<tr>
+<td><code>ToString()</code></td>
+<td><code>int → string</code></td>
+<td>szöveggé alakítás</td>
+</tr>
+<tr>
+<td>Boxing</td>
+<td><code>int → object</code></td>
+<td>értéktípus → referencia</td>
+</tr>
+<tr>
+<td>Unboxing</td>
+<td><code>object → int</code></td>
+<td>visszaalakítás</td>
+</tr>
+<tr>
+<td><code>is</code></td>
+<td>típusvizsgálat</td>
+<td>biztonságos ellenőrzés</td>
+</tr>
+<tr>
+<td><code>as</code></td>
+<td>referencia-konverzió</td>
+<td>sikertelenség esetén <code>null</code></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h1 id="25-a-legfontosabb-különbségek">25. A legfontosabb különbségek</h1>
+<p>Érdemes megjegyezni ezt a néhány alapvető esetet:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token comment">// Implicit</span>
+<span class="token class-name"><span class="token keyword">int</span></span> a <span class="token operator">=</span> <span class="token number">10</span><span class="token punctuation">;</span>
+<span class="token class-name"><span class="token keyword">double</span></span> b <span class="token operator">=</span> a<span class="token punctuation">;</span>
+
+<span class="token comment">// Explicit</span>
+<span class="token class-name"><span class="token keyword">double</span></span> c <span class="token operator">=</span> <span class="token number">10.5</span><span class="token punctuation">;</span>
+<span class="token class-name"><span class="token keyword">int</span></span> d <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token keyword">int</span><span class="token punctuation">)</span>c<span class="token punctuation">;</span>
+
+<span class="token comment">// Parse</span>
+<span class="token class-name"><span class="token keyword">int</span></span> e <span class="token operator">=</span> <span class="token keyword">int</span><span class="token punctuation">.</span><span class="token function">Parse</span><span class="token punctuation">(</span><span class="token string">"100"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">// TryParse</span>
+<span class="token keyword">int</span><span class="token punctuation">.</span><span class="token function">TryParse</span><span class="token punctuation">(</span><span class="token string">"100"</span><span class="token punctuation">,</span> <span class="token keyword">out</span> <span class="token class-name"><span class="token keyword">int</span></span> f<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">// Convert</span>
+<span class="token class-name"><span class="token keyword">int</span></span> g <span class="token operator">=</span> Convert<span class="token punctuation">.</span><span class="token function">ToInt32</span><span class="token punctuation">(</span><span class="token string">"100"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">// ToString</span>
+<span class="token class-name"><span class="token keyword">string</span></span> h <span class="token operator">=</span> g<span class="token punctuation">.</span><span class="token function">ToString</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Vagyis a <strong>típuskonverzió nem egyetlen módszert jelent</strong>, hanem különböző típusok közötti átalakítások összességét.</p>
+<hr>
+<h1 id="gyakorlófeladatok-megoldás-nélkül">Gyakorlófeladatok – megoldás nélkül</h1>
+<h2 id="1-int-double">1. <code>int</code> → <code>double</code></h2>
+<p>Hozz létre egy <code>int</code> változót <code>25</code> értékkel.</p>
+<p>Alakítsd át <code>double</code> típussá implicit konverzió segítségével, majd írd ki az eredményt.</p>
+<hr>
+<h2 id="2-double-int">2. <code>double</code> → <code>int</code></h2>
+<p>Hozz létre egy <code>double</code> változót <code>19.75</code> értékkel.</p>
+<p>Alakítsd át <code>int</code> típussá explicit cast segítségével.</p>
+<p>Vizsgáld meg, mi történik a törtrésszel.</p>
+<hr>
+<h2 id="3-string-int">3. <code>string</code> → <code>int</code></h2>
+<p>Hozz létre egy <code>"250"</code> értékű <code>string</code> változót.</p>
+<p>Alakítsd át <code>int</code> típusú értékké <code>Parse()</code> segítségével.</p>
+<hr>
+<h2 id="4-string-int-tryparse-segítségével">4. <code>string</code> → <code>int</code> <code>TryParse()</code> segítségével</h2>
+<p>Kérj be egy számot a felhasználótól.</p>
+<p>A <code>TryParse()</code> segítségével ellenőrizd, hogy valóban egész számot adott-e meg.</p>
+<hr>
+<h2 id="5-int-string">5. <code>int</code> → <code>string</code></h2>
+<p>Hozz létre egy <code>int</code> változót.</p>
+<p>Alakítsd át <code>string</code> típussá a <code>ToString()</code> metódussal.</p>
+<p>Írd ki a kapott szöveget.</p>
+<hr>
+<h2 id="6-double-decimal">6. <code>double</code> → <code>decimal</code></h2>
+<p>Hozz létre egy <code>double</code> változót.</p>
+<p>Alakítsd át <code>decimal</code> típussá explicit konverzióval.</p>
+<p>Vizsgáld meg az eredményt.</p>
+<hr>
+<h2 id="7-char-int">7. <code>char</code> → <code>int</code></h2>
+<p>Hozz létre egy <code>char</code> változót, amely az <code>'A'</code> karaktert tartalmazza.</p>
+<p>Alakítsd át <code>int</code> típussá, és írd ki a kapott Unicode kódértéket.</p>
+<hr>
+<h2 id="8-int-char">8. <code>int</code> → <code>char</code></h2>
+<p>Hozz létre egy <code>int</code> változót, amelynek értéke <code>65</code>.</p>
+<p>Alakítsd át <code>char</code> típussá.</p>
+<p>Írd ki a kapott karaktert.</p>
+<hr>
+<h2 id="9-convert-használata">9. <code>Convert</code> használata</h2>
+<p>Kérj be egy egész számot szövegként.</p>
+<p>A <code>Convert.ToInt32()</code> segítségével alakítsd át egész számmá.</p>
+<p>Ezután számítsd ki a szám háromszorosát.</p>
+<hr>
+<h2 id="10-parse-és-hibás-adat">10. <code>Parse()</code> és hibás adat</h2>
+<p>Készíts programot, amely egy szöveget próbál <code>int</code> típussá alakítani <code>Parse()</code> segítségével.</p>
+<p>Próbáld ki helyes és hibás bemenettel is.</p>
+<p>Figyeld meg a különbséget.</p>
+<hr>
+<h2 id="11-tryparse-és-ismételt-bekérés">11. <code>TryParse()</code> és ismételt bekérés</h2>
+<p>Készíts programot, amely addig kéri a felhasználótól egy egész szám megadását, amíg érvényes értéket nem ad.</p>
+<p>Használj <code>while</code> ciklust és <code>TryParse()</code> metódust.</p>
+<hr>
+<h2 id="12-szűkítő-konverzió">12. Szűkítő konverzió</h2>
+<p>Hozz létre egy <code>double</code> változót <code>123.987</code> értékkel.</p>
+<p>Alakítsd át <code>int</code> típussá explicit konverzióval.</p>
+<p>Írd ki mindkét értéket, és figyeld meg a különbséget.</p>
+<hr>
+<h2 id="13-checked-használata">13. <code>checked</code> használata</h2>
+<p>Próbálj meg egy <code>int</code> értéket <code>byte</code> típussá alakítani úgy, hogy az érték nagyobb legyen <code>255</code>-nél.</p>
+<p>Használd a <code>checked</code> kulcsszót, és kezeld a keletkező kivételt.</p>
+<hr>
+<h2 id="14-bool-int">14. <code>bool</code> → <code>int</code></h2>
+<p>Hozz létre egy <code>bool</code> változót.</p>
+<p>Készíts olyan programot, amely:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">true  → 1
+false → 0
+</code></pre></div>
+<p>értékre alakítja.</p>
+<hr>
+<h2 id="15-int-bool">15. <code>int</code> → <code>bool</code></h2>
+<p>Hozz létre egy <code>int</code> változót.</p>
+<p>Készíts olyan logikát, amely eldönti:</p>
+<ul>
+<li><code>0</code> esetén <code>false</code>;</li>
+<li>nem nulla érték esetén <code>true</code>.</li>
+</ul>
+<hr>
+<h2 id="16-object-és-boxing">16. <code>object</code> és boxing</h2>
+<p>Hozz létre egy <code>int</code> változót.</p>
+<p>Helyezd el egy <code>object</code> típusú változóban.</p>
+<p>Figyeld meg, hogy milyen típuskonverzió történik.</p>
+<hr>
+<h2 id="17-unboxing">17. Unboxing</h2>
+<p>Hozz létre egy <code>object</code> típusú változót, amely egy <code>int</code> értéket tartalmaz.</p>
+<p>Alakítsd vissza <code>int</code> típussá explicit cast segítségével.</p>
+<hr>
+<h2 id="18-is-használata">18. <code>is</code> használata</h2>
+<p>Hozz létre egy <code>object</code> típusú változót.</p>
+<p>Tárolj benne egy <code>string</code> értéket.</p>
+<p>Az <code>is</code> operátor segítségével ellenőrizd, hogy valóban <code>string</code> típusú értéket tartalmaz-e.</p>
+<hr>
+<h2 id="19-as-használata">19. <code>as</code> használata</h2>
+<p>Hozz létre egy <code>object</code> változót, amely egy <code>string</code> értéket tartalmaz.</p>
+<p>Használd az <code>as</code> operátort a <code>string</code> típusra történő konverzióhoz.</p>
+<p>Ellenőrizd, hogy sikerült-e az átalakítás.</p>
+<hr>
+<h2 id="20-komplex-konverziós-feladat">20. Komplex konverziós feladat</h2>
+<p>Készíts programot, amely bekéri a felhasználótól:</p>
+<ul>
+<li>a nevét;</li>
+<li>életkorát;</li>
+<li>magasságát;</li>
+<li>havi fizetését.</li>
+</ul>
+<p>A bemenetek kezdetben mind <code>string</code> típusúak.</p>
+<p>A megfelelő <code>TryParse()</code> metódusok segítségével alakítsd át:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">életkor      → int
+magasság     → double
+fizetés      → decimal
+</code></pre></div>
+<p>Hibás bemenet esetén jeleníts meg megfelelő hibaüzenetet, helyes adatok esetén pedig írd ki az összes adatot.</p>
+</div></article>
+</body>
+</html>

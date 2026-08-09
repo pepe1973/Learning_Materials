@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-style="technical" data-wrap-code="on" style="--mdv-content-max: 1750px;">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>kerdes_01_valasz.md</title>
+<style>
+:root{--mdv-space-1: 4px;--mdv-space-2: 8px;--mdv-space-3: 12px;--mdv-space-4: 16px;--mdv-space-5: 20px;--mdv-space-6: 24px;--mdv-space-8: 32px;--mdv-font-sans: system-ui, -apple-system, blinkmacsystemfont, "Segoe UI", "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK JP", "Noto Sans CJK KR", "PingFang SC", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";--mdv-font-serif: "Iowan Old Style", "Palatino Linotype", palatino, "URW Palladio L", georgia, cambria, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK SC", "Noto Serif CJK JP";--mdv-font-mono: ui-monospace, sfmono-regular, "SF Mono", menlo, consolas, "Liberation Mono", "Courier New", monospace, "Noto Sans Mono CJK SC", fangsong, stfangsong;--mdv-font-body: var(--mdv-font-sans);--mdv-font-heading: var(--mdv-font-sans);--mdv-font-code: var(--mdv-font-mono);--mdv-radius-sm: 4px;--mdv-radius-md: 6px;--mdv-radius-lg: 12px;--mdv-radius-pill: 999px;--mdv-duration-fast: .12s}:root,:root[data-theme=light]{--mdv-color-bg: #fff;--mdv-color-text: #1f2937;--mdv-color-text-muted: #4b5563;--mdv-color-surface: #f3f4f6;--mdv-color-surface-hover: #e5e7eb;--mdv-color-border: #e5e7eb;--mdv-color-code-inline-bg: #e4e7eb;--mdv-color-table-stripe: #f8f9fa;--mdv-color-menu-bg: #f3f4f6;--mdv-color-icon: #dadee3;--mdv-color-icon-active: #bcc2cb;--mdv-color-icon-bg: #f4f5f6;--mdv-color-icon-bg-active: color-mix(in srgb, #f4f5f6 78%, transparent);--mdv-color-toc-bg: #f3f4f6;--mdv-color-accent: #3949ab;--mdv-color-accent-hover: #303f9f;--mdv-color-accent-contrast: #fff;--mdv-color-accent-soft: #e8eaf6;--mdv-color-danger: #dc2626;--mdv-color-danger-contrast: #fff;--mdv-color-focus-ring: #3949ab;--mdv-color-mark-bg: rgb(255 240 138 / .7);--mdv-color-warning-bg: #fff7ed;--mdv-color-warning-border: #f59e0b;--mdv-color-info-bg: #e8eaf6;--mdv-color-info-border: #3949ab;--mdv-color-tip-bg: #ecfdf5;--mdv-color-tip-border: #10b981;--mdv-color-danger-bg: #fef2f2;--mdv-color-note-bg: #f3f4f6}@media screen{:root[data-theme=dark]{--mdv-color-bg: #101013;--mdv-color-toc-bg: #06080a;--mdv-color-text: #e5e7eb;--mdv-color-text-muted: #9ca3af;--mdv-color-surface: #262626;--mdv-color-surface-hover: #3f3f46;--mdv-color-border: #3f3f46;--mdv-color-code-inline-bg: #3a3a42;--mdv-color-table-stripe: #262626;--mdv-color-menu-bg: #1e1e1e;--mdv-color-icon: #4b5563;--mdv-color-icon-active: #6b7280;--mdv-color-icon-bg: #2a2a30;--mdv-color-icon-bg-active: color-mix(in srgb, #2a2a30 78%, transparent);--mdv-color-accent: #7986cb;--mdv-color-accent-hover: #9fa8da;--mdv-color-accent-contrast: #1e1e1e;--mdv-color-accent-soft: #2c2f4a;--mdv-color-danger: #ef4444;--mdv-color-danger-contrast: #000;--mdv-color-focus-ring: #9fa8da;--mdv-color-mark-bg: rgb(250 204 21 / .35);--mdv-color-warning-bg: #3a2e15;--mdv-color-warning-border: #d97706;--mdv-color-info-bg: #252b48;--mdv-color-info-border: #7986cb;--mdv-color-tip-bg: #15331f;--mdv-color-tip-border: #34d399;--mdv-color-danger-bg: #4a1c1c;--mdv-color-note-bg: #26262e}}
+:root,:root[data-theme=light]{--mdv-syntax-comment: slategray;--mdv-syntax-punctuation: #999;--mdv-syntax-keyword: #07a;--mdv-syntax-string: #690;--mdv-syntax-number: #905;--mdv-syntax-function: #dd4a68;--mdv-syntax-class-name: #dd4a68;--mdv-syntax-tag: #905;--mdv-syntax-attr-name: #690;--mdv-syntax-attr-value: #07a;--mdv-syntax-operator: #9a6e3a;--mdv-syntax-variable: #e90;--mdv-syntax-property: #905;--mdv-syntax-builtin: #690;--mdv-syntax-regex: #e90;--mdv-syntax-deleted: #905;--mdv-syntax-inserted: #690}@media screen{:root[data-theme=dark]{--mdv-syntax-comment: hsl(30deg 20% 50%);--mdv-syntax-punctuation: inherit;--mdv-syntax-keyword: hsl(350deg 40% 70%);--mdv-syntax-string: hsl(75deg 70% 60%);--mdv-syntax-number: hsl(350deg 40% 70%);--mdv-syntax-function: inherit;--mdv-syntax-class-name: inherit;--mdv-syntax-tag: hsl(350deg 40% 70%);--mdv-syntax-attr-name: hsl(75deg 70% 60%);--mdv-syntax-attr-value: hsl(350deg 40% 70%);--mdv-syntax-operator: hsl(40deg 90% 60%);--mdv-syntax-variable: hsl(40deg 90% 60%);--mdv-syntax-property: hsl(350deg 40% 70%);--mdv-syntax-builtin: hsl(75deg 70% 60%);--mdv-syntax-regex: #e90;--mdv-syntax-deleted: red;--mdv-syntax-inserted: hsl(75deg 70% 60%)}}.mdv-root .token.comment,.mdv-root .token.prolog,.mdv-root .token.doctype,.mdv-root .token.cdata{font-style:italic;color:var(--mdv-syntax-comment)}.mdv-root .token.punctuation{color:var(--mdv-syntax-punctuation)}.mdv-root .token.namespace{opacity:.7}.mdv-root .token.property,.mdv-root .token.symbol{color:var(--mdv-syntax-property)}.mdv-root .token.boolean,.mdv-root .token.number,.mdv-root .token.constant{color:var(--mdv-syntax-number)}.mdv-root .token.selector,.mdv-root .token.string,.mdv-root .token.char,.mdv-root .token.attr-value{color:var(--mdv-syntax-string)}.mdv-root .token.atrule,.mdv-root .token.keyword,.mdv-root .token.important{color:var(--mdv-syntax-keyword)}.mdv-root .token.operator,.mdv-root .token.entity{color:var(--mdv-syntax-operator)}.mdv-root .token.url{color:var(--mdv-syntax-string)}.mdv-root .token.builtin{color:var(--mdv-syntax-builtin)}.mdv-root .token.function{color:var(--mdv-syntax-function)}.mdv-root .token.class-name{color:var(--mdv-syntax-class-name)}.mdv-root .token.regex{color:var(--mdv-syntax-regex)}.mdv-root .token.tag{color:var(--mdv-syntax-tag)}.mdv-root .token.attr-name{color:var(--mdv-syntax-attr-name)}.mdv-root .token.variable{color:var(--mdv-syntax-variable)}.mdv-root .token.deleted{color:var(--mdv-syntax-deleted)}.mdv-root .token.inserted{color:var(--mdv-syntax-inserted)}.mdv-root .token.important,.mdv-root .token.bold{font-weight:700}.mdv-root .token.italic{font-style:italic}
+:root[data-style=business]{--mdv-font-body: "Aptos", "Calibri", "Helvetica Neue", helvetica, arial, system-ui, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";--mdv-font-heading: "Aptos Display", "Aptos", "Calibri", "Helvetica Neue", helvetica, arial, system-ui, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC", sans-serif;--mdv-font-code: var(--mdv-font-mono)}:root[data-style=technical]{--mdv-font-body: var(--mdv-font-sans);--mdv-font-heading: var(--mdv-font-sans);--mdv-font-code: var(--mdv-font-mono)}:root[data-style=academic]{--mdv-font-body: "Charter", "Bitstream Charter", "Sitka Text", cambria, "Liberation Serif", georgia, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Noto Serif CJK SC";--mdv-font-heading: "Charter", "Bitstream Charter", "Sitka Text", cambria, "Liberation Serif", georgia, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Noto Serif CJK SC";--mdv-font-code: var(--mdv-font-mono)}:root[data-style=palatino]{--mdv-font-body: "Palatino", "Palatino Linotype", "Book Antiqua", "URW Palladio L", georgia, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Noto Serif CJK SC";--mdv-font-heading: "Palatino", "Palatino Linotype", "Book Antiqua", "URW Palladio L", georgia, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Noto Serif CJK SC";--mdv-font-code: var(--mdv-font-mono)}:root[data-style=heiti]{--mdv-font-body: "Heiti SC", "黑体", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", sans-serif, system-ui, "Apple Color Emoji", "Segoe UI Emoji";--mdv-font-heading: "Heiti SC", "黑体", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", sans-serif, system-ui;--mdv-font-code: var(--mdv-font-mono)}:root[data-style=mixed]{--mdv-font-body: -apple-system, blinkmacsystemfont, "Segoe UI", helvetica, arial, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", "Noto Sans CJK SC", "PingFang SC", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";--mdv-font-heading: -apple-system, blinkmacsystemfont, "Segoe UI", helvetica, arial, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", "Noto Sans CJK SC", "PingFang SC", sans-serif;--mdv-font-code: var(--mdv-font-mono)}:root[data-style=typewriter]{--mdv-font-body: "Courier Prime", "American Typewriter", "Courier New", courier, var(--mdv-font-mono), "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC";--mdv-font-heading: "Courier Prime", "American Typewriter", "Courier New", courier, var(--mdv-font-mono), "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC";--mdv-font-code: var(--mdv-font-mono)}:root[data-style=handwritten]{--mdv-font-body: "Caveat", "Bradley Hand", "Segoe Script", "Ink Free", "Marker Felt", "Comic Sans MS", cursive, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC";--mdv-font-heading: "Caveat", "Bradley Hand", "Segoe Script", "Ink Free", "Marker Felt", "Comic Sans MS", cursive, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC";--mdv-font-code: var(--mdv-font-mono)}
+html,body{margin:0;background-color:var(--mdv-color-bg)}html{--mdv-toc-width: 0;--mdv-gutter-left-offset: 0;--mdv-content-max: 800px}.mdv-root{box-sizing:border-box;margin-block:0;font-family:var(--mdv-font-body);font-size:calc(16px * var(--mdv-zoom, 1));line-height:1.6;color:var(--mdv-color-text);background-color:var(--mdv-color-bg)}.mdv-root .mdv-content{inline-size:min(100%,var(--mdv-content-max, 800px));margin-inline:auto;padding-block:2rem;padding-inline:1.5rem}.mdv-root *:not(:where(pre.mermaid *)),.mdv-root *:not(:where(pre.mermaid *)):before,.mdv-root *:not(:where(pre.mermaid *)):after{box-sizing:inherit}.mdv-root h1:not(:where(pre.mermaid *)),.mdv-root h2:not(:where(pre.mermaid *)),.mdv-root h3:not(:where(pre.mermaid *)),.mdv-root h4:not(:where(pre.mermaid *)),.mdv-root h5:not(:where(pre.mermaid *)),.mdv-root h6:not(:where(pre.mermaid *)){position:relative;margin-block:1.5em .5em;font-family:var(--mdv-font-heading);font-weight:600;line-height:1.25}.mdv-root h1:not(:where(pre.mermaid *)){font-size:2em}.mdv-root h2:not(:where(pre.mermaid *)){padding-block-end:.3em;font-size:1.5em;border-block-end:1px solid var(--mdv-color-border)}.mdv-root h3:not(:where(pre.mermaid *)){font-size:1.25em}.mdv-root h4:not(:where(pre.mermaid *)){font-size:1em}.mdv-root h5:not(:where(pre.mermaid *)){font-size:.875em}.mdv-root h6:not(:where(pre.mermaid *)){font-size:.85em;color:var(--mdv-color-text-muted)}.mdv-root p:not(:where(pre.mermaid *)),.mdv-root ul:not(:where(pre.mermaid *)),.mdv-root ol:not(:where(pre.mermaid *)),.mdv-root blockquote:not(:where(pre.mermaid *)){margin-block:0 1em}.mdv-root ul:not(:where(pre.mermaid *)),.mdv-root ol:not(:where(pre.mermaid *)){padding-inline-start:2em}.mdv-root li:not(:where(pre.mermaid *))+li:not(:where(pre.mermaid *)){margin-block-start:.25em}.mdv-root ol:not(:where(pre.mermaid *)) ol:not(:where(pre.mermaid *)){list-style-type:lower-roman}.mdv-root ol:not(:where(pre.mermaid *)) ol:not(:where(pre.mermaid *)) ol:not(:where(pre.mermaid *)){list-style-type:lower-alpha}.mdv-root blockquote:not(:where(pre.mermaid *)){margin-inline-start:0;padding-inline-start:1em;color:var(--mdv-color-text-muted);border-inline-start:.25em solid var(--mdv-color-border)}.mdv-root a:not(:where(pre.mermaid *)){color:var(--mdv-color-accent);text-decoration:none}.mdv-root a:not(:where(pre.mermaid *)):hover{text-decoration:underline}.mdv-root code:not(:where(pre.mermaid *)){padding-block:.2em;padding-inline:.4em;font-family:var(--mdv-font-code);font-size:85%;background-color:var(--mdv-color-code-inline-bg);border-radius:var(--mdv-radius-md)}.mdv-root pre:not(:where(pre.mermaid *)){position:relative;overflow:auto;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-code);font-size:85%;line-height:1.45;background-color:var(--mdv-color-surface);border-radius:var(--mdv-radius-md)}.mdv-root .mdv-code-block>pre:not(:where(pre.mermaid *)){padding-block-start:2em}.mdv-root pre:not(:where(pre.mermaid *)) code:not(:where(pre.mermaid *)){padding:0;font-size:100%;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;background-color:transparent;border-radius:0}.mdv-root .mdv-code-block{position:relative;display:block}.mdv-root ol+.mdv-code-block:has(+ol),.mdv-root ol+.mdv-code-block:has(+ul),.mdv-root ul+.mdv-code-block:has(+ol),.mdv-root ul+.mdv-code-block:has(+ul),.mdv-root ol+pre:not(.mermaid):has(+ol),.mdv-root ol+pre:not(.mermaid):has(+ul),.mdv-root ul+pre:not(.mermaid):has(+ol),.mdv-root ul+pre:not(.mermaid):has(+ul){margin-inline-start:2em}.mdv-root .mdv-code-block[data-lang]:before{position:absolute;z-index:1;inset-block-start:.5em;inset-inline-end:.5em;content:attr(data-lang);pointer-events:none;font-family:var(--mdv-font-sans);font-size:11px;font-weight:500;line-height:1;color:var(--mdv-color-text-muted);letter-spacing:.02em;text-transform:none}.mdv-root .mdv-code-block>.mdv-code-copy{position:absolute;inset-block-end:.5em;inset-inline-end:.5em;display:inline-flex;align-items:center;justify-content:center;inline-size:28px;block-size:28px;padding:0;color:var(--mdv-color-text-muted);cursor:pointer;background-color:var(--mdv-color-bg);border:1px solid var(--mdv-color-border);border-radius:var(--mdv-radius-md);opacity:0;transition:opacity var(--mdv-duration-fast) ease,color var(--mdv-duration-fast) ease,background-color var(--mdv-duration-fast) ease}.mdv-root .mdv-code-block:hover>.mdv-code-copy,.mdv-root .mdv-code-block>.mdv-code-copy:focus-visible{opacity:1}.mdv-root .mdv-code-block>.mdv-code-copy:hover{color:var(--mdv-color-text);background-color:var(--mdv-color-surface-hover)}.mdv-root .mdv-code-block>.mdv-code-copy:focus-visible{outline:2px solid var(--mdv-color-focus-ring);outline-offset:2px}.mdv-root .mdv-code-block>.mdv-code-copy.is-copied{color:var(--mdv-color-accent);border-color:var(--mdv-color-accent)}.mdv-root .mdv-code-block>.mdv-code-copy.is-failed{color:var(--mdv-color-danger);border-color:var(--mdv-color-danger)}.mdv-root .mdv-code-block>.mdv-code-copy svg{display:block}@media (hover: none){.mdv-root .mdv-code-block>.mdv-code-copy{opacity:1}}[data-wrap-code=off] .mdv-root pre:not(:where(pre.mermaid *)) code:not(:where(pre.mermaid *)){white-space:pre;overflow-wrap:normal;word-break:normal}.mdv-root table:not(:where(pre.mermaid *)){display:block;overflow:auto;margin-block-end:1em;border-collapse:collapse;border-spacing:0}.mdv-root table:not(:where(pre.mermaid *)) th:not(:where(pre.mermaid *)),.mdv-root table:not(:where(pre.mermaid *)) td:not(:where(pre.mermaid *)){padding-block:.4em;padding-inline:.75em;border:1px solid var(--mdv-color-border)}.mdv-root table:not(:where(pre.mermaid *)) th:not(:where(pre.mermaid *)){font-weight:600}.mdv-root tbody:not(:where(pre.mermaid *)) tr:not(:where(pre.mermaid *)):nth-child(2n){background-color:var(--mdv-color-table-stripe)}.mdv-root hr:not(:where(pre.mermaid *)){block-size:1px;margin-block:1.5em;background-color:var(--mdv-color-border);border:0}.mdv-root img:not(:where(pre.mermaid *)){max-inline-size:100%;block-size:auto}.mdv-root svg.mdv-inline-svg{max-inline-size:100%;block-size:auto}.mdv-root .mdv-broken-image{display:inline-flex;flex-direction:column;gap:var(--mdv-space-1);align-items:center;max-inline-size:100%;padding-block:var(--mdv-space-3);padding-inline:var(--mdv-space-4);font-family:var(--mdv-font-sans);color:var(--mdv-color-text-muted);text-align:center;vertical-align:middle;background-color:var(--mdv-color-surface);border:1px dashed var(--mdv-color-border);border-radius:var(--mdv-radius-md)}.mdv-root .mdv-broken-image__icon{display:inline-flex;color:var(--mdv-color-text-muted)}.mdv-root .mdv-broken-image__label{font-size:.85em;font-weight:600}.mdv-root .mdv-broken-image__alt{font-size:.85em;font-style:italic}.mdv-root .mdv-broken-image__url{max-inline-size:100%;overflow-wrap:anywhere;font-family:var(--mdv-font-code, monospace);font-size:.75em;opacity:.85}.mdv-root .mdv-heading-anchor{position:absolute;inset-inline-end:100%;display:inline-block;padding-inline-end:.25em;font-family:inherit;font-size:inherit;font-style:inherit;font-weight:inherit;line-height:inherit;color:#e5e7eb;text-decoration:none;vertical-align:baseline;background:transparent;opacity:0;transition:opacity var(--mdv-duration-fast) ease}.mdv-root .mdv-heading-anchor:hover{opacity:1}.mdv-root .mdv-heading-anchor:hover,.mdv-root .mdv-heading-anchor:focus,.mdv-root .mdv-heading-anchor:active,.mdv-root .mdv-heading-anchor:visited{color:#e5e7eb;text-decoration:none;background:transparent;outline:none}.mdv-root .mdv-heading-anchor:focus-visible{outline:2px solid var(--mdv-color-focus-ring);outline-offset:2px}[data-theme=dark] .mdv-root .mdv-heading-anchor{color:#3f3f46}.mdv-root h1:hover .mdv-heading-anchor,.mdv-root h2:hover .mdv-heading-anchor,.mdv-root h3:hover .mdv-heading-anchor,.mdv-root h4:hover .mdv-heading-anchor,.mdv-root h5:hover .mdv-heading-anchor,.mdv-root h6:hover .mdv-heading-anchor{opacity:1}[data-theme=dark] .mdv-root .mdv-heading-anchor:hover,[data-theme=dark] .mdv-root .mdv-heading-anchor:focus,[data-theme=dark] .mdv-root .mdv-heading-anchor:active,[data-theme=dark] .mdv-root .mdv-heading-anchor:visited{color:#3f3f46}.mdv-root .md-task-list-item{list-style:none;padding-inline-start:0;margin-inline-start:-1.25em}.mdv-root .md-task-marker{display:inline-block;inline-size:14px;block-size:14px;margin-inline-end:.5em;vertical-align:-2px;background-color:transparent;border:1px solid var(--mdv-color-border);border-radius:3px}.mdv-root .md-task-marker--checked{position:relative;background-color:var(--mdv-color-accent);border-color:var(--mdv-color-accent)}.mdv-root .md-task-marker--checked:after{position:absolute;inset-block-start:1px;inset-inline-start:4px;inline-size:4px;block-size:8px;content:"";border-block-end:2px solid var(--mdv-color-accent-contrast);border-inline-end:2px solid var(--mdv-color-accent-contrast);transform:rotate(45deg)}.mdv-root mark:not(:where(pre.mermaid *)){padding-inline:.15em;color:inherit;background-color:var(--mdv-color-mark-bg);border-radius:2px}.mdv-root ins:not(:where(pre.mermaid *)){text-decoration:underline;text-decoration-color:currentcolor}.mdv-root kbd:not(:where(pre.mermaid *)){padding-block:.1em;padding-inline:.4em;font-family:var(--mdv-font-code);font-size:.85em;background-color:var(--mdv-color-surface);border:1px solid var(--mdv-color-border);border-radius:3px}.mdv-root sub:not(:where(pre.mermaid *)),.mdv-root sup:not(:where(pre.mermaid *)){font-size:.75em;line-height:0}.mdv-root sub:not(:where(pre.mermaid *)){vertical-align:sub}.mdv-root sup:not(:where(pre.mermaid *)){vertical-align:super}.mdv-root abbr:not(:where(pre.mermaid *))[title]{cursor:help;text-decoration:underline dotted}.mdv-root dl:not(:where(pre.mermaid *)){margin-block:0 1em}.mdv-root dt:not(:where(pre.mermaid *)){margin-block-start:.5em;font-weight:600}.mdv-root dd:not(:where(pre.mermaid *)){margin-block-start:.25em;margin-inline-start:1.5em}.mdv-root details:not(:where(pre.mermaid *)){margin-block:1em}.mdv-root summary:not(:where(pre.mermaid *)){font-weight:600;cursor:pointer}.mdv-root .footnotes{padding-block-start:1em;margin-block-start:2em;font-size:.9em;color:var(--mdv-color-text-muted);border-block-start:1px solid var(--mdv-color-border)}.mdv-root .footnotes-sep{display:none}.mdv-root .footnotes-list{padding-inline-start:0;margin-block:0;list-style:none}.mdv-root .footnote-item{padding-inline-start:0}.mdv-root .footnote-item>p:not(:where(pre.mermaid *)){margin-block:0 .5em}.mdv-root .footnote-backref{color:var(--mdv-color-accent);text-decoration:none}.mdv-root .footnote-backref:hover{text-decoration:none}.mdv-root .md-container{padding-block:.5em;padding-inline:1.25em;margin-block:1em;border-inline-start:4px solid var(--mdv-color-border);border-radius:var(--mdv-radius-md)}.mdv-root .md-container>:first-child{margin-block-start:0}.mdv-root .md-container>:last-child{margin-block-end:0}.mdv-root .md-container:before{display:inline-flex;margin-inline-end:.4em;font-weight:600}.mdv-root .md-container__title{display:inline-block;margin:0 0 .5em;font-weight:600}.mdv-root .md-container:not(:has(.md-container__title))>:first-child{margin-block-start:.5em}.mdv-root .md-container--warning{background-color:var(--mdv-color-warning-bg);border-inline-start-color:var(--mdv-color-warning-border)}.mdv-root .md-container--warning:before{content:"⚠️"}.mdv-root .md-container--info{background-color:var(--mdv-color-info-bg);border-inline-start-color:var(--mdv-color-info-border)}.mdv-root .md-container--info:before{content:"ℹ️"}.mdv-root .md-container--tip{background-color:var(--mdv-color-tip-bg);border-inline-start-color:var(--mdv-color-tip-border)}.mdv-root .md-container--tip:before{content:"💡"}.mdv-root .md-container--danger{background-color:var(--mdv-color-danger-bg);border-inline-start-color:var(--mdv-color-danger)}.mdv-root .md-container--danger:before{content:"🚨"}.mdv-root .md-container--note{background-color:var(--mdv-color-note-bg);border-inline-start-color:var(--mdv-color-text-muted)}.mdv-root .md-container--note:before{content:"📝"}.mdv-root .mdv-frontmatter>summary:not(:where(pre.mermaid *)){font-weight:400}.mdv-root .mdv-footnote-highlight{padding-block:4px;padding-inline:8px;margin-block:-4px;margin-inline:-8px;border-radius:var(--mdv-radius-md);box-shadow:0 0 0 2px var(--mdv-color-accent);transition:box-shadow var(--mdv-duration-fast) ease}
+.mdv-root *:not(pre.mermaid *){box-sizing:border-box}.mdv-root pre.mermaid[data-processed=true]{margin-block:1.5rem;padding:0;font-family:initial;line-height:initial;letter-spacing:initial;text-align:center;background:none;cursor:zoom-in}.mdv-root pre.mermaid[data-processed=true] svg{display:block;max-inline-size:100%;block-size:auto;margin-inline:auto}.mdv-root .mdv-mermaid-error{margin-block:.5em 0;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-body);text-align:start;background-color:var(--mdv-color-danger-bg, rgb(255 103 103 / .08));border:1px solid var(--mdv-color-danger, #ff6767);border-radius:var(--mdv-radius-md, 6px);cursor:default}.mdv-root .mdv-mermaid-error pre{margin-block:.5em 0;padding:0;font-family:var(--mdv-font-code, monospace);font-size:.85em;white-space:pre-wrap;background:none}
+.mdv-root pre.mdv-graphviz[data-processed=true]{margin-block:1.5rem;padding:0;font-family:initial;line-height:initial;letter-spacing:initial;text-align:center;background:none;cursor:zoom-in}.mdv-root pre.mdv-graphviz[data-processed=true] svg{display:block;max-inline-size:100%;block-size:auto;margin-inline:auto}.mdv-root .mdv-graphviz-error{margin-block:.5em 0;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-body);text-align:start;background-color:var(--mdv-color-danger-bg, rgb(255 103 103 / .08));border:1px solid var(--mdv-color-danger, #ff6767);border-radius:var(--mdv-radius-md, 6px);cursor:default}.mdv-root .mdv-graphviz-error pre{margin-block:.5em 0;padding:0;font-family:var(--mdv-font-code, monospace);font-size:.85em;white-space:pre-wrap;background:none}
+.mdv-root pre.mdv-vega[data-processed=true],.mdv-root pre.mdv-vega-lite[data-processed=true]{margin-block:1.5rem;padding:0;font-family:initial;line-height:initial;letter-spacing:initial;text-align:center;background:none;cursor:zoom-in}.mdv-root pre.mdv-vega[data-processed=true] svg,.mdv-root pre.mdv-vega-lite[data-processed=true] svg{display:block;max-inline-size:100%;block-size:auto;margin-inline:auto}.mdv-root .mdv-vega-error,.mdv-root .mdv-vega-lite-error{margin-block:.5em 0;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-body);text-align:start;background-color:var(--mdv-color-danger-bg, rgb(255 103 103 / .08));border:1px solid var(--mdv-color-danger, #ff6767);border-radius:var(--mdv-radius-md, 6px);cursor:default}.mdv-root .mdv-vega-error pre,.mdv-root .mdv-vega-lite-error pre{margin-block:.5em 0;padding:0;font-family:var(--mdv-font-code, monospace);font-size:.85em;white-space:pre-wrap;background:none}
+.mdv-root span.mdv-math-inline{display:inline-block;overflow:visible;color:var(--mdv-color-text);padding-inline-end:.3em;font-family:var(--mdv-font-code, monospace)}.mdv-root span.mdv-math-inline[data-processed=true]{font-family:inherit}.mdv-root pre.mdv-math-block{display:block;margin-block:1.5rem;padding:0;padding-inline-end:.5em;overflow:visible;font-family:var(--mdv-font-code, monospace);font-size:1.1em;line-height:1.4;color:var(--mdv-color-text);text-align:center;background:none}.mdv-root pre.mdv-math-block[data-processed=true]{font-family:inherit;cursor:zoom-in}.mdv-root div.mdv-math-mathml{display:block;margin-block:1.5rem;overflow:visible;font-size:1.1em;color:var(--mdv-color-text);text-align:center}.mdv-root div.mdv-math-mathml[data-processed=true]{cursor:zoom-in}.mdv-root span.mdv-math-inline svg{display:inline-block;max-inline-size:100%;block-size:auto;overflow:visible}.mdv-root pre.mdv-math-block svg,.mdv-root div.mdv-math-mathml svg{display:block;max-inline-size:100%;block-size:auto;margin-inline:auto}.mdv-root mjx-container{overflow:visible;font-family:inherit;color:inherit}.mdv-root mjx-container[display=true]{display:block;margin-inline:auto}.mdv-root span.mdv-math-inline:empty,.mdv-root pre.mdv-math-block:empty,.mdv-root div.mdv-math-mathml:empty{display:none}.mdv-root .mdv-math-error{margin-block:.5em 0;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-body);text-align:start;background-color:var(--mdv-color-danger-bg, rgb(255 103 103 / .08));border:1px solid var(--mdv-color-danger, #ff6767);border-radius:var(--mdv-radius-md, 6px);cursor:default}.mdv-root .mdv-math-error pre{margin-block:.5em 0;padding:0;font-family:var(--mdv-font-code, monospace);font-size:.85em;white-space:pre-wrap;background:none}
+@media print{@page{size:a4 portrait}.viewer,.viewer.has-sidebar{display:block;padding-inline:0!important;padding-block:0!important;min-block-size:0;--mdv-toc-width: 0 !important;--mdv-gutter-left-offset: 0 !important}.viewer>*:not(#mdv-root){display:none!important}.gutter,.toolbar,.menu,.submenu,.overlay,.toc,nav.toc,.resize-handle,.anchor{display:none!important}.mdv-heading-anchor,.mdv-code-copy{display:none!important}.mdv-root,#mdv-root{inline-size:auto}.mdv-content{--mdv-content-max: none;inline-size:100%!important;max-inline-size:none!important;margin-inline:0!important}}
+
+/* I-25 export-only: click-to-zoom неработоспособен в самодостаточном файле
+   (нет SW/JS), поэтому возвращаем диаграммам/формулам обычный курсор. */
+.mdv-root .mdv-mermaid[data-processed='true'],
+.mdv-root pre.mermaid[data-processed='true'],
+.mdv-root pre.mdv-graphviz[data-processed='true'],
+.mdv-root pre.mdv-vega[data-processed='true'],
+.mdv-root pre.mdv-vega-lite[data-processed='true'],
+.mdv-root pre.mdv-math-block[data-processed='true'],
+.mdv-root div.mdv-math-mathml[data-processed='true'],
+.mdv-root .mdv-mermaid[data-processed='true'] svg,
+.mdv-root pre.mermaid[data-processed='true'] svg,
+.mdv-root pre.mdv-graphviz[data-processed='true'] svg,
+.mdv-root pre.mdv-vega[data-processed='true'] svg,
+.mdv-root pre.mdv-vega-lite[data-processed='true'] svg,
+.mdv-root pre.mdv-math-block[data-processed='true'] svg,
+.mdv-root div.mdv-math-mathml[data-processed='true'] svg {
+  cursor: default !important;
+}
+</style>
+</head>
+<body>
+<article class="mdv-root"><div class="mdv-content"><h1 id="mi-lehet-tudni-a-string-ekről-c-esetén">Mi lehet tudni a <code>string</code>-ekről <code>C#</code> esetén?</h1>
+<p>Természetesen. A <code>string</code> a C# egyik leggyakrabban használt típusa, ezért érdemes külön megismerni a létrehozását, kezelését, összehasonlítását, formázását és a fontosabb metódusait.</p>
+<h1 id="stringek-c-esetén">Stringek C# esetén</h1>
+<h2 id="1-mi-az-a-string">1. Mi az a <code>string</code>?</h2>
+<p>A <code>string</code> C#-ban <strong>szövegek tárolására szolgáló típus</strong>.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">string</span></span> nev <span class="token operator">=</span> <span class="token string">"Péter"</span><span class="token punctuation">;</span>
+<span class="token class-name"><span class="token keyword">string</span></span> varos <span class="token operator">=</span> <span class="token string">"Szeged"</span><span class="token punctuation">;</span>
+<span class="token class-name"><span class="token keyword">string</span></span> uzenet <span class="token operator">=</span> <span class="token string">"Hello világ!"</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>A <code>string</code> valójában a .NET:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp">System<span class="token punctuation">.</span>String
+</code></pre></div>
+<p>típusának egy C#-os aliasa.</p>
+<p>Tehát:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token keyword">string</span>
+</code></pre></div>
+<p>és:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp">System<span class="token punctuation">.</span>String
+</code></pre></div>
+<p>ugyanazt a típust jelenti.</p>
+<hr>
+<h1 id="2-hogyan-adunk-értéket-egy-stringnek">2. Hogyan adunk értéket egy stringnek?</h1>
+<p>A szöveget <strong>idézőjelek (<code>" "</code>) közé</strong> kell írni:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">string</span></span> nev <span class="token operator">=</span> <span class="token string">"Péter"</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Egy üres string is létrehozható:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">string</span></span> szoveg <span class="token operator">=</span> <span class="token string">""</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Ez különbözik a <code>null</code> értéktől.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">string</span></span> a <span class="token operator">=</span> <span class="token string">""</span><span class="token punctuation">;</span>
+<span class="token class-name"><span class="token keyword">string</span></span> b <span class="token operator">=</span> <span class="token keyword">null</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Az <code>a</code> egy létező, de üres szöveg.</p>
+<p>A <code>b</code> nem hivatkozik string objektumra.</p>
+<hr>
+<h1 id="3-a-string-referencia-típus">3. A string referencia típus</h1>
+<p>A <code>string</code> technikailag <strong>referencia típus</strong>.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">string</span></span> nev <span class="token operator">=</span> <span class="token string">"Péter"</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>A változó egy string objektumra hivatkozik.</p>
+<p>Fontos azonban, hogy a <code>string</code> különleges referencia típus, mert <strong>immutable</strong>, vagyis módosíthatatlan.</p>
+<hr>
+<h1 id="4-a-string-immutable">4. A string immutable</h1>
+<p>Ez az egyik legfontosabb tulajdonsága.</p>
+<p>Ha ezt írjuk:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">string</span></span> szoveg <span class="token operator">=</span> <span class="token string">"Hello"</span><span class="token punctuation">;</span>
+
+szoveg <span class="token operator">=</span> szoveg <span class="token operator">+</span> <span class="token string">" világ"</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>akkor nem az eredeti <code>"Hello"</code> string módosul.</p>
+<p>Egy <strong>új string</strong> jön létre:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">"Hello"
+   ↓
+"Hello világ"
+</code></pre></div>
+<p>A <code>szoveg</code> változó ezután az új stringre hivatkozik.</p>
+<hr>
+<h1 id="5-string-összefűzése">5. String összefűzése</h1>
+<p>A <code>+</code> operátorral stringeket lehet összefűzni.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">string</span></span> vezeteknev <span class="token operator">=</span> <span class="token string">"Nagy"</span><span class="token punctuation">;</span>
+<span class="token class-name"><span class="token keyword">string</span></span> keresztnev <span class="token operator">=</span> <span class="token string">"Péter"</span><span class="token punctuation">;</span>
+
+<span class="token class-name"><span class="token keyword">string</span></span> teljesNev <span class="token operator">=</span> vezeteknev <span class="token operator">+</span> <span class="token string">" "</span> <span class="token operator">+</span> keresztnev<span class="token punctuation">;</span>
+</code></pre></div>
+<p>Eredmény:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Nagy Péter
+</code></pre></div>
+<p>Számokat is hozzáfűzhetünk:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">int</span></span> kor <span class="token operator">=</span> <span class="token number">25</span><span class="token punctuation">;</span>
+
+<span class="token class-name"><span class="token keyword">string</span></span> szoveg <span class="token operator">=</span> <span class="token string">"Életkor: "</span> <span class="token operator">+</span> kor<span class="token punctuation">;</span>
+</code></pre></div>
+<p>Eredmény:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Életkor: 25
+</code></pre></div>
+<hr>
+<h1 id="6-string-interpoláció">6. String interpoláció</h1>
+<p>C#-ban nagyon gyakori és kényelmes megoldás a <strong>string interpolation</strong>.</p>
+<p>A string elé <code>$</code> jelet teszünk:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">string</span></span> nev <span class="token operator">=</span> <span class="token string">"Péter"</span><span class="token punctuation">;</span>
+<span class="token class-name"><span class="token keyword">int</span></span> kor <span class="token operator">=</span> <span class="token number">25</span><span class="token punctuation">;</span>
+
+<span class="token class-name"><span class="token keyword">string</span></span> uzenet <span class="token operator">=</span> <span class="token interpolation-string"><span class="token string">$"A nevem </span><span class="token interpolation"><span class="token punctuation">{</span><span class="token expression language-csharp">nev</span><span class="token punctuation">}</span></span><span class="token string">, és </span><span class="token interpolation"><span class="token punctuation">{</span><span class="token expression language-csharp">kor</span><span class="token punctuation">}</span></span><span class="token string"> éves vagyok."</span></span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Eredmény:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">A nevem Péter, és 25 éves vagyok.
+</code></pre></div>
+<p>Az <code>{}</code> között C# kifejezéseket is használhatunk:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">int</span></span> a <span class="token operator">=</span> <span class="token number">10</span><span class="token punctuation">;</span>
+<span class="token class-name"><span class="token keyword">int</span></span> b <span class="token operator">=</span> <span class="token number">20</span><span class="token punctuation">;</span>
+
+<span class="token class-name"><span class="token keyword">string</span></span> eredmeny <span class="token operator">=</span> <span class="token interpolation-string"><span class="token string">$"Az összeg: </span><span class="token interpolation"><span class="token punctuation">{</span><span class="token expression language-csharp">a <span class="token operator">+</span> b</span><span class="token punctuation">}</span></span><span class="token string">"</span></span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Eredmény:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Az összeg: 30
+</code></pre></div>
+<hr>
+<h1 id="7-escape-karakterek">7. Escape karakterek</h1>
+<p>A stringen belül speciális karaktereket is használhatunk.</p>
+<p>Például új sor:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">string</span></span> szoveg <span class="token operator">=</span> <span class="token string">"Első sor\nMásodik sor"</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Eredmény:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Első sor
+Második sor
+</code></pre></div>
+<p>Néhány fontos escape szekvencia:</p>
+<table>
+<thead>
+<tr>
+<th>Karakter</th>
+<th>Jelentés</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>\n</code></td>
+<td>új sor</td>
+</tr>
+<tr>
+<td><code>\t</code></td>
+<td>tabulátor</td>
+</tr>
+<tr>
+<td><code>\"</code></td>
+<td>idézőjel</td>
+</tr>
+<tr>
+<td><code>\\</code></td>
+<td>fordított perjel</td>
+</tr>
+<tr>
+<td><code>\r</code></td>
+<td>carriage return</td>
+</tr>
+<tr>
+<td><code>\0</code></td>
+<td>null karakter</td>
+</tr>
+</tbody>
+</table>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">string</span></span> szoveg <span class="token operator">=</span> <span class="token string">"Ő azt mondta: \"Hello!\""</span><span class="token punctuation">;</span>
+</code></pre></div>
+<hr>
+<h1 id="8-verbatim-string">8. Verbatim string</h1>
+<p>A <code>@</code> karakterrel <strong>verbatim stringet</strong> hozhatunk létre.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">string</span></span> utvonal <span class="token operator">=</span> <span class="token string">@"C:\Users\Péter\Documents"</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Ilyenkor nem kell minden <code>\</code> karaktert escape-elni.</p>
+<p>Normál string esetén:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">string</span></span> utvonal <span class="token operator">=</span> <span class="token string">"C:\\Users\\Péter\\Documents"</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Verbatim string esetén:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">string</span></span> utvonal <span class="token operator">=</span> <span class="token string">@"C:\Users\Péter\Documents"</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Ez különösen fájlútvonalaknál hasznos.</p>
+<hr>
+<h1 id="9-többsoros-string">9. Többsoros string</h1>
+<p>Verbatim stringgel több soros szöveget is létrehozhatunk:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">string</span></span> szoveg <span class="token operator">=</span> <span class="token string">@"Első sor
+Második sor
+Harmadik sor"</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>A C# újabb verzióiban erre használhatók a <strong>raw string literalok</strong> is.</p>
+<hr>
+<h1 id="10-raw-string-literal">10. Raw string literal</h1>
+<p>A modern C# lehetővé teszi a három idézőjellel létrehozott raw stringeket:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">string</span></span> json <span class="token operator">=</span> <span class="token string">""</span>"
+<span class="token punctuation">{</span>
+    <span class="token string">"nev"</span><span class="token punctuation">:</span> <span class="token string">"Péter"</span><span class="token punctuation">,</span>
+    <span class="token string">"kor"</span><span class="token punctuation">:</span> <span class="token number">25</span>
+<span class="token punctuation">}</span>
+<span class="token string">""</span>"<span class="token punctuation">;</span>
+</code></pre></div>
+<p>Ez különösen hasznos például:</p>
+<ul>
+<li>JSON;</li>
+<li>XML;</li>
+<li>SQL;</li>
+<li>HTML;</li>
+<li>több soros szöveg</li>
+</ul>
+<p>esetén.</p>
+<hr>
+<h1 id="11-a-string-karakterek-sorozata">11. A string karakterek sorozata</h1>
+<p>A string karakterekből áll.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">string</span></span> nev <span class="token operator">=</span> <span class="token string">"Péter"</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Karakterei:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">P é t e r
+</code></pre></div>
+<p>A karaktereket index alapján érhetjük el.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp">Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span>nev<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Eredmény:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">P
+</code></pre></div>
+<p>A második karakter:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp">Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span>nev<span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Eredmény:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">é
+</code></pre></div>
+<p>Az indexelés <strong>0-tól kezdődik</strong>.</p>
+<hr>
+<h1 id="12-a-length-tulajdonság">12. A <code>Length</code> tulajdonság</h1>
+<p>A <code>Length</code> segítségével megtudhatjuk a string hosszát.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">string</span></span> nev <span class="token operator">=</span> <span class="token string">"Péter"</span><span class="token punctuation">;</span>
+
+Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span>nev<span class="token punctuation">.</span>Length<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Eredmény:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">5
+</code></pre></div>
+<p>Fontos:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">P é t e r
+0 1 2 3 4
+</code></pre></div>
+<p>Az indexek 0-tól indulnak, de a <code>Length</code> a karakterek számát adja meg.</p>
+<hr>
+<h1 id="13-string-bejárása-for-ciklussal">13. String bejárása <code>for</code> ciklussal</h1>
+<p>Mivel a string karakterek sorozata, végigjárhatjuk:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">string</span></span> nev <span class="token operator">=</span> <span class="token string">"Péter"</span><span class="token punctuation">;</span>
+
+<span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">int</span></span> i <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> i <span class="token operator">&lt;</span> nev<span class="token punctuation">.</span>Length<span class="token punctuation">;</span> i<span class="token operator">++</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span>nev<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<hr>
+<h1 id="14-string-bejárása-foreach-segítségével">14. String bejárása <code>foreach</code> segítségével</h1>
+<p>Még egyszerűbb:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">string</span></span> nev <span class="token operator">=</span> <span class="token string">"Péter"</span><span class="token punctuation">;</span>
+
+<span class="token keyword">foreach</span> <span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">char</span></span> karakter <span class="token keyword">in</span> nev<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span>karakter<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>Itt a string minden karakterét egy <code>char</code> változóba kapjuk.</p>
+<hr>
+<h1 id="15-char-és-string">15. <code>char</code> és <code>string</code></h1>
+<p>Fontos megkülönböztetni őket.</p>
+<p>Egy karakter:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">char</span></span> karakter <span class="token operator">=</span> <span class="token char">'A'</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Egy string:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">string</span></span> szoveg <span class="token operator">=</span> <span class="token string">"A"</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>A különbség:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">'A'  → char
+"A"  → string
+</code></pre></div>
+<p>A <code>char</code> esetén <strong>aposztróf</strong>, a <code>string</code> esetén <strong>idézőjel</strong> használatos.</p>
+<hr>
+<h1 id="16-string-összehasonlítása">16. String összehasonlítása</h1>
+<p>Két stringet a <code>==</code> operátorral is összehasonlíthatunk:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">string</span></span> a <span class="token operator">=</span> <span class="token string">"alma"</span><span class="token punctuation">;</span>
+<span class="token class-name"><span class="token keyword">string</span></span> b <span class="token operator">=</span> <span class="token string">"alma"</span><span class="token punctuation">;</span>
+
+<span class="token keyword">if</span> <span class="token punctuation">(</span>a <span class="token operator">==</span> b<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span><span class="token string">"Azonosak"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>Ez az esetek többségében azt vizsgálja, hogy a két string szöveges tartalma megegyezik-e.</p>
+<hr>
+<h1 id="17-equals">17. <code>Equals()</code></h1>
+<p>Stringek összehasonlítására használható az <code>Equals()</code> metódus is:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">string</span></span> a <span class="token operator">=</span> <span class="token string">"alma"</span><span class="token punctuation">;</span>
+<span class="token class-name"><span class="token keyword">string</span></span> b <span class="token operator">=</span> <span class="token string">"alma"</span><span class="token punctuation">;</span>
+
+<span class="token class-name"><span class="token keyword">bool</span></span> azonos <span class="token operator">=</span> a<span class="token punctuation">.</span><span class="token function">Equals</span><span class="token punctuation">(</span>b<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Az eredmény:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">true
+</code></pre></div>
+<hr>
+<h1 id="18-kis-és-nagybetűk-összehasonlítása">18. Kis- és nagybetűk összehasonlítása</h1>
+<p>Alapesetben:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token string">"alma"</span> <span class="token operator">==</span> <span class="token string">"Alma"</span>
+</code></pre></div>
+<p>hamis.</p>
+<p>Ha nem szeretnénk megkülönböztetni a kis- és nagybetűket, használhatjuk például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">string</span></span> a <span class="token operator">=</span> <span class="token string">"alma"</span><span class="token punctuation">;</span>
+<span class="token class-name"><span class="token keyword">string</span></span> b <span class="token operator">=</span> <span class="token string">"ALMA"</span><span class="token punctuation">;</span>
+
+<span class="token class-name"><span class="token keyword">bool</span></span> azonos <span class="token operator">=</span> <span class="token keyword">string</span><span class="token punctuation">.</span><span class="token function">Equals</span><span class="token punctuation">(</span>
+    a<span class="token punctuation">,</span>
+    b<span class="token punctuation">,</span>
+    StringComparison<span class="token punctuation">.</span>OrdinalIgnoreCase
+<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Ez <code>true</code> lesz.</p>
+<p>A <code>StringComparison</code> különböző összehasonlítási szabályokat tesz lehetővé.</p>
+<hr>
+<h1 id="19-toupper-és-tolower">19. <code>ToUpper()</code> és <code>ToLower()</code></h1>
+<p>Nagybetűssé alakítás:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">string</span></span> szoveg <span class="token operator">=</span> <span class="token string">"Hello Világ"</span><span class="token punctuation">;</span>
+
+<span class="token class-name"><span class="token keyword">string</span></span> nagy <span class="token operator">=</span> szoveg<span class="token punctuation">.</span><span class="token function">ToUpper</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Eredmény:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">HELLO VILÁG
+</code></pre></div>
+<p>Kisbetűssé alakítás:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">string</span></span> kis <span class="token operator">=</span> szoveg<span class="token punctuation">.</span><span class="token function">ToLower</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Eredmény:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">hello világ
+</code></pre></div>
+<p>Fontos, hogy ezek sem módosítják az eredeti stringet.</p>
+<hr>
+<h1 id="20-trim">20. <code>Trim()</code></h1>
+<p>A <code>Trim()</code> eltávolítja a string elején és végén lévő whitespace karaktereket.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">string</span></span> nev <span class="token operator">=</span> <span class="token string">"   Péter   "</span><span class="token punctuation">;</span>
+
+<span class="token class-name"><span class="token keyword">string</span></span> tiszta <span class="token operator">=</span> nev<span class="token punctuation">.</span><span class="token function">Trim</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Eredmény:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">"Péter"
+</code></pre></div>
+<p>Hasznos például felhasználói adatbevitel feldolgozásakor.</p>
+<hr>
+<h1 id="21-trimstart-és-trimend">21. <code>TrimStart()</code> és <code>TrimEnd()</code></h1>
+<p>Csak az elejéről:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">string</span></span> szoveg <span class="token operator">=</span> <span class="token string">"   Péter   "</span><span class="token punctuation">;</span>
+
+<span class="token class-name"><span class="token keyword">string</span></span> eredmeny <span class="token operator">=</span> szoveg<span class="token punctuation">.</span><span class="token function">TrimStart</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Csak a végéről:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">string</span></span> eredmeny <span class="token operator">=</span> szoveg<span class="token punctuation">.</span><span class="token function">TrimEnd</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<hr>
+<h1 id="22-contains">22. <code>Contains()</code></h1>
+<p>Megvizsgálhatjuk, hogy egy string tartalmaz-e egy adott szöveget:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">string</span></span> szoveg <span class="token operator">=</span> <span class="token string">"Ez egy C# program."</span><span class="token punctuation">;</span>
+
+<span class="token class-name"><span class="token keyword">bool</span></span> van <span class="token operator">=</span> szoveg<span class="token punctuation">.</span><span class="token function">Contains</span><span class="token punctuation">(</span><span class="token string">"C#"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Az eredmény:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">true
+</code></pre></div>
+<hr>
+<h1 id="23-startswith-és-endswith">23. <code>StartsWith()</code> és <code>EndsWith()</code></h1>
+<p>Megvizsgálhatjuk, hogy egy szöveg mivel kezdődik:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">string</span></span> nev <span class="token operator">=</span> <span class="token string">"Péter"</span><span class="token punctuation">;</span>
+
+<span class="token class-name"><span class="token keyword">bool</span></span> eredmeny <span class="token operator">=</span> nev<span class="token punctuation">.</span><span class="token function">StartsWith</span><span class="token punctuation">(</span><span class="token string">"P"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>És mivel végződik:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">bool</span></span> eredmeny <span class="token operator">=</span> nev<span class="token punctuation">.</span><span class="token function">EndsWith</span><span class="token punctuation">(</span><span class="token string">"er"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<hr>
+<h1 id="24-indexof">24. <code>IndexOf()</code></h1>
+<p>Megkereshetjük egy karakter vagy szövegrész helyét:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">string</span></span> szoveg <span class="token operator">=</span> <span class="token string">"Hello világ"</span><span class="token punctuation">;</span>
+
+<span class="token class-name"><span class="token keyword">int</span></span> index <span class="token operator">=</span> szoveg<span class="token punctuation">.</span><span class="token function">IndexOf</span><span class="token punctuation">(</span><span class="token string">"világ"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Az <code>index</code> értéke:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">6
+</code></pre></div>
+<p>Ha a keresett szöveg nem található, az <code>IndexOf()</code> általában <code>-1</code> értéket ad.</p>
+<hr>
+<h1 id="25-substring">25. <code>Substring()</code></h1>
+<p>A <code>Substring()</code> segítségével egy string egy részét kérhetjük le.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">string</span></span> szoveg <span class="token operator">=</span> <span class="token string">"Hello világ"</span><span class="token punctuation">;</span>
+
+<span class="token class-name"><span class="token keyword">string</span></span> resz <span class="token operator">=</span> szoveg<span class="token punctuation">.</span><span class="token function">Substring</span><span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">,</span> <span class="token number">5</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Eredmény:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Hello
+</code></pre></div>
+<p>A modern C#-ban azonban gyakran praktikusabb a <strong>range</strong> szintaxis:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">string</span></span> resz <span class="token operator">=</span> szoveg<span class="token punctuation">[</span><span class="token number">0</span><span class="token range operator">..</span><span class="token number">5</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+</code></pre></div>
+<hr>
+<h1 id="26-replace">26. <code>Replace()</code></h1>
+<p>Szövegrészt cserélhetünk:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">string</span></span> szoveg <span class="token operator">=</span> <span class="token string">"Szia Péter!"</span><span class="token punctuation">;</span>
+
+<span class="token class-name"><span class="token keyword">string</span></span> uj <span class="token operator">=</span> szoveg<span class="token punctuation">.</span><span class="token function">Replace</span><span class="token punctuation">(</span><span class="token string">"Péter"</span><span class="token punctuation">,</span> <span class="token string">"János"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Eredmény:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Szia János!
+</code></pre></div>
+<p>Az eredeti string nem változik meg.</p>
+<hr>
+<h1 id="27-split">27. <code>Split()</code></h1>
+<p>A <code>Split()</code> segítségével egy stringet több részre bonthatunk.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">string</span></span> gyumolcsok <span class="token operator">=</span> <span class="token string">"alma;körte;szilva"</span><span class="token punctuation">;</span>
+
+<span class="token class-name"><span class="token keyword">string</span><span class="token punctuation">[</span><span class="token punctuation">]</span></span> tomb <span class="token operator">=</span> gyumolcsok<span class="token punctuation">.</span><span class="token function">Split</span><span class="token punctuation">(</span><span class="token char">';'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Az eredmény:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">alma
+körte
+szilva
+</code></pre></div>
+<p>A visszatérési érték egy <code>string[]</code>.</p>
+<hr>
+<h1 id="28-join">28. <code>Join()</code></h1>
+<p>A <code>Join()</code> ennek nagyjából a fordítottja.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">string</span><span class="token punctuation">[</span><span class="token punctuation">]</span></span> gyumolcsok <span class="token operator">=</span>
+<span class="token punctuation">{</span>
+    <span class="token string">"alma"</span><span class="token punctuation">,</span>
+    <span class="token string">"körte"</span><span class="token punctuation">,</span>
+    <span class="token string">"szilva"</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+<span class="token class-name"><span class="token keyword">string</span></span> eredmeny <span class="token operator">=</span> <span class="token keyword">string</span><span class="token punctuation">.</span><span class="token function">Join</span><span class="token punctuation">(</span><span class="token string">", "</span><span class="token punctuation">,</span> gyumolcsok<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Eredmény:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">alma, körte, szilva
+</code></pre></div>
+<hr>
+<h1 id="29-string-formázása">29. String formázása</h1>
+<p>Az interpoláció mellett használható a <code>String.Format()</code> is:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">string</span></span> nev <span class="token operator">=</span> <span class="token string">"Péter"</span><span class="token punctuation">;</span>
+<span class="token class-name"><span class="token keyword">int</span></span> kor <span class="token operator">=</span> <span class="token number">25</span><span class="token punctuation">;</span>
+
+<span class="token class-name"><span class="token keyword">string</span></span> szoveg <span class="token operator">=</span> <span class="token keyword">string</span><span class="token punctuation">.</span><span class="token function">Format</span><span class="token punctuation">(</span>
+    <span class="token string">"A nevem {0}, és {1} éves vagyok."</span><span class="token punctuation">,</span>
+    nev<span class="token punctuation">,</span>
+    kor
+<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Manapság a string interpoláció általában olvashatóbb:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">string</span></span> szoveg <span class="token operator">=</span> <span class="token interpolation-string"><span class="token string">$"A nevem </span><span class="token interpolation"><span class="token punctuation">{</span><span class="token expression language-csharp">nev</span><span class="token punctuation">}</span></span><span class="token string">, és </span><span class="token interpolation"><span class="token punctuation">{</span><span class="token expression language-csharp">kor</span><span class="token punctuation">}</span></span><span class="token string"> éves vagyok."</span></span><span class="token punctuation">;</span>
+</code></pre></div>
+<hr>
+<h1 id="30-számok-formázása-stringben">30. Számok formázása stringben</h1>
+<p>Az interpoláció segítségével a számok formázása is megoldható.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">double</span></span> ar <span class="token operator">=</span> <span class="token number">12345.6789</span><span class="token punctuation">;</span>
+
+Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span><span class="token interpolation-string"><span class="token string">$"</span><span class="token interpolation"><span class="token punctuation">{</span><span class="token expression language-csharp">ar</span><span class="token format-string"><span class="token punctuation">:</span>F2</span><span class="token punctuation">}</span></span><span class="token string">"</span></span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Eredmény például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">12345.68
+</code></pre></div>
+<p>Az <code>F2</code> két tizedesjegyet jelent.</p>
+<hr>
+<h1 id="31-string-és-null">31. String és <code>null</code></h1>
+<p>Egy string változó értéke lehet <code>null</code>:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">string</span></span> nev <span class="token operator">=</span> <span class="token keyword">null</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Modern C# projektekben azonban a <strong>nullable reference types</strong> használata miatt a fordító figyelmeztethet.</p>
+<p>Ha egy string lehet <code>null</code>:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">string</span><span class="token punctuation">?</span></span> nev <span class="token operator">=</span> <span class="token keyword">null</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>A <code>?</code> jel azt jelzi:</p>
+<blockquote>
+<p>ez a referencia lehet <code>null</code>.</p>
+</blockquote>
+<hr>
+<h1 id="32-stringisnullorempty">32. <code>string.IsNullOrEmpty()</code></h1>
+<p>Gyakori ellenőrzés:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">string</span></span> szoveg <span class="token operator">=</span> <span class="token string">""</span><span class="token punctuation">;</span>
+
+<span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token keyword">string</span><span class="token punctuation">.</span><span class="token function">IsNullOrEmpty</span><span class="token punctuation">(</span>szoveg<span class="token punctuation">)</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span><span class="token string">"Üres vagy null."</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p><code>true</code> lesz akkor, ha:</p>
+<ul>
+<li><code>null</code>;</li>
+<li><code>""</code></li>
+</ul>
+<p>az érték.</p>
+<hr>
+<h1 id="33-stringisnullorwhitespace">33. <code>string.IsNullOrWhiteSpace()</code></h1>
+<p>Még hasznosabb lehet:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">string</span></span> szoveg <span class="token operator">=</span> <span class="token string">"   "</span><span class="token punctuation">;</span>
+
+<span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token keyword">string</span><span class="token punctuation">.</span><span class="token function">IsNullOrWhiteSpace</span><span class="token punctuation">(</span>szoveg<span class="token punctuation">)</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span><span class="token string">"Nincs benne tényleges szöveg."</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>Ez <code>true</code>, ha a string:</p>
+<ul>
+<li><code>null</code>;</li>
+<li>üres;</li>
+<li>csak whitespace karaktereket tartalmaz.</li>
+</ul>
+<p>Felhasználói adatbevitel ellenőrzésénél nagyon gyakori.</p>
+<hr>
+<h1 id="34-stringek-és-memória">34. Stringek és memória</h1>
+<p>Mivel a string immutable, sok egymás utáni módosítás esetén sok új string objektum jöhet létre.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">string</span></span> szoveg <span class="token operator">=</span> <span class="token string">""</span><span class="token punctuation">;</span>
+
+<span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">int</span></span> i <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> i <span class="token operator">&lt;</span> <span class="token number">1000</span><span class="token punctuation">;</span> i<span class="token operator">++</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    szoveg <span class="token operator">+=</span> i<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>Ez sok string létrehozását eredményezheti.</p>
+<p>Nagy mennyiségű szöveg dinamikus építésére ezért gyakran jobb a:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp">StringBuilder
+</code></pre></div>
+<p>használata.</p>
+<hr>
+<h1 id="35-stringbuilder">35. <code>StringBuilder</code></h1>
+<p>A <code>StringBuilder</code> a <code>System.Text</code> névtérben található.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token keyword">using</span> <span class="token namespace">System<span class="token punctuation">.</span>Text</span><span class="token punctuation">;</span>
+
+<span class="token class-name">StringBuilder</span> sb <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token constructor-invocation class-name">StringBuilder</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+sb<span class="token punctuation">.</span><span class="token function">Append</span><span class="token punctuation">(</span><span class="token string">"Hello"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+sb<span class="token punctuation">.</span><span class="token function">Append</span><span class="token punctuation">(</span><span class="token string">" "</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+sb<span class="token punctuation">.</span><span class="token function">Append</span><span class="token punctuation">(</span><span class="token string">"világ!"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token class-name"><span class="token keyword">string</span></span> eredmeny <span class="token operator">=</span> sb<span class="token punctuation">.</span><span class="token function">ToString</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Eredmény:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Hello világ!
+</code></pre></div>
+<p>A <code>StringBuilder</code> különösen akkor hasznos, ha sokszor módosítunk vagy építünk fel egy hosszú szöveget.</p>
+<hr>
+<h1 id="36-stringek-és-unicode">36. Stringek és Unicode</h1>
+<p>A C# stringek Unicode karaktereket képesek tárolni.</p>
+<p>Ezért használhatunk például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">string</span></span> szoveg <span class="token operator">=</span> <span class="token string">"Árvíztűrő tükörfúrógép"</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>vagy:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">string</span></span> szoveg <span class="token operator">=</span> <span class="token string">"こんにちは"</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>vagy:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">string</span></span> szoveg <span class="token operator">=</span> <span class="token string">"😀"</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>A string karaktereinek kezelése azonban Unicode miatt összetettebb lehet, mint egyszerűen <code>char</code> elemek sorozataként kezelni.</p>
+<hr>
+<h1 id="37-a-char-nem-mindig-jelent-teljes-unicode-karaktert">37. A <code>char</code> nem mindig jelent teljes Unicode karaktert</h1>
+<p>A C# <code>char</code> típusa <strong>16 bites UTF-16 kódpontot</strong> tárol.</p>
+<p>Ez azt jelenti, hogy bizonyos Unicode karakterek egyetlen <code>char</code> helyett <strong>két <code>char</code> értéket</strong> igényelnek.</p>
+<p>Ezért egy string:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">string</span></span> szoveg <span class="token operator">=</span> <span class="token string">"😀"</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>esetén a:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp">szoveg<span class="token punctuation">.</span>Length
+</code></pre></div>
+<p>értéke nem feltétlenül egyezik a felhasználó által érzékelt karakterek számával.</p>
+<p>Ez egy fontos különbség:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">string.Length
+    ↓
+UTF-16 kódpontok száma
+
+nem feltétlenül:
+
+látható karakterek száma
+</code></pre></div>
+<hr>
+<h1 id="38-raw-string-és-json">38. Raw string és JSON</h1>
+<p>A raw string különösen hasznos JSON esetén:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">string</span></span> json <span class="token operator">=</span> <span class="token string">""</span>"
+<span class="token punctuation">{</span>
+    <span class="token string">"nev"</span><span class="token punctuation">:</span> <span class="token string">"Péter"</span><span class="token punctuation">,</span>
+    <span class="token string">"kor"</span><span class="token punctuation">:</span> <span class="token number">30</span><span class="token punctuation">,</span>
+    <span class="token string">"varos"</span><span class="token punctuation">:</span> <span class="token string">"Szeged"</span>
+<span class="token punctuation">}</span>
+<span class="token string">""</span>"<span class="token punctuation">;</span>
+</code></pre></div>
+<p>Ilyenkor nem kell minden idézőjelet escape-elni.</p>
+<hr>
+<h1 id="39-a-legfontosabb-string-tulajdonságok-és-metódusok">39. A legfontosabb string tulajdonságok és metódusok</h1>
+<p>Érdemes első körben ezeket megtanulni:</p>
+<table>
+<thead>
+<tr>
+<th>Tag</th>
+<th>Feladat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Length</code></td>
+<td>string hossza</td>
+</tr>
+<tr>
+<td><code>ToUpper()</code></td>
+<td>nagybetűsítés</td>
+</tr>
+<tr>
+<td><code>ToLower()</code></td>
+<td>kisbetűsítés</td>
+</tr>
+<tr>
+<td><code>Trim()</code></td>
+<td>whitespace eltávolítása</td>
+</tr>
+<tr>
+<td><code>Contains()</code></td>
+<td>tartalmazza-e</td>
+</tr>
+<tr>
+<td><code>StartsWith()</code></td>
+<td>ezzel kezdődik-e</td>
+</tr>
+<tr>
+<td><code>EndsWith()</code></td>
+<td>ezzel végződik-e</td>
+</tr>
+<tr>
+<td><code>IndexOf()</code></td>
+<td>keresett elem pozíciója</td>
+</tr>
+<tr>
+<td><code>Substring()</code></td>
+<td>részstring</td>
+</tr>
+<tr>
+<td><code>Replace()</code></td>
+<td>csere</td>
+</tr>
+<tr>
+<td><code>Split()</code></td>
+<td>feldarabolás</td>
+</tr>
+<tr>
+<td><code>string.Join()</code></td>
+<td>összefűzés</td>
+</tr>
+<tr>
+<td><code>Equals()</code></td>
+<td>összehasonlítás</td>
+</tr>
+<tr>
+<td><code>IsNullOrEmpty()</code></td>
+<td>null/üres ellenőrzése</td>
+</tr>
+<tr>
+<td><code>IsNullOrWhiteSpace()</code></td>
+<td>null/üres/whitespace ellenőrzése</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h1 id="40-összefoglalás">40. Összefoglalás</h1>
+<p>A C# <code>string</code> típusa:</p>
+<ul>
+<li>szövegek tárolására szolgál;</li>
+<li>a <code>System.String</code> aliasa;</li>
+<li>referencia típus;</li>
+<li><strong>immutable</strong>, vagyis módosíthatatlan;</li>
+<li>Unicode szöveget kezel;</li>
+<li>indexelhető;</li>
+<li>rendelkezik <code>Length</code> tulajdonsággal;</li>
+<li>számos beépített metódussal rendelkezik;</li>
+<li>támogatja a string interpolációt;</li>
+<li>támogatja a verbatim és raw stringeket;</li>
+<li><code>null</code> értéket is kaphat;</li>
+<li>nagy mennyiségű szöveg építéséhez gyakran <code>StringBuilder</code> használható.</li>
+</ul>
+<p>A legfontosabb gondolat:</p>
+<blockquote>
+<p><strong>A string módosításakor valójában nem az eredeti stringet változtatjuk meg, hanem egy új string jön létre.</strong></p>
+</blockquote>
+<hr>
+<h1 id="gyakorlófeladatok-megoldás-nélkül">Gyakorlófeladatok – megoldás nélkül</h1>
+<h2 id="1-név-kiírása">1. Név kiírása</h2>
+<p>Kérd be a felhasználó nevét, majd írd ki:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Szia, Péter!
+</code></pre></div>
+<p>formában.</p>
+<hr>
+<h2 id="2-string-hossza">2. String hossza</h2>
+<p>Kérj be egy tetszőleges szöveget, majd írd ki, hány karakterből áll.</p>
+<hr>
+<h2 id="3-első-és-utolsó-karakter">3. Első és utolsó karakter</h2>
+<p>Kérj be egy szöveget, majd jelenítsd meg:</p>
+<ul>
+<li>az első karakterét;</li>
+<li>az utolsó karakterét.</li>
+</ul>
+<hr>
+<h2 id="4-karakterek-egyenként">4. Karakterek egyenként</h2>
+<p>Kérj be egy szót, majd <code>foreach</code> segítségével írd ki minden karakterét külön sorba.</p>
+<hr>
+<h2 id="5-nagybetű-és-kisbetű">5. Nagybetű és kisbetű</h2>
+<p>Kérj be egy mondatot, majd jelenítsd meg:</p>
+<ul>
+<li>csupa nagybetűvel;</li>
+<li>csupa kisbetűvel.</li>
+</ul>
+<hr>
+<h2 id="6-whitespace-eltávolítása">6. Whitespace eltávolítása</h2>
+<p>Kérj be egy szöveget, amelynek elején és végén szóközök lehetnek.</p>
+<p>Használd a <code>Trim()</code> metódust, majd írd ki a megtisztított szöveget.</p>
+<hr>
+<h2 id="7-szöveg-keresése">7. Szöveg keresése</h2>
+<p>Kérj be egy mondatot és egy keresett szót.</p>
+<p>Vizsgáld meg <code>Contains()</code> segítségével, hogy a mondat tartalmazza-e a keresett szót.</p>
+<hr>
+<h2 id="8-kezdő-és-végződés-vizsgálata">8. Kezdő- és végződés vizsgálata</h2>
+<p>Kérj be egy fájlnevet.</p>
+<p>Vizsgáld meg:</p>
+<ul>
+<li><code>.txt</code> kiterjesztésű-e;</li>
+<li><code>.pdf</code> kiterjesztésű-e.</li>
+</ul>
+<p>Használd az <code>EndsWith()</code> metódust.</p>
+<hr>
+<h2 id="9-karakter-megszámolása">9. Karakter megszámolása</h2>
+<p>Kérj be egy szöveget és egy karaktert.</p>
+<p>Számold meg, hogy a megadott karakter hányszor szerepel a szövegben.</p>
+<hr>
+<h2 id="10-szöveg-cseréje">10. Szöveg cseréje</h2>
+<p>Kérj be egy mondatot.</p>
+<p>Minden <code>"kutya"</code> szót cserélj ki <code>"macska"</code> szóra.</p>
+<hr>
+<h2 id="11-szó-feldarabolása">11. Szó feldarabolása</h2>
+<p>Kérj be egy vesszővel elválasztott listát:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">alma,körte,szilva,barack
+</code></pre></div>
+<p>A <code>Split()</code> segítségével bontsd fel, majd írd ki az elemeket külön sorokba.</p>
+<hr>
+<h2 id="12-szavak-száma">12. Szavak száma</h2>
+<p>Kérj be egy mondatot, majd <code>Split()</code> segítségével határozd meg, hány szóból áll.</p>
+<p>Ügyelj arra, hogy az egymás után előforduló szóközöket megfelelően kezeld.</p>
+<hr>
+<h2 id="13-név-formázása">13. Név formázása</h2>
+<p>Kérd be külön:</p>
+<ul>
+<li>a vezetéknevet;</li>
+<li>a keresztnevet.</li>
+</ul>
+<p>Ezekből állítsd elő:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Vezetéknév Keresztnév
+</code></pre></div>
+<p>formátumú teljes nevet.</p>
+<hr>
+<h2 id="14-string-interpoláció">14. String interpoláció</h2>
+<p>Kérd be a felhasználó:</p>
+<ul>
+<li>nevét;</li>
+<li>életkorát;</li>
+<li>lakóhelyét.</li>
+</ul>
+<p>Egyetlen interpolált string segítségével írd ki az adatokat egy mondatban.</p>
+<hr>
+<h2 id="15-palindrom">15. Palindrom</h2>
+<p>Kérj be egy szót, és vizsgáld meg, hogy visszafelé olvasva ugyanaz-e.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">görög
+</code></pre></div>
+<p>palindrom.</p>
+<hr>
+<h2 id="16-jelszó-ellenőrzése">16. Jelszó ellenőrzése</h2>
+<p>Kérj be egy jelszót.</p>
+<p>Vizsgáld meg, hogy:</p>
+<ul>
+<li>legalább 8 karakter hosszú-e;</li>
+<li>tartalmaz-e számot;</li>
+<li>tartalmaz-e nagybetűt.</li>
+</ul>
+<p>Az eredményt jelenítsd meg a képernyőn.</p>
+<hr>
+<h2 id="17-e-mail-cím-ellenőrzése">17. E-mail cím ellenőrzése</h2>
+<p>Kérj be egy e-mail címet.</p>
+<p>Vizsgáld meg egyszerű stringműveletekkel, hogy:</p>
+<ul>
+<li>tartalmaz-e <code>@</code> karaktert;</li>
+<li>tartalmaz-e <code>.</code> karaktert;</li>
+<li>nem üres-e.</li>
+</ul>
+<hr>
+<h2 id="18-szöveg-statisztika">18. Szöveg statisztika</h2>
+<p>Kérj be egy hosszabb szöveget, majd számold meg:</p>
+<ul>
+<li>a karakterek számát;</li>
+<li>a szóközök számát;</li>
+<li>a magánhangzók számát;</li>
+<li>a számjegyek számát.</li>
+</ul>
+<hr>
+<h2 id="19-stringbuilder">19. <code>StringBuilder</code></h2>
+<p>Hozz létre egy <code>StringBuilder</code> objektumot.</p>
+<p>Egy ciklus segítségével fűzz hozzá 1-től 100-ig minden egész számot, szóközzel elválasztva.</p>
+<p>A végén alakítsd stringgé, és írd ki.</p>
+<hr>
+<h2 id="20-komplex-stringfeldolgozás">20. Komplex stringfeldolgozás</h2>
+<p>Kérj be egy teljes nevet az alábbi formában:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Nagy Péter
+</code></pre></div>
+<p>A program:</p>
+<ol>
+<li>távolítsa el a felesleges szóközöket;</li>
+<li>bontsa fel a nevet vezetéknévre és keresztnévre;</li>
+<li>ellenőrizze, hogy mindkét rész létezik-e;</li>
+<li>írja ki a nevet nagybetűs formában;</li>
+<li>írja ki a név hosszát;</li>
+<li>írja ki az első és az utolsó karaktert;</li>
+<li>jelenítse meg a nevet <code>Vezetéknév, Keresztnév</code> formában.</li>
+</ol>
+</div></article>
+</body>
+</html>

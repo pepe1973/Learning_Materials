@@ -1,0 +1,3040 @@
+<!doctype html>
+<html
+    lang="en"
+    data-theme="light"
+    data-style="technical"
+    data-wrap-code="on"
+    style="--mdv-content-max: 1750px"
+>
+    <head>
+        <meta charset="utf-8" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1"
+        />
+        <title>kerdes_12_01_valasz.md</title>
+        <style>
+            :root {
+                --mdv-space-1: 4px;
+                --mdv-space-2: 8px;
+                --mdv-space-3: 12px;
+                --mdv-space-4: 16px;
+                --mdv-space-5: 20px;
+                --mdv-space-6: 24px;
+                --mdv-space-8: 32px;
+                --mdv-font-sans:
+                    system-ui, -apple-system, blinkmacsystemfont, 'Segoe UI',
+                    'Heiti SC', 'Hiragino Sans GB', 'Microsoft YaHei',
+                    'Noto Sans CJK SC', 'Apple SD Gothic Neo', 'Malgun Gothic',
+                    'Noto Sans CJK JP', 'Noto Sans CJK KR', 'PingFang SC',
+                    sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+                --mdv-font-serif:
+                    'Iowan Old Style', 'Palatino Linotype', palatino,
+                    'URW Palladio L', georgia, cambria, serif, 'Songti SC',
+                    simsun, stsong, 'Hiragino Mincho ProN', 'Yu Mincho',
+                    'Noto Serif CJK SC', 'Noto Serif CJK JP';
+                --mdv-font-mono:
+                    ui-monospace, sfmono-regular, 'SF Mono', menlo, consolas,
+                    'Liberation Mono', 'Courier New', monospace,
+                    'Noto Sans Mono CJK SC', fangsong, stfangsong;
+                --mdv-font-body: var(--mdv-font-sans);
+                --mdv-font-heading: var(--mdv-font-sans);
+                --mdv-font-code: var(--mdv-font-mono);
+                --mdv-radius-sm: 4px;
+                --mdv-radius-md: 6px;
+                --mdv-radius-lg: 12px;
+                --mdv-radius-pill: 999px;
+                --mdv-duration-fast: 0.12s;
+            }
+            :root,
+            :root[data-theme='light'] {
+                --mdv-color-bg: #fff;
+                --mdv-color-text: #1f2937;
+                --mdv-color-text-muted: #4b5563;
+                --mdv-color-surface: #f3f4f6;
+                --mdv-color-surface-hover: #e5e7eb;
+                --mdv-color-border: #e5e7eb;
+                --mdv-color-code-inline-bg: #e4e7eb;
+                --mdv-color-table-stripe: #f8f9fa;
+                --mdv-color-menu-bg: #f3f4f6;
+                --mdv-color-icon: #dadee3;
+                --mdv-color-icon-active: #bcc2cb;
+                --mdv-color-icon-bg: #f4f5f6;
+                --mdv-color-icon-bg-active: color-mix(
+                    in srgb,
+                    #f4f5f6 78%,
+                    transparent
+                );
+                --mdv-color-toc-bg: #f3f4f6;
+                --mdv-color-accent: #3949ab;
+                --mdv-color-accent-hover: #303f9f;
+                --mdv-color-accent-contrast: #fff;
+                --mdv-color-accent-soft: #e8eaf6;
+                --mdv-color-danger: #dc2626;
+                --mdv-color-danger-contrast: #fff;
+                --mdv-color-focus-ring: #3949ab;
+                --mdv-color-mark-bg: rgb(255 240 138 / 0.7);
+                --mdv-color-warning-bg: #fff7ed;
+                --mdv-color-warning-border: #f59e0b;
+                --mdv-color-info-bg: #e8eaf6;
+                --mdv-color-info-border: #3949ab;
+                --mdv-color-tip-bg: #ecfdf5;
+                --mdv-color-tip-border: #10b981;
+                --mdv-color-danger-bg: #fef2f2;
+                --mdv-color-note-bg: #f3f4f6;
+            }
+            @media screen {
+                :root[data-theme='dark'] {
+                    --mdv-color-bg: #101013;
+                    --mdv-color-toc-bg: #06080a;
+                    --mdv-color-text: #e5e7eb;
+                    --mdv-color-text-muted: #9ca3af;
+                    --mdv-color-surface: #262626;
+                    --mdv-color-surface-hover: #3f3f46;
+                    --mdv-color-border: #3f3f46;
+                    --mdv-color-code-inline-bg: #3a3a42;
+                    --mdv-color-table-stripe: #262626;
+                    --mdv-color-menu-bg: #1e1e1e;
+                    --mdv-color-icon: #4b5563;
+                    --mdv-color-icon-active: #6b7280;
+                    --mdv-color-icon-bg: #2a2a30;
+                    --mdv-color-icon-bg-active: color-mix(
+                        in srgb,
+                        #2a2a30 78%,
+                        transparent
+                    );
+                    --mdv-color-accent: #7986cb;
+                    --mdv-color-accent-hover: #9fa8da;
+                    --mdv-color-accent-contrast: #1e1e1e;
+                    --mdv-color-accent-soft: #2c2f4a;
+                    --mdv-color-danger: #ef4444;
+                    --mdv-color-danger-contrast: #000;
+                    --mdv-color-focus-ring: #9fa8da;
+                    --mdv-color-mark-bg: rgb(250 204 21 / 0.35);
+                    --mdv-color-warning-bg: #3a2e15;
+                    --mdv-color-warning-border: #d97706;
+                    --mdv-color-info-bg: #252b48;
+                    --mdv-color-info-border: #7986cb;
+                    --mdv-color-tip-bg: #15331f;
+                    --mdv-color-tip-border: #34d399;
+                    --mdv-color-danger-bg: #4a1c1c;
+                    --mdv-color-note-bg: #26262e;
+                }
+            }
+            :root,
+            :root[data-theme='light'] {
+                --mdv-syntax-comment: slategray;
+                --mdv-syntax-punctuation: #999;
+                --mdv-syntax-keyword: #07a;
+                --mdv-syntax-string: #690;
+                --mdv-syntax-number: #905;
+                --mdv-syntax-function: #dd4a68;
+                --mdv-syntax-class-name: #dd4a68;
+                --mdv-syntax-tag: #905;
+                --mdv-syntax-attr-name: #690;
+                --mdv-syntax-attr-value: #07a;
+                --mdv-syntax-operator: #9a6e3a;
+                --mdv-syntax-variable: #e90;
+                --mdv-syntax-property: #905;
+                --mdv-syntax-builtin: #690;
+                --mdv-syntax-regex: #e90;
+                --mdv-syntax-deleted: #905;
+                --mdv-syntax-inserted: #690;
+            }
+            @media screen {
+                :root[data-theme='dark'] {
+                    --mdv-syntax-comment: hsl(30deg 20% 50%);
+                    --mdv-syntax-punctuation: inherit;
+                    --mdv-syntax-keyword: hsl(350deg 40% 70%);
+                    --mdv-syntax-string: hsl(75deg 70% 60%);
+                    --mdv-syntax-number: hsl(350deg 40% 70%);
+                    --mdv-syntax-function: inherit;
+                    --mdv-syntax-class-name: inherit;
+                    --mdv-syntax-tag: hsl(350deg 40% 70%);
+                    --mdv-syntax-attr-name: hsl(75deg 70% 60%);
+                    --mdv-syntax-attr-value: hsl(350deg 40% 70%);
+                    --mdv-syntax-operator: hsl(40deg 90% 60%);
+                    --mdv-syntax-variable: hsl(40deg 90% 60%);
+                    --mdv-syntax-property: hsl(350deg 40% 70%);
+                    --mdv-syntax-builtin: hsl(75deg 70% 60%);
+                    --mdv-syntax-regex: #e90;
+                    --mdv-syntax-deleted: red;
+                    --mdv-syntax-inserted: hsl(75deg 70% 60%);
+                }
+            }
+            .mdv-root .token.comment,
+            .mdv-root .token.prolog,
+            .mdv-root .token.doctype,
+            .mdv-root .token.cdata {
+                font-style: italic;
+                color: var(--mdv-syntax-comment);
+            }
+            .mdv-root .token.punctuation {
+                color: var(--mdv-syntax-punctuation);
+            }
+            .mdv-root .token.namespace {
+                opacity: 0.7;
+            }
+            .mdv-root .token.property,
+            .mdv-root .token.symbol {
+                color: var(--mdv-syntax-property);
+            }
+            .mdv-root .token.boolean,
+            .mdv-root .token.number,
+            .mdv-root .token.constant {
+                color: var(--mdv-syntax-number);
+            }
+            .mdv-root .token.selector,
+            .mdv-root .token.string,
+            .mdv-root .token.char,
+            .mdv-root .token.attr-value {
+                color: var(--mdv-syntax-string);
+            }
+            .mdv-root .token.atrule,
+            .mdv-root .token.keyword,
+            .mdv-root .token.important {
+                color: var(--mdv-syntax-keyword);
+            }
+            .mdv-root .token.operator,
+            .mdv-root .token.entity {
+                color: var(--mdv-syntax-operator);
+            }
+            .mdv-root .token.url {
+                color: var(--mdv-syntax-string);
+            }
+            .mdv-root .token.builtin {
+                color: var(--mdv-syntax-builtin);
+            }
+            .mdv-root .token.function {
+                color: var(--mdv-syntax-function);
+            }
+            .mdv-root .token.class-name {
+                color: var(--mdv-syntax-class-name);
+            }
+            .mdv-root .token.regex {
+                color: var(--mdv-syntax-regex);
+            }
+            .mdv-root .token.tag {
+                color: var(--mdv-syntax-tag);
+            }
+            .mdv-root .token.attr-name {
+                color: var(--mdv-syntax-attr-name);
+            }
+            .mdv-root .token.variable {
+                color: var(--mdv-syntax-variable);
+            }
+            .mdv-root .token.deleted {
+                color: var(--mdv-syntax-deleted);
+            }
+            .mdv-root .token.inserted {
+                color: var(--mdv-syntax-inserted);
+            }
+            .mdv-root .token.important,
+            .mdv-root .token.bold {
+                font-weight: 700;
+            }
+            .mdv-root .token.italic {
+                font-style: italic;
+            }
+            :root[data-style='business'] {
+                --mdv-font-body:
+                    'Aptos', 'Calibri', 'Helvetica Neue', helvetica, arial,
+                    system-ui, 'Heiti SC', 'Hiragino Sans GB',
+                    'Microsoft YaHei', 'Noto Sans CJK SC',
+                    'Apple SD Gothic Neo', 'PingFang SC', sans-serif,
+                    'Apple Color Emoji', 'Segoe UI Emoji';
+                --mdv-font-heading:
+                    'Aptos Display', 'Aptos', 'Calibri', 'Helvetica Neue',
+                    helvetica, arial, system-ui, 'Heiti SC', 'Hiragino Sans GB',
+                    'Microsoft YaHei', 'Noto Sans CJK SC',
+                    'Apple SD Gothic Neo', 'PingFang SC', sans-serif;
+                --mdv-font-code: var(--mdv-font-mono);
+            }
+            :root[data-style='technical'] {
+                --mdv-font-body: var(--mdv-font-sans);
+                --mdv-font-heading: var(--mdv-font-sans);
+                --mdv-font-code: var(--mdv-font-mono);
+            }
+            :root[data-style='academic'] {
+                --mdv-font-body:
+                    'Charter', 'Bitstream Charter', 'Sitka Text', cambria,
+                    'Liberation Serif', georgia, serif, 'Songti SC', simsun,
+                    stsong, 'Hiragino Mincho ProN', 'Noto Serif CJK SC';
+                --mdv-font-heading:
+                    'Charter', 'Bitstream Charter', 'Sitka Text', cambria,
+                    'Liberation Serif', georgia, serif, 'Songti SC', simsun,
+                    stsong, 'Hiragino Mincho ProN', 'Noto Serif CJK SC';
+                --mdv-font-code: var(--mdv-font-mono);
+            }
+            :root[data-style='palatino'] {
+                --mdv-font-body:
+                    'Palatino', 'Palatino Linotype', 'Book Antiqua',
+                    'URW Palladio L', georgia, serif, 'Songti SC', simsun,
+                    stsong, 'Hiragino Mincho ProN', 'Noto Serif CJK SC';
+                --mdv-font-heading:
+                    'Palatino', 'Palatino Linotype', 'Book Antiqua',
+                    'URW Palladio L', georgia, serif, 'Songti SC', simsun,
+                    stsong, 'Hiragino Mincho ProN', 'Noto Serif CJK SC';
+                --mdv-font-code: var(--mdv-font-mono);
+            }
+            :root[data-style='heiti'] {
+                --mdv-font-body:
+                    'Heiti SC', '黑体', 'Hiragino Sans GB', 'Microsoft YaHei',
+                    '微软雅黑', 'Noto Sans CJK SC', 'Source Han Sans SC',
+                    'PingFang SC', sans-serif, system-ui, 'Apple Color Emoji',
+                    'Segoe UI Emoji';
+                --mdv-font-heading:
+                    'Heiti SC', '黑体', 'Hiragino Sans GB', 'Microsoft YaHei',
+                    '微软雅黑', 'Noto Sans CJK SC', 'Source Han Sans SC',
+                    'PingFang SC', sans-serif, system-ui;
+                --mdv-font-code: var(--mdv-font-mono);
+            }
+            :root[data-style='mixed'] {
+                --mdv-font-body:
+                    -apple-system, blinkmacsystemfont, 'Segoe UI', helvetica,
+                    arial, 'Heiti SC', 'Hiragino Sans GB', 'Microsoft YaHei',
+                    '微软雅黑', 'Noto Sans CJK SC', 'PingFang SC', sans-serif,
+                    'Apple Color Emoji', 'Segoe UI Emoji';
+                --mdv-font-heading:
+                    -apple-system, blinkmacsystemfont, 'Segoe UI', helvetica,
+                    arial, 'Heiti SC', 'Hiragino Sans GB', 'Microsoft YaHei',
+                    '微软雅黑', 'Noto Sans CJK SC', 'PingFang SC', sans-serif;
+                --mdv-font-code: var(--mdv-font-mono);
+            }
+            :root[data-style='typewriter'] {
+                --mdv-font-body:
+                    'Courier Prime', 'American Typewriter', 'Courier New',
+                    courier, var(--mdv-font-mono), 'Heiti SC',
+                    'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC',
+                    'Apple SD Gothic Neo', 'PingFang SC';
+                --mdv-font-heading:
+                    'Courier Prime', 'American Typewriter', 'Courier New',
+                    courier, var(--mdv-font-mono), 'Heiti SC',
+                    'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC',
+                    'Apple SD Gothic Neo', 'PingFang SC';
+                --mdv-font-code: var(--mdv-font-mono);
+            }
+            :root[data-style='handwritten'] {
+                --mdv-font-body:
+                    'Caveat', 'Bradley Hand', 'Segoe Script', 'Ink Free',
+                    'Marker Felt', 'Comic Sans MS', cursive, 'Heiti SC',
+                    'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC',
+                    'Apple SD Gothic Neo', 'PingFang SC';
+                --mdv-font-heading:
+                    'Caveat', 'Bradley Hand', 'Segoe Script', 'Ink Free',
+                    'Marker Felt', 'Comic Sans MS', cursive, 'Heiti SC',
+                    'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC',
+                    'Apple SD Gothic Neo', 'PingFang SC';
+                --mdv-font-code: var(--mdv-font-mono);
+            }
+            html,
+            body {
+                margin: 0;
+                background-color: var(--mdv-color-bg);
+            }
+            html {
+                --mdv-toc-width: 0;
+                --mdv-gutter-left-offset: 0;
+                --mdv-content-max: 800px;
+            }
+            .mdv-root {
+                box-sizing: border-box;
+                margin-block: 0;
+                font-family: var(--mdv-font-body);
+                font-size: calc(16px * var(--mdv-zoom, 1));
+                line-height: 1.6;
+                color: var(--mdv-color-text);
+                background-color: var(--mdv-color-bg);
+            }
+            .mdv-root .mdv-content {
+                inline-size: min(100%, var(--mdv-content-max, 800px));
+                margin-inline: auto;
+                padding-block: 2rem;
+                padding-inline: 1.5rem;
+            }
+            .mdv-root *:not(:where(pre.mermaid *)),
+            .mdv-root *:not(:where(pre.mermaid *)):before,
+            .mdv-root *:not(:where(pre.mermaid *)):after {
+                box-sizing: inherit;
+            }
+            .mdv-root h1:not(:where(pre.mermaid *)),
+            .mdv-root h2:not(:where(pre.mermaid *)),
+            .mdv-root h3:not(:where(pre.mermaid *)),
+            .mdv-root h4:not(:where(pre.mermaid *)),
+            .mdv-root h5:not(:where(pre.mermaid *)),
+            .mdv-root h6:not(:where(pre.mermaid *)) {
+                position: relative;
+                margin-block: 1.5em 0.5em;
+                font-family: var(--mdv-font-heading);
+                font-weight: 600;
+                line-height: 1.25;
+            }
+            .mdv-root h1:not(:where(pre.mermaid *)) {
+                font-size: 2em;
+            }
+            .mdv-root h2:not(:where(pre.mermaid *)) {
+                padding-block-end: 0.3em;
+                font-size: 1.5em;
+                border-block-end: 1px solid var(--mdv-color-border);
+            }
+            .mdv-root h3:not(:where(pre.mermaid *)) {
+                font-size: 1.25em;
+            }
+            .mdv-root h4:not(:where(pre.mermaid *)) {
+                font-size: 1em;
+            }
+            .mdv-root h5:not(:where(pre.mermaid *)) {
+                font-size: 0.875em;
+            }
+            .mdv-root h6:not(:where(pre.mermaid *)) {
+                font-size: 0.85em;
+                color: var(--mdv-color-text-muted);
+            }
+            .mdv-root p:not(:where(pre.mermaid *)),
+            .mdv-root ul:not(:where(pre.mermaid *)),
+            .mdv-root ol:not(:where(pre.mermaid *)),
+            .mdv-root blockquote:not(:where(pre.mermaid *)) {
+                margin-block: 0 1em;
+            }
+            .mdv-root ul:not(:where(pre.mermaid *)),
+            .mdv-root ol:not(:where(pre.mermaid *)) {
+                padding-inline-start: 2em;
+            }
+            .mdv-root
+                li:not(:where(pre.mermaid *))
+                + li:not(:where(pre.mermaid *)) {
+                margin-block-start: 0.25em;
+            }
+            .mdv-root
+                ol:not(:where(pre.mermaid *))
+                ol:not(:where(pre.mermaid *)) {
+                list-style-type: lower-roman;
+            }
+            .mdv-root
+                ol:not(:where(pre.mermaid *))
+                ol:not(:where(pre.mermaid *))
+                ol:not(:where(pre.mermaid *)) {
+                list-style-type: lower-alpha;
+            }
+            .mdv-root blockquote:not(:where(pre.mermaid *)) {
+                margin-inline-start: 0;
+                padding-inline-start: 1em;
+                color: var(--mdv-color-text-muted);
+                border-inline-start: 0.25em solid var(--mdv-color-border);
+            }
+            .mdv-root a:not(:where(pre.mermaid *)) {
+                color: var(--mdv-color-accent);
+                text-decoration: none;
+            }
+            .mdv-root a:not(:where(pre.mermaid *)):hover {
+                text-decoration: underline;
+            }
+            .mdv-root code:not(:where(pre.mermaid *)) {
+                padding-block: 0.2em;
+                padding-inline: 0.4em;
+                font-family: var(--mdv-font-code);
+                font-size: 85%;
+                background-color: var(--mdv-color-code-inline-bg);
+                border-radius: var(--mdv-radius-md);
+            }
+            .mdv-root pre:not(:where(pre.mermaid *)) {
+                position: relative;
+                overflow: auto;
+                padding-block: 1em;
+                padding-inline: 1em;
+                font-family: var(--mdv-font-code);
+                font-size: 85%;
+                line-height: 1.45;
+                background-color: var(--mdv-color-surface);
+                border-radius: var(--mdv-radius-md);
+            }
+            .mdv-root .mdv-code-block > pre:not(:where(pre.mermaid *)) {
+                padding-block-start: 2em;
+            }
+            .mdv-root
+                pre:not(:where(pre.mermaid *))
+                code:not(:where(pre.mermaid *)) {
+                padding: 0;
+                font-size: 100%;
+                white-space: pre-wrap;
+                overflow-wrap: anywhere;
+                word-break: normal;
+                background-color: transparent;
+                border-radius: 0;
+            }
+            .mdv-root .mdv-code-block {
+                position: relative;
+                display: block;
+            }
+            .mdv-root ol + .mdv-code-block:has(+ ol),
+            .mdv-root ol + .mdv-code-block:has(+ ul),
+            .mdv-root ul + .mdv-code-block:has(+ ol),
+            .mdv-root ul + .mdv-code-block:has(+ ul),
+            .mdv-root ol + pre:not(.mermaid):has(+ ol),
+            .mdv-root ol + pre:not(.mermaid):has(+ ul),
+            .mdv-root ul + pre:not(.mermaid):has(+ ol),
+            .mdv-root ul + pre:not(.mermaid):has(+ ul) {
+                margin-inline-start: 2em;
+            }
+            .mdv-root .mdv-code-block[data-lang]:before {
+                position: absolute;
+                z-index: 1;
+                inset-block-start: 0.5em;
+                inset-inline-end: 0.5em;
+                content: attr(data-lang);
+                pointer-events: none;
+                font-family: var(--mdv-font-sans);
+                font-size: 11px;
+                font-weight: 500;
+                line-height: 1;
+                color: var(--mdv-color-text-muted);
+                letter-spacing: 0.02em;
+                text-transform: none;
+            }
+            .mdv-root .mdv-code-block > .mdv-code-copy {
+                position: absolute;
+                inset-block-end: 0.5em;
+                inset-inline-end: 0.5em;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                inline-size: 28px;
+                block-size: 28px;
+                padding: 0;
+                color: var(--mdv-color-text-muted);
+                cursor: pointer;
+                background-color: var(--mdv-color-bg);
+                border: 1px solid var(--mdv-color-border);
+                border-radius: var(--mdv-radius-md);
+                opacity: 0;
+                transition:
+                    opacity var(--mdv-duration-fast) ease,
+                    color var(--mdv-duration-fast) ease,
+                    background-color var(--mdv-duration-fast) ease;
+            }
+            .mdv-root .mdv-code-block:hover > .mdv-code-copy,
+            .mdv-root .mdv-code-block > .mdv-code-copy:focus-visible {
+                opacity: 1;
+            }
+            .mdv-root .mdv-code-block > .mdv-code-copy:hover {
+                color: var(--mdv-color-text);
+                background-color: var(--mdv-color-surface-hover);
+            }
+            .mdv-root .mdv-code-block > .mdv-code-copy:focus-visible {
+                outline: 2px solid var(--mdv-color-focus-ring);
+                outline-offset: 2px;
+            }
+            .mdv-root .mdv-code-block > .mdv-code-copy.is-copied {
+                color: var(--mdv-color-accent);
+                border-color: var(--mdv-color-accent);
+            }
+            .mdv-root .mdv-code-block > .mdv-code-copy.is-failed {
+                color: var(--mdv-color-danger);
+                border-color: var(--mdv-color-danger);
+            }
+            .mdv-root .mdv-code-block > .mdv-code-copy svg {
+                display: block;
+            }
+            @media (hover: none) {
+                .mdv-root .mdv-code-block > .mdv-code-copy {
+                    opacity: 1;
+                }
+            }
+            [data-wrap-code='off']
+                .mdv-root
+                pre:not(:where(pre.mermaid *))
+                code:not(:where(pre.mermaid *)) {
+                white-space: pre;
+                overflow-wrap: normal;
+                word-break: normal;
+            }
+            .mdv-root table:not(:where(pre.mermaid *)) {
+                display: block;
+                overflow: auto;
+                margin-block-end: 1em;
+                border-collapse: collapse;
+                border-spacing: 0;
+            }
+            .mdv-root
+                table:not(:where(pre.mermaid *))
+                th:not(:where(pre.mermaid *)),
+            .mdv-root
+                table:not(:where(pre.mermaid *))
+                td:not(:where(pre.mermaid *)) {
+                padding-block: 0.4em;
+                padding-inline: 0.75em;
+                border: 1px solid var(--mdv-color-border);
+            }
+            .mdv-root
+                table:not(:where(pre.mermaid *))
+                th:not(:where(pre.mermaid *)) {
+                font-weight: 600;
+            }
+            .mdv-root
+                tbody:not(:where(pre.mermaid *))
+                tr:not(:where(pre.mermaid *)):nth-child(2n) {
+                background-color: var(--mdv-color-table-stripe);
+            }
+            .mdv-root hr:not(:where(pre.mermaid *)) {
+                block-size: 1px;
+                margin-block: 1.5em;
+                background-color: var(--mdv-color-border);
+                border: 0;
+            }
+            .mdv-root img:not(:where(pre.mermaid *)) {
+                max-inline-size: 100%;
+                block-size: auto;
+            }
+            .mdv-root svg.mdv-inline-svg {
+                max-inline-size: 100%;
+                block-size: auto;
+            }
+            .mdv-root .mdv-broken-image {
+                display: inline-flex;
+                flex-direction: column;
+                gap: var(--mdv-space-1);
+                align-items: center;
+                max-inline-size: 100%;
+                padding-block: var(--mdv-space-3);
+                padding-inline: var(--mdv-space-4);
+                font-family: var(--mdv-font-sans);
+                color: var(--mdv-color-text-muted);
+                text-align: center;
+                vertical-align: middle;
+                background-color: var(--mdv-color-surface);
+                border: 1px dashed var(--mdv-color-border);
+                border-radius: var(--mdv-radius-md);
+            }
+            .mdv-root .mdv-broken-image__icon {
+                display: inline-flex;
+                color: var(--mdv-color-text-muted);
+            }
+            .mdv-root .mdv-broken-image__label {
+                font-size: 0.85em;
+                font-weight: 600;
+            }
+            .mdv-root .mdv-broken-image__alt {
+                font-size: 0.85em;
+                font-style: italic;
+            }
+            .mdv-root .mdv-broken-image__url {
+                max-inline-size: 100%;
+                overflow-wrap: anywhere;
+                font-family: var(--mdv-font-code, monospace);
+                font-size: 0.75em;
+                opacity: 0.85;
+            }
+            .mdv-root .mdv-heading-anchor {
+                position: absolute;
+                inset-inline-end: 100%;
+                display: inline-block;
+                padding-inline-end: 0.25em;
+                font-family: inherit;
+                font-size: inherit;
+                font-style: inherit;
+                font-weight: inherit;
+                line-height: inherit;
+                color: #e5e7eb;
+                text-decoration: none;
+                vertical-align: baseline;
+                background: transparent;
+                opacity: 0;
+                transition: opacity var(--mdv-duration-fast) ease;
+            }
+            .mdv-root .mdv-heading-anchor:hover {
+                opacity: 1;
+            }
+            .mdv-root .mdv-heading-anchor:hover,
+            .mdv-root .mdv-heading-anchor:focus,
+            .mdv-root .mdv-heading-anchor:active,
+            .mdv-root .mdv-heading-anchor:visited {
+                color: #e5e7eb;
+                text-decoration: none;
+                background: transparent;
+                outline: none;
+            }
+            .mdv-root .mdv-heading-anchor:focus-visible {
+                outline: 2px solid var(--mdv-color-focus-ring);
+                outline-offset: 2px;
+            }
+            [data-theme='dark'] .mdv-root .mdv-heading-anchor {
+                color: #3f3f46;
+            }
+            .mdv-root h1:hover .mdv-heading-anchor,
+            .mdv-root h2:hover .mdv-heading-anchor,
+            .mdv-root h3:hover .mdv-heading-anchor,
+            .mdv-root h4:hover .mdv-heading-anchor,
+            .mdv-root h5:hover .mdv-heading-anchor,
+            .mdv-root h6:hover .mdv-heading-anchor {
+                opacity: 1;
+            }
+            [data-theme='dark'] .mdv-root .mdv-heading-anchor:hover,
+            [data-theme='dark'] .mdv-root .mdv-heading-anchor:focus,
+            [data-theme='dark'] .mdv-root .mdv-heading-anchor:active,
+            [data-theme='dark'] .mdv-root .mdv-heading-anchor:visited {
+                color: #3f3f46;
+            }
+            .mdv-root .md-task-list-item {
+                list-style: none;
+                padding-inline-start: 0;
+                margin-inline-start: -1.25em;
+            }
+            .mdv-root .md-task-marker {
+                display: inline-block;
+                inline-size: 14px;
+                block-size: 14px;
+                margin-inline-end: 0.5em;
+                vertical-align: -2px;
+                background-color: transparent;
+                border: 1px solid var(--mdv-color-border);
+                border-radius: 3px;
+            }
+            .mdv-root .md-task-marker--checked {
+                position: relative;
+                background-color: var(--mdv-color-accent);
+                border-color: var(--mdv-color-accent);
+            }
+            .mdv-root .md-task-marker--checked:after {
+                position: absolute;
+                inset-block-start: 1px;
+                inset-inline-start: 4px;
+                inline-size: 4px;
+                block-size: 8px;
+                content: '';
+                border-block-end: 2px solid var(--mdv-color-accent-contrast);
+                border-inline-end: 2px solid var(--mdv-color-accent-contrast);
+                transform: rotate(45deg);
+            }
+            .mdv-root mark:not(:where(pre.mermaid *)) {
+                padding-inline: 0.15em;
+                color: inherit;
+                background-color: var(--mdv-color-mark-bg);
+                border-radius: 2px;
+            }
+            .mdv-root ins:not(:where(pre.mermaid *)) {
+                text-decoration: underline;
+                text-decoration-color: currentcolor;
+            }
+            .mdv-root kbd:not(:where(pre.mermaid *)) {
+                padding-block: 0.1em;
+                padding-inline: 0.4em;
+                font-family: var(--mdv-font-code);
+                font-size: 0.85em;
+                background-color: var(--mdv-color-surface);
+                border: 1px solid var(--mdv-color-border);
+                border-radius: 3px;
+            }
+            .mdv-root sub:not(:where(pre.mermaid *)),
+            .mdv-root sup:not(:where(pre.mermaid *)) {
+                font-size: 0.75em;
+                line-height: 0;
+            }
+            .mdv-root sub:not(:where(pre.mermaid *)) {
+                vertical-align: sub;
+            }
+            .mdv-root sup:not(:where(pre.mermaid *)) {
+                vertical-align: super;
+            }
+            .mdv-root abbr:not(:where(pre.mermaid *))[title] {
+                cursor: help;
+                text-decoration: underline dotted;
+            }
+            .mdv-root dl:not(:where(pre.mermaid *)) {
+                margin-block: 0 1em;
+            }
+            .mdv-root dt:not(:where(pre.mermaid *)) {
+                margin-block-start: 0.5em;
+                font-weight: 600;
+            }
+            .mdv-root dd:not(:where(pre.mermaid *)) {
+                margin-block-start: 0.25em;
+                margin-inline-start: 1.5em;
+            }
+            .mdv-root details:not(:where(pre.mermaid *)) {
+                margin-block: 1em;
+            }
+            .mdv-root summary:not(:where(pre.mermaid *)) {
+                font-weight: 600;
+                cursor: pointer;
+            }
+            .mdv-root .footnotes {
+                padding-block-start: 1em;
+                margin-block-start: 2em;
+                font-size: 0.9em;
+                color: var(--mdv-color-text-muted);
+                border-block-start: 1px solid var(--mdv-color-border);
+            }
+            .mdv-root .footnotes-sep {
+                display: none;
+            }
+            .mdv-root .footnotes-list {
+                padding-inline-start: 0;
+                margin-block: 0;
+                list-style: none;
+            }
+            .mdv-root .footnote-item {
+                padding-inline-start: 0;
+            }
+            .mdv-root .footnote-item > p:not(:where(pre.mermaid *)) {
+                margin-block: 0 0.5em;
+            }
+            .mdv-root .footnote-backref {
+                color: var(--mdv-color-accent);
+                text-decoration: none;
+            }
+            .mdv-root .footnote-backref:hover {
+                text-decoration: none;
+            }
+            .mdv-root .md-container {
+                padding-block: 0.5em;
+                padding-inline: 1.25em;
+                margin-block: 1em;
+                border-inline-start: 4px solid var(--mdv-color-border);
+                border-radius: var(--mdv-radius-md);
+            }
+            .mdv-root .md-container > :first-child {
+                margin-block-start: 0;
+            }
+            .mdv-root .md-container > :last-child {
+                margin-block-end: 0;
+            }
+            .mdv-root .md-container:before {
+                display: inline-flex;
+                margin-inline-end: 0.4em;
+                font-weight: 600;
+            }
+            .mdv-root .md-container__title {
+                display: inline-block;
+                margin: 0 0 0.5em;
+                font-weight: 600;
+            }
+            .mdv-root
+                .md-container:not(:has(.md-container__title))
+                > :first-child {
+                margin-block-start: 0.5em;
+            }
+            .mdv-root .md-container--warning {
+                background-color: var(--mdv-color-warning-bg);
+                border-inline-start-color: var(--mdv-color-warning-border);
+            }
+            .mdv-root .md-container--warning:before {
+                content: '⚠️';
+            }
+            .mdv-root .md-container--info {
+                background-color: var(--mdv-color-info-bg);
+                border-inline-start-color: var(--mdv-color-info-border);
+            }
+            .mdv-root .md-container--info:before {
+                content: 'ℹ️';
+            }
+            .mdv-root .md-container--tip {
+                background-color: var(--mdv-color-tip-bg);
+                border-inline-start-color: var(--mdv-color-tip-border);
+            }
+            .mdv-root .md-container--tip:before {
+                content: '💡';
+            }
+            .mdv-root .md-container--danger {
+                background-color: var(--mdv-color-danger-bg);
+                border-inline-start-color: var(--mdv-color-danger);
+            }
+            .mdv-root .md-container--danger:before {
+                content: '🚨';
+            }
+            .mdv-root .md-container--note {
+                background-color: var(--mdv-color-note-bg);
+                border-inline-start-color: var(--mdv-color-text-muted);
+            }
+            .mdv-root .md-container--note:before {
+                content: '📝';
+            }
+            .mdv-root .mdv-frontmatter > summary:not(:where(pre.mermaid *)) {
+                font-weight: 400;
+            }
+            .mdv-root .mdv-footnote-highlight {
+                padding-block: 4px;
+                padding-inline: 8px;
+                margin-block: -4px;
+                margin-inline: -8px;
+                border-radius: var(--mdv-radius-md);
+                box-shadow: 0 0 0 2px var(--mdv-color-accent);
+                transition: box-shadow var(--mdv-duration-fast) ease;
+            }
+            .mdv-root *:not(pre.mermaid *) {
+                box-sizing: border-box;
+            }
+            .mdv-root pre.mermaid[data-processed='true'] {
+                margin-block: 1.5rem;
+                padding: 0;
+                font-family: initial;
+                line-height: initial;
+                letter-spacing: initial;
+                text-align: center;
+                background: none;
+                cursor: zoom-in;
+            }
+            .mdv-root pre.mermaid[data-processed='true'] svg {
+                display: block;
+                max-inline-size: 100%;
+                block-size: auto;
+                margin-inline: auto;
+            }
+            .mdv-root .mdv-mermaid-error {
+                margin-block: 0.5em 0;
+                padding-block: 1em;
+                padding-inline: 1em;
+                font-family: var(--mdv-font-body);
+                text-align: start;
+                background-color: var(
+                    --mdv-color-danger-bg,
+                    rgb(255 103 103 / 0.08)
+                );
+                border: 1px solid var(--mdv-color-danger, #ff6767);
+                border-radius: var(--mdv-radius-md, 6px);
+                cursor: default;
+            }
+            .mdv-root .mdv-mermaid-error pre {
+                margin-block: 0.5em 0;
+                padding: 0;
+                font-family: var(--mdv-font-code, monospace);
+                font-size: 0.85em;
+                white-space: pre-wrap;
+                background: none;
+            }
+            .mdv-root pre.mdv-graphviz[data-processed='true'] {
+                margin-block: 1.5rem;
+                padding: 0;
+                font-family: initial;
+                line-height: initial;
+                letter-spacing: initial;
+                text-align: center;
+                background: none;
+                cursor: zoom-in;
+            }
+            .mdv-root pre.mdv-graphviz[data-processed='true'] svg {
+                display: block;
+                max-inline-size: 100%;
+                block-size: auto;
+                margin-inline: auto;
+            }
+            .mdv-root .mdv-graphviz-error {
+                margin-block: 0.5em 0;
+                padding-block: 1em;
+                padding-inline: 1em;
+                font-family: var(--mdv-font-body);
+                text-align: start;
+                background-color: var(
+                    --mdv-color-danger-bg,
+                    rgb(255 103 103 / 0.08)
+                );
+                border: 1px solid var(--mdv-color-danger, #ff6767);
+                border-radius: var(--mdv-radius-md, 6px);
+                cursor: default;
+            }
+            .mdv-root .mdv-graphviz-error pre {
+                margin-block: 0.5em 0;
+                padding: 0;
+                font-family: var(--mdv-font-code, monospace);
+                font-size: 0.85em;
+                white-space: pre-wrap;
+                background: none;
+            }
+            .mdv-root pre.mdv-vega[data-processed='true'],
+            .mdv-root pre.mdv-vega-lite[data-processed='true'] {
+                margin-block: 1.5rem;
+                padding: 0;
+                font-family: initial;
+                line-height: initial;
+                letter-spacing: initial;
+                text-align: center;
+                background: none;
+                cursor: zoom-in;
+            }
+            .mdv-root pre.mdv-vega[data-processed='true'] svg,
+            .mdv-root pre.mdv-vega-lite[data-processed='true'] svg {
+                display: block;
+                max-inline-size: 100%;
+                block-size: auto;
+                margin-inline: auto;
+            }
+            .mdv-root .mdv-vega-error,
+            .mdv-root .mdv-vega-lite-error {
+                margin-block: 0.5em 0;
+                padding-block: 1em;
+                padding-inline: 1em;
+                font-family: var(--mdv-font-body);
+                text-align: start;
+                background-color: var(
+                    --mdv-color-danger-bg,
+                    rgb(255 103 103 / 0.08)
+                );
+                border: 1px solid var(--mdv-color-danger, #ff6767);
+                border-radius: var(--mdv-radius-md, 6px);
+                cursor: default;
+            }
+            .mdv-root .mdv-vega-error pre,
+            .mdv-root .mdv-vega-lite-error pre {
+                margin-block: 0.5em 0;
+                padding: 0;
+                font-family: var(--mdv-font-code, monospace);
+                font-size: 0.85em;
+                white-space: pre-wrap;
+                background: none;
+            }
+            .mdv-root span.mdv-math-inline {
+                display: inline-block;
+                overflow: visible;
+                color: var(--mdv-color-text);
+                padding-inline-end: 0.3em;
+                font-family: var(--mdv-font-code, monospace);
+            }
+            .mdv-root span.mdv-math-inline[data-processed='true'] {
+                font-family: inherit;
+            }
+            .mdv-root pre.mdv-math-block {
+                display: block;
+                margin-block: 1.5rem;
+                padding: 0;
+                padding-inline-end: 0.5em;
+                overflow: visible;
+                font-family: var(--mdv-font-code, monospace);
+                font-size: 1.1em;
+                line-height: 1.4;
+                color: var(--mdv-color-text);
+                text-align: center;
+                background: none;
+            }
+            .mdv-root pre.mdv-math-block[data-processed='true'] {
+                font-family: inherit;
+                cursor: zoom-in;
+            }
+            .mdv-root div.mdv-math-mathml {
+                display: block;
+                margin-block: 1.5rem;
+                overflow: visible;
+                font-size: 1.1em;
+                color: var(--mdv-color-text);
+                text-align: center;
+            }
+            .mdv-root div.mdv-math-mathml[data-processed='true'] {
+                cursor: zoom-in;
+            }
+            .mdv-root span.mdv-math-inline svg {
+                display: inline-block;
+                max-inline-size: 100%;
+                block-size: auto;
+                overflow: visible;
+            }
+            .mdv-root pre.mdv-math-block svg,
+            .mdv-root div.mdv-math-mathml svg {
+                display: block;
+                max-inline-size: 100%;
+                block-size: auto;
+                margin-inline: auto;
+            }
+            .mdv-root mjx-container {
+                overflow: visible;
+                font-family: inherit;
+                color: inherit;
+            }
+            .mdv-root mjx-container[display='true'] {
+                display: block;
+                margin-inline: auto;
+            }
+            .mdv-root span.mdv-math-inline:empty,
+            .mdv-root pre.mdv-math-block:empty,
+            .mdv-root div.mdv-math-mathml:empty {
+                display: none;
+            }
+            .mdv-root .mdv-math-error {
+                margin-block: 0.5em 0;
+                padding-block: 1em;
+                padding-inline: 1em;
+                font-family: var(--mdv-font-body);
+                text-align: start;
+                background-color: var(
+                    --mdv-color-danger-bg,
+                    rgb(255 103 103 / 0.08)
+                );
+                border: 1px solid var(--mdv-color-danger, #ff6767);
+                border-radius: var(--mdv-radius-md, 6px);
+                cursor: default;
+            }
+            .mdv-root .mdv-math-error pre {
+                margin-block: 0.5em 0;
+                padding: 0;
+                font-family: var(--mdv-font-code, monospace);
+                font-size: 0.85em;
+                white-space: pre-wrap;
+                background: none;
+            }
+            @media print {
+                @page {
+                    size: a4 portrait;
+                }
+                .viewer,
+                .viewer.has-sidebar {
+                    display: block;
+                    padding-inline: 0 !important;
+                    padding-block: 0 !important;
+                    min-block-size: 0;
+                    --mdv-toc-width: 0 !important;
+                    --mdv-gutter-left-offset: 0 !important;
+                }
+                .viewer > *:not(#mdv-root) {
+                    display: none !important;
+                }
+                .gutter,
+                .toolbar,
+                .menu,
+                .submenu,
+                .overlay,
+                .toc,
+                nav.toc,
+                .resize-handle,
+                .anchor {
+                    display: none !important;
+                }
+                .mdv-heading-anchor,
+                .mdv-code-copy {
+                    display: none !important;
+                }
+                .mdv-root,
+                #mdv-root {
+                    inline-size: auto;
+                }
+                .mdv-content {
+                    --mdv-content-max: none;
+                    inline-size: 100% !important;
+                    max-inline-size: none !important;
+                    margin-inline: 0 !important;
+                }
+            }
+
+            /* I-25 export-only: click-to-zoom неработоспособен в самодостаточном файле
+   (нет SW/JS), поэтому возвращаем диаграммам/формулам обычный курсор. */
+            .mdv-root .mdv-mermaid[data-processed='true'],
+            .mdv-root pre.mermaid[data-processed='true'],
+            .mdv-root pre.mdv-graphviz[data-processed='true'],
+            .mdv-root pre.mdv-vega[data-processed='true'],
+            .mdv-root pre.mdv-vega-lite[data-processed='true'],
+            .mdv-root pre.mdv-math-block[data-processed='true'],
+            .mdv-root div.mdv-math-mathml[data-processed='true'],
+            .mdv-root .mdv-mermaid[data-processed='true'] svg,
+            .mdv-root pre.mermaid[data-processed='true'] svg,
+            .mdv-root pre.mdv-graphviz[data-processed='true'] svg,
+            .mdv-root pre.mdv-vega[data-processed='true'] svg,
+            .mdv-root pre.mdv-vega-lite[data-processed='true'] svg,
+            .mdv-root pre.mdv-math-block[data-processed='true'] svg,
+            .mdv-root div.mdv-math-mathml[data-processed='true'] svg {
+                cursor: default !important;
+            }
+        </style>
+    </head>
+    <body>
+        <article class="mdv-root">
+            <div class="mdv-content">
+                <h1
+                    id="mi-lehet-tudni-a-dictionarytkey-tvalue-kollekcióról-c-esetén-milyen-fontos-metódusai-vannak"
+                >
+                    Mi lehet tudni a
+                    <code>Dictionary&lt;TKey, TValue&gt; kollekcióról</code>
+                    <code>C#</code> esetén? Milyen fontos metódusai vannak?
+                </h1>
+                <p>
+                    A
+                    <strong><code>Dictionary&lt;TKey, TValue&gt;</code></strong>
+                    a C# egyik legfontosabb és leggyakrabban használt generikus
+                    kollekciója.
+                </p>
+                <p>
+                    Segítségével <strong>kulcs–érték párokat</strong> (<code
+                        >key-value pairs</code
+                    >) tárolhatunk. Minden értékhez tartozik egy
+                    <strong>egyedi kulcs</strong>, amelynek segítségével gyorsan
+                    megkereshetjük az értéket.
+                </p>
+                <p>
+                    A <code>System.Collections.Generic</code> névtérben
+                    található:
+                </p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                    data-lang="C#"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                        data-lang="C#"
+                    ><code class="language-csharp"><span class="token keyword">using</span> <span class="token namespace">System<span class="token punctuation">.</span>Collections<span class="token punctuation">.</span>Generic</span><span class="token punctuation">;</span>
+</code></pre>
+                </div>
+                <p>A legegyszerűbb példa:</p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                    data-lang="C#"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                        data-lang="C#"
+                    ><code class="language-csharp"><span class="token class-name">Dictionary<span class="token punctuation">&lt;</span><span class="token keyword">int</span><span class="token punctuation">,</span> <span class="token keyword">string</span><span class="token punctuation">&gt;</span></span> tanulok <span class="token operator">=</span> <span class="token keyword">new</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+tanulok<span class="token punctuation">.</span><span class="token function">Add</span><span class="token punctuation">(</span><span class="token number">101</span><span class="token punctuation">,</span> <span class="token string">"Péter"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+tanulok<span class="token punctuation">.</span><span class="token function">Add</span><span class="token punctuation">(</span><span class="token number">102</span><span class="token punctuation">,</span> <span class="token string">"Anna"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+tanulok<span class="token punctuation">.</span><span class="token function">Add</span><span class="token punctuation">(</span><span class="token number">103</span><span class="token punctuation">,</span> <span class="token string">"János"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre>
+                </div>
+                <p>A kollekció logikailag:</p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                    ><code class="language-text">101 → "Péter"
+102 → "Anna"
+103 → "János"
+</code></pre>
+                </div>
+                <p>Itt:</p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                    ><code class="language-text">int    → TKey
+string → TValue
+</code></pre>
+                </div>
+                <hr />
+                <h1 id="1-mit-jelent-a-tkey-és-a-tvalue">
+                    1. Mit jelent a <code>TKey</code> és a <code>TValue</code>?
+                </h1>
+                <p>
+                    A <code>Dictionary</code> két generikus típusparamétert
+                    használ:
+                </p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                    data-lang="C#"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                        data-lang="C#"
+                    ><code class="language-csharp">Dictionary<span class="token operator">&lt;</span>TKey<span class="token punctuation">,</span> TValue<span class="token operator">&gt;</span>
+</code></pre>
+                </div>
+                <p>
+                    A <code>TKey</code> a <strong>kulcs típusa</strong>, a
+                    <code>TValue</code> pedig az <strong>érték típusa</strong>.
+                </p>
+                <p>Például:</p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                    data-lang="C#"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                        data-lang="C#"
+                    ><code class="language-csharp">Dictionary<span class="token operator">&lt;</span><span class="token keyword">int</span><span class="token punctuation">,</span> <span class="token keyword">string</span><span class="token operator">&gt;</span>
+</code></pre>
+                </div>
+                <p>esetén:</p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                    ><code class="language-text">TKey   = int
+TValue = string
+</code></pre>
+                </div>
+                <p>Tehát:</p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                    ><code class="language-text">1 → "Péter"
+2 → "Anna"
+3 → "János"
+</code></pre>
+                </div>
+                <p>Egy másik példa:</p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                    data-lang="C#"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                        data-lang="C#"
+                    ><code class="language-csharp"><span class="token class-name">Dictionary<span class="token punctuation">&lt;</span><span class="token keyword">string</span><span class="token punctuation">,</span> <span class="token keyword">double</span><span class="token punctuation">&gt;</span></span> arak <span class="token operator">=</span> <span class="token keyword">new</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre>
+                </div>
+                <p>Itt:</p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                    ><code class="language-text">TKey   = string
+TValue = double
+</code></pre>
+                </div>
+                <p>például:</p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                    ><code class="language-text">"alma"  → 599
+"tej"   → 449
+"kenyér" → 799
+</code></pre>
+                </div>
+                <hr />
+                <h1 id="2-mire-használjuk-a-dictionary-t">
+                    2. Mire használjuk a <code>Dictionary</code>-t?
+                </h1>
+                <p>
+                    A <code>Dictionary</code> akkor különösen hasznos, amikor
+                    egy értéket
+                    <strong
+                        >egyedi kulcs alapján szeretnénk gyorsan
+                        megtalálni</strong
+                    >.
+                </p>
+                <p>Például egy tanuló azonosítója alapján:</p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                    ><code class="language-text">azonosító → név
+</code></pre>
+                </div>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                    ><code class="language-text">1001 → Péter
+1002 → Anna
+1003 → János
+</code></pre>
+                </div>
+                <p>Vagy egy termék cikkszáma alapján:</p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                    ><code class="language-text">cikkszám → ár
+</code></pre>
+                </div>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                    ><code class="language-text">A001 → 12990
+A002 → 8990
+A003 → 24990
+</code></pre>
+                </div>
+                <p>Vagy egy ország kódja alapján:</p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                    ><code class="language-text">kód → ország
+</code></pre>
+                </div>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                    ><code class="language-text">HU → Magyarország
+DE → Németország
+AT → Ausztria
+</code></pre>
+                </div>
+                <hr />
+                <h1 id="3-dictionary-létrehozása">
+                    3. <code>Dictionary</code> létrehozása
+                </h1>
+                <p>Üres <code>Dictionary</code>:</p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                    data-lang="C#"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                        data-lang="C#"
+                    ><code class="language-csharp"><span class="token class-name">Dictionary<span class="token punctuation">&lt;</span><span class="token keyword">int</span><span class="token punctuation">,</span> <span class="token keyword">string</span><span class="token punctuation">&gt;</span></span> tanulok <span class="token operator">=</span> <span class="token keyword">new</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre>
+                </div>
+                <p>Hagyományosabb szintaxissal:</p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                    data-lang="C#"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                        data-lang="C#"
+                    ><code class="language-csharp"><span class="token class-name">Dictionary<span class="token punctuation">&lt;</span><span class="token keyword">int</span><span class="token punctuation">,</span> <span class="token keyword">string</span><span class="token punctuation">&gt;</span></span> tanulok <span class="token operator">=</span>
+    <span class="token keyword">new</span> <span class="token constructor-invocation class-name">Dictionary<span class="token punctuation">&lt;</span><span class="token keyword">int</span><span class="token punctuation">,</span> <span class="token keyword">string</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre>
+                </div>
+                <p>Kezdőértékekkel is létrehozható:</p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                    data-lang="C#"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                        data-lang="C#"
+                    ><code class="language-csharp"><span class="token class-name">Dictionary<span class="token punctuation">&lt;</span><span class="token keyword">int</span><span class="token punctuation">,</span> <span class="token keyword">string</span><span class="token punctuation">&gt;</span></span> tanulok <span class="token operator">=</span> <span class="token keyword">new</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token punctuation">{</span> <span class="token number">101</span><span class="token punctuation">,</span> <span class="token string">"Péter"</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token punctuation">{</span> <span class="token number">102</span><span class="token punctuation">,</span> <span class="token string">"Anna"</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token punctuation">{</span> <span class="token number">103</span><span class="token punctuation">,</span> <span class="token string">"János"</span> <span class="token punctuation">}</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+</code></pre>
+                </div>
+                <p>Modern collection expression segítségével:</p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                    data-lang="C#"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                        data-lang="C#"
+                    ><code class="language-csharp"><span class="token class-name">Dictionary<span class="token punctuation">&lt;</span><span class="token keyword">int</span><span class="token punctuation">,</span> <span class="token keyword">string</span><span class="token punctuation">&gt;</span></span> tanulok <span class="token operator">=</span> <span class="token keyword">new</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token punctuation">[</span><span class="token number">101</span><span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token string">"Péter"</span><span class="token punctuation">,</span>
+    <span class="token punctuation">[</span><span class="token number">102</span><span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token string">"Anna"</span><span class="token punctuation">,</span>
+    <span class="token punctuation">[</span><span class="token number">103</span><span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token string">"János"</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+</code></pre>
+                </div>
+                <hr />
+                <h1 id="4-a-kulcsok-egyedisége">4. A kulcsok egyedisége</h1>
+                <p>A <code>Dictionary</code> egyik legfontosabb szabálya:</p>
+                <blockquote>
+                    <p>
+                        <strong
+                            >Egy kulcs csak egyszer szerepelhet a
+                            Dictionary-ben.</strong
+                        >
+                    </p>
+                </blockquote>
+                <p>Ez működik:</p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                    data-lang="C#"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                        data-lang="C#"
+                    ><code class="language-csharp">tanulok<span class="token punctuation">.</span><span class="token function">Add</span><span class="token punctuation">(</span><span class="token number">101</span><span class="token punctuation">,</span> <span class="token string">"Péter"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+tanulok<span class="token punctuation">.</span><span class="token function">Add</span><span class="token punctuation">(</span><span class="token number">102</span><span class="token punctuation">,</span> <span class="token string">"Anna"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+tanulok<span class="token punctuation">.</span><span class="token function">Add</span><span class="token punctuation">(</span><span class="token number">103</span><span class="token punctuation">,</span> <span class="token string">"János"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre>
+                </div>
+                <p>Ez viszont hibát eredményez:</p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                    data-lang="C#"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                        data-lang="C#"
+                    ><code class="language-csharp">tanulok<span class="token punctuation">.</span><span class="token function">Add</span><span class="token punctuation">(</span><span class="token number">101</span><span class="token punctuation">,</span> <span class="token string">"Katalin"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre>
+                </div>
+                <p>mert a <code>101</code> kulcs már létezik.</p>
+                <p>Logikailag:</p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                    ><code class="language-text">101 → Péter
+101 → Katalin   ❌
+</code></pre>
+                </div>
+                <p>nem megengedett.</p>
+                <hr />
+                <h1 id="5-az-értékek-viszont-lehetnek-azonosak">
+                    5. Az értékek viszont lehetnek azonosak
+                </h1>
+                <p>
+                    A kulcsoknak egyedinek kell lenniük, de az értékeknek nem.
+                </p>
+                <p>Ez teljesen szabályos:</p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                    data-lang="C#"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                        data-lang="C#"
+                    ><code class="language-csharp"><span class="token class-name">Dictionary<span class="token punctuation">&lt;</span><span class="token keyword">int</span><span class="token punctuation">,</span> <span class="token keyword">string</span><span class="token punctuation">&gt;</span></span> emberek <span class="token operator">=</span> <span class="token keyword">new</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+emberek<span class="token punctuation">.</span><span class="token function">Add</span><span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token string">"Péter"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+emberek<span class="token punctuation">.</span><span class="token function">Add</span><span class="token punctuation">(</span><span class="token number">2</span><span class="token punctuation">,</span> <span class="token string">"Péter"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+emberek<span class="token punctuation">.</span><span class="token function">Add</span><span class="token punctuation">(</span><span class="token number">3</span><span class="token punctuation">,</span> <span class="token string">"Anna"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre>
+                </div>
+                <p>A kulcsok:</p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                >
+                    <pre data-mdv-highlighted="1"><code class="language-text">1
+2
+3
+</code></pre>
+                </div>
+                <p>egyediek, miközben két érték ugyanaz:</p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                    ><code class="language-text">1 → Péter
+2 → Péter
+3 → Anna
+</code></pre>
+                </div>
+                <hr />
+                <h1 id="6-add">6. <code>Add()</code></h1>
+                <p>
+                    Az <code>Add()</code> új kulcs–érték párt ad a
+                    <code>Dictionary</code>-hez.
+                </p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                    data-lang="C#"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                        data-lang="C#"
+                    ><code class="language-csharp"><span class="token class-name">Dictionary<span class="token punctuation">&lt;</span><span class="token keyword">int</span><span class="token punctuation">,</span> <span class="token keyword">string</span><span class="token punctuation">&gt;</span></span> tanulok <span class="token operator">=</span> <span class="token keyword">new</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+tanulok<span class="token punctuation">.</span><span class="token function">Add</span><span class="token punctuation">(</span><span class="token number">101</span><span class="token punctuation">,</span> <span class="token string">"Péter"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+tanulok<span class="token punctuation">.</span><span class="token function">Add</span><span class="token punctuation">(</span><span class="token number">102</span><span class="token punctuation">,</span> <span class="token string">"Anna"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+tanulok<span class="token punctuation">.</span><span class="token function">Add</span><span class="token punctuation">(</span><span class="token number">103</span><span class="token punctuation">,</span> <span class="token string">"János"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre>
+                </div>
+                <p>A metódus formája:</p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                    data-lang="C#"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                        data-lang="C#"
+                    ><code class="language-csharp"><span class="token function">Add</span><span class="token punctuation">(</span><span class="token class-name">TKey</span> key<span class="token punctuation">,</span> <span class="token class-name">TValue</span> <span class="token keyword">value</span><span class="token punctuation">)</span>
+</code></pre>
+                </div>
+                <p>Például:</p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                    ><code class="language-text">101 → Péter
+102 → Anna
+103 → János
+</code></pre>
+                </div>
+                <hr />
+                <h1 id="7-indexelő-használata">7. Indexelő használata</h1>
+                <p>
+                    A <code>Dictionary</code> egyik legfontosabb tulajdonsága az
+                    indexelő:
+                </p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                    data-lang="C#"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                        data-lang="C#"
+                    ><code class="language-csharp">tanulok<span class="token punctuation">[</span><span class="token number">101</span><span class="token punctuation">]</span>
+</code></pre>
+                </div>
+                <p>Ez nem hagyományos tömbindexelést jelent.</p>
+                <p>Itt:</p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                    ><code class="language-text">101 = kulcs
+</code></pre>
+                </div>
+                <p>és a hozzá tartozó értéket kapjuk meg.</p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                    data-lang="C#"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                        data-lang="C#"
+                    ><code class="language-csharp">Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span>tanulok<span class="token punctuation">[</span><span class="token number">101</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre>
+                </div>
+                <p>eredménye:</p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                    ><code class="language-text">Péter
+</code></pre>
+                </div>
+                <hr />
+                <h1 id="8-érték-módosítása">8. Érték módosítása</h1>
+                <p>
+                    Az indexelő segítségével egy meglévő kulcshoz tartozó érték
+                    módosítható:
+                </p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                    data-lang="C#"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                        data-lang="C#"
+                    ><code class="language-csharp">tanulok<span class="token punctuation">[</span><span class="token number">101</span><span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token string">"Kovács Péter"</span><span class="token punctuation">;</span>
+</code></pre>
+                </div>
+                <p>Ezután:</p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                    ><code class="language-text">101 → Kovács Péter
+102 → Anna
+103 → János
+</code></pre>
+                </div>
+                <p>A kulcs változatlan marad, csak az érték módosul.</p>
+                <hr />
+                <h1 id="9-új-elem-hozzáadása-indexelővel">
+                    9. Új elem hozzáadása indexelővel
+                </h1>
+                <p>Az indexelővel új kulcs–érték pár is létrehozható:</p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                    data-lang="C#"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                        data-lang="C#"
+                    ><code class="language-csharp">tanulok<span class="token punctuation">[</span><span class="token number">104</span><span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token string">"Katalin"</span><span class="token punctuation">;</span>
+</code></pre>
+                </div>
+                <p>
+                    Ha a <code>104</code> kulcs még nem létezett, új elem jön
+                    létre.
+                </p>
+                <p>Ha már létezett:</p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                    data-lang="C#"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                        data-lang="C#"
+                    ><code class="language-csharp">tanulok<span class="token punctuation">[</span><span class="token number">104</span><span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token string">"Tamás"</span><span class="token punctuation">;</span>
+</code></pre>
+                </div>
+                <p>akkor a meglévő érték módosul.</p>
+                <p>Ez fontos különbség az <code>Add()</code>-hoz képest.</p>
+                <h3 id="add"><code>Add()</code></h3>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                    data-lang="C#"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                        data-lang="C#"
+                    ><code class="language-csharp">tanulok<span class="token punctuation">.</span><span class="token function">Add</span><span class="token punctuation">(</span><span class="token number">101</span><span class="token punctuation">,</span> <span class="token string">"Katalin"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre>
+                </div>
+                <p>meglévő kulcs esetén hibát okoz.</p>
+                <h3 id="indexelő">Indexelő</h3>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                    data-lang="C#"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                        data-lang="C#"
+                    ><code class="language-csharp">tanulok<span class="token punctuation">[</span><span class="token number">101</span><span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token string">"Katalin"</span><span class="token punctuation">;</span>
+</code></pre>
+                </div>
+                <p>meglévő kulcs esetén módosítja az értéket.</p>
+                <hr />
+                <h1 id="10-containskey">10. <code>ContainsKey()</code></h1>
+                <p>
+                    A <code>ContainsKey()</code> azt vizsgálja, hogy létezik-e
+                    egy adott kulcs.
+                </p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                    data-lang="C#"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                        data-lang="C#"
+                    ><code class="language-csharp"><span class="token keyword">if</span> <span class="token punctuation">(</span>tanulok<span class="token punctuation">.</span><span class="token function">ContainsKey</span><span class="token punctuation">(</span><span class="token number">101</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span><span class="token string">"A tanuló létezik."</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre>
+                </div>
+                <p>A visszatérési értéke <code>bool</code>:</p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                    ><code class="language-text">true
+</code></pre>
+                </div>
+                <p>vagy:</p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                    ><code class="language-text">false
+</code></pre>
+                </div>
+                <p>
+                    Ez nagyon hasznos, mielőtt egy kulccsal megpróbálnánk
+                    lekérni az értéket.
+                </p>
+                <hr />
+                <h1 id="11-containsvalue">11. <code>ContainsValue()</code></h1>
+                <p>
+                    A <code>ContainsValue()</code> azt vizsgálja, hogy
+                    szerepel-e egy adott érték.
+                </p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                    data-lang="C#"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                        data-lang="C#"
+                    ><code class="language-csharp"><span class="token keyword">if</span> <span class="token punctuation">(</span>tanulok<span class="token punctuation">.</span><span class="token function">ContainsValue</span><span class="token punctuation">(</span><span class="token string">"Péter"</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span><span class="token string">"Péter megtalálható."</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre>
+                </div>
+                <p>A két metódust érdemes megjegyezni:</p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                    ><code class="language-text">ContainsKey()
+      ↓
+kulcsot keres
+
+ContainsValue()
+      ↓
+értéket keres
+</code></pre>
+                </div>
+                <hr />
+                <h1 id="12-trygetvalue">12. <code>TryGetValue()</code></h1>
+                <p>
+                    A <code>TryGetValue()</code> az egyik legfontosabb
+                    <code>Dictionary</code> metódus.
+                </p>
+                <p>Segítségével biztonságosan kérhetünk le egy értéket.</p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                    data-lang="C#"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                        data-lang="C#"
+                    ><code class="language-csharp"><span class="token keyword">if</span> <span class="token punctuation">(</span>tanulok<span class="token punctuation">.</span><span class="token function">TryGetValue</span><span class="token punctuation">(</span><span class="token number">101</span><span class="token punctuation">,</span> <span class="token keyword">out</span> <span class="token class-name"><span class="token keyword">string</span></span> nev<span class="token punctuation">)</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span>nev<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre>
+                </div>
+                <p>Ha létezik a kulcs:</p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                    ><code class="language-text">Péter
+</code></pre>
+                </div>
+                <p>Ha nem létezik:</p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                    ><code class="language-text">TryGetValue() → false
+</code></pre>
+                </div>
+                <p>Ez sok esetben jobb, mint:</p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                    data-lang="C#"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                        data-lang="C#"
+                    ><code class="language-csharp">tanulok<span class="token punctuation">[</span><span class="token number">999</span><span class="token punctuation">]</span>
+</code></pre>
+                </div>
+                <p>
+                    mert egy nem létező kulcs indexelővel történő lekérése
+                    <code>KeyNotFoundException</code> kivételt okoz.
+                </p>
+                <hr />
+                <h1 id="13-mi-történik-nem-létező-kulccsal">
+                    13. Mi történik nem létező kulccsal?
+                </h1>
+                <p>Ez:</p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                    data-lang="C#"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                        data-lang="C#"
+                    ><code class="language-csharp">Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span>tanulok<span class="token punctuation">[</span><span class="token number">999</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre>
+                </div>
+                <p>
+                    hibát okoz, ha a <code>999</code> kulcs nincs a
+                    dictionary-ben.
+                </p>
+                <p>Ezért célszerű:</p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                    data-lang="C#"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                        data-lang="C#"
+                    ><code class="language-csharp"><span class="token keyword">if</span> <span class="token punctuation">(</span>tanulok<span class="token punctuation">.</span><span class="token function">ContainsKey</span><span class="token punctuation">(</span><span class="token number">999</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span>tanulok<span class="token punctuation">[</span><span class="token number">999</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre>
+                </div>
+                <p>vagy még egyszerűbben:</p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                    data-lang="C#"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                        data-lang="C#"
+                    ><code class="language-csharp"><span class="token keyword">if</span> <span class="token punctuation">(</span>tanulok<span class="token punctuation">.</span><span class="token function">TryGetValue</span><span class="token punctuation">(</span><span class="token number">999</span><span class="token punctuation">,</span> <span class="token keyword">out</span> <span class="token class-name"><span class="token keyword">string</span></span> nev<span class="token punctuation">)</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span>nev<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre>
+                </div>
+                <hr />
+                <h1 id="14-remove">14. <code>Remove()</code></h1>
+                <p>
+                    A <code>Remove()</code> egy kulcs alapján töröl egy elemet.
+                </p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                    data-lang="C#"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                        data-lang="C#"
+                    ><code class="language-csharp">tanulok<span class="token punctuation">.</span><span class="token function">Remove</span><span class="token punctuation">(</span><span class="token number">102</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre>
+                </div>
+                <p>Ha eredetileg:</p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                    ><code class="language-text">101 → Péter
+102 → Anna
+103 → János
+</code></pre>
+                </div>
+                <p>volt, akkor:</p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                    ><code class="language-text">101 → Péter
+103 → János
+</code></pre>
+                </div>
+                <p>marad.</p>
+                <p>
+                    A <code>Remove()</code> visszatérési értéke
+                    <code>bool</code>, amely jelzi, hogy sikerült-e a törlés.
+                </p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                    data-lang="C#"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                        data-lang="C#"
+                    ><code class="language-csharp"><span class="token keyword">if</span> <span class="token punctuation">(</span>tanulok<span class="token punctuation">.</span><span class="token function">Remove</span><span class="token punctuation">(</span><span class="token number">102</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span><span class="token string">"Sikeres törlés."</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre>
+                </div>
+                <hr />
+                <h1 id="15-clear">15. <code>Clear()</code></h1>
+                <p>A <code>Clear()</code> törli a dictionary összes elemét.</p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                    data-lang="C#"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                        data-lang="C#"
+                    ><code class="language-csharp">tanulok<span class="token punctuation">.</span><span class="token function">Clear</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre>
+                </div>
+                <p>Ezután:</p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                    data-lang="C#"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                        data-lang="C#"
+                    ><code class="language-csharp">Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span>tanulok<span class="token punctuation">.</span>Count<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre>
+                </div>
+                <p>eredménye:</p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                >
+                    <pre data-mdv-highlighted="1"><code class="language-text">0
+</code></pre>
+                </div>
+                <hr />
+                <h1 id="16-count">16. <code>Count</code></h1>
+                <p>A <code>Count</code> a kulcs–érték párok számát adja meg.</p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                    data-lang="C#"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                        data-lang="C#"
+                    ><code class="language-csharp">Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span>tanulok<span class="token punctuation">.</span>Count<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre>
+                </div>
+                <p>Ha:</p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                    ><code class="language-text">101 → Péter
+102 → Anna
+103 → János
+</code></pre>
+                </div>
+                <p>van a dictionary-ben, akkor:</p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                >
+                    <pre data-mdv-highlighted="1"><code class="language-text">3
+</code></pre>
+                </div>
+                <p>az eredmény.</p>
+                <hr />
+                <h1 id="17-keys">17. <code>Keys</code></h1>
+                <p>
+                    A <code>Keys</code> segítségével hozzáférhetünk az összes
+                    kulcshoz.
+                </p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                    data-lang="C#"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                        data-lang="C#"
+                    ><code class="language-csharp"><span class="token keyword">foreach</span> <span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">int</span></span> kulcs <span class="token keyword">in</span> tanulok<span class="token punctuation">.</span>Keys<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span>kulcs<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre>
+                </div>
+                <p>Például:</p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                    ><code class="language-text">101
+102
+103
+</code></pre>
+                </div>
+                <hr />
+                <h1 id="18-values">18. <code>Values</code></h1>
+                <p>
+                    A <code>Values</code> segítségével az összes értéket
+                    érhetjük el.
+                </p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                    data-lang="C#"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                        data-lang="C#"
+                    ><code class="language-csharp"><span class="token keyword">foreach</span> <span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">string</span></span> nev <span class="token keyword">in</span> tanulok<span class="token punctuation">.</span>Values<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span>nev<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre>
+                </div>
+                <p>Például:</p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                    ><code class="language-text">Péter
+Anna
+János
+</code></pre>
+                </div>
+                <hr />
+                <h1 id="19-kulcsérték-párok-bejárása">
+                    19. Kulcs–érték párok bejárása
+                </h1>
+                <p>A leggyakoribb használat a <code>foreach</code>:</p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                    data-lang="C#"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                        data-lang="C#"
+                    ><code class="language-csharp"><span class="token keyword">foreach</span> <span class="token punctuation">(</span><span class="token class-name">KeyValuePair<span class="token punctuation">&lt;</span><span class="token keyword">int</span><span class="token punctuation">,</span> <span class="token keyword">string</span><span class="token punctuation">&gt;</span></span> tanulo <span class="token keyword">in</span> tanulok<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span>
+        <span class="token interpolation-string"><span class="token string">$"</span><span class="token interpolation"><span class="token punctuation">{</span><span class="token expression language-csharp">tanulo<span class="token punctuation">.</span>Key</span><span class="token punctuation">}</span></span><span class="token string"> → </span><span class="token interpolation"><span class="token punctuation">{</span><span class="token expression language-csharp">tanulo<span class="token punctuation">.</span>Value</span><span class="token punctuation">}</span></span><span class="token string">"</span></span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre>
+                </div>
+                <p>Eredmény például:</p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                    ><code class="language-text">101 → Péter
+102 → Anna
+103 → János
+</code></pre>
+                </div>
+                <hr />
+                <h1 id="20-var-használata-foreach-esetén">
+                    20. <code>var</code> használata <code>foreach</code> esetén
+                </h1>
+                <p>A kód rövidebb lehet:</p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                    data-lang="C#"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                        data-lang="C#"
+                    ><code class="language-csharp"><span class="token keyword">foreach</span> <span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">var</span></span> tanulo <span class="token keyword">in</span> tanulok<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span>
+        <span class="token interpolation-string"><span class="token string">$"</span><span class="token interpolation"><span class="token punctuation">{</span><span class="token expression language-csharp">tanulo<span class="token punctuation">.</span>Key</span><span class="token punctuation">}</span></span><span class="token string"> → </span><span class="token interpolation"><span class="token punctuation">{</span><span class="token expression language-csharp">tanulo<span class="token punctuation">.</span>Value</span><span class="token punctuation">}</span></span><span class="token string">"</span></span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre>
+                </div>
+                <p>A <code>tanulo</code> típusa:</p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                    data-lang="C#"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                        data-lang="C#"
+                    ><code class="language-csharp">KeyValuePair<span class="token operator">&lt;</span><span class="token keyword">int</span><span class="token punctuation">,</span> <span class="token keyword">string</span><span class="token operator">&gt;</span>
+</code></pre>
+                </div>
+                <hr />
+                <h1 id="21-mi-az-a-keyvaluepairtkey-tvalue">
+                    21. Mi az a <code>KeyValuePair&lt;TKey, TValue&gt;</code>?
+                </h1>
+                <p>
+                    A <code>Dictionary</code> elemei valójában kulcs–érték
+                    párok.
+                </p>
+                <p>Egy ilyen pár:</p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                    ><code class="language-text">101 → Péter
+</code></pre>
+                </div>
+                <p>egy:</p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                    data-lang="C#"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                        data-lang="C#"
+                    ><code class="language-csharp">KeyValuePair<span class="token operator">&lt;</span><span class="token keyword">int</span><span class="token punctuation">,</span> <span class="token keyword">string</span><span class="token operator">&gt;</span>
+</code></pre>
+                </div>
+                <p>objektumként kezelhető.</p>
+                <p>A két fontos tulajdonsága:</p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                    data-lang="C#"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                        data-lang="C#"
+                    ><code class="language-csharp">tanulo<span class="token punctuation">.</span>Key
+</code></pre>
+                </div>
+                <p>és:</p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                    data-lang="C#"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                        data-lang="C#"
+                    ><code class="language-csharp">tanulo<span class="token punctuation">.</span>Value
+</code></pre>
+                </div>
+                <p>Például:</p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                    data-lang="C#"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                        data-lang="C#"
+                    ><code class="language-csharp"><span class="token keyword">foreach</span> <span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">var</span></span> tanulo <span class="token keyword">in</span> tanulok<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span>tanulo<span class="token punctuation">.</span>Key<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span>tanulo<span class="token punctuation">.</span>Value<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre>
+                </div>
+                <hr />
+                <h1 id="22-dictionary-és-a-rendezettség">
+                    22. <code>Dictionary</code> és a rendezettség
+                </h1>
+                <p>
+                    Fontos különbséget tenni a <code>Dictionary</code> és a
+                    <code>SortedList</code> között.
+                </p>
+                <p>A <code>Dictionary</code> elsődleges célja:</p>
+                <blockquote>
+                    <p><strong>gyors kulcs alapú keresés.</strong></p>
+                </blockquote>
+                <p>
+                    A <code>SortedList&lt;TKey,TValue&gt;</code> elsődleges
+                    sajátossága:
+                </p>
+                <blockquote>
+                    <p>
+                        <strong
+                            >kulcs szerint rendezett adatok kezelése.</strong
+                        >
+                    </p>
+                </blockquote>
+                <p>
+                    Ha kifejezetten rendezett kulcsokra van szükségünk, más
+                    kollekció lehet megfelelőbb, például:
+                </p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                    data-lang="C#"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                        data-lang="C#"
+                    ><code class="language-csharp">SortedDictionary<span class="token operator">&lt;</span>TKey<span class="token punctuation">,</span> TValue<span class="token operator">&gt;</span>
+</code></pre>
+                </div>
+                <p>vagy:</p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                    data-lang="C#"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                        data-lang="C#"
+                    ><code class="language-csharp">SortedList<span class="token operator">&lt;</span>TKey<span class="token punctuation">,</span> TValue<span class="token operator">&gt;</span>
+</code></pre>
+                </div>
+                <p>
+                    A <code>Dictionary</code>-re ezért
+                    <strong
+                        >nem szabad általános rendezett kollekcióként
+                        tekinteni</strong
+                    >.
+                </p>
+                <hr />
+                <h1 id="23-dictionary-és-listt-összehasonlítása">
+                    23. <code>Dictionary</code> és
+                    <code>List&lt;T&gt;</code> összehasonlítása
+                </h1>
+                <h3 id="listt"><code>List&lt;T&gt;</code></h3>
+                <p>Egyszerű értékeket tárol:</p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                    ><code class="language-text">Péter
+Anna
+János
+</code></pre>
+                </div>
+                <p>Elérés:</p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                    data-lang="C#"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                        data-lang="C#"
+                    ><code class="language-csharp">nevek<span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span>
+</code></pre>
+                </div>
+                <h3 id="dictionarytkeytvalue">
+                    <code>Dictionary&lt;TKey,TValue&gt;</code>
+                </h3>
+                <p>Kulcs–érték párokat tárol:</p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                    ><code class="language-text">101 → Péter
+102 → Anna
+103 → János
+</code></pre>
+                </div>
+                <p>Elérés:</p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                    data-lang="C#"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                        data-lang="C#"
+                    ><code class="language-csharp">tanulok<span class="token punctuation">[</span><span class="token number">102</span><span class="token punctuation">]</span>
+</code></pre>
+                </div>
+                <p>
+                    A <code>102</code> itt <strong>kulcs</strong>, nem
+                    listaindex.
+                </p>
+                <hr />
+                <h1 id="24-a-dictionary-teljesítménye">
+                    24. A <code>Dictionary</code> teljesítménye
+                </h1>
+                <p>
+                    A <code>Dictionary</code> egyik legnagyobb előnye a gyors
+                    kulcs alapú keresés.
+                </p>
+                <p>Átlagos esetben a következő műveletek:</p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                    ><code class="language-text">Add
+Remove
+ContainsKey
+TryGetValue
+kulcs alapú lekérés
+</code></pre>
+                </div>
+                <p><strong>O(1)</strong> átlagos időben hajthatók végre.</p>
+                <p>
+                    Ez azt jelenti, hogy egy nagy dictionary esetén sem kell
+                    általában az összes elemet végignézni ahhoz, hogy egy
+                    kulcshoz tartozó értéket megtaláljunk.
+                </p>
+                <hr />
+                <h1 id="25-hogyan-működik-nagy-vonalakban">
+                    25. Hogyan működik nagy vonalakban?
+                </h1>
+                <p>
+                    A <code>Dictionary</code> belső működése
+                    <strong>hashing</strong> alapú.
+                </p>
+                <p>Egy kulcshoz egy hash érték kapcsolódik:</p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                    ><code class="language-text">kulcs
+  ↓
+GetHashCode()
+  ↓
+hash
+  ↓
+megfelelő belső hely
+  ↓
+érték
+</code></pre>
+                </div>
+                <p>Például:</p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                    ><code class="language-text">"HU"
+ ↓
+hash
+ ↓
+belső struktúra
+ ↓
+"Magyarország"
+</code></pre>
+                </div>
+                <p>Ez teszi lehetővé a nagyon gyors kulcs alapú keresést.</p>
+                <p>
+                    A részletes működés a
+                    <strong>hash table / hash tábla</strong> fogalmához
+                    kapcsolódik.
+                </p>
+                <hr />
+                <h1 id="26-mi-az-a-hash-collision">
+                    26. Mi az a hash collision?
+                </h1>
+                <p>
+                    Előfordulhat, hogy két különböző kulcshoz azonos hash érték
+                    tartozik.
+                </p>
+                <p>
+                    Ezt <strong>hash collisionnek</strong>, azaz hash-ütközésnek
+                    nevezzük.
+                </p>
+                <p>
+                    A <code>Dictionary</code> ezt megfelelő belső mechanizmussal
+                    kezeli, ezért a programozónak általában nem kell ezzel
+                    közvetlenül foglalkoznia.
+                </p>
+                <hr />
+                <h1 id="27-milyen-típus-lehet-a-kulcs">
+                    27. Milyen típus lehet a kulcs?
+                </h1>
+                <p>A <code>TKey</code> gyakorlatilag sokféle típus lehet.</p>
+                <p>Például:</p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                    data-lang="C#"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                        data-lang="C#"
+                    ><code class="language-csharp">Dictionary<span class="token operator">&lt;</span><span class="token keyword">int</span><span class="token punctuation">,</span> <span class="token keyword">string</span><span class="token operator">&gt;</span>
+</code></pre>
+                </div>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                    data-lang="C#"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                        data-lang="C#"
+                    ><code class="language-csharp">Dictionary<span class="token operator">&lt;</span><span class="token keyword">string</span><span class="token punctuation">,</span> <span class="token keyword">double</span><span class="token operator">&gt;</span>
+</code></pre>
+                </div>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                    data-lang="C#"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                        data-lang="C#"
+                    ><code class="language-csharp">Dictionary<span class="token operator">&lt;</span>Guid<span class="token punctuation">,</span> <span class="token keyword">string</span><span class="token operator">&gt;</span>
+</code></pre>
+                </div>
+                <p>vagy akár saját osztály:</p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                    data-lang="C#"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                        data-lang="C#"
+                    ><code class="language-csharp">Dictionary<span class="token operator">&lt;</span>Termek<span class="token punctuation">,</span> <span class="token keyword">double</span><span class="token operator">&gt;</span>
+</code></pre>
+                </div>
+                <p>
+                    Saját referenciatípusú kulcsoknál azonban fontos, hogy a
+                    kulcsok egyenlőségének és hash-elésének megfelelő működése
+                    biztosított legyen.
+                </p>
+                <hr />
+                <h1 id="28-milyen-típus-lehet-az-érték">
+                    28. Milyen típus lehet az érték?
+                </h1>
+                <p>
+                    A <code>TValue</code> szintén tetszőleges megfelelő típus
+                    lehet.
+                </p>
+                <p>Például:</p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                    data-lang="C#"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                        data-lang="C#"
+                    ><code class="language-csharp">Dictionary<span class="token operator">&lt;</span><span class="token keyword">int</span><span class="token punctuation">,</span> <span class="token keyword">string</span><span class="token operator">&gt;</span>
+</code></pre>
+                </div>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                    data-lang="C#"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                        data-lang="C#"
+                    ><code class="language-csharp">Dictionary<span class="token operator">&lt;</span><span class="token keyword">int</span><span class="token punctuation">,</span> <span class="token keyword">double</span><span class="token operator">&gt;</span>
+</code></pre>
+                </div>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                    data-lang="C#"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                        data-lang="C#"
+                    ><code class="language-csharp">Dictionary<span class="token operator">&lt;</span><span class="token keyword">int</span><span class="token punctuation">,</span> <span class="token keyword">bool</span><span class="token operator">&gt;</span>
+</code></pre>
+                </div>
+                <p>vagy saját osztály:</p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                    data-lang="C#"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                        data-lang="C#"
+                    ><code class="language-csharp">Dictionary<span class="token operator">&lt;</span><span class="token keyword">int</span><span class="token punctuation">,</span> Termek<span class="token operator">&gt;</span>
+</code></pre>
+                </div>
+                <p>
+                    Így például egy termékazonosítóhoz egy teljes
+                    <code>Termek</code> objektum tartozhat.
+                </p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                    ><code class="language-text">1001 → Termek objektum
+1002 → Termek objektum
+1003 → Termek objektum
+</code></pre>
+                </div>
+                <hr />
+                <h1 id="29-összetett-értékek">29. Összetett értékek</h1>
+                <p>A <code>TValue</code> lehet például egy saját osztály:</p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                    data-lang="C#"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                        data-lang="C#"
+                    ><code class="language-csharp"><span class="token keyword">class</span> <span class="token class-name">Termek</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword">public</span> <span class="token return-type class-name"><span class="token keyword">string</span></span> Nev <span class="token punctuation">{</span> <span class="token keyword">get</span><span class="token punctuation">;</span> <span class="token keyword">set</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
+    <span class="token keyword">public</span> <span class="token return-type class-name"><span class="token keyword">double</span></span> Ar <span class="token punctuation">{</span> <span class="token keyword">get</span><span class="token punctuation">;</span> <span class="token keyword">set</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre>
+                </div>
+                <p>Ezután:</p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                    data-lang="C#"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                        data-lang="C#"
+                    ><code class="language-csharp"><span class="token class-name">Dictionary<span class="token punctuation">&lt;</span><span class="token keyword">int</span><span class="token punctuation">,</span> Termek<span class="token punctuation">&gt;</span></span> termekek <span class="token operator">=</span> <span class="token keyword">new</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre>
+                </div>
+                <p>például:</p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                    data-lang="C#"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                        data-lang="C#"
+                    ><code class="language-csharp">termekek<span class="token punctuation">.</span><span class="token function">Add</span><span class="token punctuation">(</span><span class="token number">1001</span><span class="token punctuation">,</span> <span class="token keyword">new</span> <span class="token constructor-invocation class-name">Termek</span>
+<span class="token punctuation">{</span>
+    Nev <span class="token operator">=</span> <span class="token string">"Laptop"</span><span class="token punctuation">,</span>
+    Ar <span class="token operator">=</span> <span class="token number">250000</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre>
+                </div>
+                <p>A kulcs:</p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                    ><code class="language-text">1001
+</code></pre>
+                </div>
+                <p>az érték pedig egy teljes <code>Termek</code> objektum.</p>
+                <hr />
+                <h1 id="30-null-értékek">30. Null értékek</h1>
+                <p>
+                    A <code>Dictionary</code> értéke lehet <code>null</code>, ha
+                    a <code>TValue</code> ezt megengedi.
+                </p>
+                <p>Például referencia típus esetén:</p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                    data-lang="C#"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                        data-lang="C#"
+                    ><code class="language-csharp"><span class="token class-name">Dictionary<span class="token punctuation">&lt;</span><span class="token keyword">int</span><span class="token punctuation">,</span> <span class="token keyword">string</span><span class="token punctuation">?</span><span class="token punctuation">&gt;</span></span> adatok <span class="token operator">=</span> <span class="token keyword">new</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+adatok<span class="token punctuation">.</span><span class="token function">Add</span><span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token keyword">null</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre>
+                </div>
+                <p>
+                    A kulcs azonban nem lehet tetszőlegesen <code>null</code>: a
+                    <code>Dictionary</code> kulcskezelése és a választott
+                    <code>TKey</code> típusa meghatározza, hogy ez
+                    megengedett-e. Például nullable értéktípus
+                    (<code>int?</code>) kulcsként nem használható úgy, mint egy
+                    normál értéktípus.
+                </p>
+                <hr />
+                <h1 id="31-dictionary-vs-sortedlist-vs-sorteddictionary">
+                    31. <code>Dictionary</code> vs. <code>SortedList</code> vs.
+                    <code>SortedDictionary</code>
+                </h1>
+                <p>Ezeket érdemes egymás mellett látni:</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tulajdonság</th>
+                            <th><code>Dictionary</code></th>
+                            <th><code>SortedList</code></th>
+                            <th><code>SortedDictionary</code></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Kulcs–érték</td>
+                            <td>✅</td>
+                            <td>✅</td>
+                            <td>✅</td>
+                        </tr>
+                        <tr>
+                            <td>Egyedi kulcs</td>
+                            <td>✅</td>
+                            <td>✅</td>
+                            <td>✅</td>
+                        </tr>
+                        <tr>
+                            <td>Kulcs szerint rendezett</td>
+                            <td>❌*</td>
+                            <td>✅</td>
+                            <td>✅</td>
+                        </tr>
+                        <tr>
+                            <td>Index alapú elérés</td>
+                            <td>❌</td>
+                            <td>✅</td>
+                            <td>❌</td>
+                        </tr>
+                        <tr>
+                            <td>Gyors kulcs alapú keresés</td>
+                            <td>✅</td>
+                            <td>✅</td>
+                            <td>✅</td>
+                        </tr>
+                        <tr>
+                            <td>Átlagos <code>Add</code></td>
+                            <td>O(1)</td>
+                            <td>O(n)</td>
+                            <td>O(log n)</td>
+                        </tr>
+                        <tr>
+                            <td>Tipikus cél</td>
+                            <td>gyors keresés</td>
+                            <td>rendezett + index</td>
+                            <td>rendezett kulcsok</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <ul>
+                    <li>
+                        A <code>Dictionary</code> bejárási sorrendjére ne
+                        építsünk üzleti logikát.
+                    </li>
+                </ul>
+                <hr />
+                <h1 id="32-legfontosabb-metódusok-és-tulajdonságok">
+                    32. Legfontosabb metódusok és tulajdonságok
+                </h1>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Metódus / tulajdonság</th>
+                            <th>Feladata</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>Add()</code></td>
+                            <td>Új kulcs–érték pár hozzáadása</td>
+                        </tr>
+                        <tr>
+                            <td><code>ContainsKey()</code></td>
+                            <td>Kulcs létezésének vizsgálata</td>
+                        </tr>
+                        <tr>
+                            <td><code>ContainsValue()</code></td>
+                            <td>Érték létezésének vizsgálata</td>
+                        </tr>
+                        <tr>
+                            <td><code>TryGetValue()</code></td>
+                            <td>Biztonságos értéklekérés</td>
+                        </tr>
+                        <tr>
+                            <td><code>Remove()</code></td>
+                            <td>Kulcs alapján törlés</td>
+                        </tr>
+                        <tr>
+                            <td><code>Clear()</code></td>
+                            <td>Összes elem törlése</td>
+                        </tr>
+                        <tr>
+                            <td><code>Count</code></td>
+                            <td>Párok száma</td>
+                        </tr>
+                        <tr>
+                            <td><code>Keys</code></td>
+                            <td>Kulcsok elérése</td>
+                        </tr>
+                        <tr>
+                            <td><code>Values</code></td>
+                            <td>Értékek elérése</td>
+                        </tr>
+                        <tr>
+                            <td><code>[key]</code></td>
+                            <td>Érték lekérése vagy módosítása</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <hr />
+                <h1 id="33-egy-komplett-példa">33. Egy komplett példa</h1>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                    data-lang="C#"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                        data-lang="C#"
+                    ><code class="language-csharp"><span class="token class-name">Dictionary<span class="token punctuation">&lt;</span><span class="token keyword">int</span><span class="token punctuation">,</span> <span class="token keyword">string</span><span class="token punctuation">&gt;</span></span> tanulok <span class="token operator">=</span> <span class="token keyword">new</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+tanulok<span class="token punctuation">.</span><span class="token function">Add</span><span class="token punctuation">(</span><span class="token number">103</span><span class="token punctuation">,</span> <span class="token string">"Kovács Péter"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+tanulok<span class="token punctuation">.</span><span class="token function">Add</span><span class="token punctuation">(</span><span class="token number">101</span><span class="token punctuation">,</span> <span class="token string">"Nagy Anna"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+tanulok<span class="token punctuation">.</span><span class="token function">Add</span><span class="token punctuation">(</span><span class="token number">102</span><span class="token punctuation">,</span> <span class="token string">"Kiss János"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span><span class="token interpolation-string"><span class="token string">$"Tanulók száma: </span><span class="token interpolation"><span class="token punctuation">{</span><span class="token expression language-csharp">tanulok<span class="token punctuation">.</span>Count</span><span class="token punctuation">}</span></span><span class="token string">"</span></span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token keyword">if</span> <span class="token punctuation">(</span>tanulok<span class="token punctuation">.</span><span class="token function">TryGetValue</span><span class="token punctuation">(</span><span class="token number">102</span><span class="token punctuation">,</span> <span class="token keyword">out</span> <span class="token class-name"><span class="token keyword">string</span></span> nev<span class="token punctuation">)</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span><span class="token interpolation-string"><span class="token string">$"A 102-es tanuló: </span><span class="token interpolation"><span class="token punctuation">{</span><span class="token expression language-csharp">nev</span><span class="token punctuation">}</span></span><span class="token string">"</span></span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+tanulok<span class="token punctuation">[</span><span class="token number">102</span><span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token string">"Kiss Tamás"</span><span class="token punctuation">;</span>
+
+<span class="token keyword">if</span> <span class="token punctuation">(</span>tanulok<span class="token punctuation">.</span><span class="token function">ContainsKey</span><span class="token punctuation">(</span><span class="token number">103</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span><span class="token string">"A 103-as tanuló megtalálható."</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+tanulok<span class="token punctuation">.</span><span class="token function">Remove</span><span class="token punctuation">(</span><span class="token number">101</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token keyword">foreach</span> <span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">var</span></span> tanulo <span class="token keyword">in</span> tanulok<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span>
+        <span class="token interpolation-string"><span class="token string">$"</span><span class="token interpolation"><span class="token punctuation">{</span><span class="token expression language-csharp">tanulo<span class="token punctuation">.</span>Key</span><span class="token punctuation">}</span></span><span class="token string"> → </span><span class="token interpolation"><span class="token punctuation">{</span><span class="token expression language-csharp">tanulo<span class="token punctuation">.</span>Value</span><span class="token punctuation">}</span></span><span class="token string">"</span></span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre>
+                </div>
+                <hr />
+                <h1 id="34-a-legfontosabb-gondolat">
+                    34. A legfontosabb gondolat
+                </h1>
+                <p>
+                    A <code>Dictionary&lt;TKey,TValue&gt;</code> használatakor
+                    ezt érdemes megjegyezni:
+                </p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                    ><code class="language-text">              Dictionary
+                   │
+          ┌────────┴────────┐
+          ↓                 ↓
+        KEY               VALUE
+       kulcs              érték
+          │                 │
+       egyedi             tetszőleges
+</code></pre>
+                </div>
+                <p>Például:</p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                    ><code class="language-text">      1001 ─────────→ "Laptop"
+       ↑
+      kulcs            érték
+</code></pre>
+                </div>
+                <p>
+                    A legfontosabb előnye, hogy a kulcs segítségével
+                    <strong
+                        >nagyon gyorsan megtalálhatjuk a hozzá tartozó
+                        értéket</strong
+                    >.
+                </p>
+                <hr />
+                <h1 id="feladatok-megoldás-nélkül">
+                    Feladatok – megoldás nélkül
+                </h1>
+                <h2 id="alapfeladatok">Alapfeladatok</h2>
+                <p>
+                    <strong>1.</strong> Hozz létre egy
+                    <code>Dictionary&lt;int, string&gt;</code> kollekciót, amely
+                    tanulók azonosítóját és nevét tárolja! Adj hozzá legalább öt
+                    tanulót, majd írd ki az összes kulcs–érték párt!
+                </p>
+                <p>
+                    <strong>2.</strong> Hozz létre egy
+                    <code>Dictionary&lt;string, double&gt;</code> kollekciót,
+                    amely termékneveket és árakat tartalmaz! Adj hozzá legalább
+                    öt terméket, majd írd ki őket!
+                </p>
+                <p>
+                    <strong>3.</strong> Hozz létre egy
+                    <code>Dictionary&lt;string, string&gt;</code> kollekciót,
+                    amely országkódokat és országneveket tárol! Például
+                    <code>HU → Magyarország</code>. Írd ki az összes elemet!
+                </p>
+                <p>
+                    <strong>4.</strong> Hozz létre egy
+                    <code>Dictionary&lt;int, string&gt;</code> kollekciót! A
+                    <code>Count</code> segítségével írd ki, hány kulcs–érték pár
+                    található benne!
+                </p>
+                <p>
+                    <strong>5.</strong> Hozz létre egy
+                    <code>Dictionary&lt;int, string&gt;</code> kollekciót! Az
+                    indexelő segítségével kérd le egy adott kulcshoz tartozó
+                    értéket, majd írd ki!
+                </p>
+                <hr />
+                <h2 id="hozzáadás-és-módosítás">Hozzáadás és módosítás</h2>
+                <p>
+                    <strong>6.</strong> Hozz létre egy
+                    <code>Dictionary&lt;int, string&gt;</code> kollekciót! Az
+                    <code>Add()</code> segítségével adj hozzá öt tanulót!
+                    Próbálj meg egy már létező kulccsal is elemet hozzáadni, és
+                    figyeld meg a program működését!
+                </p>
+                <p>
+                    <strong>7.</strong> Hozz létre egy
+                    <code>Dictionary&lt;int, string&gt;</code> kollekciót! Egy
+                    meglévő kulcshoz tartozó értéket módosíts az indexelő
+                    segítségével!
+                </p>
+                <p>
+                    <strong>8.</strong> Hozz létre egy
+                    <code>Dictionary&lt;string, int&gt;</code> kollekciót, amely
+                    termékneveket és készletmennyiségeket tartalmaz! Módosítsd
+                    egy termék készletét az indexelő segítségével!
+                </p>
+                <p>
+                    <strong>9.</strong> Hozz létre egy
+                    <code>Dictionary&lt;int, string&gt;</code> kollekciót! Új
+                    kulcs–érték párt adj hozzá az indexelő segítségével, majd
+                    írd ki a teljes kollekciót!
+                </p>
+                <hr />
+                <h2 id="keresés">Keresés</h2>
+                <p>
+                    <strong>10.</strong> Hozz létre egy
+                    <code>Dictionary&lt;int, string&gt;</code> kollekciót! A
+                    <code>ContainsKey()</code> segítségével vizsgáld meg, hogy
+                    létezik-e egy felhasználó által megadott tanulói azonosító!
+                </p>
+                <p>
+                    <strong>11.</strong> Hozz létre egy
+                    <code>Dictionary&lt;int, string&gt;</code> kollekciót! A
+                    <code>ContainsValue()</code> segítségével vizsgáld meg, hogy
+                    szerepel-e benne egy megadott név!
+                </p>
+                <p>
+                    <strong>12.</strong> Hozz létre egy
+                    <code>Dictionary&lt;int, string&gt;</code> kollekciót! A
+                    <code>TryGetValue()</code> segítségével kérd le egy megadott
+                    kulcshoz tartozó értéket! Kezeld azt az esetet is, amikor a
+                    kulcs nem létezik!
+                </p>
+                <p>
+                    <strong>13.</strong> Hozz létre egy
+                    <code>Dictionary&lt;string, double&gt;</code> kollekciót,
+                    amely termékneveket és árakat tartalmaz! Kérj be egy
+                    terméknevet, majd keresd meg a hozzá tartozó árat
+                    <code>TryGetValue()</code> segítségével!
+                </p>
+                <hr />
+                <h2 id="törlés">Törlés</h2>
+                <p>
+                    <strong>14.</strong> Hozz létre egy
+                    <code>Dictionary&lt;int, string&gt;</code> kollekciót öt
+                    tanulóval! A <code>Remove()</code> segítségével törölj egy
+                    adott azonosítóhoz tartozó tanulót!
+                </p>
+                <p>
+                    <strong>15.</strong> Hozz létre egy
+                    <code>Dictionary&lt;string, int&gt;</code> kollekciót, amely
+                    termékneveket és készletmennyiségeket tartalmaz! Törölj egy
+                    terméket a neve alapján!
+                </p>
+                <p>
+                    <strong>16.</strong> Hozz létre egy
+                    <code>Dictionary&lt;int, string&gt;</code> kollekciót! A
+                    <code>Clear()</code> segítségével töröld az összes elemet,
+                    majd ellenőrizd a <code>Count</code> értékét!
+                </p>
+                <hr />
+                <h2 id="keys-values-és-foreach">
+                    <code>Keys</code>, <code>Values</code> és
+                    <code>foreach</code>
+                </h2>
+                <p>
+                    <strong>17.</strong> Hozz létre egy
+                    <code>Dictionary&lt;int, string&gt;</code> kollekciót! A
+                    <code>Keys</code> segítségével írd ki az összes kulcsot,
+                    majd a <code>Values</code> segítségével az összes értéket!
+                </p>
+                <p>
+                    <strong>18.</strong> Hozz létre egy
+                    <code>Dictionary&lt;string, double&gt;</code> kollekciót
+                    termékekkel és árakkal! <code>foreach</code> segítségével
+                    írd ki minden termék nevét és árát az alábbi formában:
+                </p>
+                <div
+                    class="mdv-code-block"
+                    data-mdv-highlighted="1"
+                >
+                    <pre
+                        data-mdv-highlighted="1"
+                    ><code class="language-text">Laptop → 250000 Ft
+Monitor → 85000 Ft
+</code></pre>
+                </div>
+                <hr />
+                <h2 id="összetett-feladatok">Összetett feladatok</h2>
+                <p>
+                    <strong>19.</strong> Készíts egy egyszerű
+                    <strong>szótárprogramot</strong>
+                    <code>Dictionary&lt;string, string&gt;</code> segítségével!
+                    A kulcs legyen az angol szó, az érték pedig a magyar
+                    jelentése. A program tudjon:
+                </p>
+                <ul>
+                    <li>új szót hozzáadni;</li>
+                    <li>meglévő szó jelentését módosítani;</li>
+                    <li>szót keresni;</li>
+                    <li>szót törölni;</li>
+                    <li>minden szót kilistázni;</li>
+                    <li>ellenőrizni, hogy egy szó szerepel-e a szótárban.</li>
+                </ul>
+                <p>
+                    <strong>20.</strong> Készíts egy egyszerű
+                    <strong>telefonkönyv-programot</strong>
+                    <code>Dictionary&lt;string, string&gt;</code> segítségével!
+                    A kulcs legyen a személy neve, az érték pedig a
+                    telefonszáma. A program biztosítsa az alábbi műveleteket:
+                </p>
+                <ul>
+                    <li>új név és telefonszám hozzáadása;</li>
+                    <li>telefonszám keresése név alapján;</li>
+                    <li>telefonszám módosítása;</li>
+                    <li>név törlése;</li>
+                    <li>
+                        annak ellenőrzése, hogy egy név szerepel-e a
+                        telefonkönyvben;
+                    </li>
+                    <li>az összes név és telefonszám kilistázása;</li>
+                    <li>a telefonkönyv elemszámának megjelenítése.</li>
+                </ul>
+                <p>
+                    A programnál különösen figyelj arra, hogy
+                    <strong>egy név csak egyszer szerepelhet kulcsként</strong>,
+                    és a kereséshez használd a
+                    <code>TryGetValue()</code> metódust!
+                </p>
+            </div>
+        </article>
+    </body>
+</html>

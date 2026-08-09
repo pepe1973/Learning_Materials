@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-style="technical" data-wrap-code="on" style="--mdv-content-max: 1750px;">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>kerdes_06_valasz.md</title>
+<style>
+:root{--mdv-space-1: 4px;--mdv-space-2: 8px;--mdv-space-3: 12px;--mdv-space-4: 16px;--mdv-space-5: 20px;--mdv-space-6: 24px;--mdv-space-8: 32px;--mdv-font-sans: system-ui, -apple-system, blinkmacsystemfont, "Segoe UI", "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK JP", "Noto Sans CJK KR", "PingFang SC", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";--mdv-font-serif: "Iowan Old Style", "Palatino Linotype", palatino, "URW Palladio L", georgia, cambria, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK SC", "Noto Serif CJK JP";--mdv-font-mono: ui-monospace, sfmono-regular, "SF Mono", menlo, consolas, "Liberation Mono", "Courier New", monospace, "Noto Sans Mono CJK SC", fangsong, stfangsong;--mdv-font-body: var(--mdv-font-sans);--mdv-font-heading: var(--mdv-font-sans);--mdv-font-code: var(--mdv-font-mono);--mdv-radius-sm: 4px;--mdv-radius-md: 6px;--mdv-radius-lg: 12px;--mdv-radius-pill: 999px;--mdv-duration-fast: .12s}:root,:root[data-theme=light]{--mdv-color-bg: #fff;--mdv-color-text: #1f2937;--mdv-color-text-muted: #4b5563;--mdv-color-surface: #f3f4f6;--mdv-color-surface-hover: #e5e7eb;--mdv-color-border: #e5e7eb;--mdv-color-code-inline-bg: #e4e7eb;--mdv-color-table-stripe: #f8f9fa;--mdv-color-menu-bg: #f3f4f6;--mdv-color-icon: #dadee3;--mdv-color-icon-active: #bcc2cb;--mdv-color-icon-bg: #f4f5f6;--mdv-color-icon-bg-active: color-mix(in srgb, #f4f5f6 78%, transparent);--mdv-color-toc-bg: #f3f4f6;--mdv-color-accent: #3949ab;--mdv-color-accent-hover: #303f9f;--mdv-color-accent-contrast: #fff;--mdv-color-accent-soft: #e8eaf6;--mdv-color-danger: #dc2626;--mdv-color-danger-contrast: #fff;--mdv-color-focus-ring: #3949ab;--mdv-color-mark-bg: rgb(255 240 138 / .7);--mdv-color-warning-bg: #fff7ed;--mdv-color-warning-border: #f59e0b;--mdv-color-info-bg: #e8eaf6;--mdv-color-info-border: #3949ab;--mdv-color-tip-bg: #ecfdf5;--mdv-color-tip-border: #10b981;--mdv-color-danger-bg: #fef2f2;--mdv-color-note-bg: #f3f4f6}@media screen{:root[data-theme=dark]{--mdv-color-bg: #101013;--mdv-color-toc-bg: #06080a;--mdv-color-text: #e5e7eb;--mdv-color-text-muted: #9ca3af;--mdv-color-surface: #262626;--mdv-color-surface-hover: #3f3f46;--mdv-color-border: #3f3f46;--mdv-color-code-inline-bg: #3a3a42;--mdv-color-table-stripe: #262626;--mdv-color-menu-bg: #1e1e1e;--mdv-color-icon: #4b5563;--mdv-color-icon-active: #6b7280;--mdv-color-icon-bg: #2a2a30;--mdv-color-icon-bg-active: color-mix(in srgb, #2a2a30 78%, transparent);--mdv-color-accent: #7986cb;--mdv-color-accent-hover: #9fa8da;--mdv-color-accent-contrast: #1e1e1e;--mdv-color-accent-soft: #2c2f4a;--mdv-color-danger: #ef4444;--mdv-color-danger-contrast: #000;--mdv-color-focus-ring: #9fa8da;--mdv-color-mark-bg: rgb(250 204 21 / .35);--mdv-color-warning-bg: #3a2e15;--mdv-color-warning-border: #d97706;--mdv-color-info-bg: #252b48;--mdv-color-info-border: #7986cb;--mdv-color-tip-bg: #15331f;--mdv-color-tip-border: #34d399;--mdv-color-danger-bg: #4a1c1c;--mdv-color-note-bg: #26262e}}
+:root,:root[data-theme=light]{--mdv-syntax-comment: slategray;--mdv-syntax-punctuation: #999;--mdv-syntax-keyword: #07a;--mdv-syntax-string: #690;--mdv-syntax-number: #905;--mdv-syntax-function: #dd4a68;--mdv-syntax-class-name: #dd4a68;--mdv-syntax-tag: #905;--mdv-syntax-attr-name: #690;--mdv-syntax-attr-value: #07a;--mdv-syntax-operator: #9a6e3a;--mdv-syntax-variable: #e90;--mdv-syntax-property: #905;--mdv-syntax-builtin: #690;--mdv-syntax-regex: #e90;--mdv-syntax-deleted: #905;--mdv-syntax-inserted: #690}@media screen{:root[data-theme=dark]{--mdv-syntax-comment: hsl(30deg 20% 50%);--mdv-syntax-punctuation: inherit;--mdv-syntax-keyword: hsl(350deg 40% 70%);--mdv-syntax-string: hsl(75deg 70% 60%);--mdv-syntax-number: hsl(350deg 40% 70%);--mdv-syntax-function: inherit;--mdv-syntax-class-name: inherit;--mdv-syntax-tag: hsl(350deg 40% 70%);--mdv-syntax-attr-name: hsl(75deg 70% 60%);--mdv-syntax-attr-value: hsl(350deg 40% 70%);--mdv-syntax-operator: hsl(40deg 90% 60%);--mdv-syntax-variable: hsl(40deg 90% 60%);--mdv-syntax-property: hsl(350deg 40% 70%);--mdv-syntax-builtin: hsl(75deg 70% 60%);--mdv-syntax-regex: #e90;--mdv-syntax-deleted: red;--mdv-syntax-inserted: hsl(75deg 70% 60%)}}.mdv-root .token.comment,.mdv-root .token.prolog,.mdv-root .token.doctype,.mdv-root .token.cdata{font-style:italic;color:var(--mdv-syntax-comment)}.mdv-root .token.punctuation{color:var(--mdv-syntax-punctuation)}.mdv-root .token.namespace{opacity:.7}.mdv-root .token.property,.mdv-root .token.symbol{color:var(--mdv-syntax-property)}.mdv-root .token.boolean,.mdv-root .token.number,.mdv-root .token.constant{color:var(--mdv-syntax-number)}.mdv-root .token.selector,.mdv-root .token.string,.mdv-root .token.char,.mdv-root .token.attr-value{color:var(--mdv-syntax-string)}.mdv-root .token.atrule,.mdv-root .token.keyword,.mdv-root .token.important{color:var(--mdv-syntax-keyword)}.mdv-root .token.operator,.mdv-root .token.entity{color:var(--mdv-syntax-operator)}.mdv-root .token.url{color:var(--mdv-syntax-string)}.mdv-root .token.builtin{color:var(--mdv-syntax-builtin)}.mdv-root .token.function{color:var(--mdv-syntax-function)}.mdv-root .token.class-name{color:var(--mdv-syntax-class-name)}.mdv-root .token.regex{color:var(--mdv-syntax-regex)}.mdv-root .token.tag{color:var(--mdv-syntax-tag)}.mdv-root .token.attr-name{color:var(--mdv-syntax-attr-name)}.mdv-root .token.variable{color:var(--mdv-syntax-variable)}.mdv-root .token.deleted{color:var(--mdv-syntax-deleted)}.mdv-root .token.inserted{color:var(--mdv-syntax-inserted)}.mdv-root .token.important,.mdv-root .token.bold{font-weight:700}.mdv-root .token.italic{font-style:italic}
+:root[data-style=business]{--mdv-font-body: "Aptos", "Calibri", "Helvetica Neue", helvetica, arial, system-ui, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";--mdv-font-heading: "Aptos Display", "Aptos", "Calibri", "Helvetica Neue", helvetica, arial, system-ui, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC", sans-serif;--mdv-font-code: var(--mdv-font-mono)}:root[data-style=technical]{--mdv-font-body: var(--mdv-font-sans);--mdv-font-heading: var(--mdv-font-sans);--mdv-font-code: var(--mdv-font-mono)}:root[data-style=academic]{--mdv-font-body: "Charter", "Bitstream Charter", "Sitka Text", cambria, "Liberation Serif", georgia, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Noto Serif CJK SC";--mdv-font-heading: "Charter", "Bitstream Charter", "Sitka Text", cambria, "Liberation Serif", georgia, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Noto Serif CJK SC";--mdv-font-code: var(--mdv-font-mono)}:root[data-style=palatino]{--mdv-font-body: "Palatino", "Palatino Linotype", "Book Antiqua", "URW Palladio L", georgia, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Noto Serif CJK SC";--mdv-font-heading: "Palatino", "Palatino Linotype", "Book Antiqua", "URW Palladio L", georgia, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Noto Serif CJK SC";--mdv-font-code: var(--mdv-font-mono)}:root[data-style=heiti]{--mdv-font-body: "Heiti SC", "黑体", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", sans-serif, system-ui, "Apple Color Emoji", "Segoe UI Emoji";--mdv-font-heading: "Heiti SC", "黑体", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", sans-serif, system-ui;--mdv-font-code: var(--mdv-font-mono)}:root[data-style=mixed]{--mdv-font-body: -apple-system, blinkmacsystemfont, "Segoe UI", helvetica, arial, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", "Noto Sans CJK SC", "PingFang SC", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";--mdv-font-heading: -apple-system, blinkmacsystemfont, "Segoe UI", helvetica, arial, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", "Noto Sans CJK SC", "PingFang SC", sans-serif;--mdv-font-code: var(--mdv-font-mono)}:root[data-style=typewriter]{--mdv-font-body: "Courier Prime", "American Typewriter", "Courier New", courier, var(--mdv-font-mono), "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC";--mdv-font-heading: "Courier Prime", "American Typewriter", "Courier New", courier, var(--mdv-font-mono), "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC";--mdv-font-code: var(--mdv-font-mono)}:root[data-style=handwritten]{--mdv-font-body: "Caveat", "Bradley Hand", "Segoe Script", "Ink Free", "Marker Felt", "Comic Sans MS", cursive, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC";--mdv-font-heading: "Caveat", "Bradley Hand", "Segoe Script", "Ink Free", "Marker Felt", "Comic Sans MS", cursive, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC";--mdv-font-code: var(--mdv-font-mono)}
+html,body{margin:0;background-color:var(--mdv-color-bg)}html{--mdv-toc-width: 0;--mdv-gutter-left-offset: 0;--mdv-content-max: 800px}.mdv-root{box-sizing:border-box;margin-block:0;font-family:var(--mdv-font-body);font-size:calc(16px * var(--mdv-zoom, 1));line-height:1.6;color:var(--mdv-color-text);background-color:var(--mdv-color-bg)}.mdv-root .mdv-content{inline-size:min(100%,var(--mdv-content-max, 800px));margin-inline:auto;padding-block:2rem;padding-inline:1.5rem}.mdv-root *:not(:where(pre.mermaid *)),.mdv-root *:not(:where(pre.mermaid *)):before,.mdv-root *:not(:where(pre.mermaid *)):after{box-sizing:inherit}.mdv-root h1:not(:where(pre.mermaid *)),.mdv-root h2:not(:where(pre.mermaid *)),.mdv-root h3:not(:where(pre.mermaid *)),.mdv-root h4:not(:where(pre.mermaid *)),.mdv-root h5:not(:where(pre.mermaid *)),.mdv-root h6:not(:where(pre.mermaid *)){position:relative;margin-block:1.5em .5em;font-family:var(--mdv-font-heading);font-weight:600;line-height:1.25}.mdv-root h1:not(:where(pre.mermaid *)){font-size:2em}.mdv-root h2:not(:where(pre.mermaid *)){padding-block-end:.3em;font-size:1.5em;border-block-end:1px solid var(--mdv-color-border)}.mdv-root h3:not(:where(pre.mermaid *)){font-size:1.25em}.mdv-root h4:not(:where(pre.mermaid *)){font-size:1em}.mdv-root h5:not(:where(pre.mermaid *)){font-size:.875em}.mdv-root h6:not(:where(pre.mermaid *)){font-size:.85em;color:var(--mdv-color-text-muted)}.mdv-root p:not(:where(pre.mermaid *)),.mdv-root ul:not(:where(pre.mermaid *)),.mdv-root ol:not(:where(pre.mermaid *)),.mdv-root blockquote:not(:where(pre.mermaid *)){margin-block:0 1em}.mdv-root ul:not(:where(pre.mermaid *)),.mdv-root ol:not(:where(pre.mermaid *)){padding-inline-start:2em}.mdv-root li:not(:where(pre.mermaid *))+li:not(:where(pre.mermaid *)){margin-block-start:.25em}.mdv-root ol:not(:where(pre.mermaid *)) ol:not(:where(pre.mermaid *)){list-style-type:lower-roman}.mdv-root ol:not(:where(pre.mermaid *)) ol:not(:where(pre.mermaid *)) ol:not(:where(pre.mermaid *)){list-style-type:lower-alpha}.mdv-root blockquote:not(:where(pre.mermaid *)){margin-inline-start:0;padding-inline-start:1em;color:var(--mdv-color-text-muted);border-inline-start:.25em solid var(--mdv-color-border)}.mdv-root a:not(:where(pre.mermaid *)){color:var(--mdv-color-accent);text-decoration:none}.mdv-root a:not(:where(pre.mermaid *)):hover{text-decoration:underline}.mdv-root code:not(:where(pre.mermaid *)){padding-block:.2em;padding-inline:.4em;font-family:var(--mdv-font-code);font-size:85%;background-color:var(--mdv-color-code-inline-bg);border-radius:var(--mdv-radius-md)}.mdv-root pre:not(:where(pre.mermaid *)){position:relative;overflow:auto;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-code);font-size:85%;line-height:1.45;background-color:var(--mdv-color-surface);border-radius:var(--mdv-radius-md)}.mdv-root .mdv-code-block>pre:not(:where(pre.mermaid *)){padding-block-start:2em}.mdv-root pre:not(:where(pre.mermaid *)) code:not(:where(pre.mermaid *)){padding:0;font-size:100%;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;background-color:transparent;border-radius:0}.mdv-root .mdv-code-block{position:relative;display:block}.mdv-root ol+.mdv-code-block:has(+ol),.mdv-root ol+.mdv-code-block:has(+ul),.mdv-root ul+.mdv-code-block:has(+ol),.mdv-root ul+.mdv-code-block:has(+ul),.mdv-root ol+pre:not(.mermaid):has(+ol),.mdv-root ol+pre:not(.mermaid):has(+ul),.mdv-root ul+pre:not(.mermaid):has(+ol),.mdv-root ul+pre:not(.mermaid):has(+ul){margin-inline-start:2em}.mdv-root .mdv-code-block[data-lang]:before{position:absolute;z-index:1;inset-block-start:.5em;inset-inline-end:.5em;content:attr(data-lang);pointer-events:none;font-family:var(--mdv-font-sans);font-size:11px;font-weight:500;line-height:1;color:var(--mdv-color-text-muted);letter-spacing:.02em;text-transform:none}.mdv-root .mdv-code-block>.mdv-code-copy{position:absolute;inset-block-end:.5em;inset-inline-end:.5em;display:inline-flex;align-items:center;justify-content:center;inline-size:28px;block-size:28px;padding:0;color:var(--mdv-color-text-muted);cursor:pointer;background-color:var(--mdv-color-bg);border:1px solid var(--mdv-color-border);border-radius:var(--mdv-radius-md);opacity:0;transition:opacity var(--mdv-duration-fast) ease,color var(--mdv-duration-fast) ease,background-color var(--mdv-duration-fast) ease}.mdv-root .mdv-code-block:hover>.mdv-code-copy,.mdv-root .mdv-code-block>.mdv-code-copy:focus-visible{opacity:1}.mdv-root .mdv-code-block>.mdv-code-copy:hover{color:var(--mdv-color-text);background-color:var(--mdv-color-surface-hover)}.mdv-root .mdv-code-block>.mdv-code-copy:focus-visible{outline:2px solid var(--mdv-color-focus-ring);outline-offset:2px}.mdv-root .mdv-code-block>.mdv-code-copy.is-copied{color:var(--mdv-color-accent);border-color:var(--mdv-color-accent)}.mdv-root .mdv-code-block>.mdv-code-copy.is-failed{color:var(--mdv-color-danger);border-color:var(--mdv-color-danger)}.mdv-root .mdv-code-block>.mdv-code-copy svg{display:block}@media (hover: none){.mdv-root .mdv-code-block>.mdv-code-copy{opacity:1}}[data-wrap-code=off] .mdv-root pre:not(:where(pre.mermaid *)) code:not(:where(pre.mermaid *)){white-space:pre;overflow-wrap:normal;word-break:normal}.mdv-root table:not(:where(pre.mermaid *)){display:block;overflow:auto;margin-block-end:1em;border-collapse:collapse;border-spacing:0}.mdv-root table:not(:where(pre.mermaid *)) th:not(:where(pre.mermaid *)),.mdv-root table:not(:where(pre.mermaid *)) td:not(:where(pre.mermaid *)){padding-block:.4em;padding-inline:.75em;border:1px solid var(--mdv-color-border)}.mdv-root table:not(:where(pre.mermaid *)) th:not(:where(pre.mermaid *)){font-weight:600}.mdv-root tbody:not(:where(pre.mermaid *)) tr:not(:where(pre.mermaid *)):nth-child(2n){background-color:var(--mdv-color-table-stripe)}.mdv-root hr:not(:where(pre.mermaid *)){block-size:1px;margin-block:1.5em;background-color:var(--mdv-color-border);border:0}.mdv-root img:not(:where(pre.mermaid *)){max-inline-size:100%;block-size:auto}.mdv-root svg.mdv-inline-svg{max-inline-size:100%;block-size:auto}.mdv-root .mdv-broken-image{display:inline-flex;flex-direction:column;gap:var(--mdv-space-1);align-items:center;max-inline-size:100%;padding-block:var(--mdv-space-3);padding-inline:var(--mdv-space-4);font-family:var(--mdv-font-sans);color:var(--mdv-color-text-muted);text-align:center;vertical-align:middle;background-color:var(--mdv-color-surface);border:1px dashed var(--mdv-color-border);border-radius:var(--mdv-radius-md)}.mdv-root .mdv-broken-image__icon{display:inline-flex;color:var(--mdv-color-text-muted)}.mdv-root .mdv-broken-image__label{font-size:.85em;font-weight:600}.mdv-root .mdv-broken-image__alt{font-size:.85em;font-style:italic}.mdv-root .mdv-broken-image__url{max-inline-size:100%;overflow-wrap:anywhere;font-family:var(--mdv-font-code, monospace);font-size:.75em;opacity:.85}.mdv-root .mdv-heading-anchor{position:absolute;inset-inline-end:100%;display:inline-block;padding-inline-end:.25em;font-family:inherit;font-size:inherit;font-style:inherit;font-weight:inherit;line-height:inherit;color:#e5e7eb;text-decoration:none;vertical-align:baseline;background:transparent;opacity:0;transition:opacity var(--mdv-duration-fast) ease}.mdv-root .mdv-heading-anchor:hover{opacity:1}.mdv-root .mdv-heading-anchor:hover,.mdv-root .mdv-heading-anchor:focus,.mdv-root .mdv-heading-anchor:active,.mdv-root .mdv-heading-anchor:visited{color:#e5e7eb;text-decoration:none;background:transparent;outline:none}.mdv-root .mdv-heading-anchor:focus-visible{outline:2px solid var(--mdv-color-focus-ring);outline-offset:2px}[data-theme=dark] .mdv-root .mdv-heading-anchor{color:#3f3f46}.mdv-root h1:hover .mdv-heading-anchor,.mdv-root h2:hover .mdv-heading-anchor,.mdv-root h3:hover .mdv-heading-anchor,.mdv-root h4:hover .mdv-heading-anchor,.mdv-root h5:hover .mdv-heading-anchor,.mdv-root h6:hover .mdv-heading-anchor{opacity:1}[data-theme=dark] .mdv-root .mdv-heading-anchor:hover,[data-theme=dark] .mdv-root .mdv-heading-anchor:focus,[data-theme=dark] .mdv-root .mdv-heading-anchor:active,[data-theme=dark] .mdv-root .mdv-heading-anchor:visited{color:#3f3f46}.mdv-root .md-task-list-item{list-style:none;padding-inline-start:0;margin-inline-start:-1.25em}.mdv-root .md-task-marker{display:inline-block;inline-size:14px;block-size:14px;margin-inline-end:.5em;vertical-align:-2px;background-color:transparent;border:1px solid var(--mdv-color-border);border-radius:3px}.mdv-root .md-task-marker--checked{position:relative;background-color:var(--mdv-color-accent);border-color:var(--mdv-color-accent)}.mdv-root .md-task-marker--checked:after{position:absolute;inset-block-start:1px;inset-inline-start:4px;inline-size:4px;block-size:8px;content:"";border-block-end:2px solid var(--mdv-color-accent-contrast);border-inline-end:2px solid var(--mdv-color-accent-contrast);transform:rotate(45deg)}.mdv-root mark:not(:where(pre.mermaid *)){padding-inline:.15em;color:inherit;background-color:var(--mdv-color-mark-bg);border-radius:2px}.mdv-root ins:not(:where(pre.mermaid *)){text-decoration:underline;text-decoration-color:currentcolor}.mdv-root kbd:not(:where(pre.mermaid *)){padding-block:.1em;padding-inline:.4em;font-family:var(--mdv-font-code);font-size:.85em;background-color:var(--mdv-color-surface);border:1px solid var(--mdv-color-border);border-radius:3px}.mdv-root sub:not(:where(pre.mermaid *)),.mdv-root sup:not(:where(pre.mermaid *)){font-size:.75em;line-height:0}.mdv-root sub:not(:where(pre.mermaid *)){vertical-align:sub}.mdv-root sup:not(:where(pre.mermaid *)){vertical-align:super}.mdv-root abbr:not(:where(pre.mermaid *))[title]{cursor:help;text-decoration:underline dotted}.mdv-root dl:not(:where(pre.mermaid *)){margin-block:0 1em}.mdv-root dt:not(:where(pre.mermaid *)){margin-block-start:.5em;font-weight:600}.mdv-root dd:not(:where(pre.mermaid *)){margin-block-start:.25em;margin-inline-start:1.5em}.mdv-root details:not(:where(pre.mermaid *)){margin-block:1em}.mdv-root summary:not(:where(pre.mermaid *)){font-weight:600;cursor:pointer}.mdv-root .footnotes{padding-block-start:1em;margin-block-start:2em;font-size:.9em;color:var(--mdv-color-text-muted);border-block-start:1px solid var(--mdv-color-border)}.mdv-root .footnotes-sep{display:none}.mdv-root .footnotes-list{padding-inline-start:0;margin-block:0;list-style:none}.mdv-root .footnote-item{padding-inline-start:0}.mdv-root .footnote-item>p:not(:where(pre.mermaid *)){margin-block:0 .5em}.mdv-root .footnote-backref{color:var(--mdv-color-accent);text-decoration:none}.mdv-root .footnote-backref:hover{text-decoration:none}.mdv-root .md-container{padding-block:.5em;padding-inline:1.25em;margin-block:1em;border-inline-start:4px solid var(--mdv-color-border);border-radius:var(--mdv-radius-md)}.mdv-root .md-container>:first-child{margin-block-start:0}.mdv-root .md-container>:last-child{margin-block-end:0}.mdv-root .md-container:before{display:inline-flex;margin-inline-end:.4em;font-weight:600}.mdv-root .md-container__title{display:inline-block;margin:0 0 .5em;font-weight:600}.mdv-root .md-container:not(:has(.md-container__title))>:first-child{margin-block-start:.5em}.mdv-root .md-container--warning{background-color:var(--mdv-color-warning-bg);border-inline-start-color:var(--mdv-color-warning-border)}.mdv-root .md-container--warning:before{content:"⚠️"}.mdv-root .md-container--info{background-color:var(--mdv-color-info-bg);border-inline-start-color:var(--mdv-color-info-border)}.mdv-root .md-container--info:before{content:"ℹ️"}.mdv-root .md-container--tip{background-color:var(--mdv-color-tip-bg);border-inline-start-color:var(--mdv-color-tip-border)}.mdv-root .md-container--tip:before{content:"💡"}.mdv-root .md-container--danger{background-color:var(--mdv-color-danger-bg);border-inline-start-color:var(--mdv-color-danger)}.mdv-root .md-container--danger:before{content:"🚨"}.mdv-root .md-container--note{background-color:var(--mdv-color-note-bg);border-inline-start-color:var(--mdv-color-text-muted)}.mdv-root .md-container--note:before{content:"📝"}.mdv-root .mdv-frontmatter>summary:not(:where(pre.mermaid *)){font-weight:400}.mdv-root .mdv-footnote-highlight{padding-block:4px;padding-inline:8px;margin-block:-4px;margin-inline:-8px;border-radius:var(--mdv-radius-md);box-shadow:0 0 0 2px var(--mdv-color-accent);transition:box-shadow var(--mdv-duration-fast) ease}
+.mdv-root *:not(pre.mermaid *){box-sizing:border-box}.mdv-root pre.mermaid[data-processed=true]{margin-block:1.5rem;padding:0;font-family:initial;line-height:initial;letter-spacing:initial;text-align:center;background:none;cursor:zoom-in}.mdv-root pre.mermaid[data-processed=true] svg{display:block;max-inline-size:100%;block-size:auto;margin-inline:auto}.mdv-root .mdv-mermaid-error{margin-block:.5em 0;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-body);text-align:start;background-color:var(--mdv-color-danger-bg, rgb(255 103 103 / .08));border:1px solid var(--mdv-color-danger, #ff6767);border-radius:var(--mdv-radius-md, 6px);cursor:default}.mdv-root .mdv-mermaid-error pre{margin-block:.5em 0;padding:0;font-family:var(--mdv-font-code, monospace);font-size:.85em;white-space:pre-wrap;background:none}
+.mdv-root pre.mdv-graphviz[data-processed=true]{margin-block:1.5rem;padding:0;font-family:initial;line-height:initial;letter-spacing:initial;text-align:center;background:none;cursor:zoom-in}.mdv-root pre.mdv-graphviz[data-processed=true] svg{display:block;max-inline-size:100%;block-size:auto;margin-inline:auto}.mdv-root .mdv-graphviz-error{margin-block:.5em 0;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-body);text-align:start;background-color:var(--mdv-color-danger-bg, rgb(255 103 103 / .08));border:1px solid var(--mdv-color-danger, #ff6767);border-radius:var(--mdv-radius-md, 6px);cursor:default}.mdv-root .mdv-graphviz-error pre{margin-block:.5em 0;padding:0;font-family:var(--mdv-font-code, monospace);font-size:.85em;white-space:pre-wrap;background:none}
+.mdv-root pre.mdv-vega[data-processed=true],.mdv-root pre.mdv-vega-lite[data-processed=true]{margin-block:1.5rem;padding:0;font-family:initial;line-height:initial;letter-spacing:initial;text-align:center;background:none;cursor:zoom-in}.mdv-root pre.mdv-vega[data-processed=true] svg,.mdv-root pre.mdv-vega-lite[data-processed=true] svg{display:block;max-inline-size:100%;block-size:auto;margin-inline:auto}.mdv-root .mdv-vega-error,.mdv-root .mdv-vega-lite-error{margin-block:.5em 0;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-body);text-align:start;background-color:var(--mdv-color-danger-bg, rgb(255 103 103 / .08));border:1px solid var(--mdv-color-danger, #ff6767);border-radius:var(--mdv-radius-md, 6px);cursor:default}.mdv-root .mdv-vega-error pre,.mdv-root .mdv-vega-lite-error pre{margin-block:.5em 0;padding:0;font-family:var(--mdv-font-code, monospace);font-size:.85em;white-space:pre-wrap;background:none}
+.mdv-root span.mdv-math-inline{display:inline-block;overflow:visible;color:var(--mdv-color-text);padding-inline-end:.3em;font-family:var(--mdv-font-code, monospace)}.mdv-root span.mdv-math-inline[data-processed=true]{font-family:inherit}.mdv-root pre.mdv-math-block{display:block;margin-block:1.5rem;padding:0;padding-inline-end:.5em;overflow:visible;font-family:var(--mdv-font-code, monospace);font-size:1.1em;line-height:1.4;color:var(--mdv-color-text);text-align:center;background:none}.mdv-root pre.mdv-math-block[data-processed=true]{font-family:inherit;cursor:zoom-in}.mdv-root div.mdv-math-mathml{display:block;margin-block:1.5rem;overflow:visible;font-size:1.1em;color:var(--mdv-color-text);text-align:center}.mdv-root div.mdv-math-mathml[data-processed=true]{cursor:zoom-in}.mdv-root span.mdv-math-inline svg{display:inline-block;max-inline-size:100%;block-size:auto;overflow:visible}.mdv-root pre.mdv-math-block svg,.mdv-root div.mdv-math-mathml svg{display:block;max-inline-size:100%;block-size:auto;margin-inline:auto}.mdv-root mjx-container{overflow:visible;font-family:inherit;color:inherit}.mdv-root mjx-container[display=true]{display:block;margin-inline:auto}.mdv-root span.mdv-math-inline:empty,.mdv-root pre.mdv-math-block:empty,.mdv-root div.mdv-math-mathml:empty{display:none}.mdv-root .mdv-math-error{margin-block:.5em 0;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-body);text-align:start;background-color:var(--mdv-color-danger-bg, rgb(255 103 103 / .08));border:1px solid var(--mdv-color-danger, #ff6767);border-radius:var(--mdv-radius-md, 6px);cursor:default}.mdv-root .mdv-math-error pre{margin-block:.5em 0;padding:0;font-family:var(--mdv-font-code, monospace);font-size:.85em;white-space:pre-wrap;background:none}
+@media print{@page{size:a4 portrait}.viewer,.viewer.has-sidebar{display:block;padding-inline:0!important;padding-block:0!important;min-block-size:0;--mdv-toc-width: 0 !important;--mdv-gutter-left-offset: 0 !important}.viewer>*:not(#mdv-root){display:none!important}.gutter,.toolbar,.menu,.submenu,.overlay,.toc,nav.toc,.resize-handle,.anchor{display:none!important}.mdv-heading-anchor,.mdv-code-copy{display:none!important}.mdv-root,#mdv-root{inline-size:auto}.mdv-content{--mdv-content-max: none;inline-size:100%!important;max-inline-size:none!important;margin-inline:0!important}}
+
+/* I-25 export-only: click-to-zoom неработоспособен в самодостаточном файле
+   (нет SW/JS), поэтому возвращаем диаграммам/формулам обычный курсор. */
+.mdv-root .mdv-mermaid[data-processed='true'],
+.mdv-root pre.mermaid[data-processed='true'],
+.mdv-root pre.mdv-graphviz[data-processed='true'],
+.mdv-root pre.mdv-vega[data-processed='true'],
+.mdv-root pre.mdv-vega-lite[data-processed='true'],
+.mdv-root pre.mdv-math-block[data-processed='true'],
+.mdv-root div.mdv-math-mathml[data-processed='true'],
+.mdv-root .mdv-mermaid[data-processed='true'] svg,
+.mdv-root pre.mermaid[data-processed='true'] svg,
+.mdv-root pre.mdv-graphviz[data-processed='true'] svg,
+.mdv-root pre.mdv-vega[data-processed='true'] svg,
+.mdv-root pre.mdv-vega-lite[data-processed='true'] svg,
+.mdv-root pre.mdv-math-block[data-processed='true'] svg,
+.mdv-root div.mdv-math-mathml[data-processed='true'] svg {
+  cursor: default !important;
+}
+</style>
+</head>
+<body>
+<article class="mdv-root"><div class="mdv-content"><h1 id="milyen-bitműveletek-léteznek-c-esetén">Milyen <code>bitműveletek</code> léteznek <code>C#</code> esetén?</h1>
+<h1 id="bitműveletek-c-ban">Bitműveletek C#-ban</h1>
+<p>A <strong>bitműveletek</strong> során az egész számok bináris alakjának egyes bitjeivel dolgozunk. Ezek az operátorok közvetlenül az értékek <strong>bitjeit</strong> módosítják vagy hasonlítják össze.</p>
+<p>A legfontosabb bitenkénti operátorok:</p>
+<table>
+<thead>
+<tr>
+<th>Operátor</th>
+<th>Megnevezés</th>
+<th>Példa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&amp;</code></td>
+<td>bitenkénti ÉS (AND)</td>
+<td><code>5 &amp; 3</code></td>
+</tr>
+<tr>
+<td><code>| </code></td>
+<td>bitenkénti VAGY (OR)</td>
+<td><code>5 | 3</code></td>
+</tr>
+<tr>
+<td><code>^</code></td>
+<td>bitenkénti kizáró VAGY (XOR)</td>
+<td><code>5 ^ 3</code></td>
+</tr>
+<tr>
+<td><code>~</code></td>
+<td>bitenkénti negálás (NOT)</td>
+<td><code>~5</code></td>
+</tr>
+<tr>
+<td><code>&lt;&lt;</code></td>
+<td>balra tolás</td>
+<td><code>5 &lt;&lt; 2</code></td>
+</tr>
+<tr>
+<td><code>&gt;&gt;</code></td>
+<td>jobbra tolás</td>
+<td><code>20 &gt;&gt; 2</code></td>
+</tr>
+<tr>
+<td><code>&gt;&gt;&gt;</code></td>
+<td>előjel nélküli jobbra tolás</td>
+<td><code>-20 &gt;&gt;&gt; 2</code></td>
+</tr>
+</tbody>
+</table>
+<p>A bitműveletek elsősorban <strong>egész szám típusokon</strong> (<code>int</code>, <code>uint</code>, <code>long</code>, stb.) használhatók.</p>
+<hr>
+<h1 id="1-bitek-és-bináris-számrendszer">1. Bitek és bináris számrendszer</h1>
+<p>Ahhoz, hogy megértsük a bitműveleteket, először nézzük meg a bináris számrendszert.</p>
+<p>A számítógép az egész számokat többek között bitek segítségével tárolja.</p>
+<p>Egy bit két értéket vehet fel:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">0
+1
+</code></pre></div>
+<p>Például a <code>5</code> binárisan:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">5 = 0101
+</code></pre></div>
+<p>A <code>10</code>:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">10 = 1010
+</code></pre></div>
+<p>A <code>15</code>:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">15 = 1111
+</code></pre></div>
+<p>A C#-ban egy számot bináris formában például így írhatunk:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">int</span></span> szam <span class="token operator">=</span> <span class="token number">0b0101</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>A <code>0b</code> prefix jelzi, hogy <strong>bináris számot</strong> adunk meg.</p>
+<hr>
+<h1 id="2-bitenkénti-és">2. Bitenkénti ÉS – <code>&amp;</code></h1>
+<p>A <code>&amp;</code> operátor minden egyes bitpárt külön-külön hasonlít össze.</p>
+<p>Az eredmény <code>1</code>, ha <strong>mindkét bit 1</strong>.</p>
+<p>Igazságtábla:</p>
+<table>
+<thead>
+<tr>
+<th>A</th>
+<th>B</th>
+<th><code>A &amp; B</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>Nézzük:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">  0101   → 5
+&amp; 0011   → 3
+------
+  0001   → 1
+</code></pre></div>
+<p>Tehát:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">int</span></span> eredmeny <span class="token operator">=</span> <span class="token number">5</span> <span class="token operator">&amp;</span> <span class="token number">3</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>eredménye:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">1
+</code></pre></div>
+<hr>
+<h1 id="3-bitenkénti-vagy">3. Bitenkénti VAGY – <code>|</code></h1>
+<p>A <code>|</code> operátor eredménye egy adott bitpozíción <code>1</code>, ha <strong>legalább az egyik bit 1</strong>.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">  0101   → 5
+| 0011   → 3
+------
+  0111   → 7
+</code></pre></div>
+<p>Tehát:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">int</span></span> eredmeny <span class="token operator">=</span> <span class="token number">5</span> <span class="token operator">|</span> <span class="token number">3</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>eredménye:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">7
+</code></pre></div>
+<p>Igazságtábla:</p>
+<table>
+<thead>
+<tr>
+<th>A</th>
+<th>B</th>
+<th><code>A | B</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h1 id="4-bitenkénti-xor">4. Bitenkénti XOR – <code>^</code></h1>
+<p>A <code>^</code> operátor eredménye <code>1</code>, ha a két bit <strong>különbözik</strong>.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">  0101   → 5
+^ 0011   → 3
+------
+  0110   → 6
+</code></pre></div>
+<p>Tehát:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">int</span></span> eredmeny <span class="token operator">=</span> <span class="token number">5</span> <span class="token operator">^</span> <span class="token number">3</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>eredménye:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">6
+</code></pre></div>
+<p>Igazságtábla:</p>
+<table>
+<thead>
+<tr>
+<th>A</th>
+<th>B</th>
+<th><code>A ^ B</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>A XOR-t úgy érdemes megjegyezni:</p>
+<blockquote>
+<p><strong>Akkor 1, ha a két bit különbözik.</strong></p>
+</blockquote>
+<hr>
+<h1 id="5-bitenkénti-negálás">5. Bitenkénti negálás – <code>~</code></h1>
+<p>A <code>~</code> minden bitet megfordít:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">0 → 1
+1 → 0
+</code></pre></div>
+<p>Például egy egyszerűsített 8 bites példában:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">  00000101
+       ↓ ~
+  11111010
+</code></pre></div>
+<p>C#:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">int</span></span> szam <span class="token operator">=</span> <span class="token number">5</span><span class="token punctuation">;</span>
+<span class="token class-name"><span class="token keyword">int</span></span> eredmeny <span class="token operator">=</span> <span class="token operator">~</span>szam<span class="token punctuation">;</span>
+</code></pre></div>
+<p>Az eredmény nem egyszerűen <code>250</code>, mert a C# előjeles egész számokat <strong>kettes komplemens</strong> reprezentációval kezel.</p>
+<p>Ezért például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp">Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span><span class="token operator">~</span><span class="token number">5</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>eredménye:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">-6
+</code></pre></div>
+<p>Egy hasznos összefüggés:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">~x = -(x + 1)
+</code></pre></div>
+<p>Tehát:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">~5 = -6
+~10 = -11
+~100 = -101
+</code></pre></div>
+<hr>
+<h1 id="6-balra-tolás">6. Balra tolás – <code>&lt;&lt;</code></h1>
+<p>A <code>&lt;&lt;</code> operátor a biteket <strong>balra tolja</strong>.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">00000101
+</code></pre></div>
+<p>kettővel balra tolva:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">00010100
+</code></pre></div>
+<p>Ez:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">5 &lt;&lt; 2
+</code></pre></div>
+<p>eredménye:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">20
+</code></pre></div>
+<p>C#:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">int</span></span> eredmeny <span class="token operator">=</span> <span class="token number">5</span> <span class="token operator">&lt;&lt;</span> <span class="token number">2</span><span class="token punctuation">;</span>
+
+Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span>eredmeny<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Eredmény:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">20
+</code></pre></div>
+<p>Pozitív egész számoknál egy bitpozícióval történő balra tolás általában <strong>kettővel való szorzásnak</strong> felel meg.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">5 &lt;&lt; 1 = 10
+5 &lt;&lt; 2 = 20
+5 &lt;&lt; 3 = 40
+</code></pre></div>
+<p>Természetesen túlcsordulás esetén ez az egyszerű összefüggés már nem alkalmazható korlátlanul.</p>
+<hr>
+<h1 id="7-jobbra-tolás">7. Jobbra tolás – <code>&gt;&gt;</code></h1>
+<p>A <code>&gt;&gt;</code> a biteket <strong>jobbra tolja</strong>.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">00101000
+</code></pre></div>
+<p>kettővel jobbra:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">00001010
+</code></pre></div>
+<p>Tehát:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">int</span></span> eredmeny <span class="token operator">=</span> <span class="token number">40</span> <span class="token operator">&gt;&gt;</span> <span class="token number">2</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>eredménye:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">10
+</code></pre></div>
+<p>Pozitív egész számoknál a jobbra tolás nagyjából <strong>2-vel való osztásnak</strong> felel meg minden egyes tolásnál.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">40 &gt;&gt; 1 = 20
+40 &gt;&gt; 2 = 10
+40 &gt;&gt; 3 = 5
+</code></pre></div>
+<hr>
+<h1 id="8-előjeles-számok-és-a">8. Előjeles számok és a <code>&gt;&gt;</code></h1>
+<p>A <code>&gt;&gt;</code> operátor előjeles egész számoknál <strong>előjelkiterjesztést</strong> végez.</p>
+<p>Például negatív számnál a bal oldalra <code>1</code> bitek kerülhetnek:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">11110000
+</code></pre></div>
+<p>jobbra tolva:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">11111000
+</code></pre></div>
+<p>Ez lehetővé teszi a negatív szám előjelének megtartását.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">int</span></span> eredmeny <span class="token operator">=</span> <span class="token operator">-</span><span class="token number">16</span> <span class="token operator">&gt;&gt;</span> <span class="token number">2</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>eredménye:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">-4
+</code></pre></div>
+<hr>
+<h1 id="9-előjel-nélküli-jobbra-tolás">9. Előjel nélküli jobbra tolás – <code>&gt;&gt;&gt;</code></h1>
+<p>A modern C# egyik bitenkénti eltoló operátora a:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">&gt;&gt;&gt;
+</code></pre></div>
+<p>Ez a <strong>logikai, előjel nélküli jobbra tolás</strong>.</p>
+<p>A <code>&gt;&gt;</code> és a <code>&gt;&gt;&gt;</code> között különösen negatív számoknál van jelentős különbség.</p>
+<p>A <code>&gt;&gt;</code> megtartja az előjelet, míg a <code>&gt;&gt;&gt;</code> a bal oldalon <strong>nullákkal tölti fel</strong> a megüresedett biteket.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">int</span></span> szam <span class="token operator">=</span> <span class="token operator">-</span><span class="token number">8</span><span class="token punctuation">;</span>
+
+Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span>szam <span class="token operator">&gt;&gt;</span> <span class="token number">2</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span>szam <span class="token operator">&gt;&gt;</span><span class="token operator">&gt;</span> <span class="token number">2</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Az első esetben az előjel megmarad, a második esetben viszont a bitek nullákkal töltődnek fel.</p>
+<p>Ezért a <code>&gt;&gt;&gt;</code> különösen akkor hasznos, amikor a biteket <strong>előjeltől függetlenül</strong> szeretnénk kezelni.</p>
+<hr>
+<h1 id="10-bitenkénti-és-logikai-operátorok-különbsége">10. Bitenkénti és logikai operátorok különbsége</h1>
+<p>Nagyon fontos különbség:</p>
+<h3 id="logikai-operátor">Logikai operátor</h3>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">bool</span></span> a <span class="token operator">=</span> <span class="token boolean">true</span><span class="token punctuation">;</span>
+<span class="token class-name"><span class="token keyword">bool</span></span> b <span class="token operator">=</span> <span class="token boolean">false</span><span class="token punctuation">;</span>
+
+<span class="token class-name"><span class="token keyword">bool</span></span> eredmeny <span class="token operator">=</span> a <span class="token operator">&amp;&amp;</span> b<span class="token punctuation">;</span>
+</code></pre></div>
+<p>Itt logikai értékekkel dolgozunk.</p>
+<h3 id="bitenkénti-operátor">Bitenkénti operátor</h3>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">int</span></span> a <span class="token operator">=</span> <span class="token number">5</span><span class="token punctuation">;</span>
+<span class="token class-name"><span class="token keyword">int</span></span> b <span class="token operator">=</span> <span class="token number">3</span><span class="token punctuation">;</span>
+
+<span class="token class-name"><span class="token keyword">int</span></span> eredmeny <span class="token operator">=</span> a <span class="token operator">&amp;</span> b<span class="token punctuation">;</span>
+</code></pre></div>
+<p>Itt a számok egyes bitjeit hasonlítjuk össze.</p>
+<p>Tehát:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">&amp;&amp; → logikai ÉS
+&amp;  → bitenkénti ÉS
+</code></pre></div>
+<p>Hasonlóan:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">|| → logikai VAGY
+|  → bitenkénti VAGY
+</code></pre></div>
+<hr>
+<h1 id="11-a-két-szerepe">11. A <code>^</code> két szerepe</h1>
+<p>A <code>^</code> különösen érdekes, mert kétféle műveletben is használható.</p>
+<h3 id="bool-értékeknél"><code>bool</code> értékeknél</h3>
+<p>Logikai XOR:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">bool</span></span> eredmeny <span class="token operator">=</span> <span class="token boolean">true</span> <span class="token operator">^</span> <span class="token boolean">false</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Eredmény:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">true
+</code></pre></div>
+<h3 id="egész-számoknál">Egész számoknál</h3>
+<p>Bitenkénti XOR:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">int</span></span> eredmeny <span class="token operator">=</span> <span class="token number">5</span> <span class="token operator">^</span> <span class="token number">3</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Eredmény:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">6
+</code></pre></div>
+<hr>
+<h1 id="12-bitek-vizsgálata-segítségével">12. Bitek vizsgálata <code>&amp;</code> segítségével</h1>
+<p>A bitenkénti ÉS egyik nagyon fontos felhasználási területe egy adott bit vizsgálata.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">int</span></span> szam <span class="token operator">=</span> <span class="token number">5</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Binárisan:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">0101
+</code></pre></div>
+<p>Vizsgáljuk meg a legkisebb helyiértékű bitet:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token punctuation">(</span>szam <span class="token operator">&amp;</span> <span class="token number">1</span><span class="token punctuation">)</span> <span class="token operator">!=</span> <span class="token number">0</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span><span class="token string">"Páratlan."</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>Miért működik?</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">  0101
+&amp; 0001
+------
+  0001
+</code></pre></div>
+<p>Az eredmény nem <code>0</code>, tehát az utolsó bit <code>1</code>.</p>
+<p>Ez azt jelenti, hogy a szám <strong>páratlan</strong>.</p>
+<hr>
+<h1 id="13-bitek-beállítása">13. Bitek beállítása</h1>
+<p>A <code>|</code> operátorral egy adott bitet <code>1</code> értékre állíthatunk.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">0000
+</code></pre></div>
+<p>Az első bit beállítása:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">0000
+| 0001
+------
+0001
+</code></pre></div>
+<p>C#:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">int</span></span> szam <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>
+
+szam <span class="token operator">=</span> szam <span class="token operator">|</span> <span class="token number">1</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Az eredmény:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">1
+</code></pre></div>
+<hr>
+<h1 id="14-bitek-törlése">14. Bitek törlése</h1>
+<p>Az <code>&amp;</code> és a <code>~</code> kombinációjával egy adott bitet <code>0</code> értékre állíthatunk.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">1111
+</code></pre></div>
+<p>A legkisebb helyiértékű bit törlése:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">  1111
+&amp; 1110
+------
+  1110
+</code></pre></div>
+<p>C#:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">int</span></span> szam <span class="token operator">=</span> <span class="token number">15</span><span class="token punctuation">;</span>
+
+szam <span class="token operator">=</span> szam <span class="token operator">&amp;</span> <span class="token operator">~</span><span class="token number">1</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Eredmény:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">14
+</code></pre></div>
+<hr>
+<h1 id="15-bitek-megfordítása-xor-ral">15. Bitek megfordítása XOR-ral</h1>
+<p>A <code>^</code> segítségével egy adott bitet megfordíthatunk.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">  0101
+^ 0001
+------
+  0100
+</code></pre></div>
+<p>C#:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">int</span></span> szam <span class="token operator">=</span> <span class="token number">5</span><span class="token punctuation">;</span>
+
+szam <span class="token operator">=</span> szam <span class="token operator">^</span> <span class="token number">1</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Eredmény:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">4
+</code></pre></div>
+<p>Ha újra végrehajtjuk:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp">szam <span class="token operator">=</span> szam <span class="token operator">^</span> <span class="token number">1</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>akkor visszakapjuk:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">5
+</code></pre></div>
+<p>Ez a XOR egyik érdekes tulajdonsága.</p>
+<hr>
+<h1 id="16-bitek-eltolása">16. Bitek eltolása</h1>
+<p>Tegyük fel:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">int</span></span> szam <span class="token operator">=</span> <span class="token number">8</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Binárisan:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">1000
+</code></pre></div>
+<p>Balra tolás:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp">szam <span class="token operator">&lt;&lt;</span> <span class="token number">1</span>
+</code></pre></div>
+<p>eredménye:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">10000
+</code></pre></div>
+<p>ami decimálisan:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">16
+</code></pre></div>
+<p>Jobbra tolás:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp">szam <span class="token operator">&gt;&gt;</span> <span class="token number">1</span>
+</code></pre></div>
+<p>eredménye:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">0100
+</code></pre></div>
+<p>ami:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">4
+</code></pre></div>
+<hr>
+<h1 id="17-bitenkénti-értékadás">17. Bitenkénti értékadás</h1>
+<p>A bitműveletekhez kapcsolódóan összetett értékadó operátorokat is használhatunk:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">&amp;=
+|=
+^=
+&lt;&lt;=
+&gt;&gt;=
+&gt;&gt;&gt;=
+</code></pre></div>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">int</span></span> szam <span class="token operator">=</span> <span class="token number">5</span><span class="token punctuation">;</span>
+
+szam <span class="token operator">&amp;=</span> <span class="token number">3</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Ez lényegében:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp">szam <span class="token operator">=</span> szam <span class="token operator">&amp;</span> <span class="token number">3</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Ugyanígy:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp">szam <span class="token operator">|=</span> <span class="token number">3</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>megfelel ennek:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp">szam <span class="token operator">=</span> szam <span class="token operator">|</span> <span class="token number">3</span><span class="token punctuation">;</span>
+</code></pre></div>
+<hr>
+<h1 id="18-mikor-használunk-bitműveleteket">18. Mikor használunk bitműveleteket?</h1>
+<p>A bitműveletek nem feltétlenül szükségesek egy átlagos üzleti alkalmazás elkészítéséhez, de bizonyos területeken nagyon fontosak.</p>
+<p>Például:</p>
+<ul>
+<li>hardverközeli programozás;</li>
+<li>hálózati programozás;</li>
+<li>fájlformátumok feldolgozása;</li>
+<li>tömörítés;</li>
+<li>titkosítási algoritmusok;</li>
+<li>grafikai programozás;</li>
+<li>teljesítményoptimalizálás;</li>
+<li>jogosultságok és flag-ek kezelése;</li>
+<li>protokollok megvalósítása;</li>
+<li>beágyazott rendszerek.</li>
+</ul>
+<hr>
+<h1 id="19-flag-ek-kezelése">19. Flag-ek kezelése</h1>
+<p>A bitműveletek egyik nagyon gyakori alkalmazása több <strong>beállítás egyetlen egész számban történő tárolása</strong>.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">0001 → Olvasás
+0010 → Írás
+0100 → Törlés
+1000 → Adminisztrátor
+</code></pre></div>
+<p>Ezek kombinálhatók:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">0001
+| 0010
+------
+0011
+</code></pre></div>
+<p>Az <code>0011</code> azt jelenti, hogy:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Olvasás + Írás
+</code></pre></div>
+<p>C#-ban ezt gyakran a <code>[Flags]</code> attribútummal és enumokkal valósítjuk meg.</p>
+<hr>
+<h1 id="20-összefoglaló">20. Összefoglaló</h1>
+<p>A legfontosabb bitműveleti operátorok:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">&amp;      Bitenkénti ÉS
+|      Bitenkénti VAGY
+^      Bitenkénti XOR
+~      Bitenkénti negálás
+&lt;&lt;     Balra tolás
+&gt;&gt;     Jobbra tolás
+&gt;&gt;&gt;    Előjel nélküli jobbra tolás
+</code></pre></div>
+<p>Érdemes különösen megjegyezni:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">&amp;   → mindkét bit 1 → 1
+|   → legalább az egyik bit 1 → 1
+^   → a két bit különbözik → 1
+~   → minden bit megfordul
+&lt;&lt;  → bitek balra tolása
+&gt;&gt;  → bitek jobbra tolása, előjel megtartásával
+&gt;&gt;&gt; → bitek jobbra tolása, nullákkal feltöltve
+</code></pre></div>
+<p>A bitműveletek megértéséhez érdemes mindig <strong>bináris formában is elképzelni a számokat</strong>.</p>
+<hr>
+<h1 id="gyakorlófeladatok-megoldás-nélkül">Gyakorlófeladatok – megoldás nélkül</h1>
+<h2 id="1-bitenkénti-és">1. Bitenkénti ÉS</h2>
+<p>Hozz létre két egész számot:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">5
+3
+</code></pre></div>
+<p>Végezz rajtuk bitenkénti ÉS műveletet a <code>&amp;</code> operátorral.</p>
+<p>Írd ki az eredményt decimális formában.</p>
+<hr>
+<h2 id="2-bitenkénti-vagy">2. Bitenkénti VAGY</h2>
+<p>Hozz létre két egész számot:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">5
+3
+</code></pre></div>
+<p>Végezz rajtuk bitenkénti VAGY műveletet a <code>|</code> operátorral.</p>
+<p>Írd ki az eredményt.</p>
+<hr>
+<h2 id="3-xor">3. XOR</h2>
+<p>Hozz létre két egész számot:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">5
+3
+</code></pre></div>
+<p>Végezz rajtuk bitenkénti XOR műveletet a <code>^</code> operátorral.</p>
+<p>Írd ki az eredményt.</p>
+<hr>
+<h2 id="4-bitenkénti-negálás">4. Bitenkénti negálás</h2>
+<p>Hozz létre egy <code>int</code> változót <code>5</code> értékkel.</p>
+<p>A <code>~</code> operátor segítségével negáld a biteket.</p>
+<p>Írd ki az eredményt.</p>
+<p>Próbáld meg megmagyarázni, hogy miért negatív számot kapsz.</p>
+<hr>
+<h2 id="5-balra-tolás">5. Balra tolás</h2>
+<p>Hozz létre egy <code>int</code> változót <code>5</code> értékkel.</p>
+<p>Toldd a bitjeit:</p>
+<ul>
+<li>1 pozícióval;</li>
+<li>2 pozícióval;</li>
+<li>3 pozícióval</li>
+</ul>
+<p>balra.</p>
+<p>Írd ki mindhárom eredményt.</p>
+<hr>
+<h2 id="6-jobbra-tolás">6. Jobbra tolás</h2>
+<p>Hozz létre egy <code>int</code> változót <code>40</code> értékkel.</p>
+<p>Toldd a bitjeit:</p>
+<ul>
+<li>1 pozícióval;</li>
+<li>2 pozícióval;</li>
+<li>3 pozícióval</li>
+</ul>
+<p>jobbra.</p>
+<p>Írd ki az eredményeket.</p>
+<hr>
+<h2 id="7-páros-vagy-páratlan-bitművelettel">7. Páros vagy páratlan bitművelettel</h2>
+<p>Kérj be egy egész számot.</p>
+<p>A <code>%</code> operátor használata nélkül, kizárólag bitművelet segítségével állapítsd meg, hogy a szám páros vagy páratlan.</p>
+<hr>
+<h2 id="8-egy-adott-bit-vizsgálata">8. Egy adott bit vizsgálata</h2>
+<p>Kérj be egy egész számot és egy bitpozíciót.</p>
+<p>A program döntse el, hogy a megadott pozíción lévő bit <code>0</code> vagy <code>1</code>.</p>
+<p>Használd a <code>&amp;</code> és a <code>&lt;&lt;</code> operátorokat.</p>
+<hr>
+<h2 id="9-bit-beállítása-és-törlése">9. Bit beállítása és törlése</h2>
+<p>Kérj be egy egész számot és egy bitpozíciót.</p>
+<p>Készíts programot, amely:</p>
+<ol>
+<li><code>1</code>-re állítja a megadott bitet;</li>
+<li>kiírja az eredményt;</li>
+<li><code>0</code>-ra állítja ugyanazt a bitet;</li>
+<li>ismét kiírja az eredményt.</li>
+</ol>
+<p>Használd a <code>|</code>, <code>&amp;</code>, <code>~</code> és <code>&lt;&lt;</code> operátorokat.</p>
+<hr>
+<h2 id="10-egyszerű-jogosultságkezelés">10. Egyszerű jogosultságkezelés</h2>
+<p>Hozz létre egy egész számot, amelyben bitekkel tárolod az alábbi jogosultságokat:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">0001 → Olvasás
+0010 → Írás
+0100 → Törlés
+1000 → Adminisztrátor
+</code></pre></div>
+<p>A program:</p>
+<ol>
+<li>állítson be egy felhasználónak több jogosultságot;</li>
+<li>vizsgálja meg, hogy rendelkezik-e olvasási jogosultsággal;</li>
+<li>vizsgálja meg, hogy rendelkezik-e törlési jogosultsággal;</li>
+<li>adja hozzá az adminisztrátori jogosultságot;</li>
+<li>végül törölje az írási jogosultságot.</li>
+</ol>
+<p>A megoldáshoz használd a <code>&amp;</code>, <code>|</code>, <code>~</code> és <code>&lt;&lt;</code> bitműveleteket.</p>
+</div></article>
+</body>
+</html>

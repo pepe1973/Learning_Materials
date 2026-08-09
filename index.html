@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="hu">
+    <head>
+        <meta charset="UTF-8" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1.0"
+        />
+        <link
+            rel="shortcut icon"
+            href="./programming.png"
+            type="image/x-icon"
+        />
+        <link
+            rel="stylesheet"
+            href="./stilus-alap.css"
+        />
+        <title>Learning Materials</title>
+    </head>
+    <body>
+        <div id="tarto">
+            <h1>Learning Materials</h1>
+            <h3>Programozási fogalmak</h3>
+            <ol>
+                <li>
+                    <span>Programozás</span
+                    ><img
+                        class="kek-gomb"
+                        src="./plus-blue.png"
+                        style="display: inline-block; width: 20px"
+                    /><img
+                        class="pink-gomb"
+                        src="./plus-pink.png"
+                        style="display: none; width: 20px"
+                    />
+                </li>
+                <div
+                    class="lenyilo"
+                    style="display: none"
+                >
+                    <p>
+                        <a href="./Programozas/index.html"
+                            >Programozás alapfogalmak</a
+                        >
+                    </p>
+                </div>
+                <li>
+                    <span>C#</span
+                    ><img
+                        class="kek-gomb"
+                        src="./plus-blue.png"
+                        style="display: inline-block; width: 20px"
+                    /><img
+                        class="pink-gomb"
+                        src="./plus-pink.png"
+                        style="display: none; width: 20px"
+                    />
+                </li>
+                <div
+                    class="lenyilo"
+                    style="display: none"
+                >
+                    <p><a href="./csharp/index.html">C# alapfogalmak</a></p>
+                    <p><a href="./csharp/lap_02.html">C# projektek</a></p>
+                    <p>
+                        <a href="./csharp/lap_03.html">C# nyelvi alapelemek</a>
+                    </p>
+                    <p>
+                        <a href="./csharp/lap_04.html"
+                            >C# operátorok és vezérlési szerkezetek</a
+                        >
+                    </p>
+                    <p>
+                        <a href="./csharp/lap_05.html">C# metódusok</a>
+                    </p>
+                    <p>
+                        <a href="./csharp/lap_06.html"
+                            >C# string-ek, tömbök és kollekciók</a
+                        >
+                    </p>
+                </div>
+            </ol>
+            <h3>Backend fogalmak</h3>
+            <ol>
+                <li>
+                    <a href="./Backend_fogalmak/index.html">Backend</a>
+                </li>
+                <li>
+                    <a href="./Node.js/index.html">Node.js</a>
+                </li>
+                <li>
+                    <a href="./Express.js/index.html">Express.js</a>
+                </li>
+                <li>
+                    <a href="#">Django</a>
+                </li>
+                <li>
+                    <a href="#">ASP.NET</a>
+                </li>
+            </ol>
+            <h3>Frontend fogalmak</h3>
+            <ol>
+                <li>
+                    <a href="./Frontend_fogalmak/index.html">Frontend</a>
+                </li>
+                <li>
+                    <a href="#">React.js</a>
+                </li>
+                <li>
+                    <a href="#">Vue.js</a>
+                </li>
+                <li>
+                    <a href="#">Angular.js</a>
+                </li>
+            </ol>
+            <h3>Adatbázis fogalmak</h3>
+            <ol>
+                <li>
+                    <a href="#">MongoDB</a>
+                </li>
+                <li>
+                    <a href="#">SQLite</a>
+                </li>
+            </ol>
+        </div>
+        <script>
+            let kekGomb = document.querySelectorAll('.kek-gomb');
+            let pinkGomb = document.querySelectorAll('.pink-gomb');
+            let lenyilo = document.querySelectorAll('.lenyilo');
+
+            for (let i = 0; i < kekGomb.length; i++) {
+                kekGomb[i].addEventListener('click', () => {
+                    kekGomb[i].style.display = 'none';
+                    pinkGomb[i].style.display = 'inline-block';
+                    lenyilo[i].style.display = 'block';
+                });
+                pinkGomb[i].addEventListener('click', () => {
+                    kekGomb[i].style.display = 'inline-block';
+                    pinkGomb[i].style.display = 'none';
+                    lenyilo[i].style.display = 'none';
+                });
+            }
+        </script>
+    </body>
+</html>

@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="hu">
+    <head>
+        <meta charset="UTF-8" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1.0"
+        />
+        <link
+            rel="shortcut icon"
+            href="./programming.png"
+            type="image/x-icon"
+        />
+        <link
+            rel="stylesheet"
+            href="./stilus.css"
+        />
+        <title>Express.js routing</title>
+    </head>
+    <body>
+        <div id="tarto">
+            <div id="bal-tarto">
+                <div id="korok-tarto">
+                    <div>
+                        <a
+                            class="kor-tarto"
+                            href="./index.html"
+                            title="Express.js alapfogalmak"
+                            >1</a
+                        >
+                    </div>
+                    <div>
+                        <a
+                            class="kor-tarto"
+                            href="./lap_02.html"
+                            title="Express.js telepítése és a futtatása"
+                            >2</a
+                        >
+                    </div>
+                    <div>
+                        <a
+                            class="kor-tarto active"
+                            href="./lap_03.html"
+                            title="Express.js routing"
+                            >3</a
+                        >
+                    </div>
+                    <div>
+                        <a
+                            class="kor-tarto"
+                            href="./lap_04.html"
+                            title="Express.js middleware és template engine"
+                            >4</a
+                        >
+                    </div>
+                    <div>
+                        <a
+                            class="kor-tarto"
+                            href="./lap_05.html"
+                            title="Express.js adatbázisok"
+                            >5</a
+                        >
+                    </div>
+                    <div>
+                        <a
+                            class="kor-tarto"
+                            href="./lap_06.html"
+                            title="Express.js http szerver"
+                            >6</a
+                        >
+                    </div>
+                </div>
+                <div id="nyilak-tarto">
+                    <span
+                        ><a href="../../index.html"
+                            >Express.js routing
+                        </a></span
+                    >
+                </div>
+                <div id="feladat-tarto">
+                    <ol>
+                        <li>
+                            Mik azok a
+                            <span class="kiemel">route</span>-ok, és mire
+                            használjuk őket?<span class="nyil">&#129094;</span>
+                            <a
+                                href="./lap_03/kerdes_01_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Mi az összefüggés a
+                            <span class="kiemel">HTTP metódusok</span>, a
+                            <span class="kiemel">CRUD műveletek</span> és a
+                            <span class="kiemel">route</span>-ok között?
+                            <span class="nyil">&#129094;</span>
+                            <a
+                                href="./lap_03/kerdes_02_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Mi a
+                            <span class="kiemel"
+                                ><code
+                                    >const router = express.Router();</code
+                                ></span
+                            >
+                            utasítás feladata?<span class="nyil"
+                                >&#129094;</span
+                            >
+                            <a
+                                href="./lap_03/kerdes_03_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Mi az
+                            <span class="kiemel"
+                                ><code>router.route('/').get();</code></span
+                            >
+                            utasítás feladata?<span class="nyil"
+                                >&#129094;</span
+                            >
+                            <a
+                                href="./lap_03/kerdes_04_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Hogyan lehet kezelni a hibákat az
+                            <span class="kiemel">Express.js</span>-ben?
+                            <span class="nyil">&#129094;</span>
+                            <a
+                                href="./lap_03/kerdes_05_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Hogyan valósítjuk meg a
+                            <span class="kiemel">GET metódust</span>, ha az
+                            adatokat egy
+                            <span class="kiemel">json állományból</span>
+                            kapjuk?<span class="nyil">&#129094;</span>
+                            <a
+                                href="./lap_03/kerdes_06_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Hogyan valósítjuk meg a
+                            <span class="kiemel">POST metódust</span>, ha az
+                            adatokat egy
+                            <span class="kiemel">json állományba</span>
+                            mentjük?<span class="nyil">&#129094;</span>
+                            <a
+                                href="./lap_03/kerdes_07_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Hogyan valósítjuk meg a
+                            <span class="kiemel">PUT metódust</span>, ha az
+                            adatokat egy
+                            <span class="kiemel">json állományba</span>
+                            mentjük?<span class="nyil">&#129094;</span>
+                            <a
+                                href="./lap_03/kerdes_08_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Hogyan valósítjuk meg a
+                            <span class="kiemel">PATCH metódust</span>, ha az
+                            adatokat egy
+                            <span class="kiemel">json állományba</span>
+                            mentjük?<span class="nyil">&#129094;</span>
+                            <a
+                                href="./lap_03/kerdes_09_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Hogyan valósítjuk meg a
+                            <span class="kiemel">DELETE metódust</span>, ha az
+                            adatokat egy
+                            <span class="kiemel">json állományból</span>
+                            töröljük?<span class="nyil">&#129094;</span>
+                            <a
+                                href="./lap_03/kerdes_10_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Mit lehet tudni a
+                            <span class="kiemel">req objektumról</span>, és
+                            milyen adattagjai vannak?<span class="nyil"
+                                >&#129094;</span
+                            >
+                            <a
+                                href="./lap_03/kerdes_11_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Mit lehet tudni a
+                            <span class="kiemel">res objektumról</span>, és
+                            milyen adattagjai vannak?<span class="nyil"
+                                >&#129094;</span
+                            >
+                            <a
+                                href="./lap_03/kerdes_12_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Mire lehet használni az
+                            <span class="kiemel">app.all();</span>
+                            metódust?<span class="nyil">&#129094;</span>
+                            <a
+                                href="./lap_03/kerdes_13_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Mik azok a
+                            <span class="kiemel">route paraméterek</span> és
+                            mire használhatóak?<span class="nyil"
+                                >&#129094;</span
+                            >
+                            <a
+                                href="./lap_03/kerdes_14_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Mik azok a
+                            <span class="kiemel">query paraméterek</span> és
+                            mire használhatóak?<span class="nyil"
+                                >&#129094;</span
+                            >
+                            <a
+                                href="./lap_03/kerdes_15_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Miért fontos a
+                            <span class="kiemel">req body</span> objektum?<span
+                                class="nyil"
+                                >&#129094;</span
+                            >
+                            <a
+                                href="./lap_03/kerdes_16_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                    </ol>
+                </div>
+            </div>
+            <div id="jobb-tarto">
+                <iframe
+                    name="betolt"
+                    src="./lap_03/kerdes_01_valasz.md.html"
+                ></iframe>
+            </div>
+        </div>
+    </body>
+</html>

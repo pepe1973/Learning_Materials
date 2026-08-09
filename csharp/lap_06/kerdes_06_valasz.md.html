@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-style="technical" data-wrap-code="on" style="--mdv-content-max: 1750px;">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>kerdes_06_valasz.md</title>
+<style>
+:root{--mdv-space-1: 4px;--mdv-space-2: 8px;--mdv-space-3: 12px;--mdv-space-4: 16px;--mdv-space-5: 20px;--mdv-space-6: 24px;--mdv-space-8: 32px;--mdv-font-sans: system-ui, -apple-system, blinkmacsystemfont, "Segoe UI", "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK JP", "Noto Sans CJK KR", "PingFang SC", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";--mdv-font-serif: "Iowan Old Style", "Palatino Linotype", palatino, "URW Palladio L", georgia, cambria, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK SC", "Noto Serif CJK JP";--mdv-font-mono: ui-monospace, sfmono-regular, "SF Mono", menlo, consolas, "Liberation Mono", "Courier New", monospace, "Noto Sans Mono CJK SC", fangsong, stfangsong;--mdv-font-body: var(--mdv-font-sans);--mdv-font-heading: var(--mdv-font-sans);--mdv-font-code: var(--mdv-font-mono);--mdv-radius-sm: 4px;--mdv-radius-md: 6px;--mdv-radius-lg: 12px;--mdv-radius-pill: 999px;--mdv-duration-fast: .12s}:root,:root[data-theme=light]{--mdv-color-bg: #fff;--mdv-color-text: #1f2937;--mdv-color-text-muted: #4b5563;--mdv-color-surface: #f3f4f6;--mdv-color-surface-hover: #e5e7eb;--mdv-color-border: #e5e7eb;--mdv-color-code-inline-bg: #e4e7eb;--mdv-color-table-stripe: #f8f9fa;--mdv-color-menu-bg: #f3f4f6;--mdv-color-icon: #dadee3;--mdv-color-icon-active: #bcc2cb;--mdv-color-icon-bg: #f4f5f6;--mdv-color-icon-bg-active: color-mix(in srgb, #f4f5f6 78%, transparent);--mdv-color-toc-bg: #f3f4f6;--mdv-color-accent: #3949ab;--mdv-color-accent-hover: #303f9f;--mdv-color-accent-contrast: #fff;--mdv-color-accent-soft: #e8eaf6;--mdv-color-danger: #dc2626;--mdv-color-danger-contrast: #fff;--mdv-color-focus-ring: #3949ab;--mdv-color-mark-bg: rgb(255 240 138 / .7);--mdv-color-warning-bg: #fff7ed;--mdv-color-warning-border: #f59e0b;--mdv-color-info-bg: #e8eaf6;--mdv-color-info-border: #3949ab;--mdv-color-tip-bg: #ecfdf5;--mdv-color-tip-border: #10b981;--mdv-color-danger-bg: #fef2f2;--mdv-color-note-bg: #f3f4f6}@media screen{:root[data-theme=dark]{--mdv-color-bg: #101013;--mdv-color-toc-bg: #06080a;--mdv-color-text: #e5e7eb;--mdv-color-text-muted: #9ca3af;--mdv-color-surface: #262626;--mdv-color-surface-hover: #3f3f46;--mdv-color-border: #3f3f46;--mdv-color-code-inline-bg: #3a3a42;--mdv-color-table-stripe: #262626;--mdv-color-menu-bg: #1e1e1e;--mdv-color-icon: #4b5563;--mdv-color-icon-active: #6b7280;--mdv-color-icon-bg: #2a2a30;--mdv-color-icon-bg-active: color-mix(in srgb, #2a2a30 78%, transparent);--mdv-color-accent: #7986cb;--mdv-color-accent-hover: #9fa8da;--mdv-color-accent-contrast: #1e1e1e;--mdv-color-accent-soft: #2c2f4a;--mdv-color-danger: #ef4444;--mdv-color-danger-contrast: #000;--mdv-color-focus-ring: #9fa8da;--mdv-color-mark-bg: rgb(250 204 21 / .35);--mdv-color-warning-bg: #3a2e15;--mdv-color-warning-border: #d97706;--mdv-color-info-bg: #252b48;--mdv-color-info-border: #7986cb;--mdv-color-tip-bg: #15331f;--mdv-color-tip-border: #34d399;--mdv-color-danger-bg: #4a1c1c;--mdv-color-note-bg: #26262e}}
+:root,:root[data-theme=light]{--mdv-syntax-comment: slategray;--mdv-syntax-punctuation: #999;--mdv-syntax-keyword: #07a;--mdv-syntax-string: #690;--mdv-syntax-number: #905;--mdv-syntax-function: #dd4a68;--mdv-syntax-class-name: #dd4a68;--mdv-syntax-tag: #905;--mdv-syntax-attr-name: #690;--mdv-syntax-attr-value: #07a;--mdv-syntax-operator: #9a6e3a;--mdv-syntax-variable: #e90;--mdv-syntax-property: #905;--mdv-syntax-builtin: #690;--mdv-syntax-regex: #e90;--mdv-syntax-deleted: #905;--mdv-syntax-inserted: #690}@media screen{:root[data-theme=dark]{--mdv-syntax-comment: hsl(30deg 20% 50%);--mdv-syntax-punctuation: inherit;--mdv-syntax-keyword: hsl(350deg 40% 70%);--mdv-syntax-string: hsl(75deg 70% 60%);--mdv-syntax-number: hsl(350deg 40% 70%);--mdv-syntax-function: inherit;--mdv-syntax-class-name: inherit;--mdv-syntax-tag: hsl(350deg 40% 70%);--mdv-syntax-attr-name: hsl(75deg 70% 60%);--mdv-syntax-attr-value: hsl(350deg 40% 70%);--mdv-syntax-operator: hsl(40deg 90% 60%);--mdv-syntax-variable: hsl(40deg 90% 60%);--mdv-syntax-property: hsl(350deg 40% 70%);--mdv-syntax-builtin: hsl(75deg 70% 60%);--mdv-syntax-regex: #e90;--mdv-syntax-deleted: red;--mdv-syntax-inserted: hsl(75deg 70% 60%)}}.mdv-root .token.comment,.mdv-root .token.prolog,.mdv-root .token.doctype,.mdv-root .token.cdata{font-style:italic;color:var(--mdv-syntax-comment)}.mdv-root .token.punctuation{color:var(--mdv-syntax-punctuation)}.mdv-root .token.namespace{opacity:.7}.mdv-root .token.property,.mdv-root .token.symbol{color:var(--mdv-syntax-property)}.mdv-root .token.boolean,.mdv-root .token.number,.mdv-root .token.constant{color:var(--mdv-syntax-number)}.mdv-root .token.selector,.mdv-root .token.string,.mdv-root .token.char,.mdv-root .token.attr-value{color:var(--mdv-syntax-string)}.mdv-root .token.atrule,.mdv-root .token.keyword,.mdv-root .token.important{color:var(--mdv-syntax-keyword)}.mdv-root .token.operator,.mdv-root .token.entity{color:var(--mdv-syntax-operator)}.mdv-root .token.url{color:var(--mdv-syntax-string)}.mdv-root .token.builtin{color:var(--mdv-syntax-builtin)}.mdv-root .token.function{color:var(--mdv-syntax-function)}.mdv-root .token.class-name{color:var(--mdv-syntax-class-name)}.mdv-root .token.regex{color:var(--mdv-syntax-regex)}.mdv-root .token.tag{color:var(--mdv-syntax-tag)}.mdv-root .token.attr-name{color:var(--mdv-syntax-attr-name)}.mdv-root .token.variable{color:var(--mdv-syntax-variable)}.mdv-root .token.deleted{color:var(--mdv-syntax-deleted)}.mdv-root .token.inserted{color:var(--mdv-syntax-inserted)}.mdv-root .token.important,.mdv-root .token.bold{font-weight:700}.mdv-root .token.italic{font-style:italic}
+:root[data-style=business]{--mdv-font-body: "Aptos", "Calibri", "Helvetica Neue", helvetica, arial, system-ui, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";--mdv-font-heading: "Aptos Display", "Aptos", "Calibri", "Helvetica Neue", helvetica, arial, system-ui, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC", sans-serif;--mdv-font-code: var(--mdv-font-mono)}:root[data-style=technical]{--mdv-font-body: var(--mdv-font-sans);--mdv-font-heading: var(--mdv-font-sans);--mdv-font-code: var(--mdv-font-mono)}:root[data-style=academic]{--mdv-font-body: "Charter", "Bitstream Charter", "Sitka Text", cambria, "Liberation Serif", georgia, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Noto Serif CJK SC";--mdv-font-heading: "Charter", "Bitstream Charter", "Sitka Text", cambria, "Liberation Serif", georgia, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Noto Serif CJK SC";--mdv-font-code: var(--mdv-font-mono)}:root[data-style=palatino]{--mdv-font-body: "Palatino", "Palatino Linotype", "Book Antiqua", "URW Palladio L", georgia, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Noto Serif CJK SC";--mdv-font-heading: "Palatino", "Palatino Linotype", "Book Antiqua", "URW Palladio L", georgia, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Noto Serif CJK SC";--mdv-font-code: var(--mdv-font-mono)}:root[data-style=heiti]{--mdv-font-body: "Heiti SC", "黑体", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", sans-serif, system-ui, "Apple Color Emoji", "Segoe UI Emoji";--mdv-font-heading: "Heiti SC", "黑体", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", sans-serif, system-ui;--mdv-font-code: var(--mdv-font-mono)}:root[data-style=mixed]{--mdv-font-body: -apple-system, blinkmacsystemfont, "Segoe UI", helvetica, arial, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", "Noto Sans CJK SC", "PingFang SC", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";--mdv-font-heading: -apple-system, blinkmacsystemfont, "Segoe UI", helvetica, arial, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", "Noto Sans CJK SC", "PingFang SC", sans-serif;--mdv-font-code: var(--mdv-font-mono)}:root[data-style=typewriter]{--mdv-font-body: "Courier Prime", "American Typewriter", "Courier New", courier, var(--mdv-font-mono), "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC";--mdv-font-heading: "Courier Prime", "American Typewriter", "Courier New", courier, var(--mdv-font-mono), "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC";--mdv-font-code: var(--mdv-font-mono)}:root[data-style=handwritten]{--mdv-font-body: "Caveat", "Bradley Hand", "Segoe Script", "Ink Free", "Marker Felt", "Comic Sans MS", cursive, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC";--mdv-font-heading: "Caveat", "Bradley Hand", "Segoe Script", "Ink Free", "Marker Felt", "Comic Sans MS", cursive, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC";--mdv-font-code: var(--mdv-font-mono)}
+html,body{margin:0;background-color:var(--mdv-color-bg)}html{--mdv-toc-width: 0;--mdv-gutter-left-offset: 0;--mdv-content-max: 800px}.mdv-root{box-sizing:border-box;margin-block:0;font-family:var(--mdv-font-body);font-size:calc(16px * var(--mdv-zoom, 1));line-height:1.6;color:var(--mdv-color-text);background-color:var(--mdv-color-bg)}.mdv-root .mdv-content{inline-size:min(100%,var(--mdv-content-max, 800px));margin-inline:auto;padding-block:2rem;padding-inline:1.5rem}.mdv-root *:not(:where(pre.mermaid *)),.mdv-root *:not(:where(pre.mermaid *)):before,.mdv-root *:not(:where(pre.mermaid *)):after{box-sizing:inherit}.mdv-root h1:not(:where(pre.mermaid *)),.mdv-root h2:not(:where(pre.mermaid *)),.mdv-root h3:not(:where(pre.mermaid *)),.mdv-root h4:not(:where(pre.mermaid *)),.mdv-root h5:not(:where(pre.mermaid *)),.mdv-root h6:not(:where(pre.mermaid *)){position:relative;margin-block:1.5em .5em;font-family:var(--mdv-font-heading);font-weight:600;line-height:1.25}.mdv-root h1:not(:where(pre.mermaid *)){font-size:2em}.mdv-root h2:not(:where(pre.mermaid *)){padding-block-end:.3em;font-size:1.5em;border-block-end:1px solid var(--mdv-color-border)}.mdv-root h3:not(:where(pre.mermaid *)){font-size:1.25em}.mdv-root h4:not(:where(pre.mermaid *)){font-size:1em}.mdv-root h5:not(:where(pre.mermaid *)){font-size:.875em}.mdv-root h6:not(:where(pre.mermaid *)){font-size:.85em;color:var(--mdv-color-text-muted)}.mdv-root p:not(:where(pre.mermaid *)),.mdv-root ul:not(:where(pre.mermaid *)),.mdv-root ol:not(:where(pre.mermaid *)),.mdv-root blockquote:not(:where(pre.mermaid *)){margin-block:0 1em}.mdv-root ul:not(:where(pre.mermaid *)),.mdv-root ol:not(:where(pre.mermaid *)){padding-inline-start:2em}.mdv-root li:not(:where(pre.mermaid *))+li:not(:where(pre.mermaid *)){margin-block-start:.25em}.mdv-root ol:not(:where(pre.mermaid *)) ol:not(:where(pre.mermaid *)){list-style-type:lower-roman}.mdv-root ol:not(:where(pre.mermaid *)) ol:not(:where(pre.mermaid *)) ol:not(:where(pre.mermaid *)){list-style-type:lower-alpha}.mdv-root blockquote:not(:where(pre.mermaid *)){margin-inline-start:0;padding-inline-start:1em;color:var(--mdv-color-text-muted);border-inline-start:.25em solid var(--mdv-color-border)}.mdv-root a:not(:where(pre.mermaid *)){color:var(--mdv-color-accent);text-decoration:none}.mdv-root a:not(:where(pre.mermaid *)):hover{text-decoration:underline}.mdv-root code:not(:where(pre.mermaid *)){padding-block:.2em;padding-inline:.4em;font-family:var(--mdv-font-code);font-size:85%;background-color:var(--mdv-color-code-inline-bg);border-radius:var(--mdv-radius-md)}.mdv-root pre:not(:where(pre.mermaid *)){position:relative;overflow:auto;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-code);font-size:85%;line-height:1.45;background-color:var(--mdv-color-surface);border-radius:var(--mdv-radius-md)}.mdv-root .mdv-code-block>pre:not(:where(pre.mermaid *)){padding-block-start:2em}.mdv-root pre:not(:where(pre.mermaid *)) code:not(:where(pre.mermaid *)){padding:0;font-size:100%;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;background-color:transparent;border-radius:0}.mdv-root .mdv-code-block{position:relative;display:block}.mdv-root ol+.mdv-code-block:has(+ol),.mdv-root ol+.mdv-code-block:has(+ul),.mdv-root ul+.mdv-code-block:has(+ol),.mdv-root ul+.mdv-code-block:has(+ul),.mdv-root ol+pre:not(.mermaid):has(+ol),.mdv-root ol+pre:not(.mermaid):has(+ul),.mdv-root ul+pre:not(.mermaid):has(+ol),.mdv-root ul+pre:not(.mermaid):has(+ul){margin-inline-start:2em}.mdv-root .mdv-code-block[data-lang]:before{position:absolute;z-index:1;inset-block-start:.5em;inset-inline-end:.5em;content:attr(data-lang);pointer-events:none;font-family:var(--mdv-font-sans);font-size:11px;font-weight:500;line-height:1;color:var(--mdv-color-text-muted);letter-spacing:.02em;text-transform:none}.mdv-root .mdv-code-block>.mdv-code-copy{position:absolute;inset-block-end:.5em;inset-inline-end:.5em;display:inline-flex;align-items:center;justify-content:center;inline-size:28px;block-size:28px;padding:0;color:var(--mdv-color-text-muted);cursor:pointer;background-color:var(--mdv-color-bg);border:1px solid var(--mdv-color-border);border-radius:var(--mdv-radius-md);opacity:0;transition:opacity var(--mdv-duration-fast) ease,color var(--mdv-duration-fast) ease,background-color var(--mdv-duration-fast) ease}.mdv-root .mdv-code-block:hover>.mdv-code-copy,.mdv-root .mdv-code-block>.mdv-code-copy:focus-visible{opacity:1}.mdv-root .mdv-code-block>.mdv-code-copy:hover{color:var(--mdv-color-text);background-color:var(--mdv-color-surface-hover)}.mdv-root .mdv-code-block>.mdv-code-copy:focus-visible{outline:2px solid var(--mdv-color-focus-ring);outline-offset:2px}.mdv-root .mdv-code-block>.mdv-code-copy.is-copied{color:var(--mdv-color-accent);border-color:var(--mdv-color-accent)}.mdv-root .mdv-code-block>.mdv-code-copy.is-failed{color:var(--mdv-color-danger);border-color:var(--mdv-color-danger)}.mdv-root .mdv-code-block>.mdv-code-copy svg{display:block}@media (hover: none){.mdv-root .mdv-code-block>.mdv-code-copy{opacity:1}}[data-wrap-code=off] .mdv-root pre:not(:where(pre.mermaid *)) code:not(:where(pre.mermaid *)){white-space:pre;overflow-wrap:normal;word-break:normal}.mdv-root table:not(:where(pre.mermaid *)){display:block;overflow:auto;margin-block-end:1em;border-collapse:collapse;border-spacing:0}.mdv-root table:not(:where(pre.mermaid *)) th:not(:where(pre.mermaid *)),.mdv-root table:not(:where(pre.mermaid *)) td:not(:where(pre.mermaid *)){padding-block:.4em;padding-inline:.75em;border:1px solid var(--mdv-color-border)}.mdv-root table:not(:where(pre.mermaid *)) th:not(:where(pre.mermaid *)){font-weight:600}.mdv-root tbody:not(:where(pre.mermaid *)) tr:not(:where(pre.mermaid *)):nth-child(2n){background-color:var(--mdv-color-table-stripe)}.mdv-root hr:not(:where(pre.mermaid *)){block-size:1px;margin-block:1.5em;background-color:var(--mdv-color-border);border:0}.mdv-root img:not(:where(pre.mermaid *)){max-inline-size:100%;block-size:auto}.mdv-root svg.mdv-inline-svg{max-inline-size:100%;block-size:auto}.mdv-root .mdv-broken-image{display:inline-flex;flex-direction:column;gap:var(--mdv-space-1);align-items:center;max-inline-size:100%;padding-block:var(--mdv-space-3);padding-inline:var(--mdv-space-4);font-family:var(--mdv-font-sans);color:var(--mdv-color-text-muted);text-align:center;vertical-align:middle;background-color:var(--mdv-color-surface);border:1px dashed var(--mdv-color-border);border-radius:var(--mdv-radius-md)}.mdv-root .mdv-broken-image__icon{display:inline-flex;color:var(--mdv-color-text-muted)}.mdv-root .mdv-broken-image__label{font-size:.85em;font-weight:600}.mdv-root .mdv-broken-image__alt{font-size:.85em;font-style:italic}.mdv-root .mdv-broken-image__url{max-inline-size:100%;overflow-wrap:anywhere;font-family:var(--mdv-font-code, monospace);font-size:.75em;opacity:.85}.mdv-root .mdv-heading-anchor{position:absolute;inset-inline-end:100%;display:inline-block;padding-inline-end:.25em;font-family:inherit;font-size:inherit;font-style:inherit;font-weight:inherit;line-height:inherit;color:#e5e7eb;text-decoration:none;vertical-align:baseline;background:transparent;opacity:0;transition:opacity var(--mdv-duration-fast) ease}.mdv-root .mdv-heading-anchor:hover{opacity:1}.mdv-root .mdv-heading-anchor:hover,.mdv-root .mdv-heading-anchor:focus,.mdv-root .mdv-heading-anchor:active,.mdv-root .mdv-heading-anchor:visited{color:#e5e7eb;text-decoration:none;background:transparent;outline:none}.mdv-root .mdv-heading-anchor:focus-visible{outline:2px solid var(--mdv-color-focus-ring);outline-offset:2px}[data-theme=dark] .mdv-root .mdv-heading-anchor{color:#3f3f46}.mdv-root h1:hover .mdv-heading-anchor,.mdv-root h2:hover .mdv-heading-anchor,.mdv-root h3:hover .mdv-heading-anchor,.mdv-root h4:hover .mdv-heading-anchor,.mdv-root h5:hover .mdv-heading-anchor,.mdv-root h6:hover .mdv-heading-anchor{opacity:1}[data-theme=dark] .mdv-root .mdv-heading-anchor:hover,[data-theme=dark] .mdv-root .mdv-heading-anchor:focus,[data-theme=dark] .mdv-root .mdv-heading-anchor:active,[data-theme=dark] .mdv-root .mdv-heading-anchor:visited{color:#3f3f46}.mdv-root .md-task-list-item{list-style:none;padding-inline-start:0;margin-inline-start:-1.25em}.mdv-root .md-task-marker{display:inline-block;inline-size:14px;block-size:14px;margin-inline-end:.5em;vertical-align:-2px;background-color:transparent;border:1px solid var(--mdv-color-border);border-radius:3px}.mdv-root .md-task-marker--checked{position:relative;background-color:var(--mdv-color-accent);border-color:var(--mdv-color-accent)}.mdv-root .md-task-marker--checked:after{position:absolute;inset-block-start:1px;inset-inline-start:4px;inline-size:4px;block-size:8px;content:"";border-block-end:2px solid var(--mdv-color-accent-contrast);border-inline-end:2px solid var(--mdv-color-accent-contrast);transform:rotate(45deg)}.mdv-root mark:not(:where(pre.mermaid *)){padding-inline:.15em;color:inherit;background-color:var(--mdv-color-mark-bg);border-radius:2px}.mdv-root ins:not(:where(pre.mermaid *)){text-decoration:underline;text-decoration-color:currentcolor}.mdv-root kbd:not(:where(pre.mermaid *)){padding-block:.1em;padding-inline:.4em;font-family:var(--mdv-font-code);font-size:.85em;background-color:var(--mdv-color-surface);border:1px solid var(--mdv-color-border);border-radius:3px}.mdv-root sub:not(:where(pre.mermaid *)),.mdv-root sup:not(:where(pre.mermaid *)){font-size:.75em;line-height:0}.mdv-root sub:not(:where(pre.mermaid *)){vertical-align:sub}.mdv-root sup:not(:where(pre.mermaid *)){vertical-align:super}.mdv-root abbr:not(:where(pre.mermaid *))[title]{cursor:help;text-decoration:underline dotted}.mdv-root dl:not(:where(pre.mermaid *)){margin-block:0 1em}.mdv-root dt:not(:where(pre.mermaid *)){margin-block-start:.5em;font-weight:600}.mdv-root dd:not(:where(pre.mermaid *)){margin-block-start:.25em;margin-inline-start:1.5em}.mdv-root details:not(:where(pre.mermaid *)){margin-block:1em}.mdv-root summary:not(:where(pre.mermaid *)){font-weight:600;cursor:pointer}.mdv-root .footnotes{padding-block-start:1em;margin-block-start:2em;font-size:.9em;color:var(--mdv-color-text-muted);border-block-start:1px solid var(--mdv-color-border)}.mdv-root .footnotes-sep{display:none}.mdv-root .footnotes-list{padding-inline-start:0;margin-block:0;list-style:none}.mdv-root .footnote-item{padding-inline-start:0}.mdv-root .footnote-item>p:not(:where(pre.mermaid *)){margin-block:0 .5em}.mdv-root .footnote-backref{color:var(--mdv-color-accent);text-decoration:none}.mdv-root .footnote-backref:hover{text-decoration:none}.mdv-root .md-container{padding-block:.5em;padding-inline:1.25em;margin-block:1em;border-inline-start:4px solid var(--mdv-color-border);border-radius:var(--mdv-radius-md)}.mdv-root .md-container>:first-child{margin-block-start:0}.mdv-root .md-container>:last-child{margin-block-end:0}.mdv-root .md-container:before{display:inline-flex;margin-inline-end:.4em;font-weight:600}.mdv-root .md-container__title{display:inline-block;margin:0 0 .5em;font-weight:600}.mdv-root .md-container:not(:has(.md-container__title))>:first-child{margin-block-start:.5em}.mdv-root .md-container--warning{background-color:var(--mdv-color-warning-bg);border-inline-start-color:var(--mdv-color-warning-border)}.mdv-root .md-container--warning:before{content:"⚠️"}.mdv-root .md-container--info{background-color:var(--mdv-color-info-bg);border-inline-start-color:var(--mdv-color-info-border)}.mdv-root .md-container--info:before{content:"ℹ️"}.mdv-root .md-container--tip{background-color:var(--mdv-color-tip-bg);border-inline-start-color:var(--mdv-color-tip-border)}.mdv-root .md-container--tip:before{content:"💡"}.mdv-root .md-container--danger{background-color:var(--mdv-color-danger-bg);border-inline-start-color:var(--mdv-color-danger)}.mdv-root .md-container--danger:before{content:"🚨"}.mdv-root .md-container--note{background-color:var(--mdv-color-note-bg);border-inline-start-color:var(--mdv-color-text-muted)}.mdv-root .md-container--note:before{content:"📝"}.mdv-root .mdv-frontmatter>summary:not(:where(pre.mermaid *)){font-weight:400}.mdv-root .mdv-footnote-highlight{padding-block:4px;padding-inline:8px;margin-block:-4px;margin-inline:-8px;border-radius:var(--mdv-radius-md);box-shadow:0 0 0 2px var(--mdv-color-accent);transition:box-shadow var(--mdv-duration-fast) ease}
+.mdv-root *:not(pre.mermaid *){box-sizing:border-box}.mdv-root pre.mermaid[data-processed=true]{margin-block:1.5rem;padding:0;font-family:initial;line-height:initial;letter-spacing:initial;text-align:center;background:none;cursor:zoom-in}.mdv-root pre.mermaid[data-processed=true] svg{display:block;max-inline-size:100%;block-size:auto;margin-inline:auto}.mdv-root .mdv-mermaid-error{margin-block:.5em 0;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-body);text-align:start;background-color:var(--mdv-color-danger-bg, rgb(255 103 103 / .08));border:1px solid var(--mdv-color-danger, #ff6767);border-radius:var(--mdv-radius-md, 6px);cursor:default}.mdv-root .mdv-mermaid-error pre{margin-block:.5em 0;padding:0;font-family:var(--mdv-font-code, monospace);font-size:.85em;white-space:pre-wrap;background:none}
+.mdv-root pre.mdv-graphviz[data-processed=true]{margin-block:1.5rem;padding:0;font-family:initial;line-height:initial;letter-spacing:initial;text-align:center;background:none;cursor:zoom-in}.mdv-root pre.mdv-graphviz[data-processed=true] svg{display:block;max-inline-size:100%;block-size:auto;margin-inline:auto}.mdv-root .mdv-graphviz-error{margin-block:.5em 0;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-body);text-align:start;background-color:var(--mdv-color-danger-bg, rgb(255 103 103 / .08));border:1px solid var(--mdv-color-danger, #ff6767);border-radius:var(--mdv-radius-md, 6px);cursor:default}.mdv-root .mdv-graphviz-error pre{margin-block:.5em 0;padding:0;font-family:var(--mdv-font-code, monospace);font-size:.85em;white-space:pre-wrap;background:none}
+.mdv-root pre.mdv-vega[data-processed=true],.mdv-root pre.mdv-vega-lite[data-processed=true]{margin-block:1.5rem;padding:0;font-family:initial;line-height:initial;letter-spacing:initial;text-align:center;background:none;cursor:zoom-in}.mdv-root pre.mdv-vega[data-processed=true] svg,.mdv-root pre.mdv-vega-lite[data-processed=true] svg{display:block;max-inline-size:100%;block-size:auto;margin-inline:auto}.mdv-root .mdv-vega-error,.mdv-root .mdv-vega-lite-error{margin-block:.5em 0;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-body);text-align:start;background-color:var(--mdv-color-danger-bg, rgb(255 103 103 / .08));border:1px solid var(--mdv-color-danger, #ff6767);border-radius:var(--mdv-radius-md, 6px);cursor:default}.mdv-root .mdv-vega-error pre,.mdv-root .mdv-vega-lite-error pre{margin-block:.5em 0;padding:0;font-family:var(--mdv-font-code, monospace);font-size:.85em;white-space:pre-wrap;background:none}
+.mdv-root span.mdv-math-inline{display:inline-block;overflow:visible;color:var(--mdv-color-text);padding-inline-end:.3em;font-family:var(--mdv-font-code, monospace)}.mdv-root span.mdv-math-inline[data-processed=true]{font-family:inherit}.mdv-root pre.mdv-math-block{display:block;margin-block:1.5rem;padding:0;padding-inline-end:.5em;overflow:visible;font-family:var(--mdv-font-code, monospace);font-size:1.1em;line-height:1.4;color:var(--mdv-color-text);text-align:center;background:none}.mdv-root pre.mdv-math-block[data-processed=true]{font-family:inherit;cursor:zoom-in}.mdv-root div.mdv-math-mathml{display:block;margin-block:1.5rem;overflow:visible;font-size:1.1em;color:var(--mdv-color-text);text-align:center}.mdv-root div.mdv-math-mathml[data-processed=true]{cursor:zoom-in}.mdv-root span.mdv-math-inline svg{display:inline-block;max-inline-size:100%;block-size:auto;overflow:visible}.mdv-root pre.mdv-math-block svg,.mdv-root div.mdv-math-mathml svg{display:block;max-inline-size:100%;block-size:auto;margin-inline:auto}.mdv-root mjx-container{overflow:visible;font-family:inherit;color:inherit}.mdv-root mjx-container[display=true]{display:block;margin-inline:auto}.mdv-root span.mdv-math-inline:empty,.mdv-root pre.mdv-math-block:empty,.mdv-root div.mdv-math-mathml:empty{display:none}.mdv-root .mdv-math-error{margin-block:.5em 0;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-body);text-align:start;background-color:var(--mdv-color-danger-bg, rgb(255 103 103 / .08));border:1px solid var(--mdv-color-danger, #ff6767);border-radius:var(--mdv-radius-md, 6px);cursor:default}.mdv-root .mdv-math-error pre{margin-block:.5em 0;padding:0;font-family:var(--mdv-font-code, monospace);font-size:.85em;white-space:pre-wrap;background:none}
+@media print{@page{size:a4 portrait}.viewer,.viewer.has-sidebar{display:block;padding-inline:0!important;padding-block:0!important;min-block-size:0;--mdv-toc-width: 0 !important;--mdv-gutter-left-offset: 0 !important}.viewer>*:not(#mdv-root){display:none!important}.gutter,.toolbar,.menu,.submenu,.overlay,.toc,nav.toc,.resize-handle,.anchor{display:none!important}.mdv-heading-anchor,.mdv-code-copy{display:none!important}.mdv-root,#mdv-root{inline-size:auto}.mdv-content{--mdv-content-max: none;inline-size:100%!important;max-inline-size:none!important;margin-inline:0!important}}
+
+/* I-25 export-only: click-to-zoom неработоспособен в самодостаточном файле
+   (нет SW/JS), поэтому возвращаем диаграммам/формулам обычный курсор. */
+.mdv-root .mdv-mermaid[data-processed='true'],
+.mdv-root pre.mermaid[data-processed='true'],
+.mdv-root pre.mdv-graphviz[data-processed='true'],
+.mdv-root pre.mdv-vega[data-processed='true'],
+.mdv-root pre.mdv-vega-lite[data-processed='true'],
+.mdv-root pre.mdv-math-block[data-processed='true'],
+.mdv-root div.mdv-math-mathml[data-processed='true'],
+.mdv-root .mdv-mermaid[data-processed='true'] svg,
+.mdv-root pre.mermaid[data-processed='true'] svg,
+.mdv-root pre.mdv-graphviz[data-processed='true'] svg,
+.mdv-root pre.mdv-vega[data-processed='true'] svg,
+.mdv-root pre.mdv-vega-lite[data-processed='true'] svg,
+.mdv-root pre.mdv-math-block[data-processed='true'] svg,
+.mdv-root div.mdv-math-mathml[data-processed='true'] svg {
+  cursor: default !important;
+}
+</style>
+</head>
+<body>
+<article class="mdv-root"><div class="mdv-content"><h1 id="mit-értünk-reguláris-kifejezés-alatt-c-esetén">Mit értünk <code>reguláris kifejezés</code> alatt <code>C#</code> esetén?</h1>
+<p>A reguláris kifejezések (Regular Expressions, röviden <strong>Regex</strong>) segítségével C#-ban <strong>szövegekben kereshetünk, mintákat ellenőrizhetünk, illetve szövegrészeket cserélhetünk vagy kinyerhetünk</strong>.</p>
+<h1 id="reguláris-kifejezések-c-esetén">Reguláris kifejezések C# esetén</h1>
+<h2 id="1-mi-a-reguláris-kifejezés">1. Mi a reguláris kifejezés?</h2>
+<p>A reguláris kifejezés egy <strong>karakterekből és speciális szimbólumokból álló minta</strong>, amely megadja, hogy milyen szöveget keresünk vagy milyen szöveget tekintünk érvényesnek.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">abc
+</code></pre></div>
+<p>azt jelenti, hogy pontosan az <code>abc</code> szöveget keressük.</p>
+<p>Egy egyszerűbb minta:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">\d+
+</code></pre></div>
+<p>jelentése:</p>
+<blockquote>
+<p>egy vagy több számjegy.</p>
+</blockquote>
+<p>Így például illeszkedik:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">123
+42
+2026
+</code></pre></div>
+<p>de nem illeszkedik:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">abc
+12a
+</code></pre></div>
+<hr>
+<h1 id="2-mire-használható-a-regex">2. Mire használható a Regex?</h1>
+<p>A reguláris kifejezések leggyakoribb felhasználási területei:</p>
+<ul>
+<li>szöveg keresése;</li>
+<li>szöveg ellenőrzése;</li>
+<li>e-mail-címek vizsgálata;</li>
+<li>telefonszámok ellenőrzése;</li>
+<li>irányítószámok ellenőrzése;</li>
+<li>dátumformátumok ellenőrzése;</li>
+<li>számok keresése szövegben;</li>
+<li>szövegrészek kinyerése;</li>
+<li>szövegrészek cseréje;</li>
+<li>ismétlődő szóközök kezelése;</li>
+<li>bemeneti adatok formátumának ellenőrzése.</li>
+</ul>
+<hr>
+<h1 id="3-a-regex-használata-c-ban">3. A Regex használata C#-ban</h1>
+<p>A reguláris kifejezésekhez a:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp">System<span class="token punctuation">.</span>Text<span class="token punctuation">.</span>RegularExpressions
+</code></pre></div>
+<p>névteret használjuk.</p>
+<p>Ezért általában:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token keyword">using</span> <span class="token namespace">System<span class="token punctuation">.</span>Text<span class="token punctuation">.</span>RegularExpressions</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>szükséges.</p>
+<p>A legfontosabb osztály:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp">Regex
+</code></pre></div>
+<hr>
+<h1 id="4-az-ismatch-metódus">4. Az <code>IsMatch()</code> metódus</h1>
+<p>Az egyik legfontosabb Regex-metódus az <code>IsMatch()</code>.</p>
+<p>Azt vizsgálja, hogy egy szöveg megfelel-e egy adott mintának.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token keyword">using</span> <span class="token namespace">System<span class="token punctuation">.</span>Text<span class="token punctuation">.</span>RegularExpressions</span><span class="token punctuation">;</span>
+
+<span class="token class-name"><span class="token keyword">string</span></span> szoveg <span class="token operator">=</span> <span class="token string">"12345"</span><span class="token punctuation">;</span>
+
+<span class="token class-name"><span class="token keyword">bool</span></span> eredmeny <span class="token operator">=</span> Regex<span class="token punctuation">.</span><span class="token function">IsMatch</span><span class="token punctuation">(</span>szoveg<span class="token punctuation">,</span> <span class="token string">@"^\d+$"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span>eredmeny<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Eredmény:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">True
+</code></pre></div>
+<p>A minta:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">^\d+$
+</code></pre></div>
+<p>azt jelenti, hogy a teljes szöveg csak számjegyekből áll.</p>
+<hr>
+<h1 id="5-miért-van-a-regex-minta-előtt">5. Miért van <code>@</code> a Regex-minta előtt?</h1>
+<p>C#-ban gyakran találkozunk ilyennel:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token string">@"^\d+$"</span>
+</code></pre></div>
+<p>Az <code>@</code> egy <strong>verbatim string literal</strong>, vagyis egy olyan string, amelyben a backslash (<code>\</code>) nem működik hagyományos escape karakterként.</p>
+<p>Regex esetén ez nagyon kényelmes.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token string">@"\d+"</span>
+</code></pre></div>
+<p>helyett hagyományos C# stringgel:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token string">"\\d+"</span>
+</code></pre></div>
+<p>kellene írni.</p>
+<p>Ezért Regex esetén nagyon gyakori:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token string">@"\d+"</span>
+</code></pre></div>
+<hr>
+<h1 id="6-a-regex-legfontosabb-speciális-karakterei">6. A Regex legfontosabb speciális karakterei</h1>
+<p>A reguláris kifejezések megtanulásának egyik legfontosabb része a metakarakterek megismerése.</p>
+<h2 id="bármilyen-karakter"><code>.</code> – bármilyen karakter</h2>
+<p>A pont általában egy tetszőleges karaktert jelent.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">a.c
+</code></pre></div>
+<p>illeszkedik például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">abc
+a1c
+a-c
+</code></pre></div>
+<p>de nem:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">ac
+</code></pre></div>
+<hr>
+<h1 id="7-d-számjegy">7. <code>\d</code> – számjegy</h1>
+<p>A:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">\d
+</code></pre></div>
+<p>egy számjegyet jelöl.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">\d\d\d
+</code></pre></div>
+<p>három számjegyet keres.</p>
+<p>Illeszkedik:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">123
+456
+</code></pre></div>
+<hr>
+<h1 id="8-d-nem-számjegy">8. <code>\D</code> – nem számjegy</h1>
+<p>A:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">\D
+</code></pre></div>
+<p>egy olyan karaktert jelent, amely nem számjegy.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">\D+
+</code></pre></div>
+<p>egy vagy több nem számjegy karaktert keres.</p>
+<hr>
+<h1 id="9-w-szókarakter">9. <code>\w</code> – szókarakter</h1>
+<p>A:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">\w
+</code></pre></div>
+<p>szókaraktert jelöl.</p>
+<p>Tipikusan:</p>
+<ul>
+<li>betűk;</li>
+<li>számjegyek;</li>
+<li><code>_</code></li>
+</ul>
+<p>tartoznak ide.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">\w+
+</code></pre></div>
+<p>egy vagy több szókaraktert keres.</p>
+<hr>
+<h1 id="10-w-nem-szókarakter">10. <code>\W</code> – nem szókarakter</h1>
+<p>A:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">\W
+</code></pre></div>
+<p>a <code>\w</code> ellentéte.</p>
+<p>Nem szókaraktert keres.</p>
+<p>Például ilyen lehet:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">!
+?
+.
+-
+</code></pre></div>
+<hr>
+<h1 id="11-s-whitespace">11. <code>\s</code> – whitespace</h1>
+<p>A:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">\s
+</code></pre></div>
+<p>fehér karaktert jelenthet, például:</p>
+<ul>
+<li>szóköz;</li>
+<li>tabulátor;</li>
+<li>sortörés.</li>
+</ul>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">\s+
+</code></pre></div>
+<p>egy vagy több whitespace karaktert keres.</p>
+<hr>
+<h1 id="12-s-nem-whitespace">12. <code>\S</code> – nem whitespace</h1>
+<p>A:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">\S
+</code></pre></div>
+<p>olyan karaktert jelöl, amely nem whitespace.</p>
+<hr>
+<h1 id="13-egy-vagy-több">13. <code>+</code> – egy vagy több</h1>
+<p>A <code>+</code> azt jelenti:</p>
+<blockquote>
+<p>az előző elem legalább egyszer szerepel.</p>
+</blockquote>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">\d+
+</code></pre></div>
+<p>illeszkedik:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">1
+12
+123
+12345
+</code></pre></div>
+<hr>
+<h1 id="14-nulla-vagy-több">14. <code>*</code> – nulla vagy több</h1>
+<p>A <code>*</code> azt jelenti:</p>
+<blockquote>
+<p>az előző elem nulla vagy több alkalommal szerepelhet.</p>
+</blockquote>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">a*
+</code></pre></div>
+<p>illeszkedhet:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">""
+"a"
+"aa"
+"aaa"
+</code></pre></div>
+<hr>
+<h1 id="15-nulla-vagy-egy">15. <code>?</code> – nulla vagy egy</h1>
+<p>A <code>?</code> azt jelenti:</p>
+<blockquote>
+<p>az előző elem nulla vagy egy alkalommal szerepelhet.</p>
+</blockquote>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">colou?r
+</code></pre></div>
+<p>illeszkedhet:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">color
+colour
+</code></pre></div>
+<hr>
+<h1 id="16-n-pontos-ismétlésszám">16. <code>{n}</code> – pontos ismétlésszám</h1>
+<p>A kapcsos zárójelben megadhatjuk, hogy pontosan hányszor kell ismétlődnie az előző elemnek.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">\d{4}
+</code></pre></div>
+<p>Pontosan négy számjegyet keres.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">2026
+1234
+5678
+</code></pre></div>
+<p>illeszkedik.</p>
+<hr>
+<h1 id="17-nm-minimum-és-maximum">17. <code>{n,m}</code> – minimum és maximum</h1>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">\d{2,4}
+</code></pre></div>
+<p>jelentése:</p>
+<blockquote>
+<p>legalább 2, legfeljebb 4 számjegy.</p>
+</blockquote>
+<p>Illeszkedik például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">12
+123
+1234
+</code></pre></div>
+<hr>
+<h1 id="18-n-legalább-n">18. <code>{n,}</code> – legalább n</h1>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">\d{3,}
+</code></pre></div>
+<p>jelentése:</p>
+<blockquote>
+<p>legalább három számjegy.</p>
+</blockquote>
+<p>Illeszkedik:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">123
+1234
+12345
+</code></pre></div>
+<hr>
+<h1 id="19-szöveg-eleje">19. <code>^</code> – szöveg eleje</h1>
+<p>A <code>^</code> a szöveg elejét jelöli.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">^Hello
+</code></pre></div>
+<p>csak akkor illeszkedik, ha a szöveg <code>Hello</code>-val kezdődik.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Hello világ
+</code></pre></div>
+<p>esetén igen.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Szia Hello
+</code></pre></div>
+<p>esetén nem.</p>
+<hr>
+<h1 id="20-szöveg-vége">20. <code>$</code> – szöveg vége</h1>
+<p>A <code>$</code> a szöveg végét jelöli.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">világ$
+</code></pre></div>
+<p>olyan szövegre illeszkedik, amely <code>világ</code> szóval végződik.</p>
+<hr>
+<h1 id="21-és-együtt">21. <code>^</code> és <code>$</code> együtt</h1>
+<p>Ez nagyon fontos a validáció során.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">^\d+$
+</code></pre></div>
+<p>Azt jelenti:</p>
+<blockquote>
+<p>a teljes szövegnek egy vagy több számjegyből kell állnia.</p>
+</blockquote>
+<p>Tehát:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">12345
+</code></pre></div>
+<p>jó.</p>
+<p>De:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">123abc
+</code></pre></div>
+<p>nem jó.</p>
+<hr>
+<h1 id="22-karakterosztály">22. Karakterosztály: <code>[]</code></h1>
+<p>Szögletes zárójelekkel karakterhalmazt adhatunk meg.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">[abc]
+</code></pre></div>
+<p>jelentése:</p>
+<blockquote>
+<p><code>a</code>, <code>b</code> vagy <code>c</code> valamelyike.</p>
+</blockquote>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">[aeiou]
+</code></pre></div>
+<p>egy magánhangzót keres.</p>
+<hr>
+<h1 id="23-tartomány">23. Tartomány</h1>
+<p>Megadhatunk tartományt is.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">[a-z]
+</code></pre></div>
+<p>kisbetűs angol karakter.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">[A-Z]
+</code></pre></div>
+<p>nagybetűs angol karakter.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">[0-9]
+</code></pre></div>
+<p>számjegy.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">[0-9]{4}
+</code></pre></div>
+<p>négy számjegyet jelent.</p>
+<hr>
+<h1 id="24-negált-karakterosztály">24. Negált karakterosztály: <code>[^]</code></h1>
+<p>A <code>^</code> szögletes zárójelen belül mást jelent.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">[^0-9]
+</code></pre></div>
+<p>jelentése:</p>
+<blockquote>
+<p>bármilyen karakter, ami nem számjegy.</p>
+</blockquote>
+<p>Ez különbözik ettől:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">^
+</code></pre></div>
+<p>amely a szöveg elejét jelenti.</p>
+<hr>
+<h1 id="25-csoportosítás">25. Csoportosítás: <code>()</code></h1>
+<p>A kerek zárójel segítségével csoportosíthatjuk a Regex egy részét.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">(ab)+
+</code></pre></div>
+<p>illeszkedik:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">ab
+abab
+ababab
+</code></pre></div>
+<p>A <code>+</code> ebben az esetben az egész <code>ab</code> csoportra vonatkozik.</p>
+<hr>
+<h1 id="26-vagy-kapcsolat">26. Vagy kapcsolat: <code>|</code></h1>
+<p>A <code>|</code> jelentése:</p>
+<blockquote>
+<p>vagy.</p>
+</blockquote>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">alma|körte
+</code></pre></div>
+<p>illeszkedik:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">alma
+</code></pre></div>
+<p>vagy:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">körte
+</code></pre></div>
+<p>Összetettebb esetben:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">^(alma|körte)$
+</code></pre></div>
+<hr>
+<h1 id="27-regexmatch">27. <code>Regex.Match()</code></h1>
+<p>Az <code>IsMatch()</code> csak azt mondja meg, hogy van-e egyezés.</p>
+<p>Ha magát az egyezést is szeretnénk megkapni, használhatjuk a <code>Match()</code> metódust.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">string</span></span> szoveg <span class="token operator">=</span> <span class="token string">"A termék ára 2500 Ft."</span><span class="token punctuation">;</span>
+
+<span class="token class-name">Match</span> match <span class="token operator">=</span> Regex<span class="token punctuation">.</span><span class="token function">Match</span><span class="token punctuation">(</span>szoveg<span class="token punctuation">,</span> <span class="token string">@"\d+"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span>match<span class="token punctuation">.</span>Value<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Eredmény:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">2500
+</code></pre></div>
+<hr>
+<h1 id="28-matchsuccess">28. <code>Match.Success</code></h1>
+<p>Ezzel ellenőrizhetjük, hogy sikeres volt-e a keresés.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name">Match</span> match <span class="token operator">=</span> Regex<span class="token punctuation">.</span><span class="token function">Match</span><span class="token punctuation">(</span>szoveg<span class="token punctuation">,</span> <span class="token string">@"\d+"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token keyword">if</span> <span class="token punctuation">(</span>match<span class="token punctuation">.</span>Success<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span>match<span class="token punctuation">.</span>Value<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<hr>
+<h1 id="29-regexmatches">29. <code>Regex.Matches()</code></h1>
+<p>Ha nem csak az első, hanem <strong>az összes egyezést</strong> szeretnénk megtalálni:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">string</span></span> szoveg <span class="token operator">=</span> <span class="token string">"10 alma, 20 körte, 30 szilva."</span><span class="token punctuation">;</span>
+
+<span class="token class-name">MatchCollection</span> matches <span class="token operator">=</span>
+    Regex<span class="token punctuation">.</span><span class="token function">Matches</span><span class="token punctuation">(</span>szoveg<span class="token punctuation">,</span> <span class="token string">@"\d+"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token keyword">foreach</span> <span class="token punctuation">(</span><span class="token class-name">Match</span> match <span class="token keyword">in</span> matches<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span>match<span class="token punctuation">.</span>Value<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>Eredmény:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">10
+20
+30
+</code></pre></div>
+<hr>
+<h1 id="30-regexreplace">30. <code>Regex.Replace()</code></h1>
+<p>A Regex segítségével szövegrészeket is lecserélhetünk.</p>
+<p>Például minden számot <code>#</code> karakterre cserélünk:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">string</span></span> szoveg <span class="token operator">=</span> <span class="token string">"Alma 10 db, körte 20 db."</span><span class="token punctuation">;</span>
+
+<span class="token class-name"><span class="token keyword">string</span></span> eredmeny <span class="token operator">=</span>
+    Regex<span class="token punctuation">.</span><span class="token function">Replace</span><span class="token punctuation">(</span>szoveg<span class="token punctuation">,</span> <span class="token string">@"\d+"</span><span class="token punctuation">,</span> <span class="token string">"#"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span>eredmeny<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Eredmény:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Alma # db, körte # db.
+</code></pre></div>
+<hr>
+<h1 id="31-regexsplit">31. <code>Regex.Split()</code></h1>
+<p>A <code>Split()</code> segítségével egy Regex-minta alapján darabolhatunk fel szöveget.</p>
+<p>Például szóközök alapján:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">string</span></span> szoveg <span class="token operator">=</span> <span class="token string">"alma körte szilva"</span><span class="token punctuation">;</span>
+
+<span class="token class-name"><span class="token keyword">string</span><span class="token punctuation">[</span><span class="token punctuation">]</span></span> szavak <span class="token operator">=</span>
+    Regex<span class="token punctuation">.</span><span class="token function">Split</span><span class="token punctuation">(</span>szoveg<span class="token punctuation">,</span> <span class="token string">@"\s+"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>A kapott tömb:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">alma
+körte
+szilva
+</code></pre></div>
+<hr>
+<h1 id="32-e-mail-cím-ellenőrzése">32. E-mail-cím ellenőrzése</h1>
+<p>Egy egyszerű Regex például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">string</span></span> minta <span class="token operator">=</span> <span class="token string">@"^[^@\s]+@[^@\s]+\.[^@\s]+$"</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Ez alapvető formátumellenőrzésre használható:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">string</span></span> email <span class="token operator">=</span> <span class="token string">"peter@example.com"</span><span class="token punctuation">;</span>
+
+<span class="token class-name"><span class="token keyword">bool</span></span> jo <span class="token operator">=</span>
+    Regex<span class="token punctuation">.</span><span class="token function">IsMatch</span><span class="token punctuation">(</span>email<span class="token punctuation">,</span> minta<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span>jo<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Fontos: egy valóban teljes és szabványos e-mail-validáló Regex ennél jóval bonyolultabb lehet, és sok alkalmazásban nem is célszerű mindent Regexszel megoldani.</p>
+<hr>
+<h1 id="33-telefonszám-ellenőrzése">33. Telefonszám ellenőrzése</h1>
+<p>Például egy egyszerű, 9–11 számjegyű telefonszám:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">string</span></span> minta <span class="token operator">=</span> <span class="token string">@"^\d{9,11}$"</span><span class="token punctuation">;</span>
+
+<span class="token class-name"><span class="token keyword">string</span></span> telefon <span class="token operator">=</span> <span class="token string">"301234567"</span><span class="token punctuation">;</span>
+
+<span class="token class-name"><span class="token keyword">bool</span></span> eredmeny <span class="token operator">=</span>
+    Regex<span class="token punctuation">.</span><span class="token function">IsMatch</span><span class="token punctuation">(</span>telefon<span class="token punctuation">,</span> minta<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Ez csak egy egyszerű példa; valódi telefonszámoknál az országkódok, szóközök, kötőjelek stb. miatt összetettebb mintára lehet szükség.</p>
+<hr>
+<h1 id="34-dátumformátum-ellenőrzése">34. Dátumformátum ellenőrzése</h1>
+<p>Például a:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">2026-08-09
+</code></pre></div>
+<p>formátum ellenőrzésére:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">string</span></span> minta <span class="token operator">=</span> <span class="token string">@"^\d{4}-\d{2}-\d{2}$"</span><span class="token punctuation">;</span>
+
+<span class="token class-name"><span class="token keyword">bool</span></span> eredmeny <span class="token operator">=</span>
+    Regex<span class="token punctuation">.</span><span class="token function">IsMatch</span><span class="token punctuation">(</span><span class="token string">"2026-08-09"</span><span class="token punctuation">,</span> minta<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Fontos azonban, hogy ez csak <strong>formátumot</strong> ellenőriz.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">2026-99-99
+</code></pre></div>
+<p>formailag megfelel a mintának, de nem valódi dátum.</p>
+<p>Dátumok valódi ellenőrzésére ezért inkább <code>DateTime.TryParse()</code> vagy <code>DateTime.TryParseExact()</code> használható.</p>
+<hr>
+<h1 id="35-regex-és-a-c-stringek">35. Regex és a C# stringek</h1>
+<p>A Regex használatakor kétféle escape-eléssel találkozhatunk.</p>
+<h3 id="normál-c-string">Normál C# string</h3>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token string">"\\d+"</span>
+</code></pre></div>
+<h3 id="verbatim-string">Verbatim string</h3>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token string">@"\d+"</span>
+</code></pre></div>
+<p>Regex esetén általában a második forma olvashatóbb.</p>
+<hr>
+<h1 id="36-gyakran-használt-regex-elemek">36. Gyakran használt Regex-elemek</h1>
+<table>
+<thead>
+<tr>
+<th>Minta</th>
+<th>Jelentés</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.</code></td>
+<td>Tetszőleges karakter</td>
+<td></td>
+</tr>
+<tr>
+<td><code>\d</code></td>
+<td>Számjegy</td>
+<td></td>
+</tr>
+<tr>
+<td><code>\D</code></td>
+<td>Nem számjegy</td>
+<td></td>
+</tr>
+<tr>
+<td><code>\w</code></td>
+<td>Szókarakter</td>
+<td></td>
+</tr>
+<tr>
+<td><code>\W</code></td>
+<td>Nem szókarakter</td>
+<td></td>
+</tr>
+<tr>
+<td><code>\s</code></td>
+<td>Whitespace</td>
+<td></td>
+</tr>
+<tr>
+<td><code>\S</code></td>
+<td>Nem whitespace</td>
+<td></td>
+</tr>
+<tr>
+<td><code>+</code></td>
+<td>Egy vagy több</td>
+<td></td>
+</tr>
+<tr>
+<td><code>*</code></td>
+<td>Nulla vagy több</td>
+<td></td>
+</tr>
+<tr>
+<td><code>?</code></td>
+<td>Nulla vagy egy</td>
+<td></td>
+</tr>
+<tr>
+<td><code>{n}</code></td>
+<td>Pontosan n</td>
+<td></td>
+</tr>
+<tr>
+<td><code>{n,m}</code></td>
+<td>n és m között</td>
+<td></td>
+</tr>
+<tr>
+<td><code>^</code></td>
+<td>Szöveg eleje</td>
+<td></td>
+</tr>
+<tr>
+<td><code>$</code></td>
+<td>Szöveg vége</td>
+<td></td>
+</tr>
+<tr>
+<td><code>[]</code></td>
+<td>Karakterosztály</td>
+<td></td>
+</tr>
+<tr>
+<td><code>[^]</code></td>
+<td>Negált karakterosztály</td>
+<td></td>
+</tr>
+<tr>
+<td><code>()</code></td>
+<td>Csoport</td>
+<td></td>
+</tr>
+<tr>
+<td>`</td>
+<td>`</td>
+<td>Vagy</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h1 id="37-a-regex-legfontosabb-metódusai">37. A Regex legfontosabb metódusai</h1>
+<table>
+<thead>
+<tr>
+<th>Metódus</th>
+<th>Feladat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Regex.IsMatch()</code></td>
+<td>Van-e egyezés?</td>
+</tr>
+<tr>
+<td><code>Regex.Match()</code></td>
+<td>Első egyezés lekérése</td>
+</tr>
+<tr>
+<td><code>Regex.Matches()</code></td>
+<td>Összes egyezés lekérése</td>
+</tr>
+<tr>
+<td><code>Regex.Replace()</code></td>
+<td>Egyező részek cseréje</td>
+</tr>
+<tr>
+<td><code>Regex.Split()</code></td>
+<td>Szöveg feldarabolása</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h1 id="38-mikor-érdemes-regexet-használni">38. Mikor érdemes Regexet használni?</h1>
+<p>A Regex különösen hasznos, amikor <strong>egy szöveg szerkezetét vagy mintáját</strong> szeretnénk vizsgálni.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">"12345"
+</code></pre></div>
+<p>→ csak számokból áll-e?</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">"peter@example.com"
+</code></pre></div>
+<p>→ e-mail-szerű formátumú-e?</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">"2026-08-09"
+</code></pre></div>
+<p>→ megfelel-e egy adott dátumformátumnak?</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">"Termék: Alma, Ár: 3500 Ft"
+</code></pre></div>
+<p>→ ki tudjuk-e nyerni belőle az árat?</p>
+<p>Viszont egyszerű stringműveletekhez általában <strong>nem kell Regex</strong>. Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp">szoveg<span class="token punctuation">.</span><span class="token function">Contains</span><span class="token punctuation">(</span><span class="token string">"alma"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>sokkal egyszerűbb, mint egy Regex használata, ha csak azt akarjuk eldönteni, hogy szerepel-e benne az <code>"alma"</code> szó.</p>
+<hr>
+<h1 id="gyakorlófeladatok-megoldás-nélkül">Gyakorlófeladatok – megoldás nélkül</h1>
+<h2 id="1-csak-számjegyek">1. Csak számjegyek</h2>
+<p>Kérj be egy szöveget, majd Regex segítségével vizsgáld meg, hogy <strong>csak számjegyeket</strong> tartalmaz-e.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">123456
+</code></pre></div>
+<p>érvényes, míg:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">123abc
+</code></pre></div>
+<p>nem.</p>
+<hr>
+<h2 id="2-négyjegyű-szám">2. Négyjegyű szám</h2>
+<p>Ellenőrizd Regex segítségével, hogy a felhasználó által megadott érték pontosan <strong>négy számjegyből</strong> áll-e.</p>
+<hr>
+<h2 id="3-háromjegyű-vagy-nagyobb-szám">3. Háromjegyű vagy nagyobb szám</h2>
+<p>Ellenőrizd, hogy egy szöveg legalább három számjegyet tartalmaz-e, és kizárólag számjegyekből álljon.</p>
+<hr>
+<h2 id="4-kisbetűs-szó">4. Kisbetűs szó</h2>
+<p>Készíts Regexet, amely csak olyan szöveget fogad el, amely kizárólag az angol ábécé kisbetűit tartalmazza.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">programozas
+</code></pre></div>
+<p>legyen érvényes.</p>
+<hr>
+<h2 id="5-irányítószám">5. Irányítószám</h2>
+<p>Ellenőrizd, hogy egy magyar irányítószám pontosan <strong>négy számjegyből</strong> áll-e.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">6720
+</code></pre></div>
+<p>legyen megfelelő.</p>
+<hr>
+<h2 id="6-telefonszám">6. Telefonszám</h2>
+<p>Készíts egy egyszerű Regexet, amely egy kilenc számjegyből álló telefonszámot fogad el.</p>
+<hr>
+<h2 id="7-e-mail-cím">7. E-mail-cím</h2>
+<p>Készíts egy alapvető Regexet, amely ellenőrzi, hogy egy szöveg e-mail-címhez hasonló formátumú-e.</p>
+<p>Teszteld legalább öt különböző bemenettel.</p>
+<hr>
+<h2 id="8-számok-keresése">8. Számok keresése</h2>
+<p>Az alábbi szövegből Regex segítségével keresd ki az összes számot:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Az első termék ára 1200 Ft, a másodiké 3500 Ft, a harmadiké 890 Ft.
+</code></pre></div>
+<p>A program jelenítse meg külön sorban a megtalált számokat.</p>
+<hr>
+<h2 id="9-szavak-keresése">9. Szavak keresése</h2>
+<p>Egy mondatból keresd ki Regex segítségével az összes olyan szót, amely legalább <strong>5 karakter hosszú</strong>.</p>
+<hr>
+<h2 id="10-szóközök-keresése">10. Szóközök keresése</h2>
+<p>Ellenőrizd, hogy egy szöveg tartalmaz-e legalább egy whitespace karaktert.</p>
+<p>Használd a <code>\s</code> metakaraktert.</p>
+<hr>
+<h2 id="11-többszörös-szóközök">11. Többszörös szóközök</h2>
+<p>Egy szövegben előfordulhatnak egymás után több szóközök:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Ez   egy    teszt.
+</code></pre></div>
+<p>Regex segítségével cseréld le az egymást követő szóközöket egyetlen szóközre.</p>
+<hr>
+<h2 id="12-telefonszámok-kinyerése">12. Telefonszámok kinyerése</h2>
+<p>Az alábbi szövegben több telefonszám található:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Hívj minket a 301234567 vagy a 201112233 számon.
+</code></pre></div>
+<p>Regex segítségével keresd ki az összes telefonszámot.</p>
+<hr>
+<h2 id="13-dátumok-keresése">13. Dátumok keresése</h2>
+<p>Az alábbi szövegből keresd ki az összes <code>YYYY-MM-DD</code> formátumú dátumot:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">A tanfolyam 2026-08-10-én kezdődik,
+a következő vizsga pedig 2026-09-15-én lesz.
+</code></pre></div>
+<hr>
+<h2 id="14-html-tagek-keresése">14. HTML tagek keresése</h2>
+<p>Az alábbi HTML-szövegből Regex segítségével keresd ki a HTML tageket:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="HTML"><pre data-mdv-highlighted="1" data-lang="HTML"><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span>Hello<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span><span class="token punctuation">&gt;</span></span>Szöveg<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
+</code></pre></div>
+<p>A feladat célja a Regex használatának gyakorlása, nem egy teljes HTML-parser készítése.</p>
+<hr>
+<h2 id="15-szövegrész-cseréje">15. Szövegrész cseréje</h2>
+<p>Egy szövegben minden számot cserélj ki a következő szövegre:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">[szám]
+</code></pre></div>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Alma 10 db, körte 20 db.
+</code></pre></div>
+<p>eredménye:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Alma [szám] db, körte [szám] db.
+</code></pre></div>
+<hr>
+<h2 id="16-szavak-kezdőbetűjének-keresése">16. Szavak kezdőbetűjének keresése</h2>
+<p>Egy mondatból keresd ki azokat a szavakat, amelyek nagybetűvel kezdődnek.</p>
+<p>Teszteld például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Péter Budapesten találkozott Jánossal.
+</code></pre></div>
+<hr>
+<h2 id="17-hexadecimális-színkód">17. Hexadecimális színkód</h2>
+<p>Ellenőrizd Regex segítségével, hogy egy szöveg megfelel-e a következő formátumnak:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">#RRGGBB
+</code></pre></div>
+<p>Például legyen érvényes:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">#FF0000
+#00FF00
+#123ABC
+</code></pre></div>
+<hr>
+<h2 id="18-felhasználónév">18. Felhasználónév</h2>
+<p>Készíts Regexet egy felhasználónév ellenőrzésére.</p>
+<p>A szabályok:</p>
+<ul>
+<li>5–15 karakter;</li>
+<li>csak angol betűk;</li>
+<li>számok;</li>
+<li><code>_</code> karakter használható.</li>
+</ul>
+<p>Teszteld több különböző bemenettel.</p>
+<hr>
+<h2 id="19-jelszó-ellenőrzése">19. Jelszó ellenőrzése</h2>
+<p>Készíts Regexet egy jelszó alapvető ellenőrzésére.</p>
+<p>A jelszó:</p>
+<ul>
+<li>legalább 8 karakter hosszú legyen;</li>
+<li>tartalmazzon legalább egy nagybetűt;</li>
+<li>tartalmazzon legalább egy kisbetűt;</li>
+<li>tartalmazzon legalább egy számjegyet.</li>
+</ul>
+<p>A feladat célja a Regex lookahead-ek megismerése.</p>
+<hr>
+<h2 id="20-komplex-szövegfeldolgozás">20. Komplex szövegfeldolgozás</h2>
+<p>Adott az alábbi szöveg:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Péter e-mail címe peter@example.com,
+telefonszáma 301234567,
+lakcíme pedig 6720 Szeged.
+</code></pre></div>
+<p>Regex segítségével külön-külön keresd ki:</p>
+<ol>
+<li>az e-mail-címet;</li>
+<li>a telefonszámot;</li>
+<li>az irányítószámot;</li>
+<li>a várost.</li>
+</ol>
+<p>A program minden megtalált adatot külön sorban jelenítsen meg.</p>
+</div></article>
+</body>
+</html>

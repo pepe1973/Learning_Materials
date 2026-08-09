@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="hu">
+    <head>
+        <meta charset="UTF-8" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1.0"
+        />
+        <link
+            rel="shortcut icon"
+            href="./programming.png"
+            type="image/x-icon"
+        />
+        <link
+            rel="stylesheet"
+            href="./stilus.css"
+        />
+        <title>C# string-ek, tömbök és kollekciók</title>
+    </head>
+    <body>
+        <div id="tarto">
+            <div id="bal-tarto">
+                <div id="korok-tarto">
+                    <div>
+                        <a
+                            class="kor-tarto"
+                            href="./index.html"
+                            title="C# alapfogalmak"
+                            >1</a
+                        >
+                    </div>
+                    <div>
+                        <a
+                            class="kor-tarto"
+                            href="./lap_02.html"
+                            title="C# projektek"
+                            >2</a
+                        >
+                    </div>
+                    <div>
+                        <a
+                            class="kor-tarto"
+                            href="./lap_03.html"
+                            title="C# nyelvi alapelemek"
+                            >3</a
+                        >
+                    </div>
+                    <div>
+                        <a
+                            class="kor-tarto"
+                            href="./lap_04.html"
+                            title="C# operátorok és vezérlési szerkezetek"
+                            >4</a
+                        >
+                    </div>
+                    <div>
+                        <a
+                            class="kor-tarto"
+                            href="./lap_05.html"
+                            title="C# metódusok"
+                            >5</a
+                        >
+                    </div>
+                    <div>
+                        <a
+                            class="kor-tarto active"
+                            href="./lap_06.html"
+                            title="C# string-ek, tömbök és kollekciók"
+                            >6</a
+                        >
+                    </div>
+                </div>
+                <div id="nyilak-tarto">
+                    <span
+                        ><a href="../../index.html"
+                            >C# string-ek, tömbök és kollekciók</a
+                        ></span
+                    >
+                </div>
+                <div id="feladat-tarto">
+                    <ol>
+                        <li>
+                            Mit lehet tudni a
+                            <span class="kiemel">string-ekről</span>
+                            <span class="kiemel">C#</span> esetén? (Feladatokkal
+                            a végén!)<span class="nyil">&#129094;</span>
+                            <a
+                                href="./lap_06/kerdes_01_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Mit értünk
+                            <span class="kiemel">string interpoláció</span>
+                            alatt <span class="kiemel">C#</span> esetén?
+                            (Feladatokkal a végén!)
+                            <span class="nyil">&#129094;</span>
+                            <a
+                                href="./lap_06/kerdes_02_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Melyek a
+                            <span class="kiemel">legfontosabb metódusai</span>
+                            a
+                            <span class="kiemel">string típusnak</span>
+                            <span class="kiemel">C#</span> esetén? (Feladatokkal
+                            a végén!)<span class="nyil">&#129094;</span>
+                            <a
+                                href="./lap_06/kerdes_03_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Mit lehet tudni a
+                            <span class="kiemel">stringbuilder-ekről</span>
+                            <span class="kiemel">C#</span> esetén? (Feladatokkal
+                            a végén!)<span class="nyil">&#129094;</span>
+                            <a
+                                href="./lap_06/kerdes_04_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Melyek a
+                            <span class="kiemel">legfontosabb metódusai</span>
+                            a
+                            <span class="kiemel">stringbuilder típusnak</span>
+                            <span class="kiemel">C#</span> esetén? (Feladatokkal
+                            a végén!)<span class="nyil">&#129094;</span>
+                            <a
+                                href="./lap_06/kerdes_05_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Mit értünk
+                            <span class="kiemel">reguláris kifejezés</span>
+                            alatt
+                            <span class="kiemel">C#</span> esetén? (Feladatokkal
+                            a végén!)<span class="nyil">&#129094;</span>
+                            <a
+                                href="./lap_06/kerdes_06_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Mit lehet tudni a
+                            <span class="kiemel">tömbökről</span>
+                            <span class="kiemel">C#</span> esetén? (Feladatokkal
+                            a végén!)<span class="nyil">&#129094;</span>
+                            <a
+                                href="./lap_06/kerdes_07_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Melyek a
+                            <span class="kiemel">legfontosabb metódusai</span>
+                            a
+                            <span class="kiemel">tömböknek</span>
+                            <span class="kiemel">C#</span> esetén? (Feladatokkal
+                            a végén!)<span class="nyil">&#129094;</span>
+                            <a
+                                href="./lap_06/kerdes_08_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Mit értünk
+                            <span class="kiemel">generikusok</span>
+                            alatt
+                            <span class="kiemel">C#</span> esetén?
+                            <span class="nyil">&#129094;</span>
+                            <a
+                                href="./lap_06/kerdes_09_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Milyen
+                            <span class="kiemel">kollekciók</span>
+                            léteznek
+                            <span class="kiemel">C#</span> esetén?
+                            <span class="nyil">&#129094;</span>
+                            <a
+                                href="./lap_06/kerdes_10_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Mit lehet tudni a
+                            <span class="kiemel">List&lt;T&gt;</span>, a
+                            <span class="kiemel">LinkedList&lt;T&gt;</span>, a
+                            <span class="kiemel"
+                                >SortedList&lt;TKey, TValue&gt;</span
+                            >
+                            és az <span class="kiemel">ArrayList</span>
+                            kollekciókról
+                            <span class="kiemel">C#</span> esetén? Milyen fontos
+                            metódusaik vannak?
+                            <span class="nyil">&#129094;</span>
+                            <a
+                                href="./lap_06/kerdes_11_01_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                            |
+                            <a
+                                href="./lap_06/kerdes_11_02_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                            |
+                            <a
+                                href="./lap_06/kerdes_11_03_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                            |
+                            <a
+                                href="./lap_06/kerdes_11_04_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Mit lehet tudni a
+                            <span class="kiemel"
+                                >Dictionary&lt;TKey, TValue&gt;</span
+                            >
+                            és a
+                            <span class="kiemel"
+                                >SortedDictionary&lt;TKey, TValue&gt;</span
+                            >
+                            kollekciókról
+                            <span class="kiemel">C#</span> esetén? Milyen fontos
+                            metódusaik vannak?
+                            <span class="nyil">&#129094;</span>
+                            <a
+                                href="./lap_06/kerdes_12_01_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                            |
+                            <a
+                                href="./lap_06/kerdes_12_02_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Mit lehet tudni a
+                            <span class="kiemel">HashSet&lt;T&gt;</span>, a
+                            <span class="kiemel">HashTable</span> és a
+                            <span class="kiemel">SortedSet&lt;T&gt;</span>
+                            kollekciókról
+                            <span class="kiemel">C#</span> esetén? Milyen fontos
+                            metódusaik vannak?
+                            <span class="nyil">&#129094;</span>
+                            <a
+                                href="./lap_06/kerdes_13_01_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                            |
+                            <a
+                                href="./lap_06/kerdes_13_02_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                            |
+                            <a
+                                href="./lap_06/kerdes_13_03_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Mit lehet tudni a
+                            <span class="kiemel">Queue&lt;T&gt;</span> és a
+                            <span class="kiemel">Queue</span>
+                            kollekciókról
+                            <span class="kiemel">C#</span> esetén? Milyen fontos
+                            metódusaik vannak?
+                            <span class="nyil">&#129094;</span>
+                            <a
+                                href="./lap_06/kerdes_14_01_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                            |
+                            <a
+                                href="./lap_06/kerdes_14_02_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Mit lehet tudni a
+                            <span class="kiemel">Stack&lt;T&gt;</span> és a
+                            <span class="kiemel">Stack</span>
+                            kollekciókról
+                            <span class="kiemel">C#</span> esetén? Milyen fontos
+                            metódusaik vannak?
+                            <span class="nyil">&#129094;</span>
+                            <a
+                                href="./lap_06/kerdes_15_01_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                            |
+                            <a
+                                href="./lap_06/kerdes_15_02_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                    </ol>
+                </div>
+            </div>
+            <div id="jobb-tarto">
+                <iframe
+                    name="betolt"
+                    src="./lap_06/kerdes_01_valasz.md.html"
+                ></iframe>
+            </div>
+        </div>
+    </body>
+</html>

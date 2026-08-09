@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-style="technical" data-wrap-code="on" style="--mdv-content-max: 1750px;">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>kerdes_06_valasz.md</title>
+<style>
+:root{--mdv-space-1: 4px;--mdv-space-2: 8px;--mdv-space-3: 12px;--mdv-space-4: 16px;--mdv-space-5: 20px;--mdv-space-6: 24px;--mdv-space-8: 32px;--mdv-font-sans: system-ui, -apple-system, blinkmacsystemfont, "Segoe UI", "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK JP", "Noto Sans CJK KR", "PingFang SC", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";--mdv-font-serif: "Iowan Old Style", "Palatino Linotype", palatino, "URW Palladio L", georgia, cambria, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK SC", "Noto Serif CJK JP";--mdv-font-mono: ui-monospace, sfmono-regular, "SF Mono", menlo, consolas, "Liberation Mono", "Courier New", monospace, "Noto Sans Mono CJK SC", fangsong, stfangsong;--mdv-font-body: var(--mdv-font-sans);--mdv-font-heading: var(--mdv-font-sans);--mdv-font-code: var(--mdv-font-mono);--mdv-radius-sm: 4px;--mdv-radius-md: 6px;--mdv-radius-lg: 12px;--mdv-radius-pill: 999px;--mdv-duration-fast: .12s}:root,:root[data-theme=light]{--mdv-color-bg: #fff;--mdv-color-text: #1f2937;--mdv-color-text-muted: #4b5563;--mdv-color-surface: #f3f4f6;--mdv-color-surface-hover: #e5e7eb;--mdv-color-border: #e5e7eb;--mdv-color-code-inline-bg: #e4e7eb;--mdv-color-table-stripe: #f8f9fa;--mdv-color-menu-bg: #f3f4f6;--mdv-color-icon: #dadee3;--mdv-color-icon-active: #bcc2cb;--mdv-color-icon-bg: #f4f5f6;--mdv-color-icon-bg-active: color-mix(in srgb, #f4f5f6 78%, transparent);--mdv-color-toc-bg: #f3f4f6;--mdv-color-accent: #3949ab;--mdv-color-accent-hover: #303f9f;--mdv-color-accent-contrast: #fff;--mdv-color-accent-soft: #e8eaf6;--mdv-color-danger: #dc2626;--mdv-color-danger-contrast: #fff;--mdv-color-focus-ring: #3949ab;--mdv-color-mark-bg: rgb(255 240 138 / .7);--mdv-color-warning-bg: #fff7ed;--mdv-color-warning-border: #f59e0b;--mdv-color-info-bg: #e8eaf6;--mdv-color-info-border: #3949ab;--mdv-color-tip-bg: #ecfdf5;--mdv-color-tip-border: #10b981;--mdv-color-danger-bg: #fef2f2;--mdv-color-note-bg: #f3f4f6}@media screen{:root[data-theme=dark]{--mdv-color-bg: #101013;--mdv-color-toc-bg: #06080a;--mdv-color-text: #e5e7eb;--mdv-color-text-muted: #9ca3af;--mdv-color-surface: #262626;--mdv-color-surface-hover: #3f3f46;--mdv-color-border: #3f3f46;--mdv-color-code-inline-bg: #3a3a42;--mdv-color-table-stripe: #262626;--mdv-color-menu-bg: #1e1e1e;--mdv-color-icon: #4b5563;--mdv-color-icon-active: #6b7280;--mdv-color-icon-bg: #2a2a30;--mdv-color-icon-bg-active: color-mix(in srgb, #2a2a30 78%, transparent);--mdv-color-accent: #7986cb;--mdv-color-accent-hover: #9fa8da;--mdv-color-accent-contrast: #1e1e1e;--mdv-color-accent-soft: #2c2f4a;--mdv-color-danger: #ef4444;--mdv-color-danger-contrast: #000;--mdv-color-focus-ring: #9fa8da;--mdv-color-mark-bg: rgb(250 204 21 / .35);--mdv-color-warning-bg: #3a2e15;--mdv-color-warning-border: #d97706;--mdv-color-info-bg: #252b48;--mdv-color-info-border: #7986cb;--mdv-color-tip-bg: #15331f;--mdv-color-tip-border: #34d399;--mdv-color-danger-bg: #4a1c1c;--mdv-color-note-bg: #26262e}}
+:root,:root[data-theme=light]{--mdv-syntax-comment: slategray;--mdv-syntax-punctuation: #999;--mdv-syntax-keyword: #07a;--mdv-syntax-string: #690;--mdv-syntax-number: #905;--mdv-syntax-function: #dd4a68;--mdv-syntax-class-name: #dd4a68;--mdv-syntax-tag: #905;--mdv-syntax-attr-name: #690;--mdv-syntax-attr-value: #07a;--mdv-syntax-operator: #9a6e3a;--mdv-syntax-variable: #e90;--mdv-syntax-property: #905;--mdv-syntax-builtin: #690;--mdv-syntax-regex: #e90;--mdv-syntax-deleted: #905;--mdv-syntax-inserted: #690}@media screen{:root[data-theme=dark]{--mdv-syntax-comment: hsl(30deg 20% 50%);--mdv-syntax-punctuation: inherit;--mdv-syntax-keyword: hsl(350deg 40% 70%);--mdv-syntax-string: hsl(75deg 70% 60%);--mdv-syntax-number: hsl(350deg 40% 70%);--mdv-syntax-function: inherit;--mdv-syntax-class-name: inherit;--mdv-syntax-tag: hsl(350deg 40% 70%);--mdv-syntax-attr-name: hsl(75deg 70% 60%);--mdv-syntax-attr-value: hsl(350deg 40% 70%);--mdv-syntax-operator: hsl(40deg 90% 60%);--mdv-syntax-variable: hsl(40deg 90% 60%);--mdv-syntax-property: hsl(350deg 40% 70%);--mdv-syntax-builtin: hsl(75deg 70% 60%);--mdv-syntax-regex: #e90;--mdv-syntax-deleted: red;--mdv-syntax-inserted: hsl(75deg 70% 60%)}}.mdv-root .token.comment,.mdv-root .token.prolog,.mdv-root .token.doctype,.mdv-root .token.cdata{font-style:italic;color:var(--mdv-syntax-comment)}.mdv-root .token.punctuation{color:var(--mdv-syntax-punctuation)}.mdv-root .token.namespace{opacity:.7}.mdv-root .token.property,.mdv-root .token.symbol{color:var(--mdv-syntax-property)}.mdv-root .token.boolean,.mdv-root .token.number,.mdv-root .token.constant{color:var(--mdv-syntax-number)}.mdv-root .token.selector,.mdv-root .token.string,.mdv-root .token.char,.mdv-root .token.attr-value{color:var(--mdv-syntax-string)}.mdv-root .token.atrule,.mdv-root .token.keyword,.mdv-root .token.important{color:var(--mdv-syntax-keyword)}.mdv-root .token.operator,.mdv-root .token.entity{color:var(--mdv-syntax-operator)}.mdv-root .token.url{color:var(--mdv-syntax-string)}.mdv-root .token.builtin{color:var(--mdv-syntax-builtin)}.mdv-root .token.function{color:var(--mdv-syntax-function)}.mdv-root .token.class-name{color:var(--mdv-syntax-class-name)}.mdv-root .token.regex{color:var(--mdv-syntax-regex)}.mdv-root .token.tag{color:var(--mdv-syntax-tag)}.mdv-root .token.attr-name{color:var(--mdv-syntax-attr-name)}.mdv-root .token.variable{color:var(--mdv-syntax-variable)}.mdv-root .token.deleted{color:var(--mdv-syntax-deleted)}.mdv-root .token.inserted{color:var(--mdv-syntax-inserted)}.mdv-root .token.important,.mdv-root .token.bold{font-weight:700}.mdv-root .token.italic{font-style:italic}
+:root[data-style=business]{--mdv-font-body: "Aptos", "Calibri", "Helvetica Neue", helvetica, arial, system-ui, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";--mdv-font-heading: "Aptos Display", "Aptos", "Calibri", "Helvetica Neue", helvetica, arial, system-ui, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC", sans-serif;--mdv-font-code: var(--mdv-font-mono)}:root[data-style=technical]{--mdv-font-body: var(--mdv-font-sans);--mdv-font-heading: var(--mdv-font-sans);--mdv-font-code: var(--mdv-font-mono)}:root[data-style=academic]{--mdv-font-body: "Charter", "Bitstream Charter", "Sitka Text", cambria, "Liberation Serif", georgia, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Noto Serif CJK SC";--mdv-font-heading: "Charter", "Bitstream Charter", "Sitka Text", cambria, "Liberation Serif", georgia, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Noto Serif CJK SC";--mdv-font-code: var(--mdv-font-mono)}:root[data-style=palatino]{--mdv-font-body: "Palatino", "Palatino Linotype", "Book Antiqua", "URW Palladio L", georgia, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Noto Serif CJK SC";--mdv-font-heading: "Palatino", "Palatino Linotype", "Book Antiqua", "URW Palladio L", georgia, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Noto Serif CJK SC";--mdv-font-code: var(--mdv-font-mono)}:root[data-style=heiti]{--mdv-font-body: "Heiti SC", "黑体", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", sans-serif, system-ui, "Apple Color Emoji", "Segoe UI Emoji";--mdv-font-heading: "Heiti SC", "黑体", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", sans-serif, system-ui;--mdv-font-code: var(--mdv-font-mono)}:root[data-style=mixed]{--mdv-font-body: -apple-system, blinkmacsystemfont, "Segoe UI", helvetica, arial, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", "Noto Sans CJK SC", "PingFang SC", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";--mdv-font-heading: -apple-system, blinkmacsystemfont, "Segoe UI", helvetica, arial, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", "Noto Sans CJK SC", "PingFang SC", sans-serif;--mdv-font-code: var(--mdv-font-mono)}:root[data-style=typewriter]{--mdv-font-body: "Courier Prime", "American Typewriter", "Courier New", courier, var(--mdv-font-mono), "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC";--mdv-font-heading: "Courier Prime", "American Typewriter", "Courier New", courier, var(--mdv-font-mono), "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC";--mdv-font-code: var(--mdv-font-mono)}:root[data-style=handwritten]{--mdv-font-body: "Caveat", "Bradley Hand", "Segoe Script", "Ink Free", "Marker Felt", "Comic Sans MS", cursive, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC";--mdv-font-heading: "Caveat", "Bradley Hand", "Segoe Script", "Ink Free", "Marker Felt", "Comic Sans MS", cursive, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC";--mdv-font-code: var(--mdv-font-mono)}
+html,body{margin:0;background-color:var(--mdv-color-bg)}html{--mdv-toc-width: 0;--mdv-gutter-left-offset: 0;--mdv-content-max: 800px}.mdv-root{box-sizing:border-box;margin-block:0;font-family:var(--mdv-font-body);font-size:calc(16px * var(--mdv-zoom, 1));line-height:1.6;color:var(--mdv-color-text);background-color:var(--mdv-color-bg)}.mdv-root .mdv-content{inline-size:min(100%,var(--mdv-content-max, 800px));margin-inline:auto;padding-block:2rem;padding-inline:1.5rem}.mdv-root *:not(:where(pre.mermaid *)),.mdv-root *:not(:where(pre.mermaid *)):before,.mdv-root *:not(:where(pre.mermaid *)):after{box-sizing:inherit}.mdv-root h1:not(:where(pre.mermaid *)),.mdv-root h2:not(:where(pre.mermaid *)),.mdv-root h3:not(:where(pre.mermaid *)),.mdv-root h4:not(:where(pre.mermaid *)),.mdv-root h5:not(:where(pre.mermaid *)),.mdv-root h6:not(:where(pre.mermaid *)){position:relative;margin-block:1.5em .5em;font-family:var(--mdv-font-heading);font-weight:600;line-height:1.25}.mdv-root h1:not(:where(pre.mermaid *)){font-size:2em}.mdv-root h2:not(:where(pre.mermaid *)){padding-block-end:.3em;font-size:1.5em;border-block-end:1px solid var(--mdv-color-border)}.mdv-root h3:not(:where(pre.mermaid *)){font-size:1.25em}.mdv-root h4:not(:where(pre.mermaid *)){font-size:1em}.mdv-root h5:not(:where(pre.mermaid *)){font-size:.875em}.mdv-root h6:not(:where(pre.mermaid *)){font-size:.85em;color:var(--mdv-color-text-muted)}.mdv-root p:not(:where(pre.mermaid *)),.mdv-root ul:not(:where(pre.mermaid *)),.mdv-root ol:not(:where(pre.mermaid *)),.mdv-root blockquote:not(:where(pre.mermaid *)){margin-block:0 1em}.mdv-root ul:not(:where(pre.mermaid *)),.mdv-root ol:not(:where(pre.mermaid *)){padding-inline-start:2em}.mdv-root li:not(:where(pre.mermaid *))+li:not(:where(pre.mermaid *)){margin-block-start:.25em}.mdv-root ol:not(:where(pre.mermaid *)) ol:not(:where(pre.mermaid *)){list-style-type:lower-roman}.mdv-root ol:not(:where(pre.mermaid *)) ol:not(:where(pre.mermaid *)) ol:not(:where(pre.mermaid *)){list-style-type:lower-alpha}.mdv-root blockquote:not(:where(pre.mermaid *)){margin-inline-start:0;padding-inline-start:1em;color:var(--mdv-color-text-muted);border-inline-start:.25em solid var(--mdv-color-border)}.mdv-root a:not(:where(pre.mermaid *)){color:var(--mdv-color-accent);text-decoration:none}.mdv-root a:not(:where(pre.mermaid *)):hover{text-decoration:underline}.mdv-root code:not(:where(pre.mermaid *)){padding-block:.2em;padding-inline:.4em;font-family:var(--mdv-font-code);font-size:85%;background-color:var(--mdv-color-code-inline-bg);border-radius:var(--mdv-radius-md)}.mdv-root pre:not(:where(pre.mermaid *)){position:relative;overflow:auto;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-code);font-size:85%;line-height:1.45;background-color:var(--mdv-color-surface);border-radius:var(--mdv-radius-md)}.mdv-root .mdv-code-block>pre:not(:where(pre.mermaid *)){padding-block-start:2em}.mdv-root pre:not(:where(pre.mermaid *)) code:not(:where(pre.mermaid *)){padding:0;font-size:100%;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;background-color:transparent;border-radius:0}.mdv-root .mdv-code-block{position:relative;display:block}.mdv-root ol+.mdv-code-block:has(+ol),.mdv-root ol+.mdv-code-block:has(+ul),.mdv-root ul+.mdv-code-block:has(+ol),.mdv-root ul+.mdv-code-block:has(+ul),.mdv-root ol+pre:not(.mermaid):has(+ol),.mdv-root ol+pre:not(.mermaid):has(+ul),.mdv-root ul+pre:not(.mermaid):has(+ol),.mdv-root ul+pre:not(.mermaid):has(+ul){margin-inline-start:2em}.mdv-root .mdv-code-block[data-lang]:before{position:absolute;z-index:1;inset-block-start:.5em;inset-inline-end:.5em;content:attr(data-lang);pointer-events:none;font-family:var(--mdv-font-sans);font-size:11px;font-weight:500;line-height:1;color:var(--mdv-color-text-muted);letter-spacing:.02em;text-transform:none}.mdv-root .mdv-code-block>.mdv-code-copy{position:absolute;inset-block-end:.5em;inset-inline-end:.5em;display:inline-flex;align-items:center;justify-content:center;inline-size:28px;block-size:28px;padding:0;color:var(--mdv-color-text-muted);cursor:pointer;background-color:var(--mdv-color-bg);border:1px solid var(--mdv-color-border);border-radius:var(--mdv-radius-md);opacity:0;transition:opacity var(--mdv-duration-fast) ease,color var(--mdv-duration-fast) ease,background-color var(--mdv-duration-fast) ease}.mdv-root .mdv-code-block:hover>.mdv-code-copy,.mdv-root .mdv-code-block>.mdv-code-copy:focus-visible{opacity:1}.mdv-root .mdv-code-block>.mdv-code-copy:hover{color:var(--mdv-color-text);background-color:var(--mdv-color-surface-hover)}.mdv-root .mdv-code-block>.mdv-code-copy:focus-visible{outline:2px solid var(--mdv-color-focus-ring);outline-offset:2px}.mdv-root .mdv-code-block>.mdv-code-copy.is-copied{color:var(--mdv-color-accent);border-color:var(--mdv-color-accent)}.mdv-root .mdv-code-block>.mdv-code-copy.is-failed{color:var(--mdv-color-danger);border-color:var(--mdv-color-danger)}.mdv-root .mdv-code-block>.mdv-code-copy svg{display:block}@media (hover: none){.mdv-root .mdv-code-block>.mdv-code-copy{opacity:1}}[data-wrap-code=off] .mdv-root pre:not(:where(pre.mermaid *)) code:not(:where(pre.mermaid *)){white-space:pre;overflow-wrap:normal;word-break:normal}.mdv-root table:not(:where(pre.mermaid *)){display:block;overflow:auto;margin-block-end:1em;border-collapse:collapse;border-spacing:0}.mdv-root table:not(:where(pre.mermaid *)) th:not(:where(pre.mermaid *)),.mdv-root table:not(:where(pre.mermaid *)) td:not(:where(pre.mermaid *)){padding-block:.4em;padding-inline:.75em;border:1px solid var(--mdv-color-border)}.mdv-root table:not(:where(pre.mermaid *)) th:not(:where(pre.mermaid *)){font-weight:600}.mdv-root tbody:not(:where(pre.mermaid *)) tr:not(:where(pre.mermaid *)):nth-child(2n){background-color:var(--mdv-color-table-stripe)}.mdv-root hr:not(:where(pre.mermaid *)){block-size:1px;margin-block:1.5em;background-color:var(--mdv-color-border);border:0}.mdv-root img:not(:where(pre.mermaid *)){max-inline-size:100%;block-size:auto}.mdv-root svg.mdv-inline-svg{max-inline-size:100%;block-size:auto}.mdv-root .mdv-broken-image{display:inline-flex;flex-direction:column;gap:var(--mdv-space-1);align-items:center;max-inline-size:100%;padding-block:var(--mdv-space-3);padding-inline:var(--mdv-space-4);font-family:var(--mdv-font-sans);color:var(--mdv-color-text-muted);text-align:center;vertical-align:middle;background-color:var(--mdv-color-surface);border:1px dashed var(--mdv-color-border);border-radius:var(--mdv-radius-md)}.mdv-root .mdv-broken-image__icon{display:inline-flex;color:var(--mdv-color-text-muted)}.mdv-root .mdv-broken-image__label{font-size:.85em;font-weight:600}.mdv-root .mdv-broken-image__alt{font-size:.85em;font-style:italic}.mdv-root .mdv-broken-image__url{max-inline-size:100%;overflow-wrap:anywhere;font-family:var(--mdv-font-code, monospace);font-size:.75em;opacity:.85}.mdv-root .mdv-heading-anchor{position:absolute;inset-inline-end:100%;display:inline-block;padding-inline-end:.25em;font-family:inherit;font-size:inherit;font-style:inherit;font-weight:inherit;line-height:inherit;color:#e5e7eb;text-decoration:none;vertical-align:baseline;background:transparent;opacity:0;transition:opacity var(--mdv-duration-fast) ease}.mdv-root .mdv-heading-anchor:hover{opacity:1}.mdv-root .mdv-heading-anchor:hover,.mdv-root .mdv-heading-anchor:focus,.mdv-root .mdv-heading-anchor:active,.mdv-root .mdv-heading-anchor:visited{color:#e5e7eb;text-decoration:none;background:transparent;outline:none}.mdv-root .mdv-heading-anchor:focus-visible{outline:2px solid var(--mdv-color-focus-ring);outline-offset:2px}[data-theme=dark] .mdv-root .mdv-heading-anchor{color:#3f3f46}.mdv-root h1:hover .mdv-heading-anchor,.mdv-root h2:hover .mdv-heading-anchor,.mdv-root h3:hover .mdv-heading-anchor,.mdv-root h4:hover .mdv-heading-anchor,.mdv-root h5:hover .mdv-heading-anchor,.mdv-root h6:hover .mdv-heading-anchor{opacity:1}[data-theme=dark] .mdv-root .mdv-heading-anchor:hover,[data-theme=dark] .mdv-root .mdv-heading-anchor:focus,[data-theme=dark] .mdv-root .mdv-heading-anchor:active,[data-theme=dark] .mdv-root .mdv-heading-anchor:visited{color:#3f3f46}.mdv-root .md-task-list-item{list-style:none;padding-inline-start:0;margin-inline-start:-1.25em}.mdv-root .md-task-marker{display:inline-block;inline-size:14px;block-size:14px;margin-inline-end:.5em;vertical-align:-2px;background-color:transparent;border:1px solid var(--mdv-color-border);border-radius:3px}.mdv-root .md-task-marker--checked{position:relative;background-color:var(--mdv-color-accent);border-color:var(--mdv-color-accent)}.mdv-root .md-task-marker--checked:after{position:absolute;inset-block-start:1px;inset-inline-start:4px;inline-size:4px;block-size:8px;content:"";border-block-end:2px solid var(--mdv-color-accent-contrast);border-inline-end:2px solid var(--mdv-color-accent-contrast);transform:rotate(45deg)}.mdv-root mark:not(:where(pre.mermaid *)){padding-inline:.15em;color:inherit;background-color:var(--mdv-color-mark-bg);border-radius:2px}.mdv-root ins:not(:where(pre.mermaid *)){text-decoration:underline;text-decoration-color:currentcolor}.mdv-root kbd:not(:where(pre.mermaid *)){padding-block:.1em;padding-inline:.4em;font-family:var(--mdv-font-code);font-size:.85em;background-color:var(--mdv-color-surface);border:1px solid var(--mdv-color-border);border-radius:3px}.mdv-root sub:not(:where(pre.mermaid *)),.mdv-root sup:not(:where(pre.mermaid *)){font-size:.75em;line-height:0}.mdv-root sub:not(:where(pre.mermaid *)){vertical-align:sub}.mdv-root sup:not(:where(pre.mermaid *)){vertical-align:super}.mdv-root abbr:not(:where(pre.mermaid *))[title]{cursor:help;text-decoration:underline dotted}.mdv-root dl:not(:where(pre.mermaid *)){margin-block:0 1em}.mdv-root dt:not(:where(pre.mermaid *)){margin-block-start:.5em;font-weight:600}.mdv-root dd:not(:where(pre.mermaid *)){margin-block-start:.25em;margin-inline-start:1.5em}.mdv-root details:not(:where(pre.mermaid *)){margin-block:1em}.mdv-root summary:not(:where(pre.mermaid *)){font-weight:600;cursor:pointer}.mdv-root .footnotes{padding-block-start:1em;margin-block-start:2em;font-size:.9em;color:var(--mdv-color-text-muted);border-block-start:1px solid var(--mdv-color-border)}.mdv-root .footnotes-sep{display:none}.mdv-root .footnotes-list{padding-inline-start:0;margin-block:0;list-style:none}.mdv-root .footnote-item{padding-inline-start:0}.mdv-root .footnote-item>p:not(:where(pre.mermaid *)){margin-block:0 .5em}.mdv-root .footnote-backref{color:var(--mdv-color-accent);text-decoration:none}.mdv-root .footnote-backref:hover{text-decoration:none}.mdv-root .md-container{padding-block:.5em;padding-inline:1.25em;margin-block:1em;border-inline-start:4px solid var(--mdv-color-border);border-radius:var(--mdv-radius-md)}.mdv-root .md-container>:first-child{margin-block-start:0}.mdv-root .md-container>:last-child{margin-block-end:0}.mdv-root .md-container:before{display:inline-flex;margin-inline-end:.4em;font-weight:600}.mdv-root .md-container__title{display:inline-block;margin:0 0 .5em;font-weight:600}.mdv-root .md-container:not(:has(.md-container__title))>:first-child{margin-block-start:.5em}.mdv-root .md-container--warning{background-color:var(--mdv-color-warning-bg);border-inline-start-color:var(--mdv-color-warning-border)}.mdv-root .md-container--warning:before{content:"⚠️"}.mdv-root .md-container--info{background-color:var(--mdv-color-info-bg);border-inline-start-color:var(--mdv-color-info-border)}.mdv-root .md-container--info:before{content:"ℹ️"}.mdv-root .md-container--tip{background-color:var(--mdv-color-tip-bg);border-inline-start-color:var(--mdv-color-tip-border)}.mdv-root .md-container--tip:before{content:"💡"}.mdv-root .md-container--danger{background-color:var(--mdv-color-danger-bg);border-inline-start-color:var(--mdv-color-danger)}.mdv-root .md-container--danger:before{content:"🚨"}.mdv-root .md-container--note{background-color:var(--mdv-color-note-bg);border-inline-start-color:var(--mdv-color-text-muted)}.mdv-root .md-container--note:before{content:"📝"}.mdv-root .mdv-frontmatter>summary:not(:where(pre.mermaid *)){font-weight:400}.mdv-root .mdv-footnote-highlight{padding-block:4px;padding-inline:8px;margin-block:-4px;margin-inline:-8px;border-radius:var(--mdv-radius-md);box-shadow:0 0 0 2px var(--mdv-color-accent);transition:box-shadow var(--mdv-duration-fast) ease}
+.mdv-root *:not(pre.mermaid *){box-sizing:border-box}.mdv-root pre.mermaid[data-processed=true]{margin-block:1.5rem;padding:0;font-family:initial;line-height:initial;letter-spacing:initial;text-align:center;background:none;cursor:zoom-in}.mdv-root pre.mermaid[data-processed=true] svg{display:block;max-inline-size:100%;block-size:auto;margin-inline:auto}.mdv-root .mdv-mermaid-error{margin-block:.5em 0;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-body);text-align:start;background-color:var(--mdv-color-danger-bg, rgb(255 103 103 / .08));border:1px solid var(--mdv-color-danger, #ff6767);border-radius:var(--mdv-radius-md, 6px);cursor:default}.mdv-root .mdv-mermaid-error pre{margin-block:.5em 0;padding:0;font-family:var(--mdv-font-code, monospace);font-size:.85em;white-space:pre-wrap;background:none}
+.mdv-root pre.mdv-graphviz[data-processed=true]{margin-block:1.5rem;padding:0;font-family:initial;line-height:initial;letter-spacing:initial;text-align:center;background:none;cursor:zoom-in}.mdv-root pre.mdv-graphviz[data-processed=true] svg{display:block;max-inline-size:100%;block-size:auto;margin-inline:auto}.mdv-root .mdv-graphviz-error{margin-block:.5em 0;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-body);text-align:start;background-color:var(--mdv-color-danger-bg, rgb(255 103 103 / .08));border:1px solid var(--mdv-color-danger, #ff6767);border-radius:var(--mdv-radius-md, 6px);cursor:default}.mdv-root .mdv-graphviz-error pre{margin-block:.5em 0;padding:0;font-family:var(--mdv-font-code, monospace);font-size:.85em;white-space:pre-wrap;background:none}
+.mdv-root pre.mdv-vega[data-processed=true],.mdv-root pre.mdv-vega-lite[data-processed=true]{margin-block:1.5rem;padding:0;font-family:initial;line-height:initial;letter-spacing:initial;text-align:center;background:none;cursor:zoom-in}.mdv-root pre.mdv-vega[data-processed=true] svg,.mdv-root pre.mdv-vega-lite[data-processed=true] svg{display:block;max-inline-size:100%;block-size:auto;margin-inline:auto}.mdv-root .mdv-vega-error,.mdv-root .mdv-vega-lite-error{margin-block:.5em 0;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-body);text-align:start;background-color:var(--mdv-color-danger-bg, rgb(255 103 103 / .08));border:1px solid var(--mdv-color-danger, #ff6767);border-radius:var(--mdv-radius-md, 6px);cursor:default}.mdv-root .mdv-vega-error pre,.mdv-root .mdv-vega-lite-error pre{margin-block:.5em 0;padding:0;font-family:var(--mdv-font-code, monospace);font-size:.85em;white-space:pre-wrap;background:none}
+.mdv-root span.mdv-math-inline{display:inline-block;overflow:visible;color:var(--mdv-color-text);padding-inline-end:.3em;font-family:var(--mdv-font-code, monospace)}.mdv-root span.mdv-math-inline[data-processed=true]{font-family:inherit}.mdv-root pre.mdv-math-block{display:block;margin-block:1.5rem;padding:0;padding-inline-end:.5em;overflow:visible;font-family:var(--mdv-font-code, monospace);font-size:1.1em;line-height:1.4;color:var(--mdv-color-text);text-align:center;background:none}.mdv-root pre.mdv-math-block[data-processed=true]{font-family:inherit;cursor:zoom-in}.mdv-root div.mdv-math-mathml{display:block;margin-block:1.5rem;overflow:visible;font-size:1.1em;color:var(--mdv-color-text);text-align:center}.mdv-root div.mdv-math-mathml[data-processed=true]{cursor:zoom-in}.mdv-root span.mdv-math-inline svg{display:inline-block;max-inline-size:100%;block-size:auto;overflow:visible}.mdv-root pre.mdv-math-block svg,.mdv-root div.mdv-math-mathml svg{display:block;max-inline-size:100%;block-size:auto;margin-inline:auto}.mdv-root mjx-container{overflow:visible;font-family:inherit;color:inherit}.mdv-root mjx-container[display=true]{display:block;margin-inline:auto}.mdv-root span.mdv-math-inline:empty,.mdv-root pre.mdv-math-block:empty,.mdv-root div.mdv-math-mathml:empty{display:none}.mdv-root .mdv-math-error{margin-block:.5em 0;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-body);text-align:start;background-color:var(--mdv-color-danger-bg, rgb(255 103 103 / .08));border:1px solid var(--mdv-color-danger, #ff6767);border-radius:var(--mdv-radius-md, 6px);cursor:default}.mdv-root .mdv-math-error pre{margin-block:.5em 0;padding:0;font-family:var(--mdv-font-code, monospace);font-size:.85em;white-space:pre-wrap;background:none}
+@media print{@page{size:a4 portrait}.viewer,.viewer.has-sidebar{display:block;padding-inline:0!important;padding-block:0!important;min-block-size:0;--mdv-toc-width: 0 !important;--mdv-gutter-left-offset: 0 !important}.viewer>*:not(#mdv-root){display:none!important}.gutter,.toolbar,.menu,.submenu,.overlay,.toc,nav.toc,.resize-handle,.anchor{display:none!important}.mdv-heading-anchor,.mdv-code-copy{display:none!important}.mdv-root,#mdv-root{inline-size:auto}.mdv-content{--mdv-content-max: none;inline-size:100%!important;max-inline-size:none!important;margin-inline:0!important}}
+
+/* I-25 export-only: click-to-zoom неработоспособен в самодостаточном файле
+   (нет SW/JS), поэтому возвращаем диаграммам/формулам обычный курсор. */
+.mdv-root .mdv-mermaid[data-processed='true'],
+.mdv-root pre.mermaid[data-processed='true'],
+.mdv-root pre.mdv-graphviz[data-processed='true'],
+.mdv-root pre.mdv-vega[data-processed='true'],
+.mdv-root pre.mdv-vega-lite[data-processed='true'],
+.mdv-root pre.mdv-math-block[data-processed='true'],
+.mdv-root div.mdv-math-mathml[data-processed='true'],
+.mdv-root .mdv-mermaid[data-processed='true'] svg,
+.mdv-root pre.mermaid[data-processed='true'] svg,
+.mdv-root pre.mdv-graphviz[data-processed='true'] svg,
+.mdv-root pre.mdv-vega[data-processed='true'] svg,
+.mdv-root pre.mdv-vega-lite[data-processed='true'] svg,
+.mdv-root pre.mdv-math-block[data-processed='true'] svg,
+.mdv-root div.mdv-math-mathml[data-processed='true'] svg {
+  cursor: default !important;
+}
+</style>
+</head>
+<body>
+<article class="mdv-root"><div class="mdv-content"><h1 id="mi-az-in-paraméter-szerepe-c-metódusok-esetén">Mi az <code>in paraméter</code> szerepe <code>C# metódusok</code> esetén?</h1>
+<h1 id="az-in-szerepe-c-metódusok-esetén">Az <code>in</code> szerepe C# metódusok esetén</h1>
+<p>Az <code>in</code> egy <strong>paraméterátadási mód</strong> C#-ban. Azt jelzi, hogy a metódus egy változót <strong>referencián keresztül, csak olvasási célból</strong> kap meg.</p>
+<p>Egyszerűen:</p>
+<blockquote>
+<p><strong>Az <code>in</code> paraméterrel a metódus hozzáférhet a hívó változójához, de annak értékét nem módosíthatja.</strong></p>
+</blockquote>
+<p>Az <code>in</code> a korábban megismert <code>ref</code> és <code>out</code> mellett a referencia-alapú paraméterátadás egyik formája.</p>
+<hr>
+<h2 id="1-egyszerű-példa">1. Egyszerű példa</h2>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">Kiir</span><span class="token punctuation">(</span><span class="token keyword">in</span> <span class="token class-name"><span class="token keyword">int</span></span> szam<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span>szam<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>Meghívás:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">int</span></span> szam <span class="token operator">=</span> <span class="token number">100</span><span class="token punctuation">;</span>
+
+<span class="token function">Kiir</span><span class="token punctuation">(</span><span class="token keyword">in</span> szam<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>A metódus el tudja olvasni a <code>szam</code> értékét:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">100
+</code></pre></div>
+<p>Viszont nem módosíthatja:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">Kiir</span><span class="token punctuation">(</span><span class="token keyword">in</span> <span class="token class-name"><span class="token keyword">int</span></span> szam<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    szam <span class="token operator">=</span> <span class="token number">200</span><span class="token punctuation">;</span>   <span class="token comment">// HIBA</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>Az <code>in</code> paraméter <strong>csak olvasható</strong>.</p>
+<hr>
+<h1 id="2-miért-van-szükség-az-in-paraméterre">2. Miért van szükség az <code>in</code> paraméterre?</h1>
+<p>Normál paraméterátadásnál egy értéktípus esetén az érték másolódik:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">Kiir</span><span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">int</span></span> szam<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span>szam<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>Az <code>in</code> ezzel szemben lehetővé teszi, hogy a metódus <strong>referencián keresztül</strong> férjen hozzá az eredeti változóhoz, miközben nem módosíthatja azt.</p>
+<p>Ez különösen nagy méretű struktúrák (<code>struct</code>) esetén lehet hasznos, mert nem feltétlenül kell az egész struktúrát lemásolni.</p>
+<hr>
+<h1 id="3-in-és-ref-összehasonlítása">3. <code>in</code> és <code>ref</code> összehasonlítása</h1>
+<p>A két paraméterátadási mód hasonló, de fontos különbség van közöttük.</p>
+<h3 id="ref"><code>ref</code></h3>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">Novel</span><span class="token punctuation">(</span><span class="token keyword">ref</span> <span class="token class-name"><span class="token keyword">int</span></span> szam<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    szam<span class="token operator">++</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>A metódus:</p>
+<ul>
+<li>olvashatja;</li>
+<li>módosíthatja</li>
+</ul>
+<p>a változót.</p>
+<h3 id="in"><code>in</code></h3>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">Kiir</span><span class="token punctuation">(</span><span class="token keyword">in</span> <span class="token class-name"><span class="token keyword">int</span></span> szam<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span>szam<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>A metódus:</p>
+<ul>
+<li>olvashatja;</li>
+<li><strong>nem módosíthatja</strong></li>
+</ul>
+<p>a változót.</p>
+<p>Tehát:</p>
+<table>
+<thead>
+<tr>
+<th>Paraméter</th>
+<th align="right">Olvasható</th>
+<th align="right">Módosítható</th>
+<th align="right">Előzetes érték szükséges</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>normál</td>
+<td align="right">igen</td>
+<td align="right">csak a másolat</td>
+<td align="right">nem</td>
+</tr>
+<tr>
+<td><code>in</code></td>
+<td align="right">igen</td>
+<td align="right"><strong>nem</strong></td>
+<td align="right"><strong>igen</strong></td>
+</tr>
+<tr>
+<td><code>ref</code></td>
+<td align="right">igen</td>
+<td align="right"><strong>igen</strong></td>
+<td align="right"><strong>igen</strong></td>
+</tr>
+<tr>
+<td><code>out</code></td>
+<td align="right">nem az érték beérkezésekor</td>
+<td align="right"><strong>igen</strong></td>
+<td align="right"><strong>nem</strong></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h1 id="4-in-és-out-különbsége">4. <code>in</code> és <code>out</code> különbsége</h1>
+<p>Az <code>out</code> esetén a metódus feladata, hogy értéket adjon a paraméternek:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">GetSzam</span><span class="token punctuation">(</span><span class="token keyword">out</span> <span class="token class-name"><span class="token keyword">int</span></span> szam<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    szam <span class="token operator">=</span> <span class="token number">100</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>Az <code>in</code> esetén viszont a metódus <strong>kap egy már létező értéket</strong>, amelyet csak olvashat:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">Kiir</span><span class="token punctuation">(</span><span class="token keyword">in</span> <span class="token class-name"><span class="token keyword">int</span></span> szam<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span>szam<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>Ezért:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">in
+↓
+már van érték
+↓
+csak olvasás
+
+out
+↓
+még nincs szükség értékre
+↓
+a metódus ad értéket
+</code></pre></div>
+<hr>
+<h1 id="5-az-in-paramétert-inicializálni-kell">5. Az <code>in</code> paramétert inicializálni kell</h1>
+<p>Mivel az <code>in</code> paraméter a metódus számára egy már meglévő értéket jelent, a hívó változónak rendelkeznie kell értékkel.</p>
+<p>Helyes:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">int</span></span> szam <span class="token operator">=</span> <span class="token number">100</span><span class="token punctuation">;</span>
+
+<span class="token function">Kiir</span><span class="token punctuation">(</span><span class="token keyword">in</span> szam<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Ez viszont hibás:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">int</span></span> szam<span class="token punctuation">;</span>
+
+<span class="token function">Kiir</span><span class="token punctuation">(</span><span class="token keyword">in</span> szam<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>A változó nincs inicializálva.</p>
+<hr>
+<h1 id="6-az-in-használata-a-metódus-hívásakor">6. Az <code>in</code> használata a metódus hívásakor</h1>
+<p>Az <code>in</code> kulcsszó megadható a hívásnál:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">int</span></span> szam <span class="token operator">=</span> <span class="token number">100</span><span class="token punctuation">;</span>
+
+<span class="token function">Kiir</span><span class="token punctuation">(</span><span class="token keyword">in</span> szam<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>A metódus deklarációja:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">Kiir</span><span class="token punctuation">(</span><span class="token keyword">in</span> <span class="token class-name"><span class="token keyword">int</span></span> szam<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span>szam<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>Itt tehát mindkét oldalon szerepel:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">in int szam
+</code></pre></div>
+<p>és:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">in szam
+</code></pre></div>
+<hr>
+<h1 id="7-az-in-elhagyható-a-hívásnál">7. Az <code>in</code> elhagyható a hívásnál</h1>
+<p>A C# egyik érdekessége, hogy bizonyos esetekben a hívásnál az <code>in</code> kulcsszó <strong>elhagyható</strong>.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">Kiir</span><span class="token punctuation">(</span><span class="token keyword">in</span> <span class="token class-name"><span class="token keyword">int</span></span> szam<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span>szam<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>Meghívható így:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">int</span></span> szam <span class="token operator">=</span> <span class="token number">100</span><span class="token punctuation">;</span>
+
+<span class="token function">Kiir</span><span class="token punctuation">(</span>szam<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>A C# tudja, hogy a metódus <code>in</code> paramétert vár.</p>
+<p>Megadható explicit módon is:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token function">Kiir</span><span class="token punctuation">(</span><span class="token keyword">in</span> szam<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Mindkettő működhet.</p>
+<hr>
+<h1 id="8-miért-érdekes-ez-a-ref-hez-képest">8. Miért érdekes ez a <code>ref</code>-hez képest?</h1>
+<p>A <code>ref</code> esetében a hívásnál <strong>kötelező</strong> a <code>ref</code>:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token function">Novel</span><span class="token punctuation">(</span><span class="token keyword">ref</span> szam<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Az <code>in</code> esetében viszont az <code>in</code> a hívásból elhagyható:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token function">Kiir</span><span class="token punctuation">(</span>szam<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>vagy:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token function">Kiir</span><span class="token punctuation">(</span><span class="token keyword">in</span> szam<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Ez az egyik fontos szintaktikai különbség.</p>
+<hr>
+<h1 id="9-in-használata-struktúrákkal">9. <code>in</code> használata struktúrákkal</h1>
+<p>Az <code>in</code> leginkább akkor érdekes, amikor nagyobb méretű értéktípusokat, például struktúrákat adunk át.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token keyword">struct</span> <span class="token class-name">Pont</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword">public</span> <span class="token class-name"><span class="token keyword">double</span></span> X<span class="token punctuation">;</span>
+    <span class="token keyword">public</span> <span class="token class-name"><span class="token keyword">double</span></span> Y<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>Egy metódus:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">Kiir</span><span class="token punctuation">(</span><span class="token keyword">in</span> <span class="token class-name">Pont</span> pont<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span><span class="token interpolation-string"><span class="token string">$"X: </span><span class="token interpolation"><span class="token punctuation">{</span><span class="token expression language-csharp">pont<span class="token punctuation">.</span>X</span><span class="token punctuation">}</span></span><span class="token string">"</span></span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span><span class="token interpolation-string"><span class="token string">$"Y: </span><span class="token interpolation"><span class="token punctuation">{</span><span class="token expression language-csharp">pont<span class="token punctuation">.</span>Y</span><span class="token punctuation">}</span></span><span class="token string">"</span></span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>Használata:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name">Pont</span> p <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token constructor-invocation class-name">Pont</span>
+<span class="token punctuation">{</span>
+    X <span class="token operator">=</span> <span class="token number">10</span><span class="token punctuation">,</span>
+    Y <span class="token operator">=</span> <span class="token number">20</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+<span class="token function">Kiir</span><span class="token punctuation">(</span><span class="token keyword">in</span> p<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>A metódus hozzáfér a <code>Pont</code> adataihoz, de nem módosíthatja az eredeti struktúrát.</p>
+<hr>
+<h1 id="10-miért-lehet-gyorsabb">10. Miért lehet gyorsabb?</h1>
+<p>Tegyük fel, hogy van egy nagy struktúránk:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token keyword">struct</span> <span class="token class-name">NagyAdat</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword">public</span> <span class="token class-name"><span class="token keyword">long</span></span> A<span class="token punctuation">;</span>
+    <span class="token keyword">public</span> <span class="token class-name"><span class="token keyword">long</span></span> B<span class="token punctuation">;</span>
+    <span class="token keyword">public</span> <span class="token class-name"><span class="token keyword">long</span></span> C<span class="token punctuation">;</span>
+    <span class="token keyword">public</span> <span class="token class-name"><span class="token keyword">long</span></span> D<span class="token punctuation">;</span>
+    <span class="token keyword">public</span> <span class="token class-name"><span class="token keyword">long</span></span> E<span class="token punctuation">;</span>
+    <span class="token comment">// ...</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>Normál értékparaméter esetén az érték másolása szükséges lehet:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">Feldolgoz</span><span class="token punctuation">(</span><span class="token class-name">NagyAdat</span> adat<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token comment">// ...</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p><code>in</code> használatával:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">Feldolgoz</span><span class="token punctuation">(</span><span class="token keyword">in</span> <span class="token class-name">NagyAdat</span> adat<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token comment">// ...</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>a metódus referencián keresztül férhet hozzá az adathoz, miközben nem módosíthatja azt.</p>
+<p>Ez csökkentheti a másolás költségét.</p>
+<p><strong>Fontos:</strong> kis típusoknál, például <code>int</code>, <code>double</code> vagy <code>bool</code> esetén általában nincs gyakorlati teljesítményelőnye annak, hogy <code>in</code>-t használunk.</p>
+<hr>
+<h1 id="11-in-referencia-readonly">11. <code>in</code> referencia + readonly</h1>
+<p>Az <code>in</code> paraméter lényegében ezt a két tulajdonságot kapcsolja össze:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">referencia
+    +
+csak olvasható hozzáférés
+</code></pre></div>
+<p>Ezért a metódus:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">Feldolgoz</span><span class="token punctuation">(</span><span class="token keyword">in</span> <span class="token class-name">NagyAdat</span> adat<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span>adat<span class="token punctuation">.</span>A<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>olvashatja:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp">adat<span class="token punctuation">.</span>A
+</code></pre></div>
+<p>de nem írhatja:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp">adat<span class="token punctuation">.</span>A <span class="token operator">=</span> <span class="token number">100</span><span class="token punctuation">;</span> <span class="token comment">// HIBA</span>
+</code></pre></div>
+<hr>
+<h1 id="12-in-és-referencia-típusok">12. <code>in</code> és referencia típusok</h1>
+<p>Az <code>in</code> nem csak értéktípusoknál használható.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">Kiir</span><span class="token punctuation">(</span><span class="token keyword">in</span> <span class="token class-name"><span class="token keyword">string</span></span> szoveg<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span>szoveg<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>Viszont itt az <code>in</code> használata általában nem jelent különösebb előnyt.</p>
+<p>A <code>string</code> már eleve referencia típus, ezért ilyen egyszerű esetekben a normál paraméterátadás az általánosabb megoldás:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">Kiir</span><span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">string</span></span> szoveg<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span>szoveg<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>Az <code>in</code> elsősorban <strong>nagy értéktípusok, különösen struktúrák</strong> esetén érdekes.</p>
+<hr>
+<h1 id="13-az-in-nem-azt-jelenti-hogy-az-objektum-belseje-sem-módosítható">13. Az <code>in</code> nem azt jelenti, hogy az objektum belseje sem módosítható</h1>
+<p>Ez egy fontos finomság.</p>
+<p>Ha egy referencia típusú objektumot adunk át <code>in</code> paraméterként, akkor maga a referencia nem cserélhető le, de az objektum állapota bizonyos esetekben módosítható.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token keyword">class</span> <span class="token class-name">Ember</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword">public</span> <span class="token return-type class-name"><span class="token keyword">string</span></span> Nev <span class="token punctuation">{</span> <span class="token keyword">get</span><span class="token punctuation">;</span> <span class="token keyword">set</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>És:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">Modosit</span><span class="token punctuation">(</span><span class="token keyword">in</span> <span class="token class-name">Ember</span> ember<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    ember<span class="token punctuation">.</span>Nev <span class="token operator">=</span> <span class="token string">"János"</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>Az <code>in</code> itt nem teszi az <code>Ember</code> objektumot teljes egészében immutable objektummá.</p>
+<p>A referencia változtatása azonban nem megengedett:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">Modosit</span><span class="token punctuation">(</span><span class="token keyword">in</span> <span class="token class-name">Ember</span> ember<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    ember <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token constructor-invocation class-name">Ember</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment">// HIBA</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>Tehát:</p>
+<blockquote>
+<p>Az <code>in</code> elsősorban magát a <strong>paraméterként átadott referenciát</strong> teszi csak olvashatóvá, nem automatikusan az objektum teljes belső állapotát.</p>
+</blockquote>
+<hr>
+<h1 id="14-in-és-readonly-struct">14. <code>in</code> és <code>readonly struct</code></h1>
+<p>Az <code>in</code> különösen jól együttműködik a <code>readonly struct</code> típussal.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token keyword">readonly</span> <span class="token keyword">struct</span> <span class="token class-name">Pont</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword">public</span> <span class="token keyword">readonly</span> <span class="token class-name"><span class="token keyword">double</span></span> X<span class="token punctuation">;</span>
+    <span class="token keyword">public</span> <span class="token keyword">readonly</span> <span class="token class-name"><span class="token keyword">double</span></span> Y<span class="token punctuation">;</span>
+
+    <span class="token keyword">public</span> <span class="token function">Pont</span><span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">double</span></span> x<span class="token punctuation">,</span> <span class="token class-name"><span class="token keyword">double</span></span> y<span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        X <span class="token operator">=</span> x<span class="token punctuation">;</span>
+        Y <span class="token operator">=</span> y<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>Metódus:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">Kiir</span><span class="token punctuation">(</span><span class="token keyword">in</span> <span class="token class-name">Pont</span> pont<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span><span class="token interpolation-string"><span class="token string">$"</span><span class="token interpolation"><span class="token punctuation">{</span><span class="token expression language-csharp">pont<span class="token punctuation">.</span>X</span><span class="token punctuation">}</span></span><span class="token string">, </span><span class="token interpolation"><span class="token punctuation">{</span><span class="token expression language-csharp">pont<span class="token punctuation">.</span>Y</span><span class="token punctuation">}</span></span><span class="token string">"</span></span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>Itt egyértelműen látszik a cél:</p>
+<blockquote>
+<p>nagyobb értéktípus átadása másolás nélkül, csak olvasási célra.</p>
+</blockquote>
+<hr>
+<h1 id="15-in-és-metódus-túlterhelés">15. <code>in</code> és metódus túlterhelés</h1>
+<p>Az <code>in</code> a metódusok túlterhelésénél is érdekes.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">Pelda</span><span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">int</span></span> szam<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+<span class="token punctuation">}</span>
+
+<span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">Pelda</span><span class="token punctuation">(</span><span class="token keyword">in</span> <span class="token class-name"><span class="token keyword">int</span></span> szam<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>Ezekkel azonban óvatosan kell bánni, mert az <code>in</code> paraméter és a normál értékparaméter közötti különbség nem minden hívási helyzetben használható egyszerűen túlterhelési megkülönböztetésre.</p>
+<p>A gyakorlatban nem célszerű ilyen módon túlterheléseket létrehozni pusztán az <code>in</code> miatt.</p>
+<hr>
+<h1 id="16-in-és-ref-readonly">16. <code>in</code> és <code>ref readonly</code></h1>
+<p>A C#-ban találkozhatunk a <code>ref readonly</code> fogalmával is.</p>
+<p>Ez szintén a <strong>referencián keresztüli, csak olvasható hozzáféréshez</strong> kapcsolódik.</p>
+<p>Például egy metódus visszatérhet <code>ref readonly</code> értékkel:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token keyword">ref</span> <span class="token keyword">readonly</span> <span class="token return-type class-name"><span class="token keyword">int</span></span> <span class="token function">GetErtek</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token comment">// ...</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>Ez azonban már egy fejlettebb téma.</p>
+<p>Az alapvető különbség:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">in
+→ paraméterátadás
+
+ref readonly
+→ referencia szerinti, csak olvasható visszatérés / referencia
+</code></pre></div>
+<hr>
+<h1 id="17-a-négy-paraméterátadási-mód-együtt">17. A négy paraméterátadási mód együtt</h1>
+<p>Most már érdemes együtt látni a négy fontos formát.</p>
+<h3 id="normál-paraméter">Normál paraméter</h3>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">Pelda</span><span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">int</span></span> x<span class="token punctuation">)</span>
+</code></pre></div>
+<p>A metódus egy értéket kap.</p>
+<h3 id="ref-1"><code>ref</code></h3>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">Pelda</span><span class="token punctuation">(</span><span class="token keyword">ref</span> <span class="token class-name"><span class="token keyword">int</span></span> x<span class="token punctuation">)</span>
+</code></pre></div>
+<p>A metódus egy meglévő változót kap, és módosíthatja.</p>
+<h3 id="out"><code>out</code></h3>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">Pelda</span><span class="token punctuation">(</span><span class="token keyword">out</span> <span class="token class-name"><span class="token keyword">int</span></span> x<span class="token punctuation">)</span>
+</code></pre></div>
+<p>A metódusnak értéket kell előállítania.</p>
+<h3 id="in-1"><code>in</code></h3>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">Pelda</span><span class="token punctuation">(</span><span class="token keyword">in</span> <span class="token class-name"><span class="token keyword">int</span></span> x<span class="token punctuation">)</span>
+</code></pre></div>
+<p>A metódus meglévő értéket kap, de csak olvashatja.</p>
+<hr>
+<h1 id="18-a-négy-forma-egy-táblázatban">18. A négy forma egy táblázatban</h1>
+<table>
+<thead>
+<tr>
+<th>Paraméter</th>
+<th align="right">Meglévő érték kell?</th>
+<th align="right">Olvasható</th>
+<th align="right">Módosítható</th>
+<th>Tipikus cél</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>normál</td>
+<td align="right">igen</td>
+<td align="right">igen</td>
+<td align="right">csak helyi másolat</td>
+<td>általános paraméter</td>
+</tr>
+<tr>
+<td><code>in</code></td>
+<td align="right">igen</td>
+<td align="right">igen</td>
+<td align="right"><strong>nem</strong></td>
+<td>nagy értéktípus olvasása</td>
+</tr>
+<tr>
+<td><code>ref</code></td>
+<td align="right">igen</td>
+<td align="right">igen</td>
+<td align="right"><strong>igen</strong></td>
+<td>meglévő változó módosítása</td>
+</tr>
+<tr>
+<td><code>out</code></td>
+<td align="right">nem</td>
+<td align="right">kezdetben nem</td>
+<td align="right"><strong>igen</strong></td>
+<td>eredmény visszaadása</td>
+</tr>
+</tbody>
+</table>
+<p>Ezt érdemes megjegyezni:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">        BE      KI
+         │       │
+         │       │
+normal   ✓       -
+in       ✓       -
+ref      ✓       ✓
+out      -       ✓
+</code></pre></div>
+<p>Az <code>in</code> tehát lényegében:</p>
+<p><strong>„Add ide referenciával, de én csak olvasni fogom.”</strong></p>
+<hr>
+<h1 id="19-mikor-érdemes-használni">19. Mikor érdemes használni?</h1>
+<p>Az <code>in</code> használata elsősorban akkor indokolt, ha:</p>
+<ul>
+<li>nagyobb <code>struct</code> értéket adunk át;</li>
+<li>nem szeretnénk az értéket lemásolni;</li>
+<li>a metódusnak csak olvasnia kell az adatot;</li>
+<li>fontos, hogy a metódus ne módosíthassa a paramétert.</li>
+</ul>
+<p>Egyszerű <code>int</code>, <code>double</code> vagy <code>bool</code> esetén általában nincs szükség rá.</p>
+<p>Például ezt:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">Negyzet</span><span class="token punctuation">(</span><span class="token keyword">in</span> <span class="token class-name"><span class="token keyword">int</span></span> szam<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span>szam <span class="token operator">*</span> szam<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>általában nem érdemes így megírni:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">Negyzet</span><span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">int</span></span> szam<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span>szam <span class="token operator">*</span> szam<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>helyett.</p>
+<p>Az <code>in</code> fő előnye nagyobb értéktípusoknál jelentkezhet.</p>
+<hr>
+<h1 id="20-összefoglalás">20. Összefoglalás</h1>
+<p>Az <code>in</code> egy <strong>csak olvasható referencia-paraméter</strong>.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">Feldolgoz</span><span class="token punctuation">(</span><span class="token keyword">in</span> <span class="token class-name">Adat</span> adat<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token comment">// adat olvasható</span>
+    <span class="token comment">// adat módosítása nem megengedett</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>A hívó változójának már rendelkeznie kell értékkel:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name">Adat</span> adat <span class="token operator">=</span> <span class="token range operator">..</span><span class="token punctuation">.</span><span class="token punctuation">;</span>
+
+<span class="token function">Feldolgoz</span><span class="token punctuation">(</span><span class="token keyword">in</span> adat<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>A <code>ref</code>-hez hasonlóan referencián keresztül történik az átadás, de:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">ref
+↓
+olvasás + módosítás
+
+in
+↓
+csak olvasás
+
+out
+↓
+eredmény létrehozása
+</code></pre></div>
+<h3 id="a-három-kulcsszó-legegyszerűbben">A három kulcsszó legegyszerűbben</h3>
+<blockquote>
+<p><strong><code>in</code></strong> → „Csak olvasd!”</p>
+</blockquote>
+<blockquote>
+<p><strong><code>ref</code></strong> → „Olvasd és módosítsd!”</p>
+</blockquote>
+<blockquote>
+<p><strong><code>out</code></strong> → „Adj vissza egy értéket!”</p>
+</blockquote>
+<hr>
+<h1 id="gyakorlófeladatok-megoldás-nélkül">Gyakorlófeladatok – megoldás nélkül</h1>
+<h2 id="1-egyszerű-in-paraméter">1. Egyszerű <code>in</code> paraméter</h2>
+<p>Készíts egy <code>Kiir()</code> metódust, amely <code>in int</code> paramétert kap, és kiírja annak értékét.</p>
+<hr>
+<h2 id="2-in-és-módosítás">2. <code>in</code> és módosítás</h2>
+<p>Készíts egy <code>in int</code> paramétert fogadó metódust, majd próbáld meg módosítani a paraméter értékét.</p>
+<p>Figyeld meg a fordító hibaüzenetét.</p>
+<hr>
+<h2 id="3-in-és-négyzet">3. <code>in</code> és négyzet</h2>
+<p>Készíts egy <code>Negyzet()</code> metódust, amely <code>in int</code> paraméterként kap egy számot, és kiírja annak négyzetét.</p>
+<hr>
+<h2 id="4-in-és-köb">4. <code>in</code> és köb</h2>
+<p>Készíts egy <code>Kub()</code> metódust, amely <code>in int</code> paramétert kap, és kiírja a szám köbét.</p>
+<hr>
+<h2 id="5-in-inicializálás">5. <code>in</code> inicializálás</h2>
+<p>Próbáld meg <code>in</code> paraméterként átadni egy olyan <code>int</code> változót, amelynek még nem adtál értéket.</p>
+<p>Vizsgáld meg, milyen fordítási hibát kapsz.</p>
+<hr>
+<h2 id="6-in-és-ref-összehasonlítása">6. <code>in</code> és <code>ref</code> összehasonlítása</h2>
+<p>Készíts két metódust:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">NovelIn()
+NovelRef()
+</code></pre></div>
+<p>Az első <code>in</code>, a második <code>ref</code> paramétert használjon.</p>
+<p>Vizsgáld meg, hogy melyik képes módosítani a hívó változóját.</p>
+<hr>
+<h2 id="7-in-és-out-összehasonlítása">7. <code>in</code> és <code>out</code> összehasonlítása</h2>
+<p>Készíts egy <code>in</code> és egy <code>out</code> paramétert használó metódust.</p>
+<p>Vizsgáld meg:</p>
+<ul>
+<li>melyikhez kell előzetesen inicializált változó;</li>
+<li>melyiknél kell a metódusnak értéket adnia.</li>
+</ul>
+<hr>
+<h2 id="8-két-in-paraméter">8. Két <code>in</code> paraméter</h2>
+<p>Készíts egy <code>Osszead()</code> metódust, amely két <code>in int</code> paramétert kap, és visszaadja az összegüket.</p>
+<hr>
+<h2 id="9-három-in-paraméter">9. Három <code>in</code> paraméter</h2>
+<p>Készíts egy <code>Osszeg()</code> metódust, amely három <code>in int</code> paraméterből kiszámítja az összeget.</p>
+<hr>
+<h2 id="10-in-double">10. <code>in double</code></h2>
+<p>Készíts egy <code>KorTerulet()</code> metódust, amely <code>in double</code> paraméterként kapja a kör sugarát, majd kiszámítja a területét.</p>
+<hr>
+<h2 id="11-in-struktúrával">11. <code>in</code> struktúrával</h2>
+<p>Hozz létre egy <code>Pont</code> nevű struktúrát:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">X
+Y
+</code></pre></div>
+<p>Készíts egy metódust, amely <code>in Pont</code> paramétert kap, és kiírja a koordinátákat.</p>
+<hr>
+<h2 id="12-pontok-távolsága">12. Pontok távolsága</h2>
+<p>A <code>Pont</code> struktúrát használva készíts egy metódust, amely két <code>in Pont</code> paraméterből kiszámítja a két pont távolságát.</p>
+<hr>
+<h2 id="13-téglalap-struktúrával">13. Téglalap struktúrával</h2>
+<p>Hozz létre egy <code>Teglalap</code> struktúrát:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Szelesseg
+Magassag
+</code></pre></div>
+<p>Készíts egy metódust, amely <code>in Teglalap</code> paramétert kap, és kiszámítja a területét.</p>
+<hr>
+<h2 id="14-nagy-struktúra">14. Nagy struktúra</h2>
+<p>Hozz létre egy olyan struktúrát, amely legalább 8 különböző mezőt tartalmaz.</p>
+<p>Készíts egy metódust, amely <code>in</code> paraméterként kapja meg, és kiírja az adatait.</p>
+<hr>
+<h2 id="15-in-és-objektum">15. <code>in</code> és objektum</h2>
+<p>Hozz létre egy <code>Szemely</code> osztályt <code>Nev</code> és <code>Kor</code> tulajdonságokkal.</p>
+<p>Készíts egy <code>Kiir()</code> metódust, amely <code>in Szemely</code> paramétert kap.</p>
+<p>Vizsgáld meg, hogy az objektum tulajdonságai módosíthatók-e.</p>
+<hr>
+<h2 id="16-in-hívás-explicit-és-implicit-formában">16. <code>in</code> hívás explicit és implicit formában</h2>
+<p>Készíts egy <code>Kiir(in int szam)</code> metódust.</p>
+<p>Próbáld ki mindkét hívási formát:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Kiir(szam);
+</code></pre></div>
+<p>és:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Kiir(in szam);
+</code></pre></div>
+<p>Figyeld meg, hogy mindkettő működik-e.</p>
+<hr>
+<h2 id="17-in-több-adattal">17. <code>in</code> több adattal</h2>
+<p>Készíts egy <code>Adatok()</code> metódust, amely három <code>in</code> paramétert kap:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">string nev
+int kor
+double atlag
+</code></pre></div>
+<p>A metódus írja ki az adatokat.</p>
+<hr>
+<h2 id="18-in-és-számítás">18. <code>in</code> és számítás</h2>
+<p>Készíts egy metódust, amely két <code>in double</code> paramétert kap, és visszaadja:</p>
+<ul>
+<li>az összeget;</li>
+<li>a különbséget;</li>
+<li>a szorzatot.</li>
+</ul>
+<p>Az eredményeket normál visszatérési érték helyett megfelelően válaszd meg a metódus felépítését.</p>
+<hr>
+<h2 id="19-in-ref-és-out-együtt">19. <code>in</code>, <code>ref</code> és <code>out</code> együtt</h2>
+<p>Készíts egy metódust, amely:</p>
+<ul>
+<li>egy <code>in</code> paraméterből csak olvas;</li>
+<li>egy <code>ref</code> paramétert módosít;</li>
+<li>egy <code>out</code> paraméteren keresztül új eredményt ad vissza.</li>
+</ul>
+<p>Teszteld mindhárom paraméterátadási mód működését.</p>
+<hr>
+<h2 id="20-komplex-feladat-geometriai-adatok">20. Komplex feladat – geometriai adatok</h2>
+<p>Hozz létre egy <code>Pont</code> nevű <code>readonly struct</code> típust <code>X</code> és <code>Y</code> koordinátákkal.</p>
+<p>Készíts egy metódust, amely:</p>
+<ul>
+<li>két <code>in Pont</code> paramétert kap;</li>
+<li>kiszámítja a két pont távolságát;</li>
+<li>az eredményt visszaadja;</li>
+<li>közben egyik pontot sem módosíthatja.</li>
+</ul>
+<p>A programban vizsgáld meg, hogy az <code>in</code> hogyan biztosítja a csak olvasható hozzáférést a struktúrákhoz.</p>
+</div></article>
+</body>
+</html>
