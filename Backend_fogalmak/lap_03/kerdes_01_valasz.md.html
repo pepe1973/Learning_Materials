@@ -36,83 +36,379 @@ html,body{margin:0;background-color:var(--mdv-color-bg)}html{--mdv-toc-width: 0;
 </style>
 </head>
 <body>
-<article class="mdv-root"><div class="mdv-content"><h1 id="mi-a-nodejs-és-mire-használható-rövid-történelmi-áttekintéssel">Mi a <code>Node.js</code> és mire használható? (Rövid történelmi áttekintéssel)</h1>
-<p>A <strong>Node.js</strong> egy <strong>nyílt forráskódú, platformfüggetlen JavaScript futtatókörnyezet (runtime environment)</strong>, amely lehetővé teszi, hogy a JavaScript ne csak a böngészőben, hanem <strong>a szerveren</strong> is fusson.</p>
-<p>Korábban a JavaScriptet szinte kizárólag a weboldalak interaktív elemeinek készítésére használták. A Node.js megjelenésével azonban ugyanaz a nyelv alkalmassá vált szerveroldali alkalmazások, háttérrendszerek és különféle eszközök fejlesztésére. Ennek köszönhetően ma már egy teljes webalkalmazás – a kliens- és a szerveroldal is – megírható JavaScript nyelven.</p>
-<h2 id="rövid-történelmi-áttekintés">Rövid történelmi áttekintés</h2>
-<p>A Node.js-t <strong>2009-ben Ryan Dahl</strong> fejlesztette ki. A célja egy olyan szerveroldali JavaScript-környezet létrehozása volt, amely gyorsabb és hatékonyabb a korabeli webkiszolgálóknál.</p>
-<p>A Node.js alapját a <strong>Google Chrome V8 JavaScript motorja</strong> adja, amely a JavaScript kódot közvetlenül natív gépi kóddá fordítja (JIT – <em>Just-In-Time</em> fordítás). Ez nagy teljesítményt biztosít a futtatás során.</p>
-<p>A Node.js népszerűsége gyorsan növekedett, mivel egyszerűen lehetett vele nagy terhelésű webes alkalmazásokat fejleszteni. Néhány év alatt a modern webfejlesztés egyik legfontosabb technológiájává vált.</p>
-<h2 id="mire-használható-a-nodejs">Mire használható a Node.js?</h2>
-<p>A Node.js rendkívül sokoldalú, ezért számos területen alkalmazzák.</p>
-<p>Leggyakoribb felhasználási területei:</p>
+<article class="mdv-root"><div class="mdv-content"><h1 id="mi-az-api-és-mi-a-feladata">Mi az API és mi a feladata?</h1>
+<p>Az <strong>API (Application Programming Interface)</strong> egy olyan <strong>szabályozott programozási felület</strong>, amelyen keresztül különböző programok, alkalmazások vagy rendszerek kommunikálhatnak egymással.</p>
+<p>Egyszerűen:</p>
+<blockquote>
+<p><strong>Az API egy meghatározott módot biztosít arra, hogy egy program szolgáltatásokat vagy adatokat kérjen egy másik programtól.</strong></p>
+</blockquote>
+<p>Webfejlesztésben az API legtöbbször egy <strong>backend által biztosított HTTP-alapú felületet</strong> jelent.</p>
+<hr>
+<h1 id="1-miért-van-szükség-api-ra">1. Miért van szükség API-ra?</h1>
+<p>Tegyük fel, hogy van egy könyvesbolt webalkalmazásunk.</p>
+<p>A felhasználó a böngészőben szeretné látni a könyveket:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">┌─────────────────┐
+│    Böngésző     │
+│    Frontend     │
+└────────┬────────┘
+         │
+         │ API-kérés
+         ▼
+┌─────────────────┐
+│     Backend     │
+└────────┬────────┘
+         │
+         ▼
+┌─────────────────┐
+│    Adatbázis    │
+└─────────────────┘
+</code></pre></div>
+<p>A frontendnek nem kell közvetlenül hozzáférnie az adatbázishoz.</p>
+<p>Ehelyett a backend biztosít egy API-t:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">GET /api/books
+</code></pre></div>
+<p>A frontend ezt meghívja, a backend pedig visszaadja a könyvek adatait.</p>
+<hr>
+<h1 id="2-az-api-tulajdonképpen-egy-szerződés">2. Az API tulajdonképpen egy szerződés</h1>
+<p>Az API meghatározza, hogy:</p>
 <ul>
-<li>Webszerverek fejlesztése</li>
-<li>REST API-k készítése</li>
-<li>Valós idejű alkalmazások (chatprogramok, értesítési rendszerek)</li>
-<li>Online játékok szerveroldali működtetése</li>
-<li>Streaming szolgáltatások</li>
-<li>Parancssori (CLI) alkalmazások készítése</li>
-<li>Automatizáló szkriptek írása</li>
-<li>Mikroszolgáltatások (Microservices)</li>
-<li>IoT (Internet of Things) rendszerek fejlesztése</li>
+<li>milyen címen érhető el egy szolgáltatás,</li>
+<li>milyen HTTP-metódust kell használni,</li>
+<li>milyen adatokat lehet küldeni,</li>
+<li>milyen adatokat kapunk vissza,</li>
+<li>milyen formátumban érkezik a válasz,</li>
+<li>milyen hibák fordulhatnak elő.</li>
 </ul>
-<h2 id="hogyan-működik">Hogyan működik?</h2>
-<p>A legtöbb hagyományos webszerver minden beérkező kéréshez külön szálat (<em>threadet</em>) hoz létre. Nagy számú egyidejű felhasználó esetén ez jelentős memória- és processzorigényt eredményezhet.</p>
-<p>A Node.js ezzel szemben <strong>eseményvezérelt (event-driven)</strong> és <strong>nem blokkoló (non-blocking)</strong> működést alkalmaz.</p>
-<p>Ez azt jelenti, hogy amikor egy művelet – például egy fájl beolvasása vagy egy adatbázis-lekérdezés – várakozási időt igényel, a Node.js nem áll le, hanem közben más feladatokat dolgoz fel. Amikor a művelet befejeződik, egy esemény jelzi az eredményt, és a program folytatja a végrehajtást.</p>
-<p>Ez a működési modell különösen előnyös olyan alkalmazások esetén, ahol egyszerre sok felhasználó kapcsolódik a szerverhez.</p>
-<h2 id="az-npm-szerepe">Az npm szerepe</h2>
-<p>A Node.js egyik legfontosabb része az <strong>npm (Node Package Manager)</strong>, amely a hivatalos csomagkezelője.</p>
-<p>Az npm segítségével a fejlesztők egyszerűen telepíthetnek, frissíthetnek és kezelhetnek külső programkönyvtárakat (<em>package-eket</em>). Jelenleg több millió nyílt forráskódú csomag érhető el, amelyek jelentősen felgyorsítják a fejlesztést.</p>
-<p>Például néhány paranccsal telepíthető egy webszerver, adatbázis-kezelő vagy hitelesítési könyvtár.</p>
-<h2 id="előnyök">Előnyök</h2>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">GET /api/books
+</code></pre></div>
+<p>jelentése:</p>
+<blockquote>
+<p>Add vissza a könyvek listáját.</p>
+</blockquote>
+<p>Egy másik:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">GET /api/books/15
+</code></pre></div>
+<p>jelentése:</p>
+<blockquote>
+<p>Add vissza a 15-ös azonosítójú könyvet.</p>
+</blockquote>
+<hr>
+<h1 id="3-api-endpoint">3. API endpoint</h1>
+<p>Az API egyik legfontosabb fogalma az <strong>endpoint</strong>.</p>
+<p>Az endpoint egy olyan konkrét API-végpont, amelyen keresztül egy meghatározott művelet érhető el.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">GET    /api/books
+GET    /api/books/15
+POST   /api/books
+PUT    /api/books/15
+PATCH  /api/books/15
+DELETE /api/books/15
+</code></pre></div>
+<p>Ezek különböző API-végpontok/műveletek.</p>
+<hr>
+<h1 id="4-api-és-http">4. API és HTTP</h1>
+<p>Webes API esetén az API általában a <strong>HTTP protokollt</strong> használja.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="HTTP"><pre data-mdv-highlighted="1" data-lang="HTTP"><code class="language-http"><span class="token request-line"><span class="token method property">GET</span> <span class="token request-target url">/api/books</span> <span class="token http-version property">HTTP/1.1</span></span>
+<span class="token header"><span class="token header-name keyword">Host</span><span class="token punctuation">:</span> <span class="token header-value">example.com</span></span>
+</code></pre></div>
+<p>A szerver válasza:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="HTTP"><pre data-mdv-highlighted="1" data-lang="HTTP"><code class="language-http"><span class="token response-status"><span class="token http-version property">HTTP/1.1</span> <span class="token status-code number">200</span> <span class="token reason-phrase string">OK</span></span>
+<span class="token header"><span class="token header-name keyword">Content-Type</span><span class="token punctuation">:</span> <span class="token header-value">application/json</span></span>
+</code></pre></div>
+<p>majd:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JSON"><pre data-mdv-highlighted="1" data-lang="JSON"><code class="language-json"><span class="token punctuation">[</span>
+    <span class="token punctuation">{</span>
+        <span class="token property">"id"</span><span class="token operator">:</span> <span class="token number">1</span><span class="token punctuation">,</span>
+        <span class="token property">"title"</span><span class="token operator">:</span> <span class="token string">"Egri csillagok"</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token punctuation">{</span>
+        <span class="token property">"id"</span><span class="token operator">:</span> <span class="token number">2</span><span class="token punctuation">,</span>
+        <span class="token property">"title"</span><span class="token operator">:</span> <span class="token string">"A Pál utcai fiúk"</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">]</span>
+</code></pre></div>
+<hr>
+<h1 id="5-rest-api">5. REST API</h1>
+<p>A webfejlesztésben nagyon gyakori az úgynevezett <strong>REST API</strong>.</p>
+<p>A REST szemlélet szerint az erőforrásokat URL-ekkel, a műveleteket pedig HTTP-metódusokkal kezeljük.</p>
+<p>Például egy könyv erőforrás:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">/api/books
+</code></pre></div>
+<h3 id="összes-könyv-lekérése">Összes könyv lekérése</h3>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="HTTP"><pre data-mdv-highlighted="1" data-lang="HTTP"><code class="language-http">GET /api/books
+</code></pre></div>
+<h3 id="egy-könyv-lekérése">Egy könyv lekérése</h3>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="HTTP"><pre data-mdv-highlighted="1" data-lang="HTTP"><code class="language-http">GET /api/books/15
+</code></pre></div>
+<h3 id="új-könyv-létrehozása">Új könyv létrehozása</h3>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="HTTP"><pre data-mdv-highlighted="1" data-lang="HTTP"><code class="language-http">POST /api/books
+</code></pre></div>
+<h3 id="könyv-módosítása">Könyv módosítása</h3>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="HTTP"><pre data-mdv-highlighted="1" data-lang="HTTP"><code class="language-http">PUT /api/books/15
+</code></pre></div>
+<h3 id="könyv-részleges-módosítása">Könyv részleges módosítása</h3>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="HTTP"><pre data-mdv-highlighted="1" data-lang="HTTP"><code class="language-http">PATCH /api/books/15
+</code></pre></div>
+<h3 id="könyv-törlése">Könyv törlése</h3>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="HTTP"><pre data-mdv-highlighted="1" data-lang="HTTP"><code class="language-http">DELETE /api/books/15
+</code></pre></div>
+<p>Ez jól szemlélteti az API és a HTTP-metódusok kapcsolatát.</p>
+<hr>
+<h1 id="6-api-kérés-és-api-válasz">6. API-kérés és API-válasz</h1>
+<p>Egy API kommunikáció két alapvető része:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">API Request
+     ↓
+   Backend
+     ↓
+API Response
+</code></pre></div>
+<p>Például a kliens elküldi:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="HTTP"><pre data-mdv-highlighted="1" data-lang="HTTP"><code class="language-http">GET /api/books/15
+</code></pre></div>
+<p>A backend válaszol:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="HTTP"><pre data-mdv-highlighted="1" data-lang="HTTP"><code class="language-http"><span class="token response-status"><span class="token http-version property">HTTP/1.1</span> <span class="token status-code number">200</span> <span class="token reason-phrase string">OK</span></span>
+<span class="token header"><span class="token header-name keyword">Content-Type</span><span class="token punctuation">:</span> <span class="token header-value">application/json</span></span>
+</code></pre></div>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JSON"><pre data-mdv-highlighted="1" data-lang="JSON"><code class="language-json"><span class="token punctuation">{</span>
+    <span class="token property">"id"</span><span class="token operator">:</span> <span class="token number">15</span><span class="token punctuation">,</span>
+    <span class="token property">"title"</span><span class="token operator">:</span> <span class="token string">"Egri csillagok"</span><span class="token punctuation">,</span>
+    <span class="token property">"author"</span><span class="token operator">:</span> <span class="token string">"Gárdonyi Géza"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<hr>
+<h1 id="7-api-használata-javascriptből">7. API használata JavaScriptből</h1>
+<p>Frontendről egy API-t például a <code>fetch()</code> segítségével használhatunk:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token keyword">const</span> response <span class="token operator">=</span> <span class="token keyword control-flow">await</span> <span class="token function">fetch</span><span class="token punctuation">(</span><span class="token string">'https://example.com/api/books'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token keyword">const</span> books <span class="token operator">=</span> <span class="token keyword control-flow">await</span> response<span class="token punctuation">.</span><span class="token method function property-access">json</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token console class-name">console</span><span class="token punctuation">.</span><span class="token method function property-access">log</span><span class="token punctuation">(</span>books<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>A folyamat:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">JavaScript
+    │
+    │ fetch()
+    ▼
+HTTP kérés
+    │
+    ▼
+Backend API
+    │
+    ▼
+Adatbázis
+    │
+    ▼
+Backend API
+    │
+    ▼
+JSON válasz
+    │
+    ▼
+JavaScript
+</code></pre></div>
+<hr>
+<h1 id="8-post-kérés-adatok-küldésére">8. POST kérés adatok küldésére</h1>
+<p>Az API nemcsak adatokat szolgáltathat, hanem adatokat is fogadhat.</p>
+<p>Például új könyv létrehozása:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token keyword">const</span> response <span class="token operator">=</span> <span class="token keyword control-flow">await</span> <span class="token function">fetch</span><span class="token punctuation">(</span><span class="token string">'/api/books'</span><span class="token punctuation">,</span> <span class="token punctuation">{</span>
+    <span class="token literal-property property">method</span><span class="token operator">:</span> <span class="token string">'POST'</span><span class="token punctuation">,</span>
+    <span class="token literal-property property">headers</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+        <span class="token string-property property">'Content-Type'</span><span class="token operator">:</span> <span class="token string">'application/json'</span><span class="token punctuation">,</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token literal-property property">body</span><span class="token operator">:</span> <span class="token known-class-name class-name">JSON</span><span class="token punctuation">.</span><span class="token method function property-access">stringify</span><span class="token punctuation">(</span><span class="token punctuation">{</span>
+        <span class="token literal-property property">title</span><span class="token operator">:</span> <span class="token string">'Egri csillagok'</span><span class="token punctuation">,</span>
+        <span class="token literal-property property">author</span><span class="token operator">:</span> <span class="token string">'Gárdonyi Géza'</span><span class="token punctuation">,</span>
+    <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>A backend megkapja:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JSON"><pre data-mdv-highlighted="1" data-lang="JSON"><code class="language-json"><span class="token punctuation">{</span>
+    <span class="token property">"title"</span><span class="token operator">:</span> <span class="token string">"Egri csillagok"</span><span class="token punctuation">,</span>
+    <span class="token property">"author"</span><span class="token operator">:</span> <span class="token string">"Gárdonyi Géza"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>majd elmentheti az adatbázisba.</p>
+<hr>
+<h1 id="9-az-api-elrejti-a-backend-belső-működését">9. Az API elrejti a backend belső működését</h1>
+<p>Ez az API egyik fontos előnye.</p>
+<p>A frontendnek nem kell tudnia, hogy a backend:</p>
 <ul>
-<li>A JavaScript ugyanazzal a nyelvvel használható kliens- és szerveroldalon.</li>
-<li>Nagy teljesítményt nyújt a V8 JavaScript motornak köszönhetően.</li>
-<li>Hatékonyan kezeli a sok egyidejű kapcsolatot.</li>
-<li>Könnyen bővíthető az npm csomagkezelő segítségével.</li>
-<li>Platformfüggetlen: Windows, Linux és macOS rendszereken is fut.</li>
-<li>Nagy és aktív fejlesztői közösség támogatja.</li>
+<li>MySQL-t használ,</li>
+<li>PostgreSQL-t használ,</li>
+<li>MongoDB-t használ,</li>
+<li>SQLite-ot használ,</li>
+<li>milyen programozási nyelven készült,</li>
+<li>milyen üzleti logikát alkalmaz.</li>
 </ul>
-<h2 id="hátrányok">Hátrányok</h2>
+<p>A frontend csak az API-val kommunikál:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">┌─────────────┐
+│  Frontend   │
+└──────┬──────┘
+       │
+       │ API
+       ▼
+┌─────────────┐
+│   Backend   │
+├─────────────┤
+│ Business    │
+│ Logic       │
+├─────────────┤
+│ Repository  │
+└──────┬──────┘
+       │
+       ▼
+┌─────────────┐
+│  Database   │
+└─────────────┘
+</code></pre></div>
+<p>Ezáltal az API egyfajta <strong>absztrakciós réteg</strong> is.</p>
+<hr>
+<h1 id="10-api-és-adatbázis-nem-ugyanaz">10. API és adatbázis nem ugyanaz</h1>
+<p>Ezt érdemes különösen megjegyezni.</p>
+<p>Az <strong>adatbázis</strong> az adatok tárolására szolgál:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">MySQL
+PostgreSQL
+MongoDB
+SQLite
+</code></pre></div>
+<p>Az <strong>API</strong> pedig hozzáférési felületet biztosíthat ezekhez az adatokhoz:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">GET /api/books
+POST /api/books
+DELETE /api/books/15
+</code></pre></div>
+<p>Tehát:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Frontend
+   │
+   ▼
+ API
+   │
+   ▼
+Backend
+   │
+   ▼
+Adatbázis
+</code></pre></div>
+<p>A frontend általában <strong>nem közvetlenül az adatbázissal kommunikál</strong>.</p>
+<hr>
+<h1 id="11-api-k-más-területeken-is-léteznek">11. API-k más területeken is léteznek</h1>
+<p>Az API nem kizárólag webes API-t jelent.</p>
+<p>Például egy programozási nyelv vagy könyvtár is rendelkezhet API-val.</p>
+<p>C# esetén például a <code>.NET API</code> számos osztályt és metódust biztosít:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-csharp"><span class="token class-name"><span class="token keyword">string</span></span> text <span class="token operator">=</span> <span class="token string">"Hello"</span><span class="token punctuation">;</span>
+
+<span class="token class-name"><span class="token keyword">int</span></span> length <span class="token operator">=</span> text<span class="token punctuation">.</span>Length<span class="token punctuation">;</span>
+</code></pre></div>
+<p>A <code>string</code> típus által biztosított tulajdonságok és metódusok is tekinthetők az adott programozási felület részének.</p>
+<hr>
+<h1 id="12-külső-api-k">12. Külső API-k</h1>
+<p>Egy alkalmazás más vállalatok vagy szolgáltatások API-jait is használhatja.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Saját alkalmazás
+      │
+      ├────► Fizetési API
+      │
+      ├────► Térkép API
+      │
+      ├────► Időjárás API
+      │
+      └────► E-mail API
+</code></pre></div>
+<p>Ilyenkor nem nekünk kell az adott szolgáltatás teljes működését megvalósítani.</p>
+<p>Az API-n keresztül használjuk a szolgáltatást.</p>
+<hr>
+<h1 id="13-api-és-backend-kapcsolata">13. API és backend kapcsolata</h1>
+<p>Fontos különbség:</p>
+<blockquote>
+<p><strong>A backend nem azonos az API-val.</strong></p>
+</blockquote>
+<p>A backend egy teljes szerveroldali alkalmazás lehet:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Backend
+│
+├── API
+├── Business Logic
+├── Authentication
+├── Validation
+├── Database Access
+├── Logging
+└── Error Handling
+</code></pre></div>
+<p>Az API ennek csak egy része: <strong>a külvilág számára biztosított programozási felület</strong>.</p>
+<hr>
+<h1 id="14-egyszerű-teljes-példa">14. Egyszerű teljes példa</h1>
+<p>Tegyük fel, hogy egy könyvesbolt backendünk van.</p>
+<p>A kliens:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="HTTP"><pre data-mdv-highlighted="1" data-lang="HTTP"><code class="language-http">GET /api/books
+</code></pre></div>
+<p>A backend:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Route
+  ↓
+Controller
+  ↓
+Service
+  ↓
+Repository
+  ↓
+Database
+</code></pre></div>
+<p>Az adatbázisból megkapja az adatokat.</p>
+<p>A backend pedig:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="HTTP"><pre data-mdv-highlighted="1" data-lang="HTTP"><code class="language-http"><span class="token response-status"><span class="token http-version property">HTTP/1.1</span> <span class="token status-code number">200</span> <span class="token reason-phrase string">OK</span></span>
+<span class="token header"><span class="token header-name keyword">Content-Type</span><span class="token punctuation">:</span> <span class="token header-value">application/json</span></span>
+</code></pre></div>
+<p>választ küld:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JSON"><pre data-mdv-highlighted="1" data-lang="JSON"><code class="language-json"><span class="token punctuation">[</span>
+    <span class="token punctuation">{</span>
+        <span class="token property">"id"</span><span class="token operator">:</span> <span class="token number">1</span><span class="token punctuation">,</span>
+        <span class="token property">"title"</span><span class="token operator">:</span> <span class="token string">"Egri csillagok"</span><span class="token punctuation">,</span>
+        <span class="token property">"price"</span><span class="token operator">:</span> <span class="token number">4500</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token punctuation">{</span>
+        <span class="token property">"id"</span><span class="token operator">:</span> <span class="token number">2</span><span class="token punctuation">,</span>
+        <span class="token property">"title"</span><span class="token operator">:</span> <span class="token string">"A Pál utcai fiúk"</span><span class="token punctuation">,</span>
+        <span class="token property">"price"</span><span class="token operator">:</span> <span class="token number">3500</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">]</span>
+</code></pre></div>
+<p>A frontend ezután feldolgozza és megjeleníti az adatokat.</p>
+<hr>
+<h1 id="összefoglalás">Összefoglalás</h1>
+<p>Az <strong>API (Application Programming Interface)</strong> egy meghatározott programozási felület, amelyen keresztül egy program vagy rendszer szolgáltatásokat és adatokat használhat egy másik programtól.</p>
+<p>Webes környezetben:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">┌─────────────┐
+│   Frontend  │
+└──────┬──────┘
+       │
+       │ HTTP / HTTPS
+       ▼
+┌─────────────┐
+│ API         │
+│             │
+│ /api/books  │
+└──────┬──────┘
+       │
+       ▼
+┌─────────────┐
+│   Backend   │
+└──────┬──────┘
+       │
+       ▼
+┌─────────────┐
+│  Adatbázis  │
+└─────────────┘
+</code></pre></div>
+<p><strong>A legfontosabb fogalmak:</strong></p>
 <ul>
-<li>A processzorigényes (CPU-intenzív) feladatok kevésbé ideálisak egyetlen Node.js folyamat számára.</li>
-<li>Az aszinkron programozási modell kezdetben nehezebben érthető.</li>
-<li>A sok külső csomag használata gondos függőségkezelést igényel.</li>
-<li>Egyes összetett számításokhoz más technológiák hatékonyabbak lehetnek.</li>
+<li><strong>API</strong> → programok közötti kommunikációs felület</li>
+<li><strong>Endpoint</strong> → egy konkrét API-végpont</li>
+<li><strong>HTTP metódus</strong> → meghatározza a művelet jellegét</li>
+<li><strong>Request</strong> → kliens által küldött kérés</li>
+<li><strong>Response</strong> → szerver által küldött válasz</li>
+<li><strong>JSON</strong> → gyakori adatcsere-formátum</li>
+<li><strong>REST API</strong> → HTTP-alapú, erőforrásokra épülő API-megközelítés</li>
 </ul>
-<h2 id="nodejs-és-a-böngésző-javascript-közötti-különbség">Node.js és a böngésző JavaScript közötti különbség</h2>
-<p>Bár mindkettő JavaScriptet futtat, eltérő környezetben működnek.</p>
-<table>
-<thead>
-<tr>
-<th>Böngésző JavaScript</th>
-<th>Node.js</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>A böngészőben fut.</td>
-<td>A szerveren vagy a helyi számítógépen fut.</td>
-</tr>
-<tr>
-<td>Hozzáfér a HTML-hez és a DOM-hoz.</td>
-<td>Nem kezeli a DOM-ot.</td>
-</tr>
-<tr>
-<td>Weboldalak interaktív működését biztosítja.</td>
-<td>Háttérfolyamatokat és szerveroldali logikát valósít meg.</td>
-</tr>
-<tr>
-<td>A böngésző biztonsági korlátozásai érvényesek rá.</td>
-<td>Hozzáférhet a fájlrendszerhez, hálózathoz és operációs rendszerhez.</td>
-</tr>
-</tbody>
-</table>
-<h2 id="összefoglalás">Összefoglalás</h2>
-<p>A <strong>Node.js</strong> egy JavaScript futtatókörnyezet, amely lehetővé teszi szerveroldali alkalmazások fejlesztését. A 2009-ben Ryan Dahl által létrehozott technológia a Google V8 JavaScript motorjára épül, és eseményvezérelt, nem blokkoló működésének köszönhetően nagy teljesítményt nyújt.</p>
-<p>Napjainkban a Node.js a modern webfejlesztés egyik alapvető eszköze. Segítségével webalkalmazások, REST API-k, valós idejű rendszerek, automatizáló eszközök és számos más szerveroldali alkalmazás készíthető, miközben ugyanazt a programozási nyelvet – a JavaScriptet – használhatjuk a kliens- és a szerveroldalon is.</p>
+<p><strong>Röviden:</strong> az API egy <strong>közvetítő és szerződés a különböző szoftverek között</strong>, amely meghatározza, hogyan kérhetnek és adhatnak át egymásnak adatokat vagy szolgáltatásokat.</p>
 </div></article>
 </body>
 </html>

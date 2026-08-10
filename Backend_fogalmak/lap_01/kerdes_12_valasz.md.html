@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-style="technical" data-wrap-code="on" style="--mdv-content-max: 1750px;">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>kerdes_12_valasz.md</title>
+<style>
+:root{--mdv-space-1: 4px;--mdv-space-2: 8px;--mdv-space-3: 12px;--mdv-space-4: 16px;--mdv-space-5: 20px;--mdv-space-6: 24px;--mdv-space-8: 32px;--mdv-font-sans: system-ui, -apple-system, blinkmacsystemfont, "Segoe UI", "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK JP", "Noto Sans CJK KR", "PingFang SC", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";--mdv-font-serif: "Iowan Old Style", "Palatino Linotype", palatino, "URW Palladio L", georgia, cambria, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK SC", "Noto Serif CJK JP";--mdv-font-mono: ui-monospace, sfmono-regular, "SF Mono", menlo, consolas, "Liberation Mono", "Courier New", monospace, "Noto Sans Mono CJK SC", fangsong, stfangsong;--mdv-font-body: var(--mdv-font-sans);--mdv-font-heading: var(--mdv-font-sans);--mdv-font-code: var(--mdv-font-mono);--mdv-radius-sm: 4px;--mdv-radius-md: 6px;--mdv-radius-lg: 12px;--mdv-radius-pill: 999px;--mdv-duration-fast: .12s}:root,:root[data-theme=light]{--mdv-color-bg: #fff;--mdv-color-text: #1f2937;--mdv-color-text-muted: #4b5563;--mdv-color-surface: #f3f4f6;--mdv-color-surface-hover: #e5e7eb;--mdv-color-border: #e5e7eb;--mdv-color-code-inline-bg: #e4e7eb;--mdv-color-table-stripe: #f8f9fa;--mdv-color-menu-bg: #f3f4f6;--mdv-color-icon: #dadee3;--mdv-color-icon-active: #bcc2cb;--mdv-color-icon-bg: #f4f5f6;--mdv-color-icon-bg-active: color-mix(in srgb, #f4f5f6 78%, transparent);--mdv-color-toc-bg: #f3f4f6;--mdv-color-accent: #3949ab;--mdv-color-accent-hover: #303f9f;--mdv-color-accent-contrast: #fff;--mdv-color-accent-soft: #e8eaf6;--mdv-color-danger: #dc2626;--mdv-color-danger-contrast: #fff;--mdv-color-focus-ring: #3949ab;--mdv-color-mark-bg: rgb(255 240 138 / .7);--mdv-color-warning-bg: #fff7ed;--mdv-color-warning-border: #f59e0b;--mdv-color-info-bg: #e8eaf6;--mdv-color-info-border: #3949ab;--mdv-color-tip-bg: #ecfdf5;--mdv-color-tip-border: #10b981;--mdv-color-danger-bg: #fef2f2;--mdv-color-note-bg: #f3f4f6}@media screen{:root[data-theme=dark]{--mdv-color-bg: #101013;--mdv-color-toc-bg: #06080a;--mdv-color-text: #e5e7eb;--mdv-color-text-muted: #9ca3af;--mdv-color-surface: #262626;--mdv-color-surface-hover: #3f3f46;--mdv-color-border: #3f3f46;--mdv-color-code-inline-bg: #3a3a42;--mdv-color-table-stripe: #262626;--mdv-color-menu-bg: #1e1e1e;--mdv-color-icon: #4b5563;--mdv-color-icon-active: #6b7280;--mdv-color-icon-bg: #2a2a30;--mdv-color-icon-bg-active: color-mix(in srgb, #2a2a30 78%, transparent);--mdv-color-accent: #7986cb;--mdv-color-accent-hover: #9fa8da;--mdv-color-accent-contrast: #1e1e1e;--mdv-color-accent-soft: #2c2f4a;--mdv-color-danger: #ef4444;--mdv-color-danger-contrast: #000;--mdv-color-focus-ring: #9fa8da;--mdv-color-mark-bg: rgb(250 204 21 / .35);--mdv-color-warning-bg: #3a2e15;--mdv-color-warning-border: #d97706;--mdv-color-info-bg: #252b48;--mdv-color-info-border: #7986cb;--mdv-color-tip-bg: #15331f;--mdv-color-tip-border: #34d399;--mdv-color-danger-bg: #4a1c1c;--mdv-color-note-bg: #26262e}}
+:root,:root[data-theme=light]{--mdv-syntax-comment: slategray;--mdv-syntax-punctuation: #999;--mdv-syntax-keyword: #07a;--mdv-syntax-string: #690;--mdv-syntax-number: #905;--mdv-syntax-function: #dd4a68;--mdv-syntax-class-name: #dd4a68;--mdv-syntax-tag: #905;--mdv-syntax-attr-name: #690;--mdv-syntax-attr-value: #07a;--mdv-syntax-operator: #9a6e3a;--mdv-syntax-variable: #e90;--mdv-syntax-property: #905;--mdv-syntax-builtin: #690;--mdv-syntax-regex: #e90;--mdv-syntax-deleted: #905;--mdv-syntax-inserted: #690}@media screen{:root[data-theme=dark]{--mdv-syntax-comment: hsl(30deg 20% 50%);--mdv-syntax-punctuation: inherit;--mdv-syntax-keyword: hsl(350deg 40% 70%);--mdv-syntax-string: hsl(75deg 70% 60%);--mdv-syntax-number: hsl(350deg 40% 70%);--mdv-syntax-function: inherit;--mdv-syntax-class-name: inherit;--mdv-syntax-tag: hsl(350deg 40% 70%);--mdv-syntax-attr-name: hsl(75deg 70% 60%);--mdv-syntax-attr-value: hsl(350deg 40% 70%);--mdv-syntax-operator: hsl(40deg 90% 60%);--mdv-syntax-variable: hsl(40deg 90% 60%);--mdv-syntax-property: hsl(350deg 40% 70%);--mdv-syntax-builtin: hsl(75deg 70% 60%);--mdv-syntax-regex: #e90;--mdv-syntax-deleted: red;--mdv-syntax-inserted: hsl(75deg 70% 60%)}}.mdv-root .token.comment,.mdv-root .token.prolog,.mdv-root .token.doctype,.mdv-root .token.cdata{font-style:italic;color:var(--mdv-syntax-comment)}.mdv-root .token.punctuation{color:var(--mdv-syntax-punctuation)}.mdv-root .token.namespace{opacity:.7}.mdv-root .token.property,.mdv-root .token.symbol{color:var(--mdv-syntax-property)}.mdv-root .token.boolean,.mdv-root .token.number,.mdv-root .token.constant{color:var(--mdv-syntax-number)}.mdv-root .token.selector,.mdv-root .token.string,.mdv-root .token.char,.mdv-root .token.attr-value{color:var(--mdv-syntax-string)}.mdv-root .token.atrule,.mdv-root .token.keyword,.mdv-root .token.important{color:var(--mdv-syntax-keyword)}.mdv-root .token.operator,.mdv-root .token.entity{color:var(--mdv-syntax-operator)}.mdv-root .token.url{color:var(--mdv-syntax-string)}.mdv-root .token.builtin{color:var(--mdv-syntax-builtin)}.mdv-root .token.function{color:var(--mdv-syntax-function)}.mdv-root .token.class-name{color:var(--mdv-syntax-class-name)}.mdv-root .token.regex{color:var(--mdv-syntax-regex)}.mdv-root .token.tag{color:var(--mdv-syntax-tag)}.mdv-root .token.attr-name{color:var(--mdv-syntax-attr-name)}.mdv-root .token.variable{color:var(--mdv-syntax-variable)}.mdv-root .token.deleted{color:var(--mdv-syntax-deleted)}.mdv-root .token.inserted{color:var(--mdv-syntax-inserted)}.mdv-root .token.important,.mdv-root .token.bold{font-weight:700}.mdv-root .token.italic{font-style:italic}
+:root[data-style=business]{--mdv-font-body: "Aptos", "Calibri", "Helvetica Neue", helvetica, arial, system-ui, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";--mdv-font-heading: "Aptos Display", "Aptos", "Calibri", "Helvetica Neue", helvetica, arial, system-ui, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC", sans-serif;--mdv-font-code: var(--mdv-font-mono)}:root[data-style=technical]{--mdv-font-body: var(--mdv-font-sans);--mdv-font-heading: var(--mdv-font-sans);--mdv-font-code: var(--mdv-font-mono)}:root[data-style=academic]{--mdv-font-body: "Charter", "Bitstream Charter", "Sitka Text", cambria, "Liberation Serif", georgia, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Noto Serif CJK SC";--mdv-font-heading: "Charter", "Bitstream Charter", "Sitka Text", cambria, "Liberation Serif", georgia, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Noto Serif CJK SC";--mdv-font-code: var(--mdv-font-mono)}:root[data-style=palatino]{--mdv-font-body: "Palatino", "Palatino Linotype", "Book Antiqua", "URW Palladio L", georgia, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Noto Serif CJK SC";--mdv-font-heading: "Palatino", "Palatino Linotype", "Book Antiqua", "URW Palladio L", georgia, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Noto Serif CJK SC";--mdv-font-code: var(--mdv-font-mono)}:root[data-style=heiti]{--mdv-font-body: "Heiti SC", "黑体", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", sans-serif, system-ui, "Apple Color Emoji", "Segoe UI Emoji";--mdv-font-heading: "Heiti SC", "黑体", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", sans-serif, system-ui;--mdv-font-code: var(--mdv-font-mono)}:root[data-style=mixed]{--mdv-font-body: -apple-system, blinkmacsystemfont, "Segoe UI", helvetica, arial, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", "Noto Sans CJK SC", "PingFang SC", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";--mdv-font-heading: -apple-system, blinkmacsystemfont, "Segoe UI", helvetica, arial, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", "Noto Sans CJK SC", "PingFang SC", sans-serif;--mdv-font-code: var(--mdv-font-mono)}:root[data-style=typewriter]{--mdv-font-body: "Courier Prime", "American Typewriter", "Courier New", courier, var(--mdv-font-mono), "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC";--mdv-font-heading: "Courier Prime", "American Typewriter", "Courier New", courier, var(--mdv-font-mono), "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC";--mdv-font-code: var(--mdv-font-mono)}:root[data-style=handwritten]{--mdv-font-body: "Caveat", "Bradley Hand", "Segoe Script", "Ink Free", "Marker Felt", "Comic Sans MS", cursive, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC";--mdv-font-heading: "Caveat", "Bradley Hand", "Segoe Script", "Ink Free", "Marker Felt", "Comic Sans MS", cursive, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC";--mdv-font-code: var(--mdv-font-mono)}
+html,body{margin:0;background-color:var(--mdv-color-bg)}html{--mdv-toc-width: 0;--mdv-gutter-left-offset: 0;--mdv-content-max: 800px}.mdv-root{box-sizing:border-box;margin-block:0;font-family:var(--mdv-font-body);font-size:calc(16px * var(--mdv-zoom, 1));line-height:1.6;color:var(--mdv-color-text);background-color:var(--mdv-color-bg)}.mdv-root .mdv-content{inline-size:min(100%,var(--mdv-content-max, 800px));margin-inline:auto;padding-block:2rem;padding-inline:1.5rem}.mdv-root *:not(:where(pre.mermaid *)),.mdv-root *:not(:where(pre.mermaid *)):before,.mdv-root *:not(:where(pre.mermaid *)):after{box-sizing:inherit}.mdv-root h1:not(:where(pre.mermaid *)),.mdv-root h2:not(:where(pre.mermaid *)),.mdv-root h3:not(:where(pre.mermaid *)),.mdv-root h4:not(:where(pre.mermaid *)),.mdv-root h5:not(:where(pre.mermaid *)),.mdv-root h6:not(:where(pre.mermaid *)){position:relative;margin-block:1.5em .5em;font-family:var(--mdv-font-heading);font-weight:600;line-height:1.25}.mdv-root h1:not(:where(pre.mermaid *)){font-size:2em}.mdv-root h2:not(:where(pre.mermaid *)){padding-block-end:.3em;font-size:1.5em;border-block-end:1px solid var(--mdv-color-border)}.mdv-root h3:not(:where(pre.mermaid *)){font-size:1.25em}.mdv-root h4:not(:where(pre.mermaid *)){font-size:1em}.mdv-root h5:not(:where(pre.mermaid *)){font-size:.875em}.mdv-root h6:not(:where(pre.mermaid *)){font-size:.85em;color:var(--mdv-color-text-muted)}.mdv-root p:not(:where(pre.mermaid *)),.mdv-root ul:not(:where(pre.mermaid *)),.mdv-root ol:not(:where(pre.mermaid *)),.mdv-root blockquote:not(:where(pre.mermaid *)){margin-block:0 1em}.mdv-root ul:not(:where(pre.mermaid *)),.mdv-root ol:not(:where(pre.mermaid *)){padding-inline-start:2em}.mdv-root li:not(:where(pre.mermaid *))+li:not(:where(pre.mermaid *)){margin-block-start:.25em}.mdv-root ol:not(:where(pre.mermaid *)) ol:not(:where(pre.mermaid *)){list-style-type:lower-roman}.mdv-root ol:not(:where(pre.mermaid *)) ol:not(:where(pre.mermaid *)) ol:not(:where(pre.mermaid *)){list-style-type:lower-alpha}.mdv-root blockquote:not(:where(pre.mermaid *)){margin-inline-start:0;padding-inline-start:1em;color:var(--mdv-color-text-muted);border-inline-start:.25em solid var(--mdv-color-border)}.mdv-root a:not(:where(pre.mermaid *)){color:var(--mdv-color-accent);text-decoration:none}.mdv-root a:not(:where(pre.mermaid *)):hover{text-decoration:underline}.mdv-root code:not(:where(pre.mermaid *)){padding-block:.2em;padding-inline:.4em;font-family:var(--mdv-font-code);font-size:85%;background-color:var(--mdv-color-code-inline-bg);border-radius:var(--mdv-radius-md)}.mdv-root pre:not(:where(pre.mermaid *)){position:relative;overflow:auto;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-code);font-size:85%;line-height:1.45;background-color:var(--mdv-color-surface);border-radius:var(--mdv-radius-md)}.mdv-root .mdv-code-block>pre:not(:where(pre.mermaid *)){padding-block-start:2em}.mdv-root pre:not(:where(pre.mermaid *)) code:not(:where(pre.mermaid *)){padding:0;font-size:100%;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;background-color:transparent;border-radius:0}.mdv-root .mdv-code-block{position:relative;display:block}.mdv-root ol+.mdv-code-block:has(+ol),.mdv-root ol+.mdv-code-block:has(+ul),.mdv-root ul+.mdv-code-block:has(+ol),.mdv-root ul+.mdv-code-block:has(+ul),.mdv-root ol+pre:not(.mermaid):has(+ol),.mdv-root ol+pre:not(.mermaid):has(+ul),.mdv-root ul+pre:not(.mermaid):has(+ol),.mdv-root ul+pre:not(.mermaid):has(+ul){margin-inline-start:2em}.mdv-root .mdv-code-block[data-lang]:before{position:absolute;z-index:1;inset-block-start:.5em;inset-inline-end:.5em;content:attr(data-lang);pointer-events:none;font-family:var(--mdv-font-sans);font-size:11px;font-weight:500;line-height:1;color:var(--mdv-color-text-muted);letter-spacing:.02em;text-transform:none}.mdv-root .mdv-code-block>.mdv-code-copy{position:absolute;inset-block-end:.5em;inset-inline-end:.5em;display:inline-flex;align-items:center;justify-content:center;inline-size:28px;block-size:28px;padding:0;color:var(--mdv-color-text-muted);cursor:pointer;background-color:var(--mdv-color-bg);border:1px solid var(--mdv-color-border);border-radius:var(--mdv-radius-md);opacity:0;transition:opacity var(--mdv-duration-fast) ease,color var(--mdv-duration-fast) ease,background-color var(--mdv-duration-fast) ease}.mdv-root .mdv-code-block:hover>.mdv-code-copy,.mdv-root .mdv-code-block>.mdv-code-copy:focus-visible{opacity:1}.mdv-root .mdv-code-block>.mdv-code-copy:hover{color:var(--mdv-color-text);background-color:var(--mdv-color-surface-hover)}.mdv-root .mdv-code-block>.mdv-code-copy:focus-visible{outline:2px solid var(--mdv-color-focus-ring);outline-offset:2px}.mdv-root .mdv-code-block>.mdv-code-copy.is-copied{color:var(--mdv-color-accent);border-color:var(--mdv-color-accent)}.mdv-root .mdv-code-block>.mdv-code-copy.is-failed{color:var(--mdv-color-danger);border-color:var(--mdv-color-danger)}.mdv-root .mdv-code-block>.mdv-code-copy svg{display:block}@media (hover: none){.mdv-root .mdv-code-block>.mdv-code-copy{opacity:1}}[data-wrap-code=off] .mdv-root pre:not(:where(pre.mermaid *)) code:not(:where(pre.mermaid *)){white-space:pre;overflow-wrap:normal;word-break:normal}.mdv-root table:not(:where(pre.mermaid *)){display:block;overflow:auto;margin-block-end:1em;border-collapse:collapse;border-spacing:0}.mdv-root table:not(:where(pre.mermaid *)) th:not(:where(pre.mermaid *)),.mdv-root table:not(:where(pre.mermaid *)) td:not(:where(pre.mermaid *)){padding-block:.4em;padding-inline:.75em;border:1px solid var(--mdv-color-border)}.mdv-root table:not(:where(pre.mermaid *)) th:not(:where(pre.mermaid *)){font-weight:600}.mdv-root tbody:not(:where(pre.mermaid *)) tr:not(:where(pre.mermaid *)):nth-child(2n){background-color:var(--mdv-color-table-stripe)}.mdv-root hr:not(:where(pre.mermaid *)){block-size:1px;margin-block:1.5em;background-color:var(--mdv-color-border);border:0}.mdv-root img:not(:where(pre.mermaid *)){max-inline-size:100%;block-size:auto}.mdv-root svg.mdv-inline-svg{max-inline-size:100%;block-size:auto}.mdv-root .mdv-broken-image{display:inline-flex;flex-direction:column;gap:var(--mdv-space-1);align-items:center;max-inline-size:100%;padding-block:var(--mdv-space-3);padding-inline:var(--mdv-space-4);font-family:var(--mdv-font-sans);color:var(--mdv-color-text-muted);text-align:center;vertical-align:middle;background-color:var(--mdv-color-surface);border:1px dashed var(--mdv-color-border);border-radius:var(--mdv-radius-md)}.mdv-root .mdv-broken-image__icon{display:inline-flex;color:var(--mdv-color-text-muted)}.mdv-root .mdv-broken-image__label{font-size:.85em;font-weight:600}.mdv-root .mdv-broken-image__alt{font-size:.85em;font-style:italic}.mdv-root .mdv-broken-image__url{max-inline-size:100%;overflow-wrap:anywhere;font-family:var(--mdv-font-code, monospace);font-size:.75em;opacity:.85}.mdv-root .mdv-heading-anchor{position:absolute;inset-inline-end:100%;display:inline-block;padding-inline-end:.25em;font-family:inherit;font-size:inherit;font-style:inherit;font-weight:inherit;line-height:inherit;color:#e5e7eb;text-decoration:none;vertical-align:baseline;background:transparent;opacity:0;transition:opacity var(--mdv-duration-fast) ease}.mdv-root .mdv-heading-anchor:hover{opacity:1}.mdv-root .mdv-heading-anchor:hover,.mdv-root .mdv-heading-anchor:focus,.mdv-root .mdv-heading-anchor:active,.mdv-root .mdv-heading-anchor:visited{color:#e5e7eb;text-decoration:none;background:transparent;outline:none}.mdv-root .mdv-heading-anchor:focus-visible{outline:2px solid var(--mdv-color-focus-ring);outline-offset:2px}[data-theme=dark] .mdv-root .mdv-heading-anchor{color:#3f3f46}.mdv-root h1:hover .mdv-heading-anchor,.mdv-root h2:hover .mdv-heading-anchor,.mdv-root h3:hover .mdv-heading-anchor,.mdv-root h4:hover .mdv-heading-anchor,.mdv-root h5:hover .mdv-heading-anchor,.mdv-root h6:hover .mdv-heading-anchor{opacity:1}[data-theme=dark] .mdv-root .mdv-heading-anchor:hover,[data-theme=dark] .mdv-root .mdv-heading-anchor:focus,[data-theme=dark] .mdv-root .mdv-heading-anchor:active,[data-theme=dark] .mdv-root .mdv-heading-anchor:visited{color:#3f3f46}.mdv-root .md-task-list-item{list-style:none;padding-inline-start:0;margin-inline-start:-1.25em}.mdv-root .md-task-marker{display:inline-block;inline-size:14px;block-size:14px;margin-inline-end:.5em;vertical-align:-2px;background-color:transparent;border:1px solid var(--mdv-color-border);border-radius:3px}.mdv-root .md-task-marker--checked{position:relative;background-color:var(--mdv-color-accent);border-color:var(--mdv-color-accent)}.mdv-root .md-task-marker--checked:after{position:absolute;inset-block-start:1px;inset-inline-start:4px;inline-size:4px;block-size:8px;content:"";border-block-end:2px solid var(--mdv-color-accent-contrast);border-inline-end:2px solid var(--mdv-color-accent-contrast);transform:rotate(45deg)}.mdv-root mark:not(:where(pre.mermaid *)){padding-inline:.15em;color:inherit;background-color:var(--mdv-color-mark-bg);border-radius:2px}.mdv-root ins:not(:where(pre.mermaid *)){text-decoration:underline;text-decoration-color:currentcolor}.mdv-root kbd:not(:where(pre.mermaid *)){padding-block:.1em;padding-inline:.4em;font-family:var(--mdv-font-code);font-size:.85em;background-color:var(--mdv-color-surface);border:1px solid var(--mdv-color-border);border-radius:3px}.mdv-root sub:not(:where(pre.mermaid *)),.mdv-root sup:not(:where(pre.mermaid *)){font-size:.75em;line-height:0}.mdv-root sub:not(:where(pre.mermaid *)){vertical-align:sub}.mdv-root sup:not(:where(pre.mermaid *)){vertical-align:super}.mdv-root abbr:not(:where(pre.mermaid *))[title]{cursor:help;text-decoration:underline dotted}.mdv-root dl:not(:where(pre.mermaid *)){margin-block:0 1em}.mdv-root dt:not(:where(pre.mermaid *)){margin-block-start:.5em;font-weight:600}.mdv-root dd:not(:where(pre.mermaid *)){margin-block-start:.25em;margin-inline-start:1.5em}.mdv-root details:not(:where(pre.mermaid *)){margin-block:1em}.mdv-root summary:not(:where(pre.mermaid *)){font-weight:600;cursor:pointer}.mdv-root .footnotes{padding-block-start:1em;margin-block-start:2em;font-size:.9em;color:var(--mdv-color-text-muted);border-block-start:1px solid var(--mdv-color-border)}.mdv-root .footnotes-sep{display:none}.mdv-root .footnotes-list{padding-inline-start:0;margin-block:0;list-style:none}.mdv-root .footnote-item{padding-inline-start:0}.mdv-root .footnote-item>p:not(:where(pre.mermaid *)){margin-block:0 .5em}.mdv-root .footnote-backref{color:var(--mdv-color-accent);text-decoration:none}.mdv-root .footnote-backref:hover{text-decoration:none}.mdv-root .md-container{padding-block:.5em;padding-inline:1.25em;margin-block:1em;border-inline-start:4px solid var(--mdv-color-border);border-radius:var(--mdv-radius-md)}.mdv-root .md-container>:first-child{margin-block-start:0}.mdv-root .md-container>:last-child{margin-block-end:0}.mdv-root .md-container:before{display:inline-flex;margin-inline-end:.4em;font-weight:600}.mdv-root .md-container__title{display:inline-block;margin:0 0 .5em;font-weight:600}.mdv-root .md-container:not(:has(.md-container__title))>:first-child{margin-block-start:.5em}.mdv-root .md-container--warning{background-color:var(--mdv-color-warning-bg);border-inline-start-color:var(--mdv-color-warning-border)}.mdv-root .md-container--warning:before{content:"⚠️"}.mdv-root .md-container--info{background-color:var(--mdv-color-info-bg);border-inline-start-color:var(--mdv-color-info-border)}.mdv-root .md-container--info:before{content:"ℹ️"}.mdv-root .md-container--tip{background-color:var(--mdv-color-tip-bg);border-inline-start-color:var(--mdv-color-tip-border)}.mdv-root .md-container--tip:before{content:"💡"}.mdv-root .md-container--danger{background-color:var(--mdv-color-danger-bg);border-inline-start-color:var(--mdv-color-danger)}.mdv-root .md-container--danger:before{content:"🚨"}.mdv-root .md-container--note{background-color:var(--mdv-color-note-bg);border-inline-start-color:var(--mdv-color-text-muted)}.mdv-root .md-container--note:before{content:"📝"}.mdv-root .mdv-frontmatter>summary:not(:where(pre.mermaid *)){font-weight:400}.mdv-root .mdv-footnote-highlight{padding-block:4px;padding-inline:8px;margin-block:-4px;margin-inline:-8px;border-radius:var(--mdv-radius-md);box-shadow:0 0 0 2px var(--mdv-color-accent);transition:box-shadow var(--mdv-duration-fast) ease}
+.mdv-root *:not(pre.mermaid *){box-sizing:border-box}.mdv-root pre.mermaid[data-processed=true]{margin-block:1.5rem;padding:0;font-family:initial;line-height:initial;letter-spacing:initial;text-align:center;background:none;cursor:zoom-in}.mdv-root pre.mermaid[data-processed=true] svg{display:block;max-inline-size:100%;block-size:auto;margin-inline:auto}.mdv-root .mdv-mermaid-error{margin-block:.5em 0;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-body);text-align:start;background-color:var(--mdv-color-danger-bg, rgb(255 103 103 / .08));border:1px solid var(--mdv-color-danger, #ff6767);border-radius:var(--mdv-radius-md, 6px);cursor:default}.mdv-root .mdv-mermaid-error pre{margin-block:.5em 0;padding:0;font-family:var(--mdv-font-code, monospace);font-size:.85em;white-space:pre-wrap;background:none}
+.mdv-root pre.mdv-graphviz[data-processed=true]{margin-block:1.5rem;padding:0;font-family:initial;line-height:initial;letter-spacing:initial;text-align:center;background:none;cursor:zoom-in}.mdv-root pre.mdv-graphviz[data-processed=true] svg{display:block;max-inline-size:100%;block-size:auto;margin-inline:auto}.mdv-root .mdv-graphviz-error{margin-block:.5em 0;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-body);text-align:start;background-color:var(--mdv-color-danger-bg, rgb(255 103 103 / .08));border:1px solid var(--mdv-color-danger, #ff6767);border-radius:var(--mdv-radius-md, 6px);cursor:default}.mdv-root .mdv-graphviz-error pre{margin-block:.5em 0;padding:0;font-family:var(--mdv-font-code, monospace);font-size:.85em;white-space:pre-wrap;background:none}
+.mdv-root pre.mdv-vega[data-processed=true],.mdv-root pre.mdv-vega-lite[data-processed=true]{margin-block:1.5rem;padding:0;font-family:initial;line-height:initial;letter-spacing:initial;text-align:center;background:none;cursor:zoom-in}.mdv-root pre.mdv-vega[data-processed=true] svg,.mdv-root pre.mdv-vega-lite[data-processed=true] svg{display:block;max-inline-size:100%;block-size:auto;margin-inline:auto}.mdv-root .mdv-vega-error,.mdv-root .mdv-vega-lite-error{margin-block:.5em 0;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-body);text-align:start;background-color:var(--mdv-color-danger-bg, rgb(255 103 103 / .08));border:1px solid var(--mdv-color-danger, #ff6767);border-radius:var(--mdv-radius-md, 6px);cursor:default}.mdv-root .mdv-vega-error pre,.mdv-root .mdv-vega-lite-error pre{margin-block:.5em 0;padding:0;font-family:var(--mdv-font-code, monospace);font-size:.85em;white-space:pre-wrap;background:none}
+.mdv-root span.mdv-math-inline{display:inline-block;overflow:visible;color:var(--mdv-color-text);padding-inline-end:.3em;font-family:var(--mdv-font-code, monospace)}.mdv-root span.mdv-math-inline[data-processed=true]{font-family:inherit}.mdv-root pre.mdv-math-block{display:block;margin-block:1.5rem;padding:0;padding-inline-end:.5em;overflow:visible;font-family:var(--mdv-font-code, monospace);font-size:1.1em;line-height:1.4;color:var(--mdv-color-text);text-align:center;background:none}.mdv-root pre.mdv-math-block[data-processed=true]{font-family:inherit;cursor:zoom-in}.mdv-root div.mdv-math-mathml{display:block;margin-block:1.5rem;overflow:visible;font-size:1.1em;color:var(--mdv-color-text);text-align:center}.mdv-root div.mdv-math-mathml[data-processed=true]{cursor:zoom-in}.mdv-root span.mdv-math-inline svg{display:inline-block;max-inline-size:100%;block-size:auto;overflow:visible}.mdv-root pre.mdv-math-block svg,.mdv-root div.mdv-math-mathml svg{display:block;max-inline-size:100%;block-size:auto;margin-inline:auto}.mdv-root mjx-container{overflow:visible;font-family:inherit;color:inherit}.mdv-root mjx-container[display=true]{display:block;margin-inline:auto}.mdv-root span.mdv-math-inline:empty,.mdv-root pre.mdv-math-block:empty,.mdv-root div.mdv-math-mathml:empty{display:none}.mdv-root .mdv-math-error{margin-block:.5em 0;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-body);text-align:start;background-color:var(--mdv-color-danger-bg, rgb(255 103 103 / .08));border:1px solid var(--mdv-color-danger, #ff6767);border-radius:var(--mdv-radius-md, 6px);cursor:default}.mdv-root .mdv-math-error pre{margin-block:.5em 0;padding:0;font-family:var(--mdv-font-code, monospace);font-size:.85em;white-space:pre-wrap;background:none}
+@media print{@page{size:a4 portrait}.viewer,.viewer.has-sidebar{display:block;padding-inline:0!important;padding-block:0!important;min-block-size:0;--mdv-toc-width: 0 !important;--mdv-gutter-left-offset: 0 !important}.viewer>*:not(#mdv-root){display:none!important}.gutter,.toolbar,.menu,.submenu,.overlay,.toc,nav.toc,.resize-handle,.anchor{display:none!important}.mdv-heading-anchor,.mdv-code-copy{display:none!important}.mdv-root,#mdv-root{inline-size:auto}.mdv-content{--mdv-content-max: none;inline-size:100%!important;max-inline-size:none!important;margin-inline:0!important}}
+
+/* I-25 export-only: click-to-zoom неработоспособен в самодостаточном файле
+   (нет SW/JS), поэтому возвращаем диаграммам/формулам обычный курсор. */
+.mdv-root .mdv-mermaid[data-processed='true'],
+.mdv-root pre.mermaid[data-processed='true'],
+.mdv-root pre.mdv-graphviz[data-processed='true'],
+.mdv-root pre.mdv-vega[data-processed='true'],
+.mdv-root pre.mdv-vega-lite[data-processed='true'],
+.mdv-root pre.mdv-math-block[data-processed='true'],
+.mdv-root div.mdv-math-mathml[data-processed='true'],
+.mdv-root .mdv-mermaid[data-processed='true'] svg,
+.mdv-root pre.mermaid[data-processed='true'] svg,
+.mdv-root pre.mdv-graphviz[data-processed='true'] svg,
+.mdv-root pre.mdv-vega[data-processed='true'] svg,
+.mdv-root pre.mdv-vega-lite[data-processed='true'] svg,
+.mdv-root pre.mdv-math-block[data-processed='true'] svg,
+.mdv-root div.mdv-math-mathml[data-processed='true'] svg {
+  cursor: default !important;
+}
+</style>
+</head>
+<body>
+<article class="mdv-root"><div class="mdv-content"><h1 id="milyen-http-státuszkódok-vannak">Milyen <code>HTTP státuszkódok</code> vannak?</h1>
+<p>A <strong>HTTP státuszkód</strong> a szerver HTTP-válaszának része, és azt jelzi, hogy <strong>mi történt a kliens által küldött HTTP-kéréssel</strong>.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="HTTP"><pre data-mdv-highlighted="1" data-lang="HTTP"><code class="language-http"><span class="token response-status"><span class="token http-version property">HTTP/1.1</span> <span class="token status-code number">200</span> <span class="token reason-phrase string">OK</span></span>
+</code></pre></div>
+<p>Ebben:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">200
+↓
+státuszkód
+
+OK
+↓
+szöveges jelentés
+</code></pre></div>
+<p>A státuszkódok <strong>három számjegyből</strong> állnak, és az első számjegy alapján öt nagy csoportba sorolhatók:</p>
+<table>
+<thead>
+<tr>
+<th>Tartomány</th>
+<th>Jelentés</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1xx</code></td>
+<td>Információs válasz</td>
+</tr>
+<tr>
+<td><code>2xx</code></td>
+<td>Sikeres kérés</td>
+</tr>
+<tr>
+<td><code>3xx</code></td>
+<td>Átirányítás</td>
+</tr>
+<tr>
+<td><code>4xx</code></td>
+<td>Kliensoldali hiba</td>
+</tr>
+<tr>
+<td><code>5xx</code></td>
+<td>Szerveroldali hiba</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h1 id="1-1xx-információs-státuszkódok">1. <code>1xx</code> – Információs státuszkódok</h1>
+<p>Az <code>1xx</code> kódok <strong>ideiglenes, információs válaszokat</strong> jelentenek.</p>
+<p>A legfontosabbak:</p>
+<h3 id="100-continue"><code>100 Continue</code></h3>
+<p>A szerver jelzi, hogy a kliens folytathatja a kérés küldését.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="HTTP"><pre data-mdv-highlighted="1" data-lang="HTTP"><code class="language-http"><span class="token response-status"><span class="token http-version property">HTTP/1.1</span> <span class="token status-code number">100</span> <span class="token reason-phrase string">Continue</span></span>
+</code></pre></div>
+<p>Nagyobb request body-k esetén lehet jelentősége.</p>
+<hr>
+<h3 id="101-switching-protocols"><code>101 Switching Protocols</code></h3>
+<p>A kliens és a szerver protokollt szeretne váltani.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="HTTP"><pre data-mdv-highlighted="1" data-lang="HTTP"><code class="language-http"><span class="token response-status"><span class="token http-version property">HTTP/1.1</span> <span class="token status-code number">101</span> <span class="token reason-phrase string">Switching Protocols</span></span>
+</code></pre></div>
+<p>Például WebSocket-kapcsolat létrehozásakor találkozhatunk vele.</p>
+<hr>
+<h3 id="103-early-hints"><code>103 Early Hints</code></h3>
+<p>A szerver előzetes információkat küldhet a kliensnek bizonyos erőforrások előkészítéséhez.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="HTTP"><pre data-mdv-highlighted="1" data-lang="HTTP"><code class="language-http"><span class="token response-status"><span class="token http-version property">HTTP/1.1</span> <span class="token status-code number">103</span> <span class="token reason-phrase string">Early Hints</span></span>
+</code></pre></div>
+<p>A gyakorlatban ritkábban találkozunk vele.</p>
+<hr>
+<h1 id="2-2xx-sikeres-válaszok">2. <code>2xx</code> – Sikeres válaszok</h1>
+<p>A <code>2xx</code> azt jelenti, hogy a kérés <strong>sikeresen feldolgozásra került</strong>.</p>
+<p>Backend-fejlesztésnél ezek különösen fontosak.</p>
+<hr>
+<h2 id="200-ok"><code>200 OK</code></h2>
+<p>A leggyakrabban használt sikeres státuszkód.</p>
+<p>Jelentése:</p>
+<blockquote>
+<p>A kérés sikeresen végrehajtódott.</p>
+</blockquote>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="HTTP"><pre data-mdv-highlighted="1" data-lang="HTTP"><code class="language-http">GET /api/books
+
+<span class="token response-status"><span class="token http-version property">HTTP/1.1</span> <span class="token status-code number">200</span> <span class="token reason-phrase string">OK</span></span>
+</code></pre></div>
+<p>A válasz tartalmazhatja:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JSON"><pre data-mdv-highlighted="1" data-lang="JSON"><code class="language-json"><span class="token punctuation">[</span>
+    <span class="token punctuation">{</span>
+        <span class="token property">"id"</span><span class="token operator">:</span> <span class="token number">1</span><span class="token punctuation">,</span>
+        <span class="token property">"title"</span><span class="token operator">:</span> <span class="token string">"Egri csillagok"</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token punctuation">{</span>
+        <span class="token property">"id"</span><span class="token operator">:</span> <span class="token number">2</span><span class="token punctuation">,</span>
+        <span class="token property">"title"</span><span class="token operator">:</span> <span class="token string">"A Pál utcai fiúk"</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">]</span>
+</code></pre></div>
+<hr>
+<h2 id="201-created"><code>201 Created</code></h2>
+<p>Új erőforrás sikeresen létrejött.</p>
+<p>Leggyakrabban <code>POST</code> után találkozunk vele.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="HTTP"><pre data-mdv-highlighted="1" data-lang="HTTP"><code class="language-http">POST /api/books
+
+<span class="token response-status"><span class="token http-version property">HTTP/1.1</span> <span class="token status-code number">201</span> <span class="token reason-phrase string">Created</span></span>
+</code></pre></div>
+<p>Például egy új könyv létrehozása után.</p>
+<p>Gyakran a <code>Location</code> fejléc is szerepel:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="HTTP"><pre data-mdv-highlighted="1" data-lang="HTTP"><code class="language-http"><span class="token response-status"><span class="token http-version property">HTTP/1.1</span> <span class="token status-code number">201</span> <span class="token reason-phrase string">Created</span></span>
+<span class="token header"><span class="token header-name keyword">Location</span><span class="token punctuation">:</span> <span class="token header-value">/api/books/25</span></span>
+</code></pre></div>
+<p>Ez azt mondja:</p>
+<blockquote>
+<p>Létrejött az új erőforrás, amely a <code>/api/books/25</code> címen érhető el.</p>
+</blockquote>
+<hr>
+<h2 id="202-accepted"><code>202 Accepted</code></h2>
+<p>A szerver <strong>elfogadta a kérést feldolgozásra</strong>, de a feldolgozás még nem feltétlenül fejeződött be.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="HTTP"><pre data-mdv-highlighted="1" data-lang="HTTP"><code class="language-http"><span class="token response-status"><span class="token http-version property">HTTP/1.1</span> <span class="token status-code number">202</span> <span class="token reason-phrase string">Accepted</span></span>
+</code></pre></div>
+<p>Például egy hosszabb ideig tartó háttérfolyamat elindításakor lehet hasznos.</p>
+<hr>
+<h2 id="204-no-content"><code>204 No Content</code></h2>
+<p>A kérés sikeres volt, de a szervernek <strong>nincs visszaküldendő tartalma</strong>.</p>
+<p>Például egy sikeres törlés:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="HTTP"><pre data-mdv-highlighted="1" data-lang="HTTP"><code class="language-http">DELETE /api/books/25
+
+<span class="token response-status"><span class="token http-version property">HTTP/1.1</span> <span class="token status-code number">204</span> <span class="token reason-phrase string">No Content</span></span>
+</code></pre></div>
+<p>Ez REST API-k esetén nagyon gyakori.</p>
+<hr>
+<h1 id="3-3xx-átirányítások">3. <code>3xx</code> – Átirányítások</h1>
+<p>A <code>3xx</code> státuszkódok azt jelzik, hogy a kliensnek valamilyen módon <strong>további műveletet kell végrehajtania</strong>, például egy másik URL-re kell mennie.</p>
+<hr>
+<h2 id="301-moved-permanently"><code>301 Moved Permanently</code></h2>
+<p>Az erőforrás <strong>véglegesen másik URL-re került</strong>.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="HTTP"><pre data-mdv-highlighted="1" data-lang="HTTP"><code class="language-http"><span class="token response-status"><span class="token http-version property">HTTP/1.1</span> <span class="token status-code number">301</span> <span class="token reason-phrase string">Moved Permanently</span></span>
+<span class="token header"><span class="token header-name keyword">Location</span><span class="token punctuation">:</span> <span class="token header-value">https://example.com/uj-oldal</span></span>
+</code></pre></div>
+<p>A böngésző az új címre kerülhet.</p>
+<hr>
+<h2 id="302-found"><code>302 Found</code></h2>
+<p>Az erőforrás ideiglenesen másik helyen érhető el.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="HTTP"><pre data-mdv-highlighted="1" data-lang="HTTP"><code class="language-http"><span class="token response-status"><span class="token http-version property">HTTP/1.1</span> <span class="token status-code number">302</span> <span class="token reason-phrase string">Found</span></span>
+<span class="token header"><span class="token header-name keyword">Location</span><span class="token punctuation">:</span> <span class="token header-value">/login</span></span>
+</code></pre></div>
+<p>Gyakran használják például bejelentkezési átirányításoknál.</p>
+<hr>
+<h2 id="303-see-other"><code>303 See Other</code></h2>
+<p>A kliens egy másik URL-en találhatja meg a választ.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="HTTP"><pre data-mdv-highlighted="1" data-lang="HTTP"><code class="language-http"><span class="token response-status"><span class="token http-version property">HTTP/1.1</span> <span class="token status-code number">303</span> <span class="token reason-phrase string">See Other</span></span>
+<span class="token header"><span class="token header-name keyword">Location</span><span class="token punctuation">:</span> <span class="token header-value">/books/25</span></span>
+</code></pre></div>
+<hr>
+<h2 id="304-not-modified"><code>304 Not Modified</code></h2>
+<p>Ez különösen fontos <strong>cache-elésnél</strong>.</p>
+<p>Azt jelenti:</p>
+<blockquote>
+<p>Az erőforrás nem változott, ezért a kliens használhatja a saját gyorsítótárában lévő példányt.</p>
+</blockquote>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="HTTP"><pre data-mdv-highlighted="1" data-lang="HTTP"><code class="language-http"><span class="token response-status"><span class="token http-version property">HTTP/1.1</span> <span class="token status-code number">304</span> <span class="token reason-phrase string">Not Modified</span></span>
+</code></pre></div>
+<p>Ilyenkor a szerver általában nem küldi el újra az erőforrás teljes tartalmát.</p>
+<hr>
+<h2 id="307-temporary-redirect"><code>307 Temporary Redirect</code></h2>
+<p>Ideiglenes átirányítás.</p>
+<p>A <code>302</code>-höz hasonló, de a HTTP metódus megőrzése egyértelműbben definiált.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="HTTP"><pre data-mdv-highlighted="1" data-lang="HTTP"><code class="language-http"><span class="token response-status"><span class="token http-version property">HTTP/1.1</span> <span class="token status-code number">307</span> <span class="token reason-phrase string">Temporary Redirect</span></span>
+<span class="token header"><span class="token header-name keyword">Location</span><span class="token punctuation">:</span> <span class="token header-value">/new-location</span></span>
+</code></pre></div>
+<hr>
+<h2 id="308-permanent-redirect"><code>308 Permanent Redirect</code></h2>
+<p>Végleges átirányítás, a HTTP metódus megőrzésével.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="HTTP"><pre data-mdv-highlighted="1" data-lang="HTTP"><code class="language-http"><span class="token response-status"><span class="token http-version property">HTTP/1.1</span> <span class="token status-code number">308</span> <span class="token reason-phrase string">Permanent Redirect</span></span>
+<span class="token header"><span class="token header-name keyword">Location</span><span class="token punctuation">:</span> <span class="token header-value">/new-location</span></span>
+</code></pre></div>
+<hr>
+<h1 id="4-4xx-kliensoldali-hibák">4. <code>4xx</code> – Kliensoldali hibák</h1>
+<p>A <code>4xx</code> státuszkódok általában azt jelentik, hogy <strong>a kliens által küldött kérés hibás vagy nem engedélyezett</strong>.</p>
+<p>Ez nem feltétlenül azt jelenti, hogy fizikailag a kliensben van a hiba. Inkább azt, hogy a szerver nem tudja vagy nem akarja a kérést az adott formában teljesíteni.</p>
+<hr>
+<h1 id="400-bad-request"><code>400 Bad Request</code></h1>
+<p>A kérés hibás.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="HTTP"><pre data-mdv-highlighted="1" data-lang="HTTP"><code class="language-http"><span class="token response-status"><span class="token http-version property">HTTP/1.1</span> <span class="token status-code number">400</span> <span class="token reason-phrase string">Bad Request</span></span>
+</code></pre></div>
+<p>Például hibás JSON:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JSON"><pre data-mdv-highlighted="1" data-lang="JSON"><code class="language-json"><span class="token punctuation">{</span>
+    <span class="token property">"name"</span><span class="token operator">:</span> <span class="token string">"Péter"</span>
+</code></pre></div>
+<p>Hiányzik a lezáró <code>}</code>.</p>
+<p>API esetén használható akkor is, ha például kötelező adat hiányzik vagy hibás formátumú adat érkezik.</p>
+<hr>
+<h1 id="401-unauthorized"><code>401 Unauthorized</code></h1>
+<p>A kliens <strong>nem megfelelően hitelesített</strong>.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="HTTP"><pre data-mdv-highlighted="1" data-lang="HTTP"><code class="language-http"><span class="token response-status"><span class="token http-version property">HTTP/1.1</span> <span class="token status-code number">401</span> <span class="token reason-phrase string">Unauthorized</span></span>
+</code></pre></div>
+<p>Például hiányzik vagy érvénytelen a token:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="HTTP"><pre data-mdv-highlighted="1" data-lang="HTTP"><code class="language-http"><span class="token header"><span class="token header-name keyword">Authorization</span><span class="token punctuation">:</span> <span class="token header-value">Bearer ...</span></span>
+</code></pre></div>
+<p>Fontos:</p>
+<blockquote>
+<p>A <code>401</code> elsősorban <strong>hitelesítési (authentication)</strong> problémát jelent.</p>
+</blockquote>
+<hr>
+<h1 id="403-forbidden"><code>403 Forbidden</code></h1>
+<p>A szerver megértette a kérést, de <strong>nem engedélyezi annak végrehajtását</strong>.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="HTTP"><pre data-mdv-highlighted="1" data-lang="HTTP"><code class="language-http"><span class="token response-status"><span class="token http-version property">HTTP/1.1</span> <span class="token status-code number">403</span> <span class="token reason-phrase string">Forbidden</span></span>
+</code></pre></div>
+<p>Tipikus eset:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Felhasználó → be van jelentkezve
+                  ↓
+             jogosultság?
+                  ↓
+                 NEM
+                  ↓
+                403
+</code></pre></div>
+<p>Ez elsősorban <strong>jogosultsági (authorization)</strong> probléma.</p>
+<h3 id="401-vs-403"><code>401</code> vs. <code>403</code></h3>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">401
+↓
+Ki vagy?
+Nem vagy megfelelően hitelesítve.
+
+403
+↓
+Tudom, ki vagy,
+de nincs jogosultságod.
+</code></pre></div>
+<hr>
+<h1 id="404-not-found"><code>404 Not Found</code></h1>
+<p>A kért erőforrás nem található.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="HTTP"><pre data-mdv-highlighted="1" data-lang="HTTP"><code class="language-http"><span class="token response-status"><span class="token http-version property">HTTP/1.1</span> <span class="token status-code number">404</span> <span class="token reason-phrase string">Not Found</span></span>
+</code></pre></div>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="HTTP"><pre data-mdv-highlighted="1" data-lang="HTTP"><code class="language-http">GET /api/books/9999
+</code></pre></div>
+<p>ha nincs ilyen könyv.</p>
+<p>Ez az egyik legismertebb HTTP státuszkód.</p>
+<hr>
+<h1 id="405-method-not-allowed"><code>405 Method Not Allowed</code></h1>
+<p>Az URL létezik, de az adott HTTP metódus <strong>nem engedélyezett</strong> rajta.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="HTTP"><pre data-mdv-highlighted="1" data-lang="HTTP"><code class="language-http">DELETE /api/books
+</code></pre></div>
+<p>miközben az adott végpont csak:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">GET
+POST
+</code></pre></div>
+<p>metódusokat támogat.</p>
+<p>A szerver akár ezt is visszaküldheti:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="HTTP"><pre data-mdv-highlighted="1" data-lang="HTTP"><code class="language-http"><span class="token header"><span class="token header-name keyword">Allow</span><span class="token punctuation">:</span> <span class="token header-value">GET, POST</span></span>
+</code></pre></div>
+<hr>
+<h1 id="406-not-acceptable"><code>406 Not Acceptable</code></h1>
+<p>A szerver nem tud olyan választ előállítani, amely megfelelne a kliens által megadott <code>Accept</code> feltételeknek.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="HTTP"><pre data-mdv-highlighted="1" data-lang="HTTP"><code class="language-http"><span class="token header"><span class="token header-name keyword">Accept</span><span class="token punctuation">:</span> <span class="token header-value">application/xml</span></span>
+</code></pre></div>
+<p>miközben az API csak JSON-t tud biztosítani.</p>
+<hr>
+<h1 id="408-request-timeout"><code>408 Request Timeout</code></h1>
+<p>A szerver túl sokáig várt a kliens kérésére.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="HTTP"><pre data-mdv-highlighted="1" data-lang="HTTP"><code class="language-http"><span class="token response-status"><span class="token http-version property">HTTP/1.1</span> <span class="token status-code number">408</span> <span class="token reason-phrase string">Request Timeout</span></span>
+</code></pre></div>
+<hr>
+<h1 id="409-conflict"><code>409 Conflict</code></h1>
+<p>A kérés konfliktust okoz az erőforrás aktuális állapotával.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="HTTP"><pre data-mdv-highlighted="1" data-lang="HTTP"><code class="language-http"><span class="token response-status"><span class="token http-version property">HTTP/1.1</span> <span class="token status-code number">409</span> <span class="token reason-phrase string">Conflict</span></span>
+</code></pre></div>
+<p>Például egy olyan felhasználónevet próbálunk létrehozni, amely már létezik:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">POST /users
+
+username: peter
+
+→ 409 Conflict
+</code></pre></div>
+<hr>
+<h1 id="410-gone"><code>410 Gone</code></h1>
+<p>Az erőforrás korábban létezett, de <strong>véglegesen eltávolították</strong>.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="HTTP"><pre data-mdv-highlighted="1" data-lang="HTTP"><code class="language-http"><span class="token response-status"><span class="token http-version property">HTTP/1.1</span> <span class="token status-code number">410</span> <span class="token reason-phrase string">Gone</span></span>
+</code></pre></div>
+<p>A <code>404</code>-hez hasonló, de a <code>410</code> kifejezetten azt fejezi ki, hogy az erőforrás ismert módon megszűnt.</p>
+<hr>
+<h1 id="413-content-too-large"><code>413 Content Too Large</code></h1>
+<p>A kliens által küldött tartalom túl nagy.</p>
+<p>Régebbi rendszerekben találkozhatsz a <code>413 Payload Too Large</code> megnevezéssel is.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">10 MB-os maximális fájlméret
+
+feltöltött fájl:
+25 MB
+
+→ 413
+</code></pre></div>
+<hr>
+<h1 id="415-unsupported-media-type"><code>415 Unsupported Media Type</code></h1>
+<p>A szerver nem támogatja a küldött tartalom formátumát.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="HTTP"><pre data-mdv-highlighted="1" data-lang="HTTP"><code class="language-http"><span class="token header"><span class="token header-name keyword">Content-Type</span><span class="token punctuation">:</span> <span class="token header-value">application/xml</span></span>
+</code></pre></div>
+<p>miközben az API csak:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">application/json
+</code></pre></div>
+<p>adatot fogad el.</p>
+<hr>
+<h1 id="422-unprocessable-content"><code>422 Unprocessable Content</code></h1>
+<p>A kérés szintaktikailag értelmezhető, de az adatok <strong>tartalmilag nem megfelelőek</strong>.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JSON"><pre data-mdv-highlighted="1" data-lang="JSON"><code class="language-json"><span class="token punctuation">{</span>
+    <span class="token property">"age"</span><span class="token operator">:</span> <span class="token number">-15</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>A JSON helyes, de az életkor értéke érvénytelen.</p>
+<p>Gyakori webes API-kban validációs hibák jelzésére.</p>
+<hr>
+<h1 id="429-too-many-requests"><code>429 Too Many Requests</code></h1>
+<p>A kliens túl sok kérést küldött rövid idő alatt.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="HTTP"><pre data-mdv-highlighted="1" data-lang="HTTP"><code class="language-http"><span class="token response-status"><span class="token http-version property">HTTP/1.1</span> <span class="token status-code number">429</span> <span class="token reason-phrase string">Too Many Requests</span></span>
+</code></pre></div>
+<p>Például egy API:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">100 kérés / perc
+</code></pre></div>
+<p>limitet állít be, a kliens pedig ezt túllépi.</p>
+<p>Gyakran <strong>rate limiting</strong> esetén használják.</p>
+<hr>
+<h1 id="5-5xx-szerveroldali-hibák">5. <code>5xx</code> – Szerveroldali hibák</h1>
+<p>Az <code>5xx</code> státuszkódok általában azt jelentik, hogy <strong>a szerver nem tudta sikeresen feldolgozni a megfelelőnek tekintett kérést</strong>.</p>
+<hr>
+<h1 id="500-internal-server-error"><code>500 Internal Server Error</code></h1>
+<p>Az egyik legismertebb szerveroldali hibakód.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="HTTP"><pre data-mdv-highlighted="1" data-lang="HTTP"><code class="language-http"><span class="token response-status"><span class="token http-version property">HTTP/1.1</span> <span class="token status-code number">500</span> <span class="token reason-phrase string">Internal Server Error</span></span>
+</code></pre></div>
+<p>Valamilyen nem kezelt hiba történhetett a szerveren.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">HTTP kérés
+    ↓
+Express / ASP.NET / Django
+    ↓
+hiba a programban
+    ↓
+500 Internal Server Error
+</code></pre></div>
+<hr>
+<h1 id="501-not-implemented"><code>501 Not Implemented</code></h1>
+<p>A szerver nem támogatja a kérés teljesítéséhez szükséges funkcionalitást.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="HTTP"><pre data-mdv-highlighted="1" data-lang="HTTP"><code class="language-http"><span class="token response-status"><span class="token http-version property">HTTP/1.1</span> <span class="token status-code number">501</span> <span class="token reason-phrase string">Not Implemented</span></span>
+</code></pre></div>
+<hr>
+<h1 id="502-bad-gateway"><code>502 Bad Gateway</code></h1>
+<p>A szerver gatewayként vagy proxyként működik, és <strong>hibás választ kapott egy másik szervertől</strong>.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Kliens
+  ↓
+Nginx
+  ↓
+Node.js
+  ↓
+adatbázis / másik szolgáltatás
+</code></pre></div>
+<p>Ha az Nginx nem kap megfelelő választ a mögötte lévő szervertől, előfordulhat:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">502 Bad Gateway
+</code></pre></div>
+<hr>
+<h1 id="503-service-unavailable"><code>503 Service Unavailable</code></h1>
+<p>A szolgáltatás jelenleg nem érhető el.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="HTTP"><pre data-mdv-highlighted="1" data-lang="HTTP"><code class="language-http"><span class="token response-status"><span class="token http-version property">HTTP/1.1</span> <span class="token status-code number">503</span> <span class="token reason-phrase string">Service Unavailable</span></span>
+</code></pre></div>
+<p>Például:</p>
+<ul>
+<li>szerver túlterhelt,</li>
+<li>karbantartás zajlik,</li>
+<li>egy szükséges szolgáltatás nem működik.</li>
+</ul>
+<hr>
+<h1 id="504-gateway-timeout"><code>504 Gateway Timeout</code></h1>
+<p>A gateway vagy proxy <strong>túl sokáig várt egy háttérben lévő szerver válaszára</strong>.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="HTTP"><pre data-mdv-highlighted="1" data-lang="HTTP"><code class="language-http"><span class="token response-status"><span class="token http-version property">HTTP/1.1</span> <span class="token status-code number">504</span> <span class="token reason-phrase string">Gateway Timeout</span></span>
+</code></pre></div>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Böngésző
+    ↓
+Nginx
+    ↓
+API szerver
+    ↓
+külső szolgáltatás
+    ↓
+        ... túl lassú ...
+    ↓
+504
+</code></pre></div>
+<hr>
+<h1 id="a-legfontosabb-státuszkódok-egy-táblázatban">A legfontosabb státuszkódok egy táblázatban</h1>
+<p>Backend-fejlesztéshez elsőként ezeket érdemes megtanulni:</p>
+<table>
+<thead>
+<tr>
+<th align="right">Kód</th>
+<th>Jelentés</th>
+<th>Tipikus használat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="right"><strong>200</strong></td>
+<td>OK</td>
+<td>Sikeres GET</td>
+</tr>
+<tr>
+<td align="right"><strong>201</strong></td>
+<td>Created</td>
+<td>Sikeres létrehozás</td>
+</tr>
+<tr>
+<td align="right"><strong>202</strong></td>
+<td>Accepted</td>
+<td>Feldolgozás elfogadva</td>
+</tr>
+<tr>
+<td align="right"><strong>204</strong></td>
+<td>No Content</td>
+<td>Sikeres művelet válaszbody nélkül</td>
+</tr>
+<tr>
+<td align="right"><strong>301</strong></td>
+<td>Moved Permanently</td>
+<td>Végleges átirányítás</td>
+</tr>
+<tr>
+<td align="right"><strong>302</strong></td>
+<td>Found</td>
+<td>Ideiglenes átirányítás</td>
+</tr>
+<tr>
+<td align="right"><strong>304</strong></td>
+<td>Not Modified</td>
+<td>Cache használható</td>
+</tr>
+<tr>
+<td align="right"><strong>400</strong></td>
+<td>Bad Request</td>
+<td>Hibás kérés</td>
+</tr>
+<tr>
+<td align="right"><strong>401</strong></td>
+<td>Unauthorized</td>
+<td>Hitelesítési probléma</td>
+</tr>
+<tr>
+<td align="right"><strong>403</strong></td>
+<td>Forbidden</td>
+<td>Nincs jogosultság</td>
+</tr>
+<tr>
+<td align="right"><strong>404</strong></td>
+<td>Not Found</td>
+<td>Nem található</td>
+</tr>
+<tr>
+<td align="right"><strong>405</strong></td>
+<td>Method Not Allowed</td>
+<td>Nem támogatott HTTP metódus</td>
+</tr>
+<tr>
+<td align="right"><strong>409</strong></td>
+<td>Conflict</td>
+<td>Állapotkonfliktus</td>
+</tr>
+<tr>
+<td align="right"><strong>413</strong></td>
+<td>Content Too Large</td>
+<td>Túl nagy kérés</td>
+</tr>
+<tr>
+<td align="right"><strong>415</strong></td>
+<td>Unsupported Media Type</td>
+<td>Nem támogatott MIME-típus</td>
+</tr>
+<tr>
+<td align="right"><strong>422</strong></td>
+<td>Unprocessable Content</td>
+<td>Tartalmilag hibás adat</td>
+</tr>
+<tr>
+<td align="right"><strong>429</strong></td>
+<td>Too Many Requests</td>
+<td>Túl sok kérés</td>
+</tr>
+<tr>
+<td align="right"><strong>500</strong></td>
+<td>Internal Server Error</td>
+<td>Szerverhiba</td>
+</tr>
+<tr>
+<td align="right"><strong>501</strong></td>
+<td>Not Implemented</td>
+<td>Nem támogatott funkcionalitás</td>
+</tr>
+<tr>
+<td align="right"><strong>502</strong></td>
+<td>Bad Gateway</td>
+<td>Hibás válasz egy háttérszervertől</td>
+</tr>
+<tr>
+<td align="right"><strong>503</strong></td>
+<td>Service Unavailable</td>
+<td>Szolgáltatás nem elérhető</td>
+</tr>
+<tr>
+<td align="right"><strong>504</strong></td>
+<td>Gateway Timeout</td>
+<td>Háttérszerver válasza túl lassú</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h1 id="http-státuszkódok-és-rest-api">HTTP státuszkódok és REST API</h1>
+<p>Egy REST API-nál például egy könyv létrehozása:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="HTTP"><pre data-mdv-highlighted="1" data-lang="HTTP"><code class="language-http">POST /api/books
+</code></pre></div>
+<p>Siker esetén:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="HTTP"><pre data-mdv-highlighted="1" data-lang="HTTP"><code class="language-http">201 Created
+</code></pre></div>
+<p>Ha hibás adat érkezik:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="HTTP"><pre data-mdv-highlighted="1" data-lang="HTTP"><code class="language-http">400 Bad Request
+</code></pre></div>
+<p>Ha a felhasználó nincs hitelesítve:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="HTTP"><pre data-mdv-highlighted="1" data-lang="HTTP"><code class="language-http">401 Unauthorized
+</code></pre></div>
+<p>Ha hitelesítve van, de nincs jogosultsága:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="HTTP"><pre data-mdv-highlighted="1" data-lang="HTTP"><code class="language-http">403 Forbidden
+</code></pre></div>
+<p>Ha a könyv nem található:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="HTTP"><pre data-mdv-highlighted="1" data-lang="HTTP"><code class="language-http">404 Not Found
+</code></pre></div>
+<p>Ha ugyanaz a könyv már létezik és konfliktus alakult ki:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="HTTP"><pre data-mdv-highlighted="1" data-lang="HTTP"><code class="language-http">409 Conflict
+</code></pre></div>
+<p>Ha a szerverben történt probléma:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="HTTP"><pre data-mdv-highlighted="1" data-lang="HTTP"><code class="language-http">500 Internal Server Error
+</code></pre></div>
+<hr>
+<h1 id="egy-nagyon-fontos-megjegyzés">Egy nagyon fontos megjegyzés</h1>
+<p>A státuszkód <strong>nem feltétlenül mondja meg pontosan a hiba okát</strong>.</p>
+<p>Például a:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">400 Bad Request
+</code></pre></div>
+<p>csak azt jelenti, hogy a kérés hibás. Az API gyakran részletesebb információt is küld JSON-ban:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JSON"><pre data-mdv-highlighted="1" data-lang="JSON"><code class="language-json"><span class="token punctuation">{</span>
+    <span class="token property">"error"</span><span class="token operator">:</span> <span class="token string">"ValidationError"</span><span class="token punctuation">,</span>
+    <span class="token property">"message"</span><span class="token operator">:</span> <span class="token string">"A title mező kötelező."</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>Így a HTTP státuszkód jelzi a <strong>hiba kategóriáját</strong>, a response body pedig megadhatja a <strong>részletes okot</strong>.</p>
+<hr>
+<h2 id="amit-érdemes-megjegyezni">Amit érdemes megjegyezni</h2>
+<p>A HTTP státuszkódok öt nagy csoportja:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">1xx → Információ
+2xx → Siker
+3xx → Átirányítás
+4xx → Klienshez kapcsolódó hiba
+5xx → Szerverhez kapcsolódó hiba
+</code></pre></div>
+<p>A backend-fejlesztésben pedig különösen fontos ez a néhány:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">200 → OK
+201 → Létrejött
+204 → Sikeres, nincs tartalom
+
+400 → Hibás kérés
+401 → Nincs megfelelő hitelesítés
+403 → Nincs jogosultság
+404 → Nem található
+409 → Konfliktus
+422 → Hibás tartalmú adat
+429 → Túl sok kérés
+
+500 → Szerverhiba
+502 → Hibás gateway-válasz
+503 → Szolgáltatás nem elérhető
+504 → Gateway timeout
+</code></pre></div>
+<p>Ez a státuszkód-rendszer szorosan kapcsolódik az előző témákhoz: egy HTTP <strong>kérés</strong> tartalmazhat metódust, URL-t és fejléceket, a HTTP <strong>válasz</strong> pedig státuszkódot, fejléceket és opcionálisan response body-t.</p>
+</div></article>
+</body>
+</html>
