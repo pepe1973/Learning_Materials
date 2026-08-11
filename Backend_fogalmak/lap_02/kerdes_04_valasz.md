@@ -1,605 +1,533 @@
-# Mi az `adatbázis` feladata?
+# Mi a `szerver` (`backend`) feladata?
 
-Az **adatbázis** feladata, hogy az alkalmazás számára szükséges adatokat **szervezetten, tartósan és megbízhatóan tárolja, kezelje és visszakereshetővé tegye**.
+A **szerver**, illetve webalkalmazások esetén a **backend** az alkalmazásnak az a része, amely a **kliens kéréseit fogadja és feldolgozza**, végrehajtja az alkalmazás üzleti logikáját, kezeli az adatokat, majd választ küld a kliensnek.
 
-A kliens–szerver modellben általában így helyezkedik el:
+Egyszerűen:
 
 ```text
 ┌──────────────┐
 │    KLIENS    │
 │   FRONTEND   │
+│              │
+│ HTML         │
+│ CSS          │
+│ JavaScript   │
 └──────┬───────┘
        │
        │ HTTP / HTTPS
        ▼
 ┌──────────────┐
+│   SZERVER    │
 │   BACKEND    │
-│    SZERVER   │
+│              │
+│ Üzleti logika│
+│ API          │
+│ Hitelesítés  │
+│ Adatkezelés  │
 └──────┬───────┘
        │
-       │ adatbázis-műveletek
        ▼
 ┌──────────────┐
 │  ADATBÁZIS   │
 └──────────────┘
 ```
 
-A fontos alapelv:
+## 1. HTTP-kérések fogadása
 
-> **A frontend általában nem közvetlenül az adatbázissal kommunikál, hanem a backend közvetítésével.**
+A backend egyik legfontosabb feladata a kliens által küldött HTTP-kérések fogadása.
+
+Például:
+
+```http
+GET /api/books
+```
+
+A backend megvizsgálja:
+
+- milyen URL-re érkezett a kérés,
+- milyen HTTP metódust használ,
+- milyen fejléceket tartalmaz,
+- milyen adatokat küldött a kliens.
 
 ---
 
-# 1. Adatok tartós tárolása
+## 2. HTTP-válasz küldése
 
-Az adatbázis egyik legfontosabb feladata az adatok **perzisztens tárolása**.
+A kérés feldolgozása után a backend választ küld.
 
-Például egy könyvesbolt esetén:
+Például:
 
-```text
-Könyv
-├── azonosító
-├── cím
-├── szerző
-├── ár
-└── készlet
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
 ```
 
-Ha az alkalmazást bezárjuk, az adatoknak továbbra is meg kell maradniuk.
+A válasz törzse lehet:
 
-```text
-Alkalmazás fut
-     ↓
-Adatok mentése
-     ↓
-Adatbázis
-     ↓
-Alkalmazás leáll
-     ↓
-Adatok továbbra is megmaradnak
+```json
+[
+    {
+        "id": 1,
+        "title": "Egri csillagok"
+    },
+    {
+        "id": 2,
+        "title": "A Pál utcai fiúk"
+    }
+]
 ```
 
 ---
 
-# 2. Adatok lekérdezése
+# 3. API-k biztosítása
 
-Az alkalmazásnak gyakran szüksége van korábban elmentett adatokra.
+A backend gyakran **API-t (Application Programming Interface)** biztosít a frontend számára.
+
+Például egy könyvesbolt API-ja:
+
+```text
+GET     /api/books
+GET     /api/books/5
+POST    /api/books
+PUT     /api/books/5
+PATCH   /api/books/5
+DELETE  /api/books/5
+```
+
+A frontend ezeket az API-végpontokat használja az adatok lekérésére és módosítására.
+
+---
+
+# 4. Üzleti logika végrehajtása
+
+A backend egyik legfontosabb feladata az **üzleti szabályok végrehajtása**.
+
+Például egy webáruházban:
+
+```text
+rendelés
+   ↓
+van elegendő készlet?
+   ↓
+igen
+   ↓
+ár kiszámítása
+   ↓
+kedvezmény alkalmazása
+   ↓
+szállítási díj kiszámítása
+   ↓
+rendelés mentése
+```
+
+Ezeket a szabályokat nem célszerű kizárólag a frontendben kezelni, mert a kliensoldali kód módosítható és nem tekinthető megbízható biztonsági határnak.
+
+---
+
+# 5. Adatbázis kezelése
+
+A backend gyakran kapcsolatot tart egy adatbázissal.
 
 Például:
 
 ```text
-GET /api/books
-```
-
-A backend lekérdezi az adatbázist:
-
-```text
+Frontend
+   │
+   │ GET /api/books
+   ▼
 Backend
    │
-   │ "Add vissza a könyveket!"
+   │ lekérdezés
    ▼
 Adatbázis
    │
    │ könyvek
    ▼
 Backend
-```
-
-A backend ezután elküldi az adatokat a frontendnek.
-
----
-
-# 3. Új adatok létrehozása
-
-Az adatbázis új adatok tárolására is szolgál.
-
-Például egy új könyv:
-
-```json
-{
-    "title": "Egri csillagok",
-    "price": 3990
-}
-```
-
-A folyamat:
-
-```text
-Frontend
-   ↓
-POST /api/books
-   ↓
-Backend
-   ↓
-Adatbázis
-   ↓
-Új könyv létrehozása
-```
-
----
-
-# 4. Adatok módosítása
-
-Az adatbázisban meglévő adatokat is módosíthatunk.
-
-Például egy könyv ára:
-
-```text
-3990 Ft
-```
-
-helyett:
-
-```text
-4490 Ft
-```
-
-A folyamat:
-
-```text
-Frontend
-   ↓
-PATCH /api/books/10
-   ↓
-Backend
-   ↓
-Adatbázis
-   ↓
-Ár módosítása
-```
-
----
-
-# 5. Adatok törlése
-
-Az adatbázisból adatokat törölhetünk is.
-
-Például:
-
-```http
-DELETE /api/books/10
-```
-
-A backend elvégzi a megfelelő adatbázis-műveletet.
-
-Ez az úgynevezett **CRUD** műveletek egyike.
-
----
-
-# 6. CRUD műveletek
-
-Az adatbázis-kezelés egyik alapfogalma a **CRUD**:
-
-| CRUD           | Jelentés   | Példa                   |
-| -------------- | ---------- | ----------------------- |
-| **C – Create** | Létrehozás | új könyv                |
-| **R – Read**   | Lekérdezés | könyvek megjelenítése   |
-| **U – Update** | Módosítás  | könyv árának módosítása |
-| **D – Delete** | Törlés     | könyv törlése           |
-
-Ez nagyon szorosan kapcsolódik a REST API-khoz:
-
-```text
-POST    → Create
-GET     → Read
-PUT/PATCH → Update
-DELETE  → Delete
-```
-
----
-
-# 7. Az adatok rendszerezése
-
-Az adatbázis nem egyszerűen egy nagy szövegfájl.
-
-Az adatokat valamilyen **strukturált rendszerben** tárolja.
-
-Relációs adatbázis esetén például:
-
-```text
-BOOKS
-┌────┬──────────────────────┬───────┐
-│ ID │ TITLE                │ PRICE │
-├────┼──────────────────────┼───────┤
-│ 1  │ Egri csillagok       │ 3990  │
-│ 2  │ A Pál utcai fiúk     │ 2990  │
-│ 3  │ Légy jó mindhalálig  │ 3490  │
-└────┴──────────────────────┴───────┘
-```
-
----
-
-# 8. Kapcsolatok kezelése
-
-Az adatbázisok képesek az adatok közötti kapcsolatokat is kezelni.
-
-Például:
-
-```text
-SZERZŐ
    │
-   │ 1:N
+   │ JSON
    ▼
-KÖNYV
+Frontend
 ```
 
-Egy szerzőnek több könyve lehet.
+Adatbázis lehet például:
 
-Például:
-
-```text
-Gárdonyi Géza
-    │
-    ├── Egri csillagok
-    ├── Isten rabjai
-    └── A láthatatlan ember
-```
-
-Relációs adatbázisban ezt külön táblák segítségével kezelhetjük.
-
----
-
-# 9. Adatok gyors keresése
-
-Nagy mennyiségű adat esetén fontos, hogy az adatokat gyorsan megtaláljuk.
-
-Például több millió könyv között:
-
-```text
-Keresd meg:
-ID = 125487
-```
-
-Az adatbázis megfelelő **indexek** használatával ezt nagyon gyorsan megteheti.
-
-Az indexek hasonló szerepet töltenek be, mint egy könyv végén a tárgymutató:
-
-```text
-Név → oldalszám
-```
-
-Így nem kell minden adatot egyenként végignézni.
-
----
-
-# 10. Adatok integritásának biztosítása
-
-Az adatbázis képes bizonyos szabályokat kikényszeríteni.
-
-Például:
-
-```text
-id → egyedi legyen
-email → ne legyen üres
-ár → ne legyen negatív
-```
-
-Relációs adatbázisban például használhatunk:
-
-- `PRIMARY KEY`
-- `FOREIGN KEY`
-- `UNIQUE`
-- `NOT NULL`
-- `CHECK`
-
-megszorításokat.
-
----
-
-# 11. Tranzakciók kezelése
-
-Az adatbázisok egyik nagyon fontos képessége a **tranzakciók kezelése**.
-
-Tegyük fel, hogy egy banki átutalás során:
-
-```text
-Péter számlája
-100 000 Ft
-      ↓
-- 10 000 Ft
-      ↓
-90 000 Ft
-
-Anna számlája
-50 000 Ft
-      ↓
-+ 10 000 Ft
-      ↓
-60 000 Ft
-```
-
-Nem lenne jó, ha az egyik művelet sikerülne, a másik pedig nem.
-
-A tranzakció lehetővé teszi, hogy a műveletek **egy egységként** legyenek kezelve:
-
-```text
-BEGIN
-   ↓
-Péter -10 000
-   ↓
-Anna +10 000
-   ↓
-COMMIT
-```
-
-Hiba esetén:
-
-```text
-ROLLBACK
-```
-
-és az adatbázis visszaállhat a korábbi állapotba.
-
----
-
-# 12. Több felhasználó egyidejű kezelése
-
-Egy adatbázist egyszerre sok felhasználó is használhat.
-
-Például:
-
-```text
-Felhasználó 1 ─┐
-Felhasználó 2 ─┤
-Felhasználó 3 ─┼──► Adatbázis
-Felhasználó 4 ─┤
-Felhasználó 5 ─┘
-```
-
-Az adatbázis-kezelő rendszer feladata többek között az egyidejű hozzáférések megfelelő kezelése.
-
----
-
-# 13. Biztonság
-
-Az adatbázisoknál fontos az adatok védelme.
-
-Megadható például:
-
-- ki férhet hozzá az adatbázishoz,
-- milyen adatokat olvashat,
-- milyen adatokat módosíthat,
-- milyen adatokat törölhet.
-
-Például:
-
-```text
-Admin
- ├── olvasás
- ├── módosítás
- └── törlés
-
-Felhasználó
- └── saját adatok olvasása/módosítása
-```
-
-A webalkalmazásban azonban a jogosultsági szabályok jelentős részét a backend is kezeli.
-
----
-
-# 14. Különböző típusú adatbázisok
-
-Az adatbázisoknak több nagy típusa van.
-
-### Relációs adatbázisok
-
-Az adatokat jellemzően **táblákban** tárolják.
-
-Például:
-
+- SQLite
 - MySQL
 - PostgreSQL
-- SQLite
-- Microsoft SQL Server
-- Oracle Database
+- MongoDB
+- SQL Server
 
-Sok esetben SQL nyelvet használunk.
+A backend végzi például:
 
-Például:
+- adatok lekérdezését,
+- beszúrását,
+- módosítását,
+- törlését.
 
-```sql
-SELECT *
-FROM books;
+---
+
+# 6. Adatok validálása
+
+A backendnek **mindig ellenőriznie kell a kliens által küldött adatokat**.
+
+Például a kliens ezt küldi:
+
+```json
+{
+    "name": "Péter",
+    "age": -20
+}
+```
+
+A backend ellenőrizheti:
+
+```text
+age >= 0 ?
+```
+
+Ha nem:
+
+```http
+HTTP/1.1 400 Bad Request
+```
+
+vagy az alkalmazás validációs szabályaitól függően:
+
+```http
+HTTP/1.1 422 Unprocessable Content
 ```
 
 ---
 
-### NoSQL adatbázisok
+# 7. Hitelesítés
 
-Nem feltétlenül táblás, relációs szerkezetet használnak.
+A backend végzi a felhasználók **hitelesítésének (authentication)** szerveroldali részét.
 
-Például a MongoDB dokumentumokat tárol:
+Például:
+
+```text
+Felhasználó
+    │
+    │ email + jelszó
+    ▼
+Frontend
+    │
+    │ POST /api/login
+    ▼
+Backend
+    │
+    ├── felhasználó keresése
+    ├── jelszó ellenőrzése
+    └── hitelesítés
+```
+
+Sikeres hitelesítés után például session vagy token segítségével tartható fenn a bejelentkezett állapot.
+
+---
+
+# 8. Jogosultságok kezelése
+
+A **jogosultság (authorization)** ellenőrzése szintén backend-feladat.
+
+Például:
+
+```text
+Felhasználó
+    ↓
+be van jelentkezve?
+    ↓
+igen
+    ↓
+adminisztrátor?
+    ↓
+nem
+    ↓
+403 Forbidden
+```
+
+Például csak adminisztrátor törölhet könyvet:
+
+```http
+DELETE /api/books/15
+```
+
+Ha nincs megfelelő jogosultsága:
+
+```http
+403 Forbidden
+```
+
+---
+
+# 9. Biztonság
+
+A backend fontos biztonsági feladatokat is ellát.
+
+Például:
+
+- hitelesítés,
+- jogosultság-ellenőrzés,
+- bemeneti adatok ellenőrzése,
+- SQL injection elleni védelem,
+- érzékeny adatok védelme,
+- megfelelő HTTP-fejlécek használata,
+- rate limiting,
+- hibák megfelelő kezelése.
+
+A kliensnek **nem szabad megbízni**.
+
+Például hiába tiltjuk le frontendben:
+
+```text
+[Admin funkció]
+```
+
+egy támadó közvetlenül is küldhet HTTP-kérést:
+
+```http
+DELETE /api/users/5
+```
+
+Ezért a backendnek önállóan kell ellenőriznie a jogosultságot.
+
+---
+
+# 10. Fájlfeltöltés kezelése
+
+A backend kezelheti a kliens által feltöltött fájlokat.
+
+Például:
+
+```text
+Frontend
+   │
+   │ profilkép
+   ▼
+Backend
+   │
+   ├── fájl ellenőrzése
+   ├── méret ellenőrzése
+   ├── típus ellenőrzése
+   └── tárolás
+```
+
+A HTTP-kérés ilyenkor gyakran:
+
+```http
+Content-Type: multipart/form-data
+```
+
+formátumú.
+
+---
+
+# 11. Külső szolgáltatások használata
+
+A backend más szerverekkel vagy szolgáltatásokkal is kommunikálhat.
+
+Például:
+
+```text
+Frontend
+    │
+    ▼
+Backend
+    │
+    ├── Adatbázis
+    │
+    ├── Fizetési szolgáltató
+    │
+    ├── E-mail szolgáltató
+    │
+    └── Külső API
+```
+
+A frontendnek nem feltétlenül kell közvetlenül kapcsolatba lépnie ezekkel.
+
+---
+
+# 12. Hibakezelés
+
+A backendnek megfelelően kell kezelnie a hibákat.
+
+Például ha egy könyv nem létezik:
+
+```http
+HTTP/1.1 404 Not Found
+```
+
+Ha szerveroldali probléma történik:
+
+```http
+HTTP/1.1 500 Internal Server Error
+```
+
+Egy API akár részletes JSON-választ is küldhet:
 
 ```json
 {
-    "_id": 1,
+    "error": "BookNotFound",
+    "message": "A könyv nem található."
+}
+```
+
+---
+
+# 13. Adatok átalakítása
+
+A backend gyakran különböző formátumok között alakítja az adatokat.
+
+Például az adatbázisban:
+
+```text
+Book
+ ├── Id
+ ├── Title
+ ├── AuthorId
+ └── Price
+```
+
+A frontendnek pedig:
+
+```json
+{
+    "id": 10,
     "title": "Egri csillagok",
+    "author": "Gárdonyi Géza",
     "price": 3990
 }
 ```
 
-A korábbi Node.js/Express témáidhoz kapcsolódva a **MongoDB** egy ilyen NoSQL adatbázis.
+A backend összeállíthatja a frontend számára megfelelő választ.
 
 ---
 
-# 15. Az adatbázis nem ugyanaz, mint az adatbázis-kezelő rendszer
+# 14. Naplózás
 
-Fontos különbség.
-
-### Adatbázis
-
-Maguk az adatok:
+A szerver naplózhatja például:
 
 ```text
-Books
-Users
-Orders
-Products
+2026-08-04 13:20 GET /api/books 200
+2026-08-04 13:21 POST /api/books 201
+2026-08-04 13:22 GET /api/books/999 404
+2026-08-04 13:23 DELETE /api/books/5 403
 ```
 
-### Adatbázis-kezelő rendszer (DBMS)
+A naplózás fontos:
 
-Az a szoftver, amely az adatbázis kezelését végzi.
+- hibakereséshez,
+- biztonsági ellenőrzéshez,
+- teljesítményelemzéshez,
+- rendszerfelügyelethez.
+
+---
+
+# 15. Backend technológiák
+
+A backend sokféle programozási nyelven és keretrendszerrel készülhet.
 
 Például:
 
+| Nyelv      | Technológia              |
+| ---------- | ------------------------ |
+| JavaScript | Node.js + Express        |
+| TypeScript | Node.js + Express/NestJS |
+| Python     | Django                   |
+| Python     | Flask                    |
+| C#         | ASP.NET Core             |
+| Java       | Spring                   |
+| PHP        | Laravel                  |
+
+A korábbi témáidhoz kapcsolódva például:
+
 ```text
-MySQL
-PostgreSQL
-MongoDB
-SQLite
-SQL Server
+C# + ASP.NET Core
+        ↓
+      Backend
+        ↓
+      API
+        ↓
+    Adatbázis
 ```
 
-Egyszerűen:
+vagy:
 
 ```text
-DBMS
-  ↓
-kezeli
-  ↓
-ADATBÁZIS
-  ↓
-tárolja
-  ↓
-ADATOK
+JavaScript + Node.js + Express
+        ↓
+      Backend
+        ↓
+      API
+        ↓
+    MongoDB
 ```
 
 ---
 
-# 16. Hol helyezkedik el az adatbázis a webalkalmazásban?
+# 16. Frontend és backend együtt
 
-Egy tipikus webalkalmazás:
-
-```text
-┌─────────────────┐
-│    FRONTEND     │
-│                 │
-│ HTML/CSS/JS     │
-│ React           │
-└────────┬────────┘
-         │
-         │ HTTP / HTTPS
-         ▼
-┌─────────────────┐
-│     BACKEND     │
-│                 │
-│ Node.js         │
-│ Express         │
-│ Django          │
-│ ASP.NET Core    │
-└────────┬────────┘
-         │
-         │ SQL / driver / ORM
-         ▼
-┌─────────────────┐
-│    ADATBÁZIS    │
-│                 │
-│ MySQL           │
-│ PostgreSQL      │
-│ MongoDB         │
-│ SQLite          │
-└─────────────────┘
-```
-
-A backend tehát **közvetítő szerepet tölt be** a frontend és az adatbázis között.
-
----
-
-# 17. Példa egy könyvesbolt alkalmazásra
-
-Tegyük fel, hogy a felhasználó megnyitja:
+Egy teljes webalkalmazás például így épülhet fel:
 
 ```text
-Könyvek
+┌───────────────────────────┐
+│          FRONTEND         │
+│                           │
+│ HTML / CSS / JavaScript   │
+│ React                     │
+└─────────────┬─────────────┘
+              │
+              │ HTTP / HTTPS
+              ▼
+┌───────────────────────────┐
+│          BACKEND          │
+│                           │
+│ API                       │
+│ Üzleti logika             │
+│ Validáció                 │
+│ Hitelesítés               │
+│ Jogosultságok             │
+└─────────────┬─────────────┘
+              │
+              │
+              ▼
+┌───────────────────────────┐
+│        ADATBÁZIS          │
+│                           │
+│ PostgreSQL / MySQL /      │
+│ MongoDB / SQLite          │
+└───────────────────────────┘
 ```
 
-A frontend küld:
+## Összefoglalva
 
-```http
-GET /api/books
-```
+A **backend legfontosabb feladatai**:
 
-A backend:
+1. **HTTP-kérések fogadása**
+2. **API-k biztosítása**
+3. **Üzleti logika végrehajtása**
+4. **Adatbázis kezelése**
+5. **Adatok validálása**
+6. **Hitelesítés kezelése**
+7. **Jogosultságok ellenőrzése**
+8. **Biztonsági feladatok ellátása**
+9. **Fájlok kezelése**
+10. **Külső szolgáltatásokkal való kommunikáció**
+11. **Hibakezelés**
+12. **HTTP-válaszok előállítása**
+
+A legfontosabb különbség tehát:
 
 ```text
-GET /api/books
-       ↓
-Backend
-       ↓
-Adatbázis lekérdezése
-       ↓
-Könyvek
+FRONTEND
+   ↓
+Amit a felhasználó lát és használ.
+
+BACKEND
+   ↓
+Ami a háttérben feldolgozza a kéréseket,
+kezeli az adatokat és végrehajtja az
+alkalmazás üzleti szabályait.
 ```
 
-Az adatbázis visszaadja:
-
-```text
-1 | Egri csillagok      | 3990
-2 | A Pál utcai fiúk    | 2990
-3 | Légy jó mindhalálig | 3490
-```
-
-A backend ezt JSON-ná alakíthatja:
-
-```json
-[
-    {
-        "id": 1,
-        "title": "Egri csillagok",
-        "price": 3990
-    },
-    {
-        "id": 2,
-        "title": "A Pál utcai fiúk",
-        "price": 2990
-    }
-]
-```
-
-majd elküldi a frontendnek.
-
----
-
-# 18. Az adatbázis legfontosabb feladatai
-
-Összefoglalva az adatbázis:
-
-- **tárolja** az adatokat,
-- **lekérdezi** az adatokat,
-- **módosítja** az adatokat,
-- **törli** az adatokat,
-- **rendszerezi** az adatokat,
-- **kapcsolatokat** kezel az adatok között,
-- **gyors keresést** biztosít,
-- **integritási szabályokat** alkalmazhat,
-- **tranzakciókat** kezel,
-- **egyidejű hozzáféréseket** kezel,
-- és megfelelő környezetben **biztonságos hozzáférést** biztosít.
-
-A teljes kliens–szerver architektúrában tehát:
-
-```text
-        FELHASZNÁLÓ
-             │
-             ▼
-        ┌─────────┐
-        │ FRONTEND│
-        └────┬────┘
-             │
-        HTTP/HTTPS
-             │
-             ▼
-        ┌─────────┐
-        │ BACKEND │
-        └────┬────┘
-             │
-       adatbázis-művelet
-             │
-             ▼
-        ┌─────────┐
-        │ADATBÁZIS│
-        └─────────┘
-```
-
-**Röviden:** a frontend a felhasználóval kommunikál, a backend feldolgozza a kéréseket és az üzleti logikát, az **adatbázis pedig tartósan tárolja és kezeli az alkalmazás adatait**.
+A kliens és a backend között pedig jellemzően **HTTP/HTTPS alapú request–response kommunikáció** zajlik.

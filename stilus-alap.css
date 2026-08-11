@@ -12,18 +12,29 @@ body {
     width: 80%;
 }
 
-#tarto ol {
+#tartok {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.belso-tarto {
+    display: flex;
+    flex-direction: column;
+    gap: 2em;
+}
+
+.belso-tarto ol {
     list-style-position: inside;
 }
 
-#tarto ol li {
+.belso-tarto ol li {
     align-items: center;
     display: flex;
     gap: 0.5em;
     margin-bottom: 1em;
 }
 
-#tarto ol li a {
+.belso-tarto ol li a {
     color: blue;
     text-decoration: none;
 }

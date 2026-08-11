@@ -36,363 +36,212 @@ html,body{margin:0;background-color:var(--mdv-color-bg)}html{--mdv-toc-width: 0;
 </style>
 </head>
 <body>
-<article class="mdv-root"><div class="mdv-content"><h1 id="mit-értünk-kliensszerver-modell-alatt">Mit értünk <code>kliens–szerver modell</code> alatt?</h1>
-<p>A <strong>kliens–szerver modell</strong> egy olyan hálózati kommunikációs modell, amelyben két fő szereplő van:</p>
+<article class="mdv-root"><div class="mdv-content"><h1 id="mi-a-kapcsolat-az-internet-és-a-www-között">Mi a kapcsolat az <code>Internet</code> és a <code>WWW</code> között?</h1>
+<p>Az <strong>Internet</strong> és a <strong>WWW (World Wide Web)</strong> nem ugyanazt jelenti, bár szorosan kapcsolódnak egymáshoz.</p>
+<p>A legfontosabb megfogalmazás:</p>
+<blockquote>
+<p><strong>Az Internet a hálózat, a WWW pedig egy, ezen a hálózaton működő szolgáltatás.</strong></p>
+</blockquote>
+<hr>
+<h2 id="1-mi-az-internet">1. Mi az Internet?</h2>
+<p>Az <strong>Internet</strong> a világ különböző számítógép-hálózatait összekapcsoló, egymással kommunikáló <strong>globális hálózat</strong>.</p>
+<p>Az Internet lehetővé teszi, hogy különböző eszközök kommunikáljanak egymással.</p>
+<p>Például az Interneten keresztül működhet:</p>
 <ul>
-<li><strong>kliens (client):</strong> szolgáltatást vagy adatot kér,</li>
-<li><strong>szerver (server):</strong> a kérést fogadja, feldolgozza, majd választ küld.</li>
+<li>a WWW,</li>
+<li>az e-mail,</li>
+<li>az online videó- és hangátvitel,</li>
+<li>az FTP,</li>
+<li>az SSH,</li>
+<li>az online játékok,</li>
+<li>az üzenetküldő szolgáltatások,</li>
+<li>a VoIP,</li>
+<li>a DNS.</li>
 </ul>
-<p>A legegyszerűbb formában:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">┌──────────────┐
-│    KLIENS    │
-│              │
-│ Böngésző     │
-│ Mobilapp     │
-│ Asztali app  │
-└──────┬───────┘
-       │
-       │ kérés
-       ▼
-┌──────────────┐
-│   SZERVER    │
-│              │
-│ Backend      │
-│ API          │
-│ Adatbázis    │
-└──────┬───────┘
-       │
-       │ válasz
-       ▼
-┌──────────────┐
-│    KLIENS    │
-└──────────────┘
-</code></pre></div>
-<h2 id="1-mit-csinál-a-kliens">1. Mit csinál a kliens?</h2>
-<p>A <strong>kliens</strong> az a program vagy eszköz, amely igénybe szeretne venni egy szolgáltatást.</p>
-<p>Például:</p>
+<p>Tehát a <strong>WWW csak az Internet egyik felhasználási módja</strong>.</p>
+<hr>
+<h1 id="2-mi-a-www">2. Mi a WWW?</h1>
+<p>A <strong>WWW (World Wide Web)</strong> olyan, egymással összekapcsolt <strong>weboldalak és webes erőforrások rendszere</strong>, amelyet az Interneten keresztül érünk el.</p>
+<p>A WWW működésének fontos elemei például:</p>
 <ul>
-<li>webböngésző,</li>
-<li>mobilalkalmazás,</li>
-<li>asztali alkalmazás,</li>
-<li>másik szerver,</li>
-<li>JavaScript alkalmazás.</li>
+<li><strong>HTTP/HTTPS</strong> – az adatok átvitelére,</li>
+<li><strong>URL/URI</strong> – az erőforrások azonosítására,</li>
+<li><strong>HTML</strong> – weboldalak szerkezetének leírására,</li>
+<li><strong>webböngésző</strong> – a weboldalak megjelenítésére,</li>
+<li><strong>webszerver</strong> – a webes tartalmak kiszolgálására.</li>
 </ul>
-<p>Amikor például beírod:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">https://example.com/books
+<p>Például amikor a böngészőben megnyitsz egy weboldalt:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">https://example.com
 </code></pre></div>
-<p>a böngésző HTTP-kérést küld a szervernek.</p>
-<p>Egyszerűsítve:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="HTTP"><pre data-mdv-highlighted="1" data-lang="HTTP"><code class="language-http"><span class="token request-line"><span class="token method property">GET</span> <span class="token request-target url">/books</span> <span class="token http-version property">HTTP/1.1</span></span>
-<span class="token header"><span class="token header-name keyword">Host</span><span class="token punctuation">:</span> <span class="token header-value">example.com</span></span>
+<p>akkor a WWW szolgáltatásait használod az Interneten keresztül.</p>
+<hr>
+<h1 id="3-egyszerű-hasonlattal">3. Egyszerű hasonlattal</h1>
+<p>Képzeljük el az Internetet egy <strong>úthálózatként</strong>.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Internet
+   │
+   ├── utak
+   ├── útvonalak
+   ├── csomópontok
+   └── közlekedés
+</code></pre></div>
+<p>A WWW pedig egy olyan <strong>szolgáltatás</strong>, amely ezeket az utakat használja:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Internet
+   │
+   └── WWW
+        │
+        ├── weboldalak
+        ├── webalkalmazások
+        ├── webáruházak
+        └── webes API-k
+</code></pre></div>
+<p>Vagy még egyszerűbben:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Internet = infrastruktúra
+
+WWW = az infrastruktúrán működő webes szolgáltatás
 </code></pre></div>
 <hr>
-<h2 id="2-mit-csinál-a-szerver">2. Mit csinál a szerver?</h2>
-<p>A <strong>szerver</strong> fogadja a kliens kérését, feldolgozza azt, majd választ küld.</p>
-<p>Például:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Kliens
-   │
-   │ GET /books
-   ▼
-Szerver
-   │
-   ├── feldolgozza a kérést
-   ├── lekérdezi az adatbázist
-   └── összeállítja a választ
-   │
-   ▼
-Kliens
+<h1 id="4-mi-történik-egy-weboldal-megnyitásakor">4. Mi történik egy weboldal megnyitásakor?</h1>
+<p>Tegyük fel, hogy beírjuk:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">https://example.com
 </code></pre></div>
-<p>A válasz például:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="HTTP"><pre data-mdv-highlighted="1" data-lang="HTTP"><code class="language-http"><span class="token response-status"><span class="token http-version property">HTTP/1.1</span> <span class="token status-code number">200</span> <span class="token reason-phrase string">OK</span></span>
-<span class="token header"><span class="token header-name keyword">Content-Type</span><span class="token punctuation">:</span> <span class="token header-value">application/json</span></span>
+<p>A folyamat leegyszerűsítve:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Böngésző
+   │
+   │ HTTP/HTTPS kérés
+   ▼
+Internet
+   │
+   │ hálózati kommunikáció
+   ▼
+Webszerver
+   │
+   │ HTTP/HTTPS válasz
+   ▼
+Internet
+   │
+   ▼
+Böngésző
+   │
+   ▼
+Weboldal
 </code></pre></div>
-<p>és:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JSON"><pre data-mdv-highlighted="1" data-lang="JSON"><code class="language-json"><span class="token punctuation">[</span>
-    <span class="token punctuation">{</span>
-        <span class="token property">"id"</span><span class="token operator">:</span> <span class="token number">1</span><span class="token punctuation">,</span>
-        <span class="token property">"title"</span><span class="token operator">:</span> <span class="token string">"Egri csillagok"</span>
-    <span class="token punctuation">}</span><span class="token punctuation">,</span>
-    <span class="token punctuation">{</span>
-        <span class="token property">"id"</span><span class="token operator">:</span> <span class="token number">2</span><span class="token punctuation">,</span>
-        <span class="token property">"title"</span><span class="token operator">:</span> <span class="token string">"A Pál utcai fiúk"</span>
-    <span class="token punctuation">}</span>
-<span class="token punctuation">]</span>
+<p>Itt:</p>
+<ul>
+<li>az <strong>Internet</strong> biztosítja a hálózati kapcsolatot,</li>
+<li>a <strong>WWW</strong> biztosítja a webes erőforrások rendszerét,</li>
+<li>a <strong>HTTP/HTTPS</strong> biztosítja a webes kommunikáció protokollját,</li>
+<li>a <strong>böngésző</strong> megjeleníti a weboldalt.</li>
+</ul>
+<hr>
+<h1 id="5-az-internet-nem-csak-a-www">5. Az Internet nem csak a WWW</h1>
+<p>Ez nagyon fontos.</p>
+<p>Ha azt mondjuk:</p>
+<blockquote>
+<p>„Felmegyek az Internetre.”</p>
+</blockquote>
+<p>az hétköznapi értelemben gyakran azt jelenti, hogy megnyitunk egy weboldalt.</p>
+<p>Technikailag azonban az Interneten <strong>nem csak a WWW működik</strong>.</p>
+<p>Például az e-mail:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">E-mail
+   │
+   └── Internet
+</code></pre></div>
+<p>A web:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">WWW
+ │
+ └── Internet
+</code></pre></div>
+<p>Az SSH:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">SSH
+ │
+ └── Internet
+</code></pre></div>
+<p>Az online játék:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Online játék
+     │
+     └── Internet
+</code></pre></div>
+<p>Tehát:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">                 INTERNET
+                     │
+       ┌─────────────┼──────────────┐
+       │             │              │
+      WWW          E-mail          SSH
+       │
+   HTTP/HTTPS
+       │
+   Weboldalak
 </code></pre></div>
 <hr>
-<h1 id="3-a-kliens-és-a-szerver-feladatai">3. A kliens és a szerver feladatai</h1>
-<p>A két oldal feladata általában eltérő.</p>
+<h1 id="6-mi-a-www-és-az-internet-történeti-kapcsolata">6. Mi a WWW és az Internet történeti kapcsolata?</h1>
+<p>A <strong>World Wide Webet Tim Berners-Lee</strong> dolgozta ki a CERN-ben az 1980-as évek végén, és 1990 körül kezdett működő rendszerré válni.</p>
+<p>Fontos, hogy az <strong>Internet már a WWW megjelenése előtt is létezett</strong>.</p>
+<p>Vagyis:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Internet
+   ↓
+már létezett
+   ↓
+WWW megjelenése
+   ↓
+weboldalak gyors terjedése
+   ↓
+a web az Internet egyik legfontosabb szolgáltatásává vált
+</code></pre></div>
+<p>A WWW tehát <strong>nem hozta létre az Internetet</strong>, hanem egy új szolgáltatást hozott létre az Internet infrastruktúrájára építve.</p>
+<hr>
+<h1 id="7-internet-www-weboldal">7. Internet → WWW → weboldal</h1>
+<p>A kapcsolatot három szinten érdemes megjegyezni:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">INTERNET
+   │
+   │ globális hálózati infrastruktúra
+   ▼
+WWW
+   │
+   │ webes erőforrások rendszere
+   ▼
+WEBOLDAL / WEBALKALMAZÁS
+</code></pre></div>
+<p>Például amikor egy Django-, Express.js- vagy <a href="http://ASP.NET" target="_blank" rel="noopener noreferrer">ASP.NET</a> alkalmazást készítünk, az alkalmazásunk <strong>webalkalmazásként a WWW rendszerében működhet</strong>, és az Interneten keresztül érhető el.</p>
+<hr>
+<h1 id="8-röviden">8. Röviden</h1>
 <table>
 <thead>
 <tr>
-<th>Kliens</th>
-<th>Szerver</th>
+<th>Fogalom</th>
+<th>Jelentése</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Kérést küld</td>
-<td>Kérést fogad</td>
+<td><strong>Internet</strong></td>
+<td>Globális számítógép-hálózatok hálózata</td>
 </tr>
 <tr>
-<td>Felhasználói felületet biztosít</td>
-<td>Üzleti logikát hajt végre</td>
+<td><strong>WWW</strong></td>
+<td>Az Interneten működő webes szolgáltatás</td>
 </tr>
 <tr>
-<td>Felhasználói adatokat gyűjt</td>
-<td>Adatokat dolgoz fel</td>
+<td><strong>HTTP/HTTPS</strong></td>
+<td>A webes kommunikáció protokolljai</td>
 </tr>
 <tr>
-<td>Megjeleníti a választ</td>
-<td>Adatbázist kezelhet</td>
+<td><strong>URL</strong></td>
+<td>Egy webes erőforrás címzésére szolgál</td>
 </tr>
 <tr>
-<td>HTTP-kéréseket indít</td>
-<td>HTTP-válaszokat küld</td>
+<td><strong>Böngésző</strong></td>
+<td>Webes tartalmak lekérésére és megjelenítésére szolgál</td>
+</tr>
+<tr>
+<td><strong>Webszerver</strong></td>
+<td>Webes tartalmakat és szolgáltatásokat biztosít</td>
 </tr>
 </tbody>
 </table>
-<p>Például egy könyvesbolt webalkalmazásnál:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Böngésző
-   │
-   │ GET /api/books
-   ▼
-Backend
-   │
-   │ SELECT ...
-   ▼
-Adatbázis
-   │
-   │ könyvek
-   ▼
-Backend
-   │
-   │ JSON
-   ▼
-Böngésző
-</code></pre></div>
-<hr>
-<h1 id="4-a-kliensszerver-kommunikáció-lépései">4. A kliens–szerver kommunikáció lépései</h1>
-<p>Egy tipikus webalkalmazásban:</p>
-<h3 id="1-a-kliens-kérést-küld">1. A kliens kérést küld</h3>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="HTTP"><pre data-mdv-highlighted="1" data-lang="HTTP"><code class="language-http"><span class="token request-line"><span class="token method property">GET</span> <span class="token request-target url">/api/books</span> <span class="token http-version property">HTTP/1.1</span></span>
-</code></pre></div>
-<h3 id="2-a-szerver-fogadja">2. A szerver fogadja</h3>
-<p>A backend például egy Node.js, Django vagy <a href="http://ASP.NET" target="_blank" rel="noopener noreferrer">ASP.NET</a> alkalmazás lehet.</p>
-<h3 id="3-a-szerver-feldolgozza">3. A szerver feldolgozza</h3>
-<p>Például:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">GET /api/books
-        ↓
-útvonal felismerése
-        ↓
-adatbázis lekérdezése
-        ↓
-eredmény feldolgozása
-</code></pre></div>
-<h3 id="4-a-szerver-választ-küld">4. A szerver választ küld</h3>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="HTTP"><pre data-mdv-highlighted="1" data-lang="HTTP"><code class="language-http"><span class="token response-status"><span class="token http-version property">HTTP/1.1</span> <span class="token status-code number">200</span> <span class="token reason-phrase string">OK</span></span>
-<span class="token header"><span class="token header-name keyword">Content-Type</span><span class="token punctuation">:</span> <span class="token header-value">application/json</span></span>
-</code></pre></div>
-<h3 id="5-a-kliens-feldolgozza-a-választ">5. A kliens feldolgozza a választ</h3>
-<p>Például JavaScript segítségével megjeleníti a könyveket.</p>
-<hr>
-<h1 id="5-a-szerver-nem-feltétlenül-csak-egy-gép">5. A szerver nem feltétlenül csak egy gép</h1>
-<p>A „szerver” kifejezés nem feltétlenül egyetlen fizikai számítógépet jelent.</p>
-<p>Egy összetettebb rendszerben például:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">              KLIENS
-                 │
-                 ▼
-            Web Server
-                 │
-                 ▼
-            API Server
-                 │
-          ┌──────┴──────┐
-          ▼             ▼
-      Adatbázis     Külső API
-</code></pre></div>
-<p>Tehát egy kliens kérése több különböző szolgáltatáson is keresztülmehet.</p>
-<hr>
-<h1 id="6-kliens-és-szerver-ugyanazon-a-gépen">6. Kliens és szerver ugyanazon a gépen</h1>
-<p>Fejlesztés közben gyakran mindkettő ugyanazon a számítógépen fut.</p>
-<p>Például:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Böngésző
-   │
-   │ http://localhost:3000
-   ▼
-Node.js / Express szerver
-</code></pre></div>
-<p>Ilyenkor a kliens és a szerver fizikailag ugyanazon a gépen van, mégis <strong>külön szerepet töltenek be</strong>.</p>
-<p>A <code>localhost</code> a saját számítógépedet jelenti.</p>
-<hr>
-<h1 id="7-a-kliensszerver-modell-és-a-http">7. A kliens–szerver modell és a HTTP</h1>
-<p>A weben a kliens és a szerver közötti kommunikáció egyik legfontosabb protokollja a <strong>HTTP</strong>.</p>
-<p>A folyamat:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">KLIENS
-   │
-   │ HTTP request
-   ▼
-SZERVER
-   │
-   │ HTTP response
-   ▼
-KLIENS
-</code></pre></div>
-<p>A HTTP-kérés tartalmazhat például:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">HTTP metódus
-URL
-HTTP fejlécek
-request body
-</code></pre></div>
-<p>A HTTP-válasz pedig:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">státuszkód
-HTTP fejlécek
-response body
-</code></pre></div>
-<hr>
-<h1 id="8-kliensszerver-modell-egy-rest-api-esetén">8. Kliens–szerver modell egy REST API esetén</h1>
-<p>A korábbi backend témákhoz kapcsolódva egy REST API tipikusan így működik:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">React / HTML / JavaScript
-          │
-          │ HTTP
-          ▼
-     Express.js
-          │
-          │
-          ▼
-       MongoDB
-</code></pre></div>
-<p>Például:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="HTTP"><pre data-mdv-highlighted="1" data-lang="HTTP"><code class="language-http">GET /api/books
-</code></pre></div>
-<p>A szerver lekérdezi az adatbázist:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">MongoDB
-   ↓
-könyvek
-</code></pre></div>
-<p>majd JSON formátumban válaszol:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JSON"><pre data-mdv-highlighted="1" data-lang="JSON"><code class="language-json"><span class="token punctuation">[</span>
-    <span class="token punctuation">{</span>
-        <span class="token property">"id"</span><span class="token operator">:</span> <span class="token number">1</span><span class="token punctuation">,</span>
-        <span class="token property">"title"</span><span class="token operator">:</span> <span class="token string">"Egri csillagok"</span>
-    <span class="token punctuation">}</span>
-<span class="token punctuation">]</span>
-</code></pre></div>
-<hr>
-<h1 id="9-a-kliensszerver-modell-előnyei">9. A kliens–szerver modell előnyei</h1>
-<h3 id="központosított-adatok">Központosított adatok</h3>
-<p>Az adatokat a szerver kezelheti, így több kliens ugyanazokat az adatokat érheti el.</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">         ┌── Böngésző
-         │
-Szerver ─┼── Mobilapp
-         │
-         └── Asztali alkalmazás
-</code></pre></div>
-<h3 id="több-kliens-használhatja-ugyanazt-a-szolgáltatást">Több kliens használhatja ugyanazt a szolgáltatást</h3>
-<p>Ugyanaz az API kiszolgálhat:</p>
-<ul>
-<li>webalkalmazást,</li>
-<li>mobilalkalmazást,</li>
-<li>asztali alkalmazást,</li>
-<li>más backend szolgáltatást.</li>
-</ul>
-<h3 id="könnyebb-központilag-kezelni-az-adatokat">Könnyebb központilag kezelni az adatokat</h3>
-<p>Például egy könyv adatainak módosítását a szerver és az adatbázis kezeli, nem minden kliens külön-külön.</p>
-<hr>
-<h1 id="10-hátrányok">10. Hátrányok</h1>
-<p>A modellnek vannak hátrányai is.</p>
-<h3 id="szerverfüggőség">Szerverfüggőség</h3>
-<p>Ha a szerver nem működik:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Kliens
-   │
-   │ kérés
-   ▼
-❌ Szerver
-</code></pre></div>
-<p>akkor a kliens nem tudja igénybe venni a szerver által biztosított szolgáltatást.</p>
-<h3 id="hálózati-kapcsolat-szükséges">Hálózati kapcsolat szükséges</h3>
-<p>A kliensnek kommunikálnia kell a szerverrel, ezért a hálózat minősége is befolyásolhatja az alkalmazás működését.</p>
-<h3 id="a-szerver-túlterhelődhet">A szerver túlterhelődhet</h3>
-<p>Ha túl sok kliens küld egyszerre kéréseket:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Kliens ─┐
-Kliens ─┤
-Kliens ─┤
-Kliens ─┼──► Szerver
-Kliens ─┤
-Kliens ─┘
-</code></pre></div>
-<p>akkor a szerver teljesítménye elégtelenné válhat.</p>
-<hr>
-<h1 id="11-fontos-fogalom-kérésválasz-modell">11. Fontos fogalom: kérés–válasz modell</h1>
-<p>A webes kliens–szerver kommunikációt gyakran <strong>request–response modellnek</strong> is nevezzük.</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">        REQUEST
-Kliens ───────────► Szerver
-       ◄───────────
-        RESPONSE
-</code></pre></div>
-<p>Például:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">GET /api/books
-        ↓
-     SERVER
-        ↓
-200 OK
-[
-    {...},
-    {...}
-]
-</code></pre></div>
-<p>A kliens általában <strong>nem közvetlenül az adatbázishoz kapcsolódik</strong>, hanem a szerveren keresztül éri el az adatokat.</p>
-<p>Ez egy nagyon fontos architekturális elv:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">❌ Nem ideális:
-
-Böngésző ─────────► Adatbázis
-
-
-✅ Tipikus:
-
-Böngésző ──► Backend ──► Adatbázis
-</code></pre></div>
-<p>A backend így ellenőrizheti például:</p>
-<ul>
-<li>a jogosultságokat,</li>
-<li>a bemeneti adatokat,</li>
-<li>az üzleti szabályokat,</li>
-<li>a hitelesítést,</li>
-<li>az adatbázis-műveleteket.</li>
-</ul>
-<hr>
-<h2 id="összefoglalás">Összefoglalás</h2>
-<p>A <strong>kliens–szerver modell</strong> olyan kommunikációs modell, amelyben a <strong>kliens szolgáltatást vagy adatot kér a szervertől</strong>, a <strong>szerver pedig feldolgozza a kérést és választ küld</strong>.</p>
-<p>A webfejlesztésben a legtipikusabb felépítés:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">┌────────────┐
-│   KLIENS   │
-│            │
-│ Böngésző   │
-│ React      │
-│ Mobilapp   │
-└─────┬──────┘
-      │
-      │ HTTP request
-      ▼
-┌────────────┐
-│  BACKEND   │
-│            │
-│ Node.js    │
-│ Express    │
-│ Django     │
-│ ASP.NET    │
-└─────┬──────┘
-      │
-      │ adatbázis-lekérdezés
-      ▼
-┌────────────┐
-│ ADATBÁZIS  │
-│            │
-│ MongoDB    │
-│ MySQL      │
-│ SQLite     │
-└────────────┘
-</code></pre></div>
-<p><strong>A lényeg:</strong> a kliens elsősorban a felhasználóval és a megjelenítéssel foglalkozik, a szerver pedig az adatok és az üzleti logika kezelését végzi. A kettő között jellemzően HTTP/HTTPS segítségével történik a kommunikáció.</p>
+<h3 id="a-legfontosabb-mondat">A legfontosabb mondat:</h3>
+<blockquote>
+<p><strong>Az Internet a hálózati infrastruktúra, a World Wide Web pedig egy erre az infrastruktúrára épülő szolgáltatás, amely weboldalak, webalkalmazások és egyéb webes erőforrások elérését teszi lehetővé.</strong></p>
+</blockquote>
 </div></article>
 </body>
 </html>

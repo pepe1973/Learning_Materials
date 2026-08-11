@@ -1,451 +1,466 @@
-# Mi a `kliens` (`frontend`) feladata?
+# Mit értünk `kliens–szerver modell` alatt?
 
-A **kliens**, illetve webalkalmazások esetén a **frontend** az alkalmazásnak az a része, amely **a felhasználó eszközén fut, és közvetlenül kapcsolatban áll a felhasználóval**.
+A **kliens–szerver modell** egy olyan hálózati kommunikációs modell, amelyben két fő szereplő van:
 
-Egyszerűen:
+- **kliens (client):** szolgáltatást vagy adatot kér,
+- **szerver (server):** a kérést fogadja, feldolgozza, majd választ küld.
+
+A legegyszerűbb formában:
 
 ```text
 ┌──────────────┐
 │    KLIENS    │
-│   FRONTEND   │
 │              │
-│ HTML         │
-│ CSS          │
-│ JavaScript   │
+│ Böngésző     │
+│ Mobilapp     │
+│ Asztali app  │
 └──────┬───────┘
        │
-       │ HTTP / HTTPS
+       │ kérés
        ▼
 ┌──────────────┐
-│   SZERVER     │
-│   BACKEND     │
+│   SZERVER    │
+│              │
+│ Backend      │
+│ API          │
+│ Adatbázis    │
+└──────┬───────┘
+       │
+       │ válasz
+       ▼
+┌──────────────┐
+│    KLIENS    │
 └──────────────┘
 ```
 
-A frontend legfontosabb feladata, hogy **megjelenítse az alkalmazást a felhasználónak, fogadja a felhasználói műveleteket, és kommunikáljon a backenddel**.
+## 1. Mit csinál a kliens?
 
----
+A **kliens** az a program vagy eszköz, amely igénybe szeretne venni egy szolgáltatást.
 
-## 1. A felhasználói felület megjelenítése
+Például:
 
-A frontend jeleníti meg például:
+- webböngésző,
+- mobilalkalmazás,
+- asztali alkalmazás,
+- másik szerver,
+- JavaScript alkalmazás.
 
-- a szövegeket,
-- gombokat,
-- menüket,
-- képeket,
-- űrlapokat,
-- táblázatokat,
-- kártyákat,
-- navigációs elemeket.
-
-Például egy könyvesbolt esetén:
+Amikor például beírod:
 
 ```text
-┌─────────────────────────────────┐
-│         KÖNYVESBOLT             │
-├─────────────────────────────────┤
-│                                 │
-│  Egri csillagok                 │
-│  Gárdonyi Géza                  │
-│  3 990 Ft                       │
-│                                 │
-│       [ Kosárba ]               │
-│                                 │
-└─────────────────────────────────┘
+https://example.com/books
 ```
 
-Ennek a megjelenítését a frontend végzi.
+a böngésző HTTP-kérést küld a szervernek.
+
+Egyszerűsítve:
+
+```http
+GET /books HTTP/1.1
+Host: example.com
+```
 
 ---
 
-# 2. A felhasználói műveletek kezelése
+## 2. Mit csinál a szerver?
 
-A frontend figyeli, hogy a felhasználó mit csinál.
+A **szerver** fogadja a kliens kérését, feldolgozza azt, majd választ küld.
 
 Például:
 
 ```text
-felhasználó
-     │
-     ├── gombra kattint
-     ├── szöveget ír be
-     ├── űrlapot küld el
-     ├── menüt nyit meg
-     └── oldalt vált
+Kliens
+   │
+   │ GET /books
+   ▼
+Szerver
+   │
+   ├── feldolgozza a kérést
+   ├── lekérdezi az adatbázist
+   └── összeállítja a választ
+   │
+   ▼
+Kliens
 ```
 
-JavaScript segítségével reagálhatunk ezekre az eseményekre.
+A válasz például:
 
-Például:
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+```
 
-```javascript
-button.addEventListener('click', () => {
-    console.log('A gombra kattintottak.');
-});
+és:
+
+```json
+[
+    {
+        "id": 1,
+        "title": "Egri csillagok"
+    },
+    {
+        "id": 2,
+        "title": "A Pál utcai fiúk"
+    }
+]
 ```
 
 ---
 
-# 3. Adatok bekérése a felhasználótól
+# 3. A kliens és a szerver feladatai
 
-A frontend segítségével a felhasználó adatokat adhat meg.
+A két oldal feladata általában eltérő.
 
-Például:
+| Kliens                          | Szerver                   |
+| ------------------------------- | ------------------------- |
+| Kérést küld                     | Kérést fogad              |
+| Felhasználói felületet biztosít | Üzleti logikát hajt végre |
+| Felhasználói adatokat gyűjt     | Adatokat dolgoz fel       |
+| Megjeleníti a választ           | Adatbázist kezelhet       |
+| HTTP-kéréseket indít            | HTTP-válaszokat küld      |
 
-```html
-<form>
-    <input
-        type="text"
-        placeholder="Név"
-    />
-    <input
-        type="email"
-        placeholder="E-mail"
-    />
-    <button>Regisztráció</button>
-</form>
-```
-
-A frontend feladata lehet az adatok összegyűjtése és ellenőrzése.
-
----
-
-# 4. Kliensoldali validáció
-
-A frontend már a szerverhez küldés előtt ellenőrizhet bizonyos adatokat.
-
-Például:
+Például egy könyvesbolt webalkalmazásnál:
 
 ```text
-Életkor: -15
-```
-
-A frontend jelezheti:
-
-```text
-Az életkor nem lehet negatív!
-```
-
-Ez javítja a felhasználói élményt.
-
-**Fontos:** a kliensoldali ellenőrzés önmagában nem elegendő biztonsági védelem. A backendnek is ellenőriznie kell az adatokat.
-
----
-
-# 5. Kommunikáció a backenddel
-
-Ez az egyik legfontosabb feladata.
-
-A frontend HTTP/HTTPS segítségével kéréseket küldhet a backendnek.
-
-Például JavaScriptből:
-
-```javascript
-fetch('/api/books')
-    .then((response) => response.json())
-    .then((books) => {
-        console.log(books);
-    });
-```
-
-A folyamat:
-
-```text
-Frontend
+Böngésző
    │
    │ GET /api/books
    ▼
 Backend
    │
+   │ SELECT ...
+   ▼
+Adatbázis
+   │
+   │ könyvek
+   ▼
+Backend
+   │
    │ JSON
    ▼
-Frontend
+Böngésző
 ```
 
 ---
 
-# 6. A szervertől kapott adatok megjelenítése
+# 4. A kliens–szerver kommunikáció lépései
 
-A frontend nemcsak adatokat küldhet, hanem fogadhat is.
+Egy tipikus webalkalmazásban:
 
-A backend például ezt küldi:
+### 1. A kliens kérést küld
+
+```http
+GET /api/books HTTP/1.1
+```
+
+### 2. A szerver fogadja
+
+A backend például egy Node.js, Django vagy ASP.NET alkalmazás lehet.
+
+### 3. A szerver feldolgozza
+
+Például:
+
+```text
+GET /api/books
+        ↓
+útvonal felismerése
+        ↓
+adatbázis lekérdezése
+        ↓
+eredmény feldolgozása
+```
+
+### 4. A szerver választ küld
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+```
+
+### 5. A kliens feldolgozza a választ
+
+Például JavaScript segítségével megjeleníti a könyveket.
+
+---
+
+# 5. A szerver nem feltétlenül csak egy gép
+
+A „szerver” kifejezés nem feltétlenül egyetlen fizikai számítógépet jelent.
+
+Egy összetettebb rendszerben például:
+
+```text
+              KLIENS
+                 │
+                 ▼
+            Web Server
+                 │
+                 ▼
+            API Server
+                 │
+          ┌──────┴──────┐
+          ▼             ▼
+      Adatbázis     Külső API
+```
+
+Tehát egy kliens kérése több különböző szolgáltatáson is keresztülmehet.
+
+---
+
+# 6. Kliens és szerver ugyanazon a gépen
+
+Fejlesztés közben gyakran mindkettő ugyanazon a számítógépen fut.
+
+Például:
+
+```text
+Böngésző
+   │
+   │ http://localhost:3000
+   ▼
+Node.js / Express szerver
+```
+
+Ilyenkor a kliens és a szerver fizikailag ugyanazon a gépen van, mégis **külön szerepet töltenek be**.
+
+A `localhost` a saját számítógépedet jelenti.
+
+---
+
+# 7. A kliens–szerver modell és a HTTP
+
+A weben a kliens és a szerver közötti kommunikáció egyik legfontosabb protokollja a **HTTP**.
+
+A folyamat:
+
+```text
+KLIENS
+   │
+   │ HTTP request
+   ▼
+SZERVER
+   │
+   │ HTTP response
+   ▼
+KLIENS
+```
+
+A HTTP-kérés tartalmazhat például:
+
+```text
+HTTP metódus
+URL
+HTTP fejlécek
+request body
+```
+
+A HTTP-válasz pedig:
+
+```text
+státuszkód
+HTTP fejlécek
+response body
+```
+
+---
+
+# 8. Kliens–szerver modell egy REST API esetén
+
+A korábbi backend témákhoz kapcsolódva egy REST API tipikusan így működik:
+
+```text
+React / HTML / JavaScript
+          │
+          │ HTTP
+          ▼
+     Express.js
+          │
+          │
+          ▼
+       MongoDB
+```
+
+Például:
+
+```http
+GET /api/books
+```
+
+A szerver lekérdezi az adatbázist:
+
+```text
+MongoDB
+   ↓
+könyvek
+```
+
+majd JSON formátumban válaszol:
 
 ```json
 [
     {
-        "title": "Egri csillagok",
-        "price": 3990
-    },
-    {
-        "title": "A Pál utcai fiúk",
-        "price": 2990
+        "id": 1,
+        "title": "Egri csillagok"
     }
 ]
 ```
 
-A frontend ebből létrehozhat egy ilyen megjelenítést:
+---
+
+# 9. A kliens–szerver modell előnyei
+
+### Központosított adatok
+
+Az adatokat a szerver kezelheti, így több kliens ugyanazokat az adatokat érheti el.
 
 ```text
-Egri csillagok
-3 990 Ft
-
-A Pál utcai fiúk
-2 990 Ft
+         ┌── Böngésző
+         │
+Szerver ─┼── Mobilapp
+         │
+         └── Asztali alkalmazás
 ```
+
+### Több kliens használhatja ugyanazt a szolgáltatást
+
+Ugyanaz az API kiszolgálhat:
+
+- webalkalmazást,
+- mobilalkalmazást,
+- asztali alkalmazást,
+- más backend szolgáltatást.
+
+### Könnyebb központilag kezelni az adatokat
+
+Például egy könyv adatainak módosítását a szerver és az adatbázis kezeli, nem minden kliens külön-külön.
 
 ---
 
-# 7. Az alkalmazás állapotának kezelése
+# 10. Hátrányok
 
-A frontendnek gyakran meg kell jegyeznie bizonyos állapotokat.
+A modellnek vannak hátrányai is.
 
-Például egy webáruházban:
+### Szerverfüggőség
 
-```text
-Kosár:
-
-Egri csillagok × 2
-A Pál utcai fiúk × 1
-```
-
-A frontendnek tudnia kell például:
-
-- mi van a kosárban,
-- be van-e jelentkezve a felhasználó,
-- melyik oldal van megnyitva,
-- milyen szűrő van beállítva,
-- melyik menü van megnyitva.
-
-React esetén például erre használhatunk state-et:
-
-```javascript
-const [count, setCount] = useState(0);
-```
-
----
-
-# 8. Navigáció
-
-A frontend feladata lehet az oldalak közötti navigáció kezelése is.
-
-Például:
+Ha a szerver nem működik:
 
 ```text
-Főoldal
+Kliens
    │
-   ├── Könyvek
-   │      │
-   │      └── Könyv részletei
-   │
-   ├── Kosár
-   │
-   └── Profil
+   │ kérés
+   ▼
+❌ Szerver
 ```
 
-Hagyományos weboldalnál ezt a böngésző és a szerver együtt is kezelheti, SPA-k esetén pedig gyakran egy frontend routing könyvtár végzi.
+akkor a kliens nem tudja igénybe venni a szerver által biztosított szolgáltatást.
 
----
+### Hálózati kapcsolat szükséges
 
-# 9. Dinamikus tartalom létrehozása
+A kliensnek kommunikálnia kell a szerverrel, ezért a hálózat minősége is befolyásolhatja az alkalmazás működését.
 
-A frontend JavaScript segítségével módosíthatja az oldal tartalmát.
+### A szerver túlterhelődhet
 
-Például:
-
-```javascript
-document.querySelector('#message').textContent = 'Sikeres mentés!';
-```
-
-Így nem feltétlenül kell az egész oldalt újratölteni.
-
-Ez különösen fontos a modern frontend alkalmazásokban.
-
----
-
-# 10. A felhasználói élmény biztosítása
-
-A frontend felelős az alkalmazás jelentős részének **UX/UI megvalósításáért**.
-
-Például:
+Ha túl sok kliens küld egyszerre kéréseket:
 
 ```text
-[ Mentés ]
-     │
-     ▼
-[ Mentés folyamatban... ]
-     │
-     ▼
-[ Sikeresen mentve! ]
+Kliens ─┐
+Kliens ─┤
+Kliens ─┤
+Kliens ─┼──► Szerver
+Kliens ─┤
+Kliens ─┘
 ```
 
-A frontend megjelenítheti:
-
-- betöltési animációkat,
-- hibaüzeneteket,
-- sikeres műveleteket,
-- modális ablakokat,
-- figyelmeztetéseket,
-- navigációs elemeket.
+akkor a szerver teljesítménye elégtelenné válhat.
 
 ---
 
-# 11. Reszponzív megjelenítés
+# 11. Fontos fogalom: kérés–válasz modell
 
-A frontend feladata lehet az is, hogy az alkalmazás különböző képernyőméreteken megfelelően jelenjen meg.
+A webes kliens–szerver kommunikációt gyakran **request–response modellnek** is nevezzük.
+
+```text
+        REQUEST
+Kliens ───────────► Szerver
+       ◄───────────
+        RESPONSE
+```
 
 Például:
 
 ```text
-         Asztali gép
-
-┌──────────────────────────────┐
-│ Menü │ Könyvek │ Kosár       │
-│                              │
-│ [könyv] [könyv] [könyv]      │
-└──────────────────────────────┘
-
-
-         Mobiltelefon
-
-┌──────────────┐
-│ ☰  Könyvek   │
-│              │
-│   [könyv]    │
-│              │
-│   [könyv]    │
-└──────────────┘
+GET /api/books
+        ↓
+     SERVER
+        ↓
+200 OK
+[
+    {...},
+    {...}
+]
 ```
 
-Ebben főként a HTML, CSS és JavaScript játszik szerepet.
+A kliens általában **nem közvetlenül az adatbázishoz kapcsolódik**, hanem a szerveren keresztül éri el az adatokat.
+
+Ez egy nagyon fontos architekturális elv:
+
+```text
+❌ Nem ideális:
+
+Böngésző ─────────► Adatbázis
+
+
+✅ Tipikus:
+
+Böngésző ──► Backend ──► Adatbázis
+```
+
+A backend így ellenőrizheti például:
+
+- a jogosultságokat,
+- a bemeneti adatokat,
+- az üzleti szabályokat,
+- a hitelesítést,
+- az adatbázis-műveleteket.
 
 ---
 
-# 12. Hitelesítés kezelése
+## Összefoglalás
 
-A frontend részt vesz a bejelentkezési folyamatban.
+A **kliens–szerver modell** olyan kommunikációs modell, amelyben a **kliens szolgáltatást vagy adatot kér a szervertől**, a **szerver pedig feldolgozza a kérést és választ küld**.
 
-Például:
-
-```text
-Felhasználó
-    │
-    │ email + jelszó
-    ▼
-Frontend
-    │
-    │ POST /api/login
-    ▼
-Backend
-    │
-    │ ellenőrzés
-    ▼
-Frontend
-```
-
-A frontend ezután például megjelenítheti:
+A webfejlesztésben a legtipikusabb felépítés:
 
 ```text
-Üdvözlünk, Péter!
-```
-
-**Fontos:** a hitelesítés és jogosultság valódi ellenőrzését a backendnek kell elvégeznie. A frontend önmagában nem tekinthető megbízható biztonsági határnak.
-
----
-
-# 13. A frontend és backend feladatai
-
-Érdemes a kettőt összehasonlítani:
-
-| Frontend               | Backend                    |
-| ---------------------- | -------------------------- |
-| Felhasználói felület   | Üzleti logika              |
-| HTML/CSS/JS            | Szerveroldali program      |
-| Felhasználói események | HTTP-kérések feldolgozása  |
-| Adatok megjelenítése   | Adatok feldolgozása        |
-| Űrlapok kezelése       | Adatok validálása          |
-| Kliensoldali validáció | Szerveroldali validáció    |
-| API-kérések küldése    | API-k kiszolgálása         |
-| Válaszok megjelenítése | Adatbázis kezelése         |
-| Navigáció              | Hitelesítés és jogosultság |
-
----
-
-# 14. Frontend technológiák
-
-A frontend alapját általában:
-
-```text
-HTML
-CSS
-JavaScript
-```
-
-alkotja.
-
-Erre épülhetnek különböző frontend könyvtárak és keretrendszerek:
-
-```text
-React
-Angular
-Vue
-Svelte
-```
-
-Például React esetén:
-
-```text
-React alkalmazás
+┌────────────┐
+│   KLIENS   │
+│            │
+│ Böngésző   │
+│ React      │
+│ Mobilapp   │
+└─────┬──────┘
       │
-      ├── komponensek
-      ├── state
-      ├── eseménykezelés
-      └── API-kérések
-              │
-              ▼
-          Backend API
+      │ HTTP request
+      ▼
+┌────────────┐
+│  BACKEND   │
+│            │
+│ Node.js    │
+│ Express    │
+│ Django     │
+│ ASP.NET    │
+└─────┬──────┘
+      │
+      │ adatbázis-lekérdezés
+      ▼
+┌────────────┐
+│ ADATBÁZIS  │
+│            │
+│ MongoDB    │
+│ MySQL      │
+│ SQLite     │
+└────────────┘
 ```
 
----
-
-# 15. A frontend nem azonos a böngészővel
-
-Fontos különbség:
-
-```text
-Frontend
-   ↓
-az alkalmazás kliensoldali része
-
-Böngésző
-   ↓
-az a program, amely többek között futtatja/megjeleníti a frontend alkalmazást
-```
-
-Például a Chrome, Firefox vagy Edge lehet a frontend alkalmazás futtatási környezete.
-
----
-
-# Összefoglalás
-
-A **kliens (frontend)** legfontosabb feladatai:
-
-```text
-                    FRONTEND
-                       │
-       ┌───────────────┼────────────────┐
-       │               │                │
-       ▼               ▼                ▼
-  Felület         Felhasználói      Adatok
-  megjelenítése    események       kezelése
-       │               │                │
-       └───────────────┼────────────────┘
-                       │
-                       ▼
-                 HTTP / HTTPS
-                       │
-                       ▼
-                    BACKEND
-```
-
-Vagyis a frontend **kapcsolatot teremt a felhasználó és a backend között**: megjeleníti a felületet, kezeli a felhasználói műveleteket, adatokat gyűjt és jelenít meg, valamint HTTP/HTTPS kérésekkel kommunikál a szerverrel.
+**A lényeg:** a kliens elsősorban a felhasználóval és a megjelenítéssel foglalkozik, a szerver pedig az adatok és az üzleti logika kezelését végzi. A kettő között jellemzően HTTP/HTTPS segítségével történik a kommunikáció.

@@ -1,524 +1,507 @@
-# Mi a `CORS` és mi a feladata?
+# Mit értünk `domain` alatt?
 
-A **CORS (Cross-Origin Resource Sharing)** egy böngészőben alkalmazott biztonsági mechanizmus, amely lehetővé teszi, hogy egy webalkalmazás **másik originről származó szerverhez is hozzáférjen**, ha azt a szerver engedélyezi.
-
-A CORS megértéséhez először az **origin** fogalmát kell ismerni.
-
----
-
-# 1. Mi az Origin?
-
-Egy URL originje három részből áll:
-
-```text
-scheme + host + port
-```
+A **domain (domainnév)** egy ember számára könnyen megjegyezhető **név**, amely egy Interneten elérhető erőforrás vagy szolgáltatás azonosítására szolgál.
 
 Például:
 
 ```text
-https://example.com:443
+google.com
+youtube.com
+wikipedia.org
+```
+
+A domainnevek legfontosabb szerepe, hogy ne kelljen a felhasználóknak **IP-címeket** megjegyezniük.
+
+---
+
+## 1. Miért van szükség domainre?
+
+A számítógépek a hálózaton alapvetően IP-címek segítségével kommunikálnak.
+
+Például egy szerver címe lehet:
+
+```text
+142.250.185.14
+```
+
+Ezt azonban nehéz lenne megjegyezni.
+
+Ehelyett használhatunk egy domainnevet:
+
+```text
+google.com
+```
+
+A **DNS** feladata, hogy a domainnévhez tartozó IP-címet feloldja.
+
+```text
+google.com
+     │
+     │ DNS
+     ▼
+142.250.185.14
+```
+
+A böngésző ezután már az IP-cím alapján tud kapcsolatot létrehozni a szerverrel.
+
+---
+
+# 2. Domain és URL nem ugyanaz
+
+Ezt érdemes megkülönböztetni.
+
+Egy teljes URL például:
+
+```text
+https://www.example.com/products/book?id=15
+```
+
+Ebben:
+
+```text
+https://
+```
+
+→ protokoll/séma
+
+```text
+www.example.com
+```
+
+→ hostnév
+
+```text
+/products/book
+```
+
+→ útvonal
+
+```text
+?id=15
+```
+
+→ query string
+
+A domainnév ebben például:
+
+```text
+example.com
+```
+
+Tehát:
+
+```text
+https://www.example.com/products/book?id=15
+        └───────────────┘
+             host
+```
+
+és ezen belül:
+
+```text
+example.com
+```
+
+a domain.
+
+---
+
+# 3. A domain felépítése
+
+Nézzük meg ezt a domaint:
+
+```text
+www.example.com
+```
+
+Részei:
+
+```text
+www     .     example     .     com
+│              │                │
+│              │                └── felső szintű domain
+│              └────────────────── domainnév
+└───────────────────────────────── aldomain
+```
+
+A teljes:
+
+```text
+www.example.com
+```
+
+egy **hostnév**, amelyben a `www` egy aldomain.
+
+A domain:
+
+```text
+example.com
+```
+
+---
+
+# 4. Mi az a TLD?
+
+A domain végén található rész a **TLD (Top-Level Domain)**, vagyis felső szintű domain.
+
+Például:
+
+```text
+example.com
+        └── com
+```
+
+vagy:
+
+```text
+example.hu
+        └── hu
+```
+
+Gyakori TLD-k:
+
+```text
+.com
+.org
+.net
+.edu
+.gov
+.hu
+.de
+.uk
+```
+
+Vannak általános és országkód szerinti TLD-k is.
+
+---
+
+# 5. Országkódos domainek
+
+Ezeket **ccTLD-nek (Country Code Top-Level Domain)** nevezzük.
+
+Például:
+
+```text
+.hu → Magyarország
+.de → Németország
+.at → Ausztria
+.fr → Franciaország
+.it → Olaszország
+.uk → Egyesült Királyság
+```
+
+Tehát:
+
+```text
+example.hu
+       └── hu
+```
+
+---
+
+# 6. Mi az aldomain?
+
+A domainhez további részeket is hozzáadhatunk.
+
+Például:
+
+```text
+blog.example.com
 ```
 
 Itt:
 
 ```text
-https  → scheme
-example.com → host
-443     → port
+blog
+   ↓
+subdomain / aldomain
+
+example.com
+   ↓
+domain
 ```
 
-Ha ezek közül akár egy is eltér, akkor **más originről** beszélünk.
+Másik példa:
+
+```text
+api.example.com
+```
+
+Ezt gyakran használják API-khoz.
+
+```text
+api.example.com
+│
+└── API szerver
+```
+
+Egy webalkalmazásnál például:
+
+```text
+www.example.com
+api.example.com
+admin.example.com
+```
+
+különböző szolgáltatásokhoz vagy felületekhez tartozhatnak.
+
+---
+
+# 7. Domain és DNS kapcsolata
+
+A **DNS (Domain Name System)** feladata többek között a domainnevek és IP-címek közötti feloldás.
 
 Például:
 
 ```text
-https://example.com
-https://api.example.com
-```
-
-különböző origin, mert a host eltér.
-
-Ugyanígy:
-
-```text
-http://localhost:3000
-http://localhost:5000
-```
-
-is különböző origin, mert a port eltér.
-
----
-
-# 2. Miért van szükség CORS-ra?
-
-A böngészők alkalmazzák a **Same-Origin Policy (SOP)** biztonsági szabályt.
-
-Ennek lényege, hogy egy weboldal JavaScript-kódja **nem férhet hozzá korlátozás nélkül egy másik origin erőforrásaihoz**.
-
-Tegyük fel, hogy van:
-
-```text
-Frontend:
-http://localhost:3000
-```
-
-és:
-
-```text
-Backend:
-http://localhost:5000
-```
-
-A frontend JavaScriptje:
-
-```javascript
-fetch('http://localhost:5000/api/books');
-```
-
-cross-origin kérést indít, mert:
-
-```text
-http://localhost:3000
-              ↑
-             port
-
-http://localhost:5000
-              ↑
-             port
-```
-
-A portok különböznek.
-
-Ilyenkor a böngésző alkalmazza a CORS szabályait.
-
----
-
-# 3. A CORS feladata
-
-A CORS lehetővé teszi, hogy a **szerver megmondja a böngészőnek**, mely más origin-ekről érkező kérések esetén engedélyezi a hozzáférést.
-
-Például a szerver válaszában:
-
-```http
-Access-Control-Allow-Origin: http://localhost:3000
-```
-
-Ez lényegében azt jelenti:
-
-> A `http://localhost:3000` originről érkező frontend számára engedélyezem ennek az erőforrásnak a használatát.
-
----
-
-# 4. Hogyan működik?
-
-Tegyük fel:
-
-```text
-Frontend
-http://localhost:3000
-```
-
-Backend:
-
-```text
-http://localhost:5000
-```
-
-A frontend:
-
-```javascript
-fetch('http://localhost:5000/api/books');
-```
-
-A böngésző elküldi a kérést a backendnek.
-
-A backend válaszolhat például:
-
-```http
-HTTP/1.1 200 OK
-Access-Control-Allow-Origin: http://localhost:3000
-Content-Type: application/json
-```
-
-A böngésző ellenőrzi az `Access-Control-Allow-Origin` fejlécet.
-
-Ha az origin engedélyezett:
-
-```text
-http://localhost:3000
-        ↓
-engedélyezve
-        ↓
-JavaScript megkapja a választ
-```
-
----
-
-# 5. Mi történik, ha nincs megfelelő CORS-beállítás?
-
-Tegyük fel, hogy a backend nem engedélyezi:
-
-```text
-http://localhost:3000
-```
-
-A böngésző megakadályozhatja, hogy a frontend JavaScriptje hozzáférjen a válaszhoz.
-
-A fejlesztői konzolban ehhez hasonló hiba jelenhet meg:
-
-```text
-Access to fetch at 'http://localhost:5000/api/books'
-from origin 'http://localhost:3000'
-has been blocked by CORS policy.
-```
-
-Ezért gyakori probléma fejlesztés közben:
-
-```text
-React
-localhost:3000
-     │
-     │ fetch()
-     ▼
-Express
-localhost:5000
-     │
-     X
-   CORS
-```
-
----
-
-# 6. A CORS nem a frontend feladata
-
-Ez egy nagyon fontos pont.
-
-A CORS-t **elsősorban a szerver oldalon konfiguráljuk**.
-
-Például egy Express alkalmazásban:
-
-```javascript
-import cors from 'cors';
-
-app.use(cors());
-```
-
-Ezzel az Express alkalmazás CORS-kezelést kap.
-
-Megadhatjuk azt is, hogy pontosan mely origin legyen engedélyezve:
-
-```javascript
-app.use(
-    cors({
-        origin: 'http://localhost:3000',
-    }),
-);
-```
-
-Ebben az esetben a szerver azt mondja:
-
-```text
-http://localhost:3000
-        ↓
-     engedélyezett
-```
-
----
-
-# 7. Egyszerű Express példa
-
-Telepítés:
-
-```bash
-npm install cors
-```
-
-Ezután:
-
-```javascript
-import express from 'express';
-import cors from 'cors';
-
-const app = express();
-
-app.use(
-    cors({
-        origin: 'http://localhost:3000',
-    }),
-);
-
-app.get('/api/books', (req, res) => {
-    res.json([
-        {
-            id: 1,
-            title: 'Egri csillagok',
-        },
-        {
-            id: 2,
-            title: 'A Pál utcai fiúk',
-        },
-    ]);
-});
-
-app.listen(5000);
-```
-
-A frontend:
-
-```javascript
-fetch('http://localhost:5000/api/books')
-    .then((response) => response.json())
-    .then((data) => console.log(data));
-```
-
-Ebben az esetben:
-
-```text
-┌──────────────────────┐
-│ React / Frontend     │
-│ localhost:3000       │
-└──────────┬───────────┘
-           │
-           │ fetch()
-           ▼
-┌──────────────────────┐
-│ Express / Backend    │
-│ localhost:5000       │
-│                      │
-│ CORS engedélyezve    │
-└──────────────────────┘
-```
-
----
-
-# 8. Fontos CORS fejlécek
-
-A CORS több HTTP-fejléc segítségével működik.
-
-## Access-Control-Allow-Origin
-
-Megadja, mely origin férhet hozzá.
-
-```http
-Access-Control-Allow-Origin: https://example.com
-```
-
----
-
-## Access-Control-Allow-Methods
-
-Megadhatjuk, milyen HTTP-metódusokat engedélyezünk:
-
-```http
-Access-Control-Allow-Methods: GET, POST, PUT, DELETE
-```
-
----
-
-## Access-Control-Allow-Headers
-
-Megadhatjuk, milyen HTTP-fejlécek használhatók:
-
-```http
-Access-Control-Allow-Headers: Content-Type, Authorization
-```
-
----
-
-## Access-Control-Allow-Credentials
-
-Bizonyos hitelesítési adatok, például cookie-k használatát szabályozhatja:
-
-```http
-Access-Control-Allow-Credentials: true
-```
-
----
-
-# 9. Mi az a preflight kérés?
-
-Bizonyos cross-origin HTTP-kérések előtt a böngésző egy **előzetes ellenőrző kérést** küld.
-
-Ezt nevezzük **preflight requestnek**.
-
-Ez egy:
-
-```http
-OPTIONS
-```
-
-kérés.
-
-Például:
-
-```http
-OPTIONS /api/books HTTP/1.1
-Origin: http://localhost:3000
-Access-Control-Request-Method: POST
-Access-Control-Request-Headers: Content-Type
-```
-
-A szerver válaszolhat:
-
-```http
-HTTP/1.1 204 No Content
-Access-Control-Allow-Origin: http://localhost:3000
-Access-Control-Allow-Methods: POST
-Access-Control-Allow-Headers: Content-Type
-```
-
-A böngésző ezután elküldheti a tényleges:
-
-```http
-POST /api/books
-```
-
-kérést.
-
----
-
-# 10. Mikor fordulhat elő preflight?
-
-Például ha a frontend:
-
-```javascript
-fetch('http://localhost:5000/api/books', {
-    method: 'POST',
-    headers: {
-        'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
-        title: 'Egri csillagok',
-    }),
-});
-```
-
-kérést küld.
-
-A böngésző bizonyos esetekben először:
-
-```text
-OPTIONS
-```
-
-kérést küld a szervernek, hogy ellenőrizze, engedélyezett-e a művelet.
-
----
-
-# 11. CORS és Same-Origin Policy kapcsolata
-
-A két fogalom szorosan összetartozik:
-
-```text
-Same-Origin Policy
+www.example.com
         │
-        │ korlátozza
+        │ DNS lekérdezés
         ▼
-Cross-Origin hozzáférések
+   IP-cím
         │
-        │ engedélyezésének szabályozása
         ▼
-       CORS
+   192.0.2.10
 ```
 
-Másképpen:
+A böngésző ezután kapcsolatot létesíthet a szerverrel.
 
-> A **Same-Origin Policy** az alapvető böngészőbiztonsági korlátozás, a **CORS** pedig egy szabványos mechanizmus, amellyel a szerver meghatározhatja, hogy bizonyos cross-origin hozzáféréseket engedélyez-e.
+Ezért mondhatjuk:
+
+> **A domainnév az ember számára könnyen használható név, a DNS pedig segít ezt a nevet a hálózati címhez feloldani.**
 
 ---
 
-# 12. CORS ≠ szerverek közötti tiltás
+# 8. A domain nem maga a szerver
 
-Nagyon fontos:
+Fontos különbség:
 
-**A CORS elsősorban a böngésző viselkedéséhez kapcsolódik.**
+```text
+domain ≠ szerver
+```
+
+Egy domain egy vagy több szerverhez is kapcsolódhat.
 
 Például:
 
 ```text
-React böngészőben
-      │
-      │ cross-origin
-      ▼
-Express API
+example.com
+     │
+     ├── szerver 1
+     ├── szerver 2
+     └── szerver 3
 ```
 
-Itt a böngésző CORS-szabályokat alkalmaz.
-
-Viszont ha két backend szerver kommunikál:
-
-```text
-Node.js szerver
-      │
-      │ HTTP
-      ▼
-Másik Node.js szerver
-```
-
-ott a böngésző CORS-mechanizmusa nem vesz részt ugyanilyen módon.
+Nagy webhelyek esetén gyakori, hogy a domain mögött több szerver, terheléselosztó vagy CDN működik.
 
 ---
 
-# 13. Tipikus fejlesztési helyzet
+# 9. A domain nem feltétlenül jelent weboldalt
 
-Nagyon gyakori, hogy frontend és backend külön porton fut:
+A domainhez nem csak weboldal kapcsolódhat.
+
+Például különböző szolgáltatásokhoz használhatók rekordok:
 
 ```text
-Frontend:
-http://localhost:5173
+example.com
+    │
+    ├── WWW
+    ├── e-mail
+    ├── API
+    └── egyéb szolgáltatások
+```
 
-Backend:
-http://localhost:5000
+A DNS segítségével például az e-mail-szolgáltatás helyét az **MX rekordok** határozzák meg.
+
+---
+
+# 10. Domain, IP-cím és URL kapcsolata
+
+Érdemes ezt a három fogalmat együtt látni:
+
+```text
+                 URL
+                  │
+                  ▼
+     https://www.example.com/books/15
+                 │
+                 ▼
+              domain
+                 │
+                 ▼
+           example.com
+                 │
+                 │ DNS
+                 ▼
+              IP-cím
+                 │
+                 ▼
+          szerver / szolgáltatás
+```
+
+Egy weboldal megnyitásakor leegyszerűsítve:
+
+```text
+Böngésző
+   │
+   │ example.com
+   ▼
+DNS
+   │
+   │ IP-cím
+   ▼
+Szerver
+   │
+   │ HTTP/HTTPS
+   ▼
+Weboldal
+```
+
+---
+
+# 11. Domain regisztráció
+
+Egy domainnevet általában **regisztrálni** kell, ha használni szeretnénk.
+
+Például szeretnénk:
+
+```text
+konyvesbolt.hu
+```
+
+domaint.
+
+A regisztráció során a domain használati jogát meghatározott időre megszerezzük.
+
+Fontos:
+
+> A domain regisztrációja nem jelenti automatikusan azt, hogy van webszerverünk is.
+
+A következő dolgok különválaszthatók:
+
+```text
+Domain
+   +
+DNS
+   +
+Webtárhely / szerver
+   +
+Webalkalmazás
+```
+
+Ezekből állhat össze egy működő weboldal.
+
+---
+
+# 12. Példa egy webalkalmazásra
+
+Tegyük fel, hogy készítünk egy könyvesbolt webalkalmazást.
+
+Lehet:
+
+```text
+konyvesbolt.hu
 ```
 
 A frontend:
 
-```javascript
-fetch('http://localhost:5000/api/books');
+```text
+www.konyvesbolt.hu
 ```
 
-Ez cross-origin kérés.
+Az API:
 
-Ezért a backendben például:
-
-```javascript
-app.use(
-    cors({
-        origin: 'http://localhost:5173',
-    }),
-);
+```text
+api.konyvesbolt.hu
 ```
 
-engedélyezhetjük a frontend originjét.
+Az adminisztráció:
+
+```text
+admin.konyvesbolt.hu
+```
+
+Ezek ugyanahhoz a domainhez tartozó különböző hostnevek lehetnek.
 
 ---
 
-# Összefoglalás
+# 13. Fontos fogalmak egymás mellett
 
-A **CORS (Cross-Origin Resource Sharing)** egy webes biztonsági mechanizmus, amely lehetővé teszi, hogy a szerver meghatározza, **mely más origin-ekről érkező böngészős kérések férhetnek hozzá az erőforrásaihoz**.
+| Fogalom   | Példa                              | Jelentés                          |
+| --------- | ---------------------------------- | --------------------------------- |
+| IP-cím    | `192.0.2.10`                       | Hálózati cím                      |
+| Domain    | `example.com`                      | Ember által használható domainnév |
+| Subdomain | `api.example.com`                  | A domain alatti aldomain          |
+| Host      | `api.example.com`                  | Egy hálózati végpont neve         |
+| URL       | `https://api.example.com/books/15` | Egy konkrét erőforrás teljes címe |
+| DNS       | Domain → IP                        | Névfeloldási rendszer             |
 
-A legfontosabb összefüggés:
+---
+
+# 14. A legfontosabb összefüggés
+
+Az eddig tanult fogalmakat így kapcsolhatjuk össze:
 
 ```text
-┌───────────────────────┐
-│      FRONTEND         │
-│ http://localhost:3000 │
-└──────────┬────────────┘
-           │
-           │ cross-origin
-           │ fetch()
-           ▼
-┌───────────────────────┐
-│       BACKEND         │
-│ http://localhost:5000 │
-│                       │
-│ CORS                  │
-│ └─ engedélyezi         │
-│    localhost:3000      │
-└───────────────────────┘
+                    INTERNET
+                        │
+                        ▼
+                       DNS
+                        │
+                domain → IP-cím
+                        │
+                        ▼
+                     SZERVER
+                        │
+                    HTTP/HTTPS
+                        │
+                        ▼
+                     API / WWW
+                        │
+                        ▼
+                     KLIENS
 ```
 
-**Egy mondatban:**
+Például amikor beírjuk:
 
-> **A CORS segítségével a szerver szabályozhatja, hogy a böngésző mely más origin-ekről érkező frontendkód számára engedélyezze az erőforrásaihoz való hozzáférést.**
+```text
+https://api.example.com/books/15
+```
+
+akkor:
+
+- `https` → kommunikációs séma
+- `api.example.com` → hostnév
+- `example.com` → domain
+- `api` → aldomain
+- `/books/15` → útvonal
+- a DNS → feloldja a hostnevet IP-címre
+- a HTTP/HTTPS → kommunikál a szerverrel
+
+---
+
+## Röviden
+
+A **domainnév** egy könnyen megjegyezhető név, amelyet az Interneten elérhető szolgáltatások azonosítására használunk.
+
+Például:
+
+```text
+example.com
+```
+
+A **DNS** segítségével a domainnévhez tartozó hálózati cím meghatározható:
+
+```text
+example.com
+      ↓
+     DNS
+      ↓
+   IP-cím
+      ↓
+   szerver
+```
+
+A legfontosabb különbség:
+
+> **IP-cím = hálózati cím, domain = könnyen megjegyezhető név, DNS = a névfeloldást végző rendszer, URL = egy erőforrás teljes címe.**

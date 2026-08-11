@@ -1,445 +1,220 @@
-# Mi az `Origin` és a `Same-Origin Policy`?
+# Mi a kapcsolat a `URI` és a `URL` között?
 
-Az **Origin** és a **Same-Origin Policy (SOP)** a webes biztonság egyik alapvető fogalma. Különösen fontos a frontend és a backend közötti kommunikáció, az API-k és a **CORS** megértéséhez.
+A **URI** és a **URL** egymáshoz nagyon szorosan kapcsolódó fogalmak. A legegyszerűbb megfogalmazás:
+
+> **Minden URL URI, de nem minden URI URL.**
 
 ---
 
-# 1. Mit jelent az Origin?
+## 1. Mi a URI?
 
-Az **origin (eredet)** egy webes erőforrás három összetevőjéből áll:
+A **URI (Uniform Resource Identifier)** egy olyan szabványos azonosító, amely egy erőforrás **azonosítására** szolgál.
 
-```text
-scheme + host + port
-```
+Az erőforrás lehet például:
+
+- weboldal,
+- kép,
+- fájl,
+- API-végpont,
+- könyv,
+- e-mail-cím,
+- bármilyen más azonosítható erőforrás.
 
 Például:
 
 ```text
-https://example.com:443
+https://example.com/books/123
+```
+
+Ez egy URI, mert azonosít egy erőforrást.
+
+---
+
+## 2. Mi a URL?
+
+A **URL (Uniform Resource Locator)** a URI egy olyan formája, amely nemcsak az erőforrást azonosítja, hanem azt is megadja, **hol található és milyen módon érhető el**.
+
+Például:
+
+```text
+https://example.com/books/123
 ```
 
 Ebben:
 
 ```text
-https   → scheme (protokoll)
-example.com → host
-443      → port
+https://       → protokoll / séma
+example.com    → host
+/books/123     → erőforrás elérési útja
 ```
 
-Ezt a három elemet együtt nevezzük **originnek**.
+A URL tehát lényegében megadja:
+
+> **Hol van az erőforrás, és hogyan lehet elérni?**
 
 ---
 
-# 2. Példák Originre
+# 3. A kapcsolatuk
 
-Nézzük meg:
-
-```text
-https://example.com
-```
-
-Az origin:
+A fogalmakat így érdemes elképzelni:
 
 ```text
-https://example.com:443
+              URI
+        ┌───────────────┐
+        │               │
+        │     URL       │
+        │               │
+        │               │
+        └───────────────┘
 ```
 
-A `443` itt az HTTPS alapértelmezett portja, ezért gyakran nem írjuk ki.
-
-Egy másik:
+Vagyis:
 
 ```text
-http://example.com:8080
+URL ⊂ URI
 ```
 
-Az origin:
-
-```text
-http://example.com:8080
-```
+Tehát a **URL a URI egy speciális típusa**.
 
 ---
 
-# 3. Mikor azonos két Origin?
-
-Két URL akkor tekinthető **azonos originűnek (same-origin)**, ha mindhárom összetevő megegyezik:
+# 4. Példa URL-re
 
 ```text
-scheme
-host
-port
+https://www.example.com/books/123
 ```
+
+Ez egy URL, mert megmondja:
+
+```text
+https://
+    ↓
+milyen protokollal
+
+www.example.com
+    ↓
+melyik szerveren
+
+/books/123
+    ↓
+milyen erőforrást
+```
+
+A böngésző ennek alapján képes kapcsolatot kezdeményezni.
+
+---
+
+# 5. URI, ami nem URL
+
+A URI-nak van egy másik típusa is: az **URN (Uniform Resource Name)**.
 
 Például:
 
 ```text
-https://example.com/page1
-https://example.com/page2
+urn:isbn:9780132350884
 ```
 
-Mindkettő:
+Ez egy URI, mert egy könyvet azonosít.
+
+Viszont nem klasszikus URL, mert nem mondja meg, hogy **melyik szerveren vagy milyen protokollon keresztül érhető el**.
+
+Ezért:
 
 ```text
-scheme = https
-host   = example.com
-port   = 443
+urn:isbn:9780132350884
 ```
 
-Ezért **same-origin**.
+→ **URI**
+
+de
+
+```text
+https://example.com/books/123
+```
+
+→ **URI és URL**
 
 ---
 
-# 4. Mikor különböző az Origin?
+# 6. URI → URL és URN
 
-Már egyetlen komponens eltérése is elegendő.
-
-### Más a protokoll
+Egyszerűsítve:
 
 ```text
-http://example.com
-https://example.com
+                    URI
+                     │
+            ┌────────┴────────┐
+            │                 │
+           URL               URN
+            │                 │
+            ▼                 ▼
+https://example.com     urn:isbn:...
 ```
 
-❌ Különböző origin.
+A két fogalom különbsége:
+
+|                               | URI               | URL           | URN            |
+| ----------------------------- | ----------------- | ------------- | -------------- |
+| Erőforrást azonosít           | ✅                | ✅            | ✅             |
+| Helyet/elérési módot is megad | Nem feltétlenül   | ✅            | ❌             |
+| Példa                         | általános fogalom | `https://...` | `urn:isbn:...` |
 
 ---
 
-### Más a host
+# 7. A gyakorlatban miért találkozunk főleg URL-lel?
 
-```text
-https://example.com
-https://api.example.com
-```
-
-❌ Különböző origin.
-
-Fontos:
-
-```text
-example.com
-api.example.com
-```
-
-nem ugyanaz a host.
-
----
-
-### Más a port
-
-```text
-https://example.com:443
-https://example.com:8443
-```
-
-❌ Különböző origin.
-
----
-
-# 5. Mi az a Same-Origin Policy?
-
-A **Same-Origin Policy (SOP)** egy böngésző által alkalmazott biztonsági szabály.
-
-Lényege:
-
-> **Egy weboldal JavaScript-kódja alapértelmezés szerint nem férhet hozzá tetszőlegesen egy másik origin erőforrásaihoz.**
-
-Ez azért fontos, mert különben egy rosszindulatú weboldal könnyen hozzáférhetne más weboldalak érzékeny adataihoz.
-
----
-
-# 6. Miért van erre szükség?
-
-Tegyük fel, hogy be vagy jelentkezve egy banki weboldalra:
-
-```text
-https://bank.example
-```
-
-A böngészőben pedig meglátogatsz egy rosszindulatú oldalt:
-
-```text
-https://evil.example
-```
-
-Ha nem lenne Same-Origin Policy, az `evil.example` JavaScriptje megpróbálhatná elérni:
-
-```text
-https://bank.example/account
-```
-
-és akár érzékeny adatokat is megszerezhetne.
-
-A SOP ezt a fajta **origin-ek közötti jogosulatlan hozzáférést** korlátozza.
-
----
-
-# 7. Példa JavaScriptre
-
-Legyen egy frontend:
-
-```text
-https://myshop.hu
-```
-
-és egy API:
-
-```text
-https://api.myshop.hu
-```
-
-A frontend ezt szeretné végrehajtani:
-
-```javascript
-fetch('https://api.myshop.hu/products');
-```
-
-A két origin:
-
-```text
-https://myshop.hu
-https://api.myshop.hu
-```
-
-❌ Nem azonosak, mert a host különbözik.
-
-Ezért a böngésző alkalmazza a cross-origin szabályokat.
-
----
-
-# 8. Mi történik ugyanazon Origin esetén?
-
-Ha a frontend:
-
-```text
-https://myshop.hu
-```
-
-és a kérést erre küldi:
-
-```text
-https://myshop.hu/api/products
-```
-
-akkor:
-
-```text
-https://myshop.hu
-        ↓
-https://myshop.hu
-```
-
-same-origin kapcsolat van.
-
-A JavaScript:
-
-```javascript
-fetch('/api/products');
-```
-
-esetén nincs cross-origin probléma.
-
----
-
-# 9. A Same-Origin Policy nem azt jelenti, hogy semmilyen cross-origin kérés nem történhet
-
-Ez nagyon fontos.
-
-A böngésző bizonyos esetekben **engedélyezi a cross-origin kommunikációt**, de az érzékeny hozzáféréseket szabályozza.
-
-Például egy weboldal betölthet:
-
-- képeket,
-- CSS-fájlokat,
-- JavaScript-fájlokat,
-- fontokat,
-
-más originről is.
-
-Például:
-
-```html
-<img src="https://images.example.com/book.jpg" />
-```
-
-Ez önmagában nem jelenti azt, hogy a JavaScript szabadon olvashatja is az adott erőforrás tartalmát.
-
----
-
-# 10. Mi a CORS szerepe?
-
-Itt kapcsolódik be a **CORS (Cross-Origin Resource Sharing)**.
-
-A CORS segítségével a szerver jelezheti a böngészőnek:
-
-> „Ezt a másik origintől érkező kérést engedélyezem.”
-
-Például a szerver válaszában:
-
-```http
-Access-Control-Allow-Origin: https://myshop.hu
-```
-
-Ez azt jelzi a böngészőnek, hogy a:
-
-```text
-https://myshop.hu
-```
-
-origin számára engedélyezett a hozzáférés az adott erőforráshoz.
-
----
-
-# 11. Origin és CORS kapcsolata
-
-A folyamat:
-
-```text
-Frontend
-https://myshop.hu
-       │
-       │ fetch()
-       ▼
-Backend
-https://api.myshop.hu
-       │
-       │ Access-Control-Allow-Origin:
-       │ https://myshop.hu
-       ▼
-Böngésző
-       │
-       ▼
-JavaScript megkapja a választ
-```
-
-Ha a szerver nem engedélyezi a kérést, a böngésző blokkolhatja a JavaScript hozzáférését a válaszhoz.
-
----
-
-# 12. Origin ≠ URL
-
-Fontos különbség:
-
-### URL
-
-```text
-https://example.com/products?id=10
-```
-
-### Origin
+A webfejlesztésben nagyon gyakran URL-ről beszélünk:
 
 ```text
 https://example.com
+https://example.com/products
+https://example.com/api/books/15
 ```
 
-Az URL tartalmazhat például:
+Ezek mind **URL-ek**, és egyben **URI-k** is.
+
+Például egy API esetén:
 
 ```text
-scheme
-host
-port
-path
-query
-fragment
+https://localhost:5000/api/books/15
 ```
 
-Az **origin viszont csak**:
+részei:
 
 ```text
-scheme + host + port
-```
+https://
+   │
+   └── séma
 
-Tehát:
+localhost
+   │
+   └── host
 
-```text
-https://example.com/products?id=10
-│
-└────────────── URL ──────────────┘
+:5000
+   │
+   └── port
 
-https://example.com
-│
-└──── Origin ────┘
+/api/books/15
+   │
+   └── path
 ```
 
 ---
 
-# 13. Néhány példa
+## 8. Fontos pontosítás
 
-| URL A                     | URL B                      | Same-Origin? |
-| ------------------------- | -------------------------- | ------------ |
-| `https://example.com/a`   | `https://example.com/b`    | ✅           |
-| `https://example.com`     | `http://example.com`       | ❌           |
-| `https://example.com`     | `https://www.example.com`  | ❌           |
-| `https://example.com`     | `https://api.example.com`  | ❌           |
-| `https://example.com:443` | `https://example.com:443`  | ✅           |
-| `https://example.com:443` | `https://example.com:8443` | ❌           |
+A modern webes szabványokban a **URI és URL közötti különbség technikailag kevésbé hangsúlyos**, mint ahogy sok régebbi tananyag bemutatja.
 
----
+A gyakorlatban azonban a következő megkülönböztetés nagyon hasznos:
 
-# 14. Egy egyszerű webfejlesztési példa
+> **URI = erőforrás azonosítója**
+> **URL = olyan URI, amely az erőforrás helyét és elérési módját is meghatározza**
 
-Tegyük fel, hogy React frontendünk:
+És ezt az egy mondatot érdemes megjegyezni:
 
 ```text
-http://localhost:3000
+Minden URL URI,
+de nem minden URI URL.
 ```
 
-és Node.js/Express backendünk:
-
-```text
-http://localhost:5000
-```
-
-A két origin:
-
-```text
-http://localhost:3000
-http://localhost:5000
-```
-
-❌ Nem azonosak, mert a port különbözik.
-
-Ha a React alkalmazás ezt végrehajtja:
-
-```javascript
-fetch('http://localhost:5000/api/books');
-```
-
-akkor **cross-origin kérés** történik.
-
-A backendnek megfelelő CORS-beállítással engedélyeznie kellhet:
-
-```text
-http://localhost:3000
-```
-
----
-
-# 15. A három fontos fogalom
-
-Érdemes ezt a három fogalmat együtt megjegyezni:
-
-```text
-ORIGIN
-   ↓
-scheme + host + port
-
-SAME-ORIGIN POLICY
-   ↓
-A böngésző biztonsági szabálya,
-amely korlátozza a különböző originű
-erőforrásokhoz való hozzáférést.
-
-CORS
-   ↓
-A szerver által megadott mechanizmus,
-amellyel bizonyos cross-origin
-hozzáféréseket engedélyezhet.
-```
-
-## Röviden
-
-**Origin:** egy URL `scheme + host + port` hármasa.
-
-**Same-Origin Policy:** a böngésző biztonsági mechanizmusa, amely korlátozza, hogy egy originhez tartozó JavaScript milyen más originű erőforrásokhoz férhet hozzá.
-
-**CORS:** olyan HTTP-alapú mechanizmus, amellyel a szerver meghatározhatja, hogy mely más origin-ek számára engedélyezi az erőforrásokhoz való hozzáférést.
+A következő lépésként érdemes megismerni az **URL felépítését** is, vagyis a `scheme`, `host`, `port`, `path`, `query` és `fragment` szerepét.

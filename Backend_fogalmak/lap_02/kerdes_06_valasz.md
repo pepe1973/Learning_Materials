@@ -1,495 +1,627 @@
-# Mi a `böngésző` és mi a feladata?
+# A `backend architektúrának` milyen `rétegei` vannak?
 
-A **böngésző (web browser)** egy olyan kliensprogram, amelynek segítségével a felhasználó **weboldalakat és webalkalmazásokat érhet el az interneten vagy helyi hálózaton keresztül**.
+A **backend architektúra** feladata, hogy a szerveroldali alkalmazás különböző feladatait logikailag elkülönítse. Egy jól felépített backendben nem célszerű minden kódot egyetlen fájlba vagy egyetlen osztályba tenni.
 
-Ismertebb böngészők például:
-
-- Google Chrome
-- Mozilla Firefox
-- Microsoft Edge
-- Safari
-- Opera
-
-A böngésző a **kliensoldalon** helyezkedik el:
+Egy tipikus backend például az alábbi rétegekre bontható:
 
 ```text
-┌──────────────────┐
-│    FELHASZNÁLÓ   │
-└────────┬─────────┘
-         │
-         ▼
-┌──────────────────┐
-│     BÖNGÉSZŐ     │
-│                  │
-│ Chrome / Firefox │
-│ Edge / Safari    │
-└────────┬─────────┘
-         │
-         │ HTTP / HTTPS
-         ▼
-┌──────────────────┐
-│     BACKEND      │
-│     SZERVER      │
-└────────┬─────────┘
-         │
-         ▼
-┌──────────────────┐
-│    ADATBÁZIS     │
-└──────────────────┘
+┌──────────────────────────────┐
+│      Presentation Layer      │
+│      Controller / API        │
+├──────────────────────────────┤
+│       Business Layer         │
+│       Service / Logic        │
+├──────────────────────────────┤
+│      Data Access Layer       │
+│       Repository / DAO       │
+├──────────────────────────────┤
+│       Database Layer         │
+│     SQL / NoSQL Database     │
+└──────────────────────────────┘
 ```
+
+Ezekhez gyakran további, keresztülívelő komponensek is társulnak, például autentikáció, naplózás és hibakezelés.
 
 ---
 
-# 1. Weboldalak letöltése
+# 1. Presentation Layer – megjelenítési/API réteg
 
-A böngésző egyik legfontosabb feladata, hogy **HTTP vagy HTTPS kéréseket küldjön a szervereknek**.
+A **Presentation Layer** a backend és a külvilág közötti kapcsolatot biztosítja.
 
-Ha beírjuk a címsorba:
+Webes backend esetén általában itt találhatók:
 
-```text
-https://example.com
-```
-
-a böngésző kapcsolatot kezdeményez a szerverrel.
-
-Egyszerűsítve:
-
-```text
-Böngésző
-    │
-    │ GET /
-    ▼
-Webszerver
-    │
-    │ HTTP válasz
-    ▼
-Böngésző
-```
-
----
-
-# 2. HTML feldolgozása
-
-A szerver például HTML-kódot küldhet:
-
-```html
-<h1>Könyvesbolt</h1>
-<p>Üdvözöljük!</p>
-```
-
-A böngésző ezt **értelmezi és megjeleníti**.
-
-A felhasználó ebből már ezt látja:
-
-```text
-Könyvesbolt
-
-Üdvözöljük!
-```
-
-A böngésző tehát nem egyszerűen letölti a HTML-t, hanem **feldolgozza és kirendereli**.
-
----
-
-# 3. CSS feldolgozása
-
-A HTML elsősorban a dokumentum szerkezetét határozza meg, a CSS pedig a megjelenést.
+- HTTP endpointok,
+- route-ok,
+- controllerek,
+- requestek kezelése,
+- response-ok előállítása,
+- HTTP státuszkódok kezelése.
 
 Például:
 
-```css
-h1 {
-    font-size: 32px;
+```text
+GET /api/books
+POST /api/books
+GET /api/books/15
+PUT /api/books/15
+DELETE /api/books/15
+```
+
+Egy Express.js alkalmazásban például:
+
+```javascript
+app.get('/api/books', (req, res) => {
+    // ...
+});
+```
+
+A Presentation Layer feladata elsősorban az, hogy **fogadja a HTTP-kérést és továbbítsa a megfelelő üzleti logikának**.
+
+---
+
+# 2. Business Layer – üzleti logikai réteg
+
+A **Business Layer** tartalmazza az alkalmazás tényleges **üzleti szabályait és logikáját**.
+
+Például egy könyvesbolt esetén:
+
+```text
+- könyv árának kiszámítása
+- kedvezmény meghatározása
+- készlet ellenőrzése
+- rendelés létrehozása
+- rendelés jogosultságának ellenőrzése
+```
+
+Például:
+
+```javascript
+function calculateDiscount(price, percentage) {
+    return price - (price * percentage) / 100;
 }
 ```
 
-A böngésző feldolgozza a CSS-t, majd ennek megfelelően jeleníti meg az oldalt.
+A controllernek nem feltétlenül kell tudnia, hogyan történik a számítás:
 
 ```text
-HTML
- ↓
-szerkezet
-
-CSS
- ↓
-megjelenés
-
-Böngésző
- ↓
-képernyő
+Controller
+    │
+    │ calculateDiscount(...)
+    ▼
+Service
+    │
+    ▼
+eredmény
 ```
+
+Ennek nagy előnye, hogy az üzleti logika **függetlenebb lesz a HTTP-től**.
 
 ---
 
-# 4. JavaScript futtatása
+# 3. Service Layer – szolgáltatási réteg
 
-A modern weboldalak jelentős része JavaScriptet is használ.
-
-Például:
-
-```javascript
-document.querySelector('button').addEventListener('click', () => {
-    alert('Sikeres kattintás!');
-});
-```
-
-A böngésző JavaScript-motorja végrehajtja ezt a kódot.
-
-A Chrome például a **V8 JavaScript-motort** használja.
-
----
-
-# 5. Webalkalmazások futtatása
-
-A böngésző ma már nem csak statikus weboldalak megjelenítésére szolgál.
-
-Komplex alkalmazások is futtathatók benne:
-
-- Gmail
-- Google Docs
-- online áruházak
-- banki alkalmazások
-- adminisztrációs felületek
-- React alkalmazások
+A Service Layer sok architektúrában a Business Layer megvalósításának helye.
 
 Például:
 
 ```text
-┌─────────────────────────┐
-│        BÖNGÉSZŐ         │
-│                         │
-│   React alkalmazás      │
-│          ↓              │
-│      JavaScript         │
-│          ↓              │
-│      HTTP / HTTPS       │
-│          ↓              │
-│       Backend API       │
-└─────────────────────────┘
+BookController
+       │
+       ▼
+BookService
+       │
+       ▼
+BookRepository
+       │
+       ▼
+Database
 ```
 
----
-
-# 6. HTTP-kérések küldése
-
-A böngésző a webes kommunikáció egyik legfontosabb kliense.
-
-Például JavaScriptből:
+A `BookService` például:
 
 ```javascript
-fetch('/api/books');
-```
-
-A böngésző elküldi a HTTP-kérést:
-
-```http
-GET /api/books HTTP/1.1
-```
-
-A szerver pedig válaszol:
-
-```http
-HTTP/1.1 200 OK
-Content-Type: application/json
-```
-
----
-
-# 7. HTTP-válaszok feldolgozása
-
-A böngésző képes feldolgozni a szerver válaszait.
-
-Például JSON esetén:
-
-```json
-[
-    {
-        "title": "Egri csillagok"
+class BookService {
+    async getBooks() {
+        // üzleti logika
+        // repository használata
     }
-]
+}
 ```
 
-A JavaScript ezt feldolgozhatja:
+A service tehát gyakran összeköti:
+
+```text
+Controller
+     ↓
+Service
+     ↓
+Repository
+```
+
+---
+
+# 4. Data Access Layer – adatelérési réteg
+
+A **Data Access Layer (DAL)** feladata az adatok elérése.
+
+Ide tartozhat:
+
+- repository,
+- DAO (Data Access Object),
+- ORM használata,
+- SQL-lekérdezések,
+- adatbázis-műveletek.
+
+Például:
 
 ```javascript
-const response = await fetch('/api/books');
-const books = await response.json();
+class BookRepository {
+    async getAll() {
+        // adatbázis lekérdezése
+    }
+
+    async getById(id) {
+        // egy könyv lekérése
+    }
+
+    async create(book) {
+        // könyv létrehozása
+    }
+}
 ```
 
-Ezután a frontend megjelenítheti az adatokat.
+A Service Layer így nem feltétlenül közvetlenül az adatbázissal kommunikál.
 
 ---
 
-# 8. DOM létrehozása
+# 5. Database Layer – adatbázisréteg
 
-A böngésző a HTML-ből egy **DOM-ot (Document Object Model)** hoz létre.
+A legalacsonyabb szinten található maga az **adatbázis**.
 
 Például:
 
-```html
-<body>
-    <h1>Könyvek</h1>
-    <p>Egri csillagok</p>
-</body>
-```
+- SQLite
+- MySQL
+- PostgreSQL
+- MongoDB
+- SQL Server
+- Oracle Database
 
-A böngésző ezt egy objektumstruktúraként kezeli:
+Egy SQL-alapú alkalmazásnál például:
 
 ```text
-Document
-   │
-   └── html
-        │
-        └── body
-             ├── h1
-             │    └── "Könyvek"
-             │
-             └── p
-                  └── "Egri csillagok"
+Service
+   ↓
+Repository
+   ↓
+ORM / SQL
+   ↓
+PostgreSQL
 ```
 
-A JavaScript ezt a struktúrát módosíthatja.
+Az adatbázis feladata az adatok **tartós tárolása és kezelése**.
 
 ---
 
-# 9. Felhasználói események kezelése
+# 6. Controller szerepe
 
-A böngésző érzékeli a felhasználói műveleteket.
+A Controller általában a Presentation Layer része.
+
+Feladata:
+
+1. HTTP-kérés fogadása
+2. paraméterek kiolvasása
+3. Service meghívása
+4. eredmény fogadása
+5. HTTP-válasz elkészítése
 
 Például:
-
-- kattintás,
-- billentyűlenyomás,
-- egérmozgás,
-- görgetés,
-- űrlap elküldése.
-
-JavaScriptben például:
 
 ```javascript
-button.addEventListener('click', () => {
-    console.log('Kattintás történt.');
-});
+async function getBooks(req, res) {
+    const books = await bookService.getBooks();
+
+    res.json(books);
+}
 ```
+
+A controller ideális esetben **nem tartalmaz jelentős üzleti logikát**.
 
 ---
 
-# 10. Űrlapok kezelése
+# 7. Repository szerepe
 
-A böngésző képes HTML-űrlapok kezelésére.
-
-Például:
-
-```html
-<form>
-    <input type="text" />
-    <input type="password" />
-    <button>Bejelentkezés</button>
-</form>
-```
-
-A böngésző:
-
-- megjeleníti az űrlapot,
-- fogadja a beírt adatokat,
-- bizonyos HTML-validációkat végrehajt,
-- elküldheti az adatokat a szervernek.
-
----
-
-# 11. Cookie-k és webes tárolók kezelése
-
-A böngésző különböző adatokat is képes tárolni.
+A Repository feladata az adatbázis elérésének elrejtése.
 
 Például:
-
-### Cookie
 
 ```text
-sessionId=abc123
+BookService
+     │
+     │ getBooks()
+     ▼
+BookRepository
+     │
+     │ SELECT ...
+     ▼
+Database
 ```
 
-### localStorage
+A Service számára nem feltétlenül fontos, hogy a Repository:
+
+- SQL-t használ,
+- ORM-et használ,
+- MongoDB-t használ,
+- vagy valamilyen más adattárolót.
+
+Ez javítja a rendszer elkülöníthetőségét.
+
+---
+
+# 8. Model / Entity réteg
+
+Sok backendben találunk **Model** vagy **Entity** osztályokat is.
+
+Ezek az alkalmazásban kezelt adatokat reprezentálják.
+
+Például:
 
 ```javascript
-localStorage.setItem('theme', 'dark');
+class Book {
+    constructor(id, title, author, price) {
+        this.id = id;
+        this.title = title;
+        this.author = author;
+        this.price = price;
+    }
+}
 ```
 
-### sessionStorage
-
-Ezek különböző célokra használhatók, például munkamenethez, beállításokhoz vagy kliensoldali állapot tárolásához.
-
----
-
-# 12. Biztonsági feladatok
-
-A böngésző fontos biztonsági mechanizmusokat is alkalmaz.
-
-Ilyen például a **Same-Origin Policy**, amely korlátozza, hogy egy weboldal milyen más eredetű erőforrásokhoz férhet hozzá.
-
-A böngésző emellett kezeli például:
-
-- HTTPS/TLS kapcsolatokat,
-- tanúsítványokat,
-- cookie-k biztonsági attribútumait,
-- CORS szabályokat,
-- sandboxolást.
-
-Ezért a böngésző nem egyszerűen egy „HTML-megjelenítő”, hanem egy összetett, biztonsági szempontból is erősen szabályozott futtatási környezet.
-
----
-
-# 13. A böngésző fontosabb részei
-
-Egyszerűsített formában:
+Egy adatbázisban ez például egy `books` táblához kapcsolódhat.
 
 ```text
-┌─────────────────────────────┐
-│          BÖNGÉSZŐ            │
-│                             │
-│  ┌───────────────────────┐  │
-│  │ Rendering engine      │  │
-│  │ HTML + CSS feldolgozás│  │
-│  └───────────────────────┘  │
-│                             │
-│  ┌───────────────────────┐  │
-│  │ JavaScript engine     │  │
-│  │ JavaScript futtatása  │  │
-│  └───────────────────────┘  │
-│                             │
-│  ┌───────────────────────┐  │
-│  │ Networking             │  │
-│  │ HTTP / HTTPS           │  │
-│  └───────────────────────┘  │
-│                             │
-│  ┌───────────────────────┐  │
-│  │ Storage / Security    │  │
-│  │ Cookie, CORS, stb.    │  │
-│  └───────────────────────┘  │
-└─────────────────────────────┘
+Book
+ │
+ ├── id
+ ├── title
+ ├── author
+ └── price
 ```
+
+Frameworktől függően a Model és az Entity fogalma eltérő jelentéssel is bírhat.
 
 ---
 
-# 14. Böngésző, frontend és backend kapcsolata
+# 9. Middleware réteg
 
-Érdemes ezt a három fogalmat megkülönböztetni:
+Webes backendekben gyakoriak a **middleware-ek**.
 
-### Böngésző
-
-Egy **program**, például Chrome vagy Firefox.
-
-### Frontend
-
-A webalkalmazás **kliensoldali része**, amely a böngészőben fut.
-
-### Backend
-
-A **szerveroldali alkalmazás**, amely a kéréseket feldolgozza.
+Ezek a kérés feldolgozási folyamatába épülnek be.
 
 Például:
 
 ```text
-Felhasználó
+HTTP Request
      │
      ▼
-┌─────────────┐
-│   Chrome    │  ← böngésző
-│             │
-│ React app   │  ← frontend
-└──────┬──────┘
-       │
-       │ HTTPS
-       ▼
-┌─────────────┐
-│  ASP.NET    │  ← backend
-│  / Node.js  │
-└──────┬──────┘
-       │
-       ▼
-┌─────────────┐
-│  Adatbázis  │
-└─────────────┘
+Authentication Middleware
+     │
+     ▼
+Validation Middleware
+     │
+     ▼
+Controller
+     │
+     ▼
+Service
+```
+
+Tipikus middleware-feladatok:
+
+- autentikáció,
+- jogosultság-ellenőrzés,
+- naplózás,
+- CORS,
+- hibakezelés,
+- request validáció,
+- JSON feldolgozás.
+
+Expressben például:
+
+```javascript
+app.use(express.json());
+```
+
+Ez egy middleware használata.
+
+---
+
+# 10. Authentication és Authorization
+
+Ezek nem feltétlenül önálló rétegek, de szinte minden komoly backendben fontosak.
+
+### Authentication
+
+Azt határozza meg:
+
+> **Ki vagy?**
+
+Például:
+
+```text
+felhasználónév + jelszó
+        ↓
+       login
+        ↓
+      token
+```
+
+### Authorization
+
+Azt határozza meg:
+
+> **Mit tehetsz?**
+
+Például:
+
+```text
+Admin       → törölhet könyvet
+User        → vásárolhat
+Guest       → csak megtekinthet
 ```
 
 ---
 
-# 15. Mi történik egy weboldal megnyitásakor?
+# 11. Validation réteg
 
-Ha például beírjuk:
+A kliens által küldött adatokat ellenőrizni kell.
 
-```text
-https://example.com
+Például:
+
+```json
+{
+    "title": "",
+    "price": -500
+}
 ```
 
-nagyon leegyszerűsítve a következő történik:
+Ezek valószínűleg hibás adatok.
+
+A validáció ellenőrizheti:
 
 ```text
-1. URL megadása
-       ↓
-2. DNS-feloldás
-       ↓
-3. Kapcsolat létrehozása
-       ↓
-4. HTTPS esetén TLS-kézfogás
-       ↓
-5. HTTP-kérés küldése
-       ↓
-6. Szerver feldolgozza
-       ↓
-7. HTTP-válasz érkezik
-       ↓
-8. HTML feldolgozása
-       ↓
-9. CSS feldolgozása
-       ↓
-10. JavaScript futtatása
-       ↓
-11. Oldal kirenderelése
-       ↓
-12. Felhasználó látja az oldalt
+title → kötelező
+price → pozitív szám
+author → kötelező
+```
+
+Fontos, hogy a frontend validációja **nem helyettesíti a backend validációját**.
+
+---
+
+# 12. Error Handling réteg
+
+A backendnek a hibákat is megfelelően kell kezelnie.
+
+Például:
+
+```text
+Controller
+    ↓
+Service
+    ↓
+Repository
+    ↓
+Database
+    X
+  hiba
+```
+
+A hiba továbbadható egy központi hibakezelőnek.
+
+Expressben például:
+
+```javascript
+app.use((err, req, res, next) => {
+    console.error(err);
+
+    res.status(500).json({
+        message: 'Szerverhiba',
+    });
+});
 ```
 
 ---
 
-# Összefoglalás
+# 13. Egy tipikus backend teljes felépítése
 
-A **böngésző** egy kliensprogram és egyben egy összetett futtatási környezet, amely lehetővé teszi weboldalak és webalkalmazások használatát.
-
-Legfontosabb feladatai:
-
-- **HTTP/HTTPS kérések küldése**
-- **HTTP-válaszok fogadása**
-- **HTML feldolgozása**
-- **CSS feldolgozása**
-- **JavaScript futtatása**
-- **weboldalak kirenderelése**
-- **DOM kezelése**
-- **felhasználói események kezelése**
-- **űrlapok kezelése**
-- **cookie-k és webes tárolók kezelése**
-- **biztonsági szabályok betartatása**
-- **frontend alkalmazások futtatása**
-
-A legfontosabb összefüggés:
+Egy Express.js projekt például így nézhet ki:
 
 ```text
-┌──────────────┐
-│  BÖNGÉSZŐ    │
-│              │
-│  FRONTEND    │
-└──────┬───────┘
-       │
-       │ HTTP / HTTPS
-       ▼
-┌──────────────┐
-│   BACKEND    │
-└──────┬───────┘
-       │
-       ▼
-┌──────────────┐
-│  ADATBÁZIS   │
-└──────────────┘
+backend/
+│
+├── controllers/
+│   └── bookController.js
+│
+├── services/
+│   └── bookService.js
+│
+├── repositories/
+│   └── bookRepository.js
+│
+├── models/
+│   └── bookModel.js
+│
+├── routes/
+│   └── bookRoutes.js
+│
+├── middleware/
+│   ├── authMiddleware.js
+│   ├── errorMiddleware.js
+│   └── validationMiddleware.js
+│
+├── config/
+│   └── database.js
+│
+├── app.js
+└── server.js
 ```
 
-**Röviden:** a böngésző a felhasználó oldalán futó program, amely a frontend kódot végrehajtja, a webes tartalmat megjeleníti, és HTTP/HTTPS segítségével kommunikál a backend szerverekkel.
+A kérés feldolgozása nagyjából:
+
+```text
+HTTP Request
+     │
+     ▼
+   Route
+     │
+     ▼
+ Middleware
+     │
+     ▼
+ Controller
+     │
+     ▼
+  Service
+     │
+     ▼
+ Repository
+     │
+     ▼
+ Database
+     │
+     ▼
+ Repository
+     │
+     ▼
+  Service
+     │
+     ▼
+ Controller
+     │
+     ▼
+HTTP Response
+```
+
+---
+
+# 14. Egy konkrét példa
+
+A kliens elküldi:
+
+```http
+GET /api/books/15
+```
+
+A feldolgozás:
+
+### 1. Route
+
+```text
+GET /api/books/:id
+```
+
+↓
+
+### 2. Controller
+
+```text
+bookController.getBook(15)
+```
+
+↓
+
+### 3. Service
+
+```text
+bookService.getBook(15)
+```
+
+↓
+
+### 4. Repository
+
+```text
+bookRepository.findById(15)
+```
+
+↓
+
+### 5. Database
+
+```sql
+SELECT * FROM books WHERE id = 15;
+```
+
+↓
+
+### 6. Visszafelé
+
+```text
+Database
+   ↓
+Repository
+   ↓
+Service
+   ↓
+Controller
+   ↓
+HTTP Response
+```
+
+A kliens például ezt kapja:
+
+```json
+{
+    "id": 15,
+    "title": "Egri csillagok",
+    "author": "Gárdonyi Géza"
+}
+```
+
+---
+
+# 15. A legfontosabb rétegek összefoglalva
+
+| Réteg                         | Feladata                          |
+| ----------------------------- | --------------------------------- |
+| **Presentation / Controller** | HTTP-kérések és válaszok kezelése |
+| **Business / Service**        | Üzleti logika                     |
+| **Data Access / Repository**  | Adatok elérése                    |
+| **Database**                  | Adatok tartós tárolása            |
+| **Model / Entity**            | Az adatok reprezentációja         |
+| **Middleware**                | Kérések köztes feldolgozása       |
+| **Validation**                | Bemeneti adatok ellenőrzése       |
+| **Authentication**            | Felhasználó azonosítása           |
+| **Authorization**             | Jogosultságok ellenőrzése         |
+| **Error Handling**            | Hibák központi kezelése           |
+
+Fontos, hogy **nem létezik egyetlen kötelező backend-rétegmodell**. Egy kisebb alkalmazásban például elég lehet:
+
+```text
+Route
+  ↓
+Controller
+  ↓
+Database
+```
+
+Egy nagyobb alkalmazásban viszont:
+
+```text
+Route
+ ↓
+Middleware
+ ↓
+Controller
+ ↓
+Service
+ ↓
+Repository
+ ↓
+ORM
+ ↓
+Database
+```
+
+A lényeg a **felelősségek elkülönítése**: a Controller elsősorban a HTTP-vel, a Service az üzleti logikával, a Repository az adateléréssel, az adatbázis pedig az adatok tárolásával foglalkozzon.

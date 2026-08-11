@@ -1,6 +1,6 @@
-# Mi a `szerver` (`backend`) feladata?
+# Mi a `kliens` (`frontend`) feladata?
 
-A **szerver**, illetve webalkalmazások esetén a **backend** az alkalmazásnak az a része, amely a **kliens kéréseit fogadja és feldolgozza**, végrehajtja az alkalmazás üzleti logikáját, kezeli az adatokat, majd választ küld a kliensnek.
+A **kliens**, illetve webalkalmazások esetén a **frontend** az alkalmazásnak az a része, amely **a felhasználó eszközén fut, és közvetlenül kapcsolatban áll a felhasználóval**.
 
 Egyszerűen:
 
@@ -17,118 +17,139 @@ Egyszerűen:
        │ HTTP / HTTPS
        ▼
 ┌──────────────┐
-│   SZERVER    │
-│   BACKEND    │
-│              │
-│ Üzleti logika│
-│ API          │
-│ Hitelesítés  │
-│ Adatkezelés  │
-└──────┬───────┘
-       │
-       ▼
-┌──────────────┐
-│  ADATBÁZIS   │
+│   SZERVER     │
+│   BACKEND     │
 └──────────────┘
 ```
 
-## 1. HTTP-kérések fogadása
-
-A backend egyik legfontosabb feladata a kliens által küldött HTTP-kérések fogadása.
-
-Például:
-
-```http
-GET /api/books
-```
-
-A backend megvizsgálja:
-
-- milyen URL-re érkezett a kérés,
-- milyen HTTP metódust használ,
-- milyen fejléceket tartalmaz,
-- milyen adatokat küldött a kliens.
+A frontend legfontosabb feladata, hogy **megjelenítse az alkalmazást a felhasználónak, fogadja a felhasználói műveleteket, és kommunikáljon a backenddel**.
 
 ---
 
-## 2. HTTP-válasz küldése
+## 1. A felhasználói felület megjelenítése
 
-A kérés feldolgozása után a backend választ küld.
+A frontend jeleníti meg például:
 
-Például:
+- a szövegeket,
+- gombokat,
+- menüket,
+- képeket,
+- űrlapokat,
+- táblázatokat,
+- kártyákat,
+- navigációs elemeket.
 
-```http
-HTTP/1.1 200 OK
-Content-Type: application/json
-```
-
-A válasz törzse lehet:
-
-```json
-[
-    {
-        "id": 1,
-        "title": "Egri csillagok"
-    },
-    {
-        "id": 2,
-        "title": "A Pál utcai fiúk"
-    }
-]
-```
-
----
-
-# 3. API-k biztosítása
-
-A backend gyakran **API-t (Application Programming Interface)** biztosít a frontend számára.
-
-Például egy könyvesbolt API-ja:
+Például egy könyvesbolt esetén:
 
 ```text
-GET     /api/books
-GET     /api/books/5
-POST    /api/books
-PUT     /api/books/5
-PATCH   /api/books/5
-DELETE  /api/books/5
+┌─────────────────────────────────┐
+│         KÖNYVESBOLT             │
+├─────────────────────────────────┤
+│                                 │
+│  Egri csillagok                 │
+│  Gárdonyi Géza                  │
+│  3 990 Ft                       │
+│                                 │
+│       [ Kosárba ]               │
+│                                 │
+└─────────────────────────────────┘
 ```
 
-A frontend ezeket az API-végpontokat használja az adatok lekérésére és módosítására.
+Ennek a megjelenítését a frontend végzi.
 
 ---
 
-# 4. Üzleti logika végrehajtása
+# 2. A felhasználói műveletek kezelése
 
-A backend egyik legfontosabb feladata az **üzleti szabályok végrehajtása**.
-
-Például egy webáruházban:
-
-```text
-rendelés
-   ↓
-van elegendő készlet?
-   ↓
-igen
-   ↓
-ár kiszámítása
-   ↓
-kedvezmény alkalmazása
-   ↓
-szállítási díj kiszámítása
-   ↓
-rendelés mentése
-```
-
-Ezeket a szabályokat nem célszerű kizárólag a frontendben kezelni, mert a kliensoldali kód módosítható és nem tekinthető megbízható biztonsági határnak.
-
----
-
-# 5. Adatbázis kezelése
-
-A backend gyakran kapcsolatot tart egy adatbázissal.
+A frontend figyeli, hogy a felhasználó mit csinál.
 
 Például:
+
+```text
+felhasználó
+     │
+     ├── gombra kattint
+     ├── szöveget ír be
+     ├── űrlapot küld el
+     ├── menüt nyit meg
+     └── oldalt vált
+```
+
+JavaScript segítségével reagálhatunk ezekre az eseményekre.
+
+Például:
+
+```javascript
+button.addEventListener('click', () => {
+    console.log('A gombra kattintottak.');
+});
+```
+
+---
+
+# 3. Adatok bekérése a felhasználótól
+
+A frontend segítségével a felhasználó adatokat adhat meg.
+
+Például:
+
+```html
+<form>
+    <input
+        type="text"
+        placeholder="Név"
+    />
+    <input
+        type="email"
+        placeholder="E-mail"
+    />
+    <button>Regisztráció</button>
+</form>
+```
+
+A frontend feladata lehet az adatok összegyűjtése és ellenőrzése.
+
+---
+
+# 4. Kliensoldali validáció
+
+A frontend már a szerverhez küldés előtt ellenőrizhet bizonyos adatokat.
+
+Például:
+
+```text
+Életkor: -15
+```
+
+A frontend jelezheti:
+
+```text
+Az életkor nem lehet negatív!
+```
+
+Ez javítja a felhasználói élményt.
+
+**Fontos:** a kliensoldali ellenőrzés önmagában nem elegendő biztonsági védelem. A backendnek is ellenőriznie kell az adatokat.
+
+---
+
+# 5. Kommunikáció a backenddel
+
+Ez az egyik legfontosabb feladata.
+
+A frontend HTTP/HTTPS segítségével kéréseket küldhet a backendnek.
+
+Például JavaScriptből:
+
+```javascript
+fetch('/api/books')
+    .then((response) => response.json())
+    .then((books) => {
+        console.log(books);
+    });
+```
+
+A folyamat:
 
 ```text
 Frontend
@@ -137,72 +158,172 @@ Frontend
    ▼
 Backend
    │
-   │ lekérdezés
-   ▼
-Adatbázis
-   │
-   │ könyvek
-   ▼
-Backend
-   │
    │ JSON
    ▼
 Frontend
 ```
 
-Adatbázis lehet például:
-
-- SQLite
-- MySQL
-- PostgreSQL
-- MongoDB
-- SQL Server
-
-A backend végzi például:
-
-- adatok lekérdezését,
-- beszúrását,
-- módosítását,
-- törlését.
-
 ---
 
-# 6. Adatok validálása
+# 6. A szervertől kapott adatok megjelenítése
 
-A backendnek **mindig ellenőriznie kell a kliens által küldött adatokat**.
+A frontend nemcsak adatokat küldhet, hanem fogadhat is.
 
-Például a kliens ezt küldi:
+A backend például ezt küldi:
 
 ```json
-{
-    "name": "Péter",
-    "age": -20
-}
+[
+    {
+        "title": "Egri csillagok",
+        "price": 3990
+    },
+    {
+        "title": "A Pál utcai fiúk",
+        "price": 2990
+    }
+]
 ```
 
-A backend ellenőrizheti:
+A frontend ebből létrehozhat egy ilyen megjelenítést:
 
 ```text
-age >= 0 ?
-```
+Egri csillagok
+3 990 Ft
 
-Ha nem:
-
-```http
-HTTP/1.1 400 Bad Request
-```
-
-vagy az alkalmazás validációs szabályaitól függően:
-
-```http
-HTTP/1.1 422 Unprocessable Content
+A Pál utcai fiúk
+2 990 Ft
 ```
 
 ---
 
-# 7. Hitelesítés
+# 7. Az alkalmazás állapotának kezelése
 
-A backend végzi a felhasználók **hitelesítésének (authentication)** szerveroldali részét.
+A frontendnek gyakran meg kell jegyeznie bizonyos állapotokat.
+
+Például egy webáruházban:
+
+```text
+Kosár:
+
+Egri csillagok × 2
+A Pál utcai fiúk × 1
+```
+
+A frontendnek tudnia kell például:
+
+- mi van a kosárban,
+- be van-e jelentkezve a felhasználó,
+- melyik oldal van megnyitva,
+- milyen szűrő van beállítva,
+- melyik menü van megnyitva.
+
+React esetén például erre használhatunk state-et:
+
+```javascript
+const [count, setCount] = useState(0);
+```
+
+---
+
+# 8. Navigáció
+
+A frontend feladata lehet az oldalak közötti navigáció kezelése is.
+
+Például:
+
+```text
+Főoldal
+   │
+   ├── Könyvek
+   │      │
+   │      └── Könyv részletei
+   │
+   ├── Kosár
+   │
+   └── Profil
+```
+
+Hagyományos weboldalnál ezt a böngésző és a szerver együtt is kezelheti, SPA-k esetén pedig gyakran egy frontend routing könyvtár végzi.
+
+---
+
+# 9. Dinamikus tartalom létrehozása
+
+A frontend JavaScript segítségével módosíthatja az oldal tartalmát.
+
+Például:
+
+```javascript
+document.querySelector('#message').textContent = 'Sikeres mentés!';
+```
+
+Így nem feltétlenül kell az egész oldalt újratölteni.
+
+Ez különösen fontos a modern frontend alkalmazásokban.
+
+---
+
+# 10. A felhasználói élmény biztosítása
+
+A frontend felelős az alkalmazás jelentős részének **UX/UI megvalósításáért**.
+
+Például:
+
+```text
+[ Mentés ]
+     │
+     ▼
+[ Mentés folyamatban... ]
+     │
+     ▼
+[ Sikeresen mentve! ]
+```
+
+A frontend megjelenítheti:
+
+- betöltési animációkat,
+- hibaüzeneteket,
+- sikeres műveleteket,
+- modális ablakokat,
+- figyelmeztetéseket,
+- navigációs elemeket.
+
+---
+
+# 11. Reszponzív megjelenítés
+
+A frontend feladata lehet az is, hogy az alkalmazás különböző képernyőméreteken megfelelően jelenjen meg.
+
+Például:
+
+```text
+         Asztali gép
+
+┌──────────────────────────────┐
+│ Menü │ Könyvek │ Kosár       │
+│                              │
+│ [könyv] [könyv] [könyv]      │
+└──────────────────────────────┘
+
+
+         Mobiltelefon
+
+┌──────────────┐
+│ ☰  Könyvek   │
+│              │
+│   [könyv]    │
+│              │
+│   [könyv]    │
+└──────────────┘
+```
+
+Ebben főként a HTML, CSS és JavaScript játszik szerepet.
+
+---
+
+# 12. Hitelesítés kezelése
+
+A frontend részt vesz a bejelentkezési folyamatban.
 
 Például:
 
@@ -217,317 +338,114 @@ Frontend
     ▼
 Backend
     │
-    ├── felhasználó keresése
-    ├── jelszó ellenőrzése
-    └── hitelesítés
-```
-
-Sikeres hitelesítés után például session vagy token segítségével tartható fenn a bejelentkezett állapot.
-
----
-
-# 8. Jogosultságok kezelése
-
-A **jogosultság (authorization)** ellenőrzése szintén backend-feladat.
-
-Például:
-
-```text
-Felhasználó
-    ↓
-be van jelentkezve?
-    ↓
-igen
-    ↓
-adminisztrátor?
-    ↓
-nem
-    ↓
-403 Forbidden
-```
-
-Például csak adminisztrátor törölhet könyvet:
-
-```http
-DELETE /api/books/15
-```
-
-Ha nincs megfelelő jogosultsága:
-
-```http
-403 Forbidden
-```
-
----
-
-# 9. Biztonság
-
-A backend fontos biztonsági feladatokat is ellát.
-
-Például:
-
-- hitelesítés,
-- jogosultság-ellenőrzés,
-- bemeneti adatok ellenőrzése,
-- SQL injection elleni védelem,
-- érzékeny adatok védelme,
-- megfelelő HTTP-fejlécek használata,
-- rate limiting,
-- hibák megfelelő kezelése.
-
-A kliensnek **nem szabad megbízni**.
-
-Például hiába tiltjuk le frontendben:
-
-```text
-[Admin funkció]
-```
-
-egy támadó közvetlenül is küldhet HTTP-kérést:
-
-```http
-DELETE /api/users/5
-```
-
-Ezért a backendnek önállóan kell ellenőriznie a jogosultságot.
-
----
-
-# 10. Fájlfeltöltés kezelése
-
-A backend kezelheti a kliens által feltöltött fájlokat.
-
-Például:
-
-```text
-Frontend
-   │
-   │ profilkép
-   ▼
-Backend
-   │
-   ├── fájl ellenőrzése
-   ├── méret ellenőrzése
-   ├── típus ellenőrzése
-   └── tárolás
-```
-
-A HTTP-kérés ilyenkor gyakran:
-
-```http
-Content-Type: multipart/form-data
-```
-
-formátumú.
-
----
-
-# 11. Külső szolgáltatások használata
-
-A backend más szerverekkel vagy szolgáltatásokkal is kommunikálhat.
-
-Például:
-
-```text
-Frontend
-    │
+    │ ellenőrzés
     ▼
-Backend
-    │
-    ├── Adatbázis
-    │
-    ├── Fizetési szolgáltató
-    │
-    ├── E-mail szolgáltató
-    │
-    └── Külső API
+Frontend
 ```
 
-A frontendnek nem feltétlenül kell közvetlenül kapcsolatba lépnie ezekkel.
+A frontend ezután például megjelenítheti:
+
+```text
+Üdvözlünk, Péter!
+```
+
+**Fontos:** a hitelesítés és jogosultság valódi ellenőrzését a backendnek kell elvégeznie. A frontend önmagában nem tekinthető megbízható biztonsági határnak.
 
 ---
 
-# 12. Hibakezelés
+# 13. A frontend és backend feladatai
 
-A backendnek megfelelően kell kezelnie a hibákat.
+Érdemes a kettőt összehasonlítani:
 
-Például ha egy könyv nem létezik:
-
-```http
-HTTP/1.1 404 Not Found
-```
-
-Ha szerveroldali probléma történik:
-
-```http
-HTTP/1.1 500 Internal Server Error
-```
-
-Egy API akár részletes JSON-választ is küldhet:
-
-```json
-{
-    "error": "BookNotFound",
-    "message": "A könyv nem található."
-}
-```
+| Frontend               | Backend                    |
+| ---------------------- | -------------------------- |
+| Felhasználói felület   | Üzleti logika              |
+| HTML/CSS/JS            | Szerveroldali program      |
+| Felhasználói események | HTTP-kérések feldolgozása  |
+| Adatok megjelenítése   | Adatok feldolgozása        |
+| Űrlapok kezelése       | Adatok validálása          |
+| Kliensoldali validáció | Szerveroldali validáció    |
+| API-kérések küldése    | API-k kiszolgálása         |
+| Válaszok megjelenítése | Adatbázis kezelése         |
+| Navigáció              | Hitelesítés és jogosultság |
 
 ---
 
-# 13. Adatok átalakítása
+# 14. Frontend technológiák
 
-A backend gyakran különböző formátumok között alakítja az adatokat.
-
-Például az adatbázisban:
+A frontend alapját általában:
 
 ```text
-Book
- ├── Id
- ├── Title
- ├── AuthorId
- └── Price
+HTML
+CSS
+JavaScript
 ```
 
-A frontendnek pedig:
+alkotja.
 
-```json
-{
-    "id": 10,
-    "title": "Egri csillagok",
-    "author": "Gárdonyi Géza",
-    "price": 3990
-}
-```
-
-A backend összeállíthatja a frontend számára megfelelő választ.
-
----
-
-# 14. Naplózás
-
-A szerver naplózhatja például:
+Erre épülhetnek különböző frontend könyvtárak és keretrendszerek:
 
 ```text
-2026-08-04 13:20 GET /api/books 200
-2026-08-04 13:21 POST /api/books 201
-2026-08-04 13:22 GET /api/books/999 404
-2026-08-04 13:23 DELETE /api/books/5 403
+React
+Angular
+Vue
+Svelte
 ```
 
-A naplózás fontos:
-
-- hibakereséshez,
-- biztonsági ellenőrzéshez,
-- teljesítményelemzéshez,
-- rendszerfelügyelethez.
-
----
-
-# 15. Backend technológiák
-
-A backend sokféle programozási nyelven és keretrendszerrel készülhet.
-
-Például:
-
-| Nyelv      | Technológia              |
-| ---------- | ------------------------ |
-| JavaScript | Node.js + Express        |
-| TypeScript | Node.js + Express/NestJS |
-| Python     | Django                   |
-| Python     | Flask                    |
-| C#         | ASP.NET Core             |
-| Java       | Spring                   |
-| PHP        | Laravel                  |
-
-A korábbi témáidhoz kapcsolódva például:
+Például React esetén:
 
 ```text
-C# + ASP.NET Core
-        ↓
-      Backend
-        ↓
-      API
-        ↓
-    Adatbázis
-```
-
-vagy:
-
-```text
-JavaScript + Node.js + Express
-        ↓
-      Backend
-        ↓
-      API
-        ↓
-    MongoDB
-```
-
----
-
-# 16. Frontend és backend együtt
-
-Egy teljes webalkalmazás például így épülhet fel:
-
-```text
-┌───────────────────────────┐
-│          FRONTEND         │
-│                           │
-│ HTML / CSS / JavaScript   │
-│ React                     │
-└─────────────┬─────────────┘
-              │
-              │ HTTP / HTTPS
-              ▼
-┌───────────────────────────┐
-│          BACKEND          │
-│                           │
-│ API                       │
-│ Üzleti logika             │
-│ Validáció                 │
-│ Hitelesítés               │
-│ Jogosultságok             │
-└─────────────┬─────────────┘
-              │
+React alkalmazás
+      │
+      ├── komponensek
+      ├── state
+      ├── eseménykezelés
+      └── API-kérések
               │
               ▼
-┌───────────────────────────┐
-│        ADATBÁZIS          │
-│                           │
-│ PostgreSQL / MySQL /      │
-│ MongoDB / SQLite          │
-└───────────────────────────┘
+          Backend API
 ```
 
-## Összefoglalva
+---
 
-A **backend legfontosabb feladatai**:
+# 15. A frontend nem azonos a böngészővel
 
-1. **HTTP-kérések fogadása**
-2. **API-k biztosítása**
-3. **Üzleti logika végrehajtása**
-4. **Adatbázis kezelése**
-5. **Adatok validálása**
-6. **Hitelesítés kezelése**
-7. **Jogosultságok ellenőrzése**
-8. **Biztonsági feladatok ellátása**
-9. **Fájlok kezelése**
-10. **Külső szolgáltatásokkal való kommunikáció**
-11. **Hibakezelés**
-12. **HTTP-válaszok előállítása**
-
-A legfontosabb különbség tehát:
+Fontos különbség:
 
 ```text
-FRONTEND
+Frontend
    ↓
-Amit a felhasználó lát és használ.
+az alkalmazás kliensoldali része
 
-BACKEND
+Böngésző
    ↓
-Ami a háttérben feldolgozza a kéréseket,
-kezeli az adatokat és végrehajtja az
-alkalmazás üzleti szabályait.
+az a program, amely többek között futtatja/megjeleníti a frontend alkalmazást
 ```
 
-A kliens és a backend között pedig jellemzően **HTTP/HTTPS alapú request–response kommunikáció** zajlik.
+Például a Chrome, Firefox vagy Edge lehet a frontend alkalmazás futtatási környezete.
+
+---
+
+# Összefoglalás
+
+A **kliens (frontend)** legfontosabb feladatai:
+
+```text
+                    FRONTEND
+                       │
+       ┌───────────────┼────────────────┐
+       │               │                │
+       ▼               ▼                ▼
+  Felület         Felhasználói      Adatok
+  megjelenítése    események       kezelése
+       │               │                │
+       └───────────────┼────────────────┘
+                       │
+                       ▼
+                 HTTP / HTTPS
+                       │
+                       ▼
+                    BACKEND
+```
+
+Vagyis a frontend **kapcsolatot teremt a felhasználó és a backend között**: megjeleníti a felületet, kezeli a felhasználói műveleteket, adatokat gyűjt és jelenít meg, valamint HTTP/HTTPS kérésekkel kommunikál a szerverrel.

@@ -1,627 +1,605 @@
-# A `backend architektúrának` milyen `rétegei` vannak?
+# Mi az `adatbázis` feladata?
 
-A **backend architektúra** feladata, hogy a szerveroldali alkalmazás különböző feladatait logikailag elkülönítse. Egy jól felépített backendben nem célszerű minden kódot egyetlen fájlba vagy egyetlen osztályba tenni.
+Az **adatbázis** feladata, hogy az alkalmazás számára szükséges adatokat **szervezetten, tartósan és megbízhatóan tárolja, kezelje és visszakereshetővé tegye**.
 
-Egy tipikus backend például az alábbi rétegekre bontható:
+A kliens–szerver modellben általában így helyezkedik el:
 
 ```text
-┌──────────────────────────────┐
-│      Presentation Layer      │
-│      Controller / API        │
-├──────────────────────────────┤
-│       Business Layer         │
-│       Service / Logic        │
-├──────────────────────────────┤
-│      Data Access Layer       │
-│       Repository / DAO       │
-├──────────────────────────────┤
-│       Database Layer         │
-│     SQL / NoSQL Database     │
-└──────────────────────────────┘
+┌──────────────┐
+│    KLIENS    │
+│   FRONTEND   │
+└──────┬───────┘
+       │
+       │ HTTP / HTTPS
+       ▼
+┌──────────────┐
+│   BACKEND    │
+│    SZERVER   │
+└──────┬───────┘
+       │
+       │ adatbázis-műveletek
+       ▼
+┌──────────────┐
+│  ADATBÁZIS   │
+└──────────────┘
 ```
 
-Ezekhez gyakran további, keresztülívelő komponensek is társulnak, például autentikáció, naplózás és hibakezelés.
+A fontos alapelv:
+
+> **A frontend általában nem közvetlenül az adatbázissal kommunikál, hanem a backend közvetítésével.**
 
 ---
 
-# 1. Presentation Layer – megjelenítési/API réteg
+# 1. Adatok tartós tárolása
 
-A **Presentation Layer** a backend és a külvilág közötti kapcsolatot biztosítja.
+Az adatbázis egyik legfontosabb feladata az adatok **perzisztens tárolása**.
 
-Webes backend esetén általában itt találhatók:
+Például egy könyvesbolt esetén:
 
-- HTTP endpointok,
-- route-ok,
-- controllerek,
-- requestek kezelése,
-- response-ok előállítása,
-- HTTP státuszkódok kezelése.
+```text
+Könyv
+├── azonosító
+├── cím
+├── szerző
+├── ár
+└── készlet
+```
+
+Ha az alkalmazást bezárjuk, az adatoknak továbbra is meg kell maradniuk.
+
+```text
+Alkalmazás fut
+     ↓
+Adatok mentése
+     ↓
+Adatbázis
+     ↓
+Alkalmazás leáll
+     ↓
+Adatok továbbra is megmaradnak
+```
+
+---
+
+# 2. Adatok lekérdezése
+
+Az alkalmazásnak gyakran szüksége van korábban elmentett adatokra.
 
 Például:
 
 ```text
 GET /api/books
-POST /api/books
-GET /api/books/15
-PUT /api/books/15
-DELETE /api/books/15
 ```
 
-Egy Express.js alkalmazásban például:
+A backend lekérdezi az adatbázist:
 
-```javascript
-app.get('/api/books', (req, res) => {
-    // ...
-});
+```text
+Backend
+   │
+   │ "Add vissza a könyveket!"
+   ▼
+Adatbázis
+   │
+   │ könyvek
+   ▼
+Backend
 ```
 
-A Presentation Layer feladata elsősorban az, hogy **fogadja a HTTP-kérést és továbbítsa a megfelelő üzleti logikának**.
+A backend ezután elküldi az adatokat a frontendnek.
 
 ---
 
-# 2. Business Layer – üzleti logikai réteg
+# 3. Új adatok létrehozása
 
-A **Business Layer** tartalmazza az alkalmazás tényleges **üzleti szabályait és logikáját**.
+Az adatbázis új adatok tárolására is szolgál.
 
-Például egy könyvesbolt esetén:
-
-```text
-- könyv árának kiszámítása
-- kedvezmény meghatározása
-- készlet ellenőrzése
-- rendelés létrehozása
-- rendelés jogosultságának ellenőrzése
-```
-
-Például:
-
-```javascript
-function calculateDiscount(price, percentage) {
-    return price - (price * percentage) / 100;
-}
-```
-
-A controllernek nem feltétlenül kell tudnia, hogyan történik a számítás:
-
-```text
-Controller
-    │
-    │ calculateDiscount(...)
-    ▼
-Service
-    │
-    ▼
-eredmény
-```
-
-Ennek nagy előnye, hogy az üzleti logika **függetlenebb lesz a HTTP-től**.
-
----
-
-# 3. Service Layer – szolgáltatási réteg
-
-A Service Layer sok architektúrában a Business Layer megvalósításának helye.
-
-Például:
-
-```text
-BookController
-       │
-       ▼
-BookService
-       │
-       ▼
-BookRepository
-       │
-       ▼
-Database
-```
-
-A `BookService` például:
-
-```javascript
-class BookService {
-    async getBooks() {
-        // üzleti logika
-        // repository használata
-    }
-}
-```
-
-A service tehát gyakran összeköti:
-
-```text
-Controller
-     ↓
-Service
-     ↓
-Repository
-```
-
----
-
-# 4. Data Access Layer – adatelérési réteg
-
-A **Data Access Layer (DAL)** feladata az adatok elérése.
-
-Ide tartozhat:
-
-- repository,
-- DAO (Data Access Object),
-- ORM használata,
-- SQL-lekérdezések,
-- adatbázis-műveletek.
-
-Például:
-
-```javascript
-class BookRepository {
-    async getAll() {
-        // adatbázis lekérdezése
-    }
-
-    async getById(id) {
-        // egy könyv lekérése
-    }
-
-    async create(book) {
-        // könyv létrehozása
-    }
-}
-```
-
-A Service Layer így nem feltétlenül közvetlenül az adatbázissal kommunikál.
-
----
-
-# 5. Database Layer – adatbázisréteg
-
-A legalacsonyabb szinten található maga az **adatbázis**.
-
-Például:
-
-- SQLite
-- MySQL
-- PostgreSQL
-- MongoDB
-- SQL Server
-- Oracle Database
-
-Egy SQL-alapú alkalmazásnál például:
-
-```text
-Service
-   ↓
-Repository
-   ↓
-ORM / SQL
-   ↓
-PostgreSQL
-```
-
-Az adatbázis feladata az adatok **tartós tárolása és kezelése**.
-
----
-
-# 6. Controller szerepe
-
-A Controller általában a Presentation Layer része.
-
-Feladata:
-
-1. HTTP-kérés fogadása
-2. paraméterek kiolvasása
-3. Service meghívása
-4. eredmény fogadása
-5. HTTP-válasz elkészítése
-
-Például:
-
-```javascript
-async function getBooks(req, res) {
-    const books = await bookService.getBooks();
-
-    res.json(books);
-}
-```
-
-A controller ideális esetben **nem tartalmaz jelentős üzleti logikát**.
-
----
-
-# 7. Repository szerepe
-
-A Repository feladata az adatbázis elérésének elrejtése.
-
-Például:
-
-```text
-BookService
-     │
-     │ getBooks()
-     ▼
-BookRepository
-     │
-     │ SELECT ...
-     ▼
-Database
-```
-
-A Service számára nem feltétlenül fontos, hogy a Repository:
-
-- SQL-t használ,
-- ORM-et használ,
-- MongoDB-t használ,
-- vagy valamilyen más adattárolót.
-
-Ez javítja a rendszer elkülöníthetőségét.
-
----
-
-# 8. Model / Entity réteg
-
-Sok backendben találunk **Model** vagy **Entity** osztályokat is.
-
-Ezek az alkalmazásban kezelt adatokat reprezentálják.
-
-Például:
-
-```javascript
-class Book {
-    constructor(id, title, author, price) {
-        this.id = id;
-        this.title = title;
-        this.author = author;
-        this.price = price;
-    }
-}
-```
-
-Egy adatbázisban ez például egy `books` táblához kapcsolódhat.
-
-```text
-Book
- │
- ├── id
- ├── title
- ├── author
- └── price
-```
-
-Frameworktől függően a Model és az Entity fogalma eltérő jelentéssel is bírhat.
-
----
-
-# 9. Middleware réteg
-
-Webes backendekben gyakoriak a **middleware-ek**.
-
-Ezek a kérés feldolgozási folyamatába épülnek be.
-
-Például:
-
-```text
-HTTP Request
-     │
-     ▼
-Authentication Middleware
-     │
-     ▼
-Validation Middleware
-     │
-     ▼
-Controller
-     │
-     ▼
-Service
-```
-
-Tipikus middleware-feladatok:
-
-- autentikáció,
-- jogosultság-ellenőrzés,
-- naplózás,
-- CORS,
-- hibakezelés,
-- request validáció,
-- JSON feldolgozás.
-
-Expressben például:
-
-```javascript
-app.use(express.json());
-```
-
-Ez egy middleware használata.
-
----
-
-# 10. Authentication és Authorization
-
-Ezek nem feltétlenül önálló rétegek, de szinte minden komoly backendben fontosak.
-
-### Authentication
-
-Azt határozza meg:
-
-> **Ki vagy?**
-
-Például:
-
-```text
-felhasználónév + jelszó
-        ↓
-       login
-        ↓
-      token
-```
-
-### Authorization
-
-Azt határozza meg:
-
-> **Mit tehetsz?**
-
-Például:
-
-```text
-Admin       → törölhet könyvet
-User        → vásárolhat
-Guest       → csak megtekinthet
-```
-
----
-
-# 11. Validation réteg
-
-A kliens által küldött adatokat ellenőrizni kell.
-
-Például:
+Például egy új könyv:
 
 ```json
 {
-    "title": "",
-    "price": -500
+    "title": "Egri csillagok",
+    "price": 3990
 }
 ```
 
-Ezek valószínűleg hibás adatok.
-
-A validáció ellenőrizheti:
+A folyamat:
 
 ```text
-title → kötelező
-price → pozitív szám
-author → kötelező
+Frontend
+   ↓
+POST /api/books
+   ↓
+Backend
+   ↓
+Adatbázis
+   ↓
+Új könyv létrehozása
 ```
-
-Fontos, hogy a frontend validációja **nem helyettesíti a backend validációját**.
 
 ---
 
-# 12. Error Handling réteg
+# 4. Adatok módosítása
 
-A backendnek a hibákat is megfelelően kell kezelnie.
+Az adatbázisban meglévő adatokat is módosíthatunk.
+
+Például egy könyv ára:
+
+```text
+3990 Ft
+```
+
+helyett:
+
+```text
+4490 Ft
+```
+
+A folyamat:
+
+```text
+Frontend
+   ↓
+PATCH /api/books/10
+   ↓
+Backend
+   ↓
+Adatbázis
+   ↓
+Ár módosítása
+```
+
+---
+
+# 5. Adatok törlése
+
+Az adatbázisból adatokat törölhetünk is.
 
 Például:
-
-```text
-Controller
-    ↓
-Service
-    ↓
-Repository
-    ↓
-Database
-    X
-  hiba
-```
-
-A hiba továbbadható egy központi hibakezelőnek.
-
-Expressben például:
-
-```javascript
-app.use((err, req, res, next) => {
-    console.error(err);
-
-    res.status(500).json({
-        message: 'Szerverhiba',
-    });
-});
-```
-
----
-
-# 13. Egy tipikus backend teljes felépítése
-
-Egy Express.js projekt például így nézhet ki:
-
-```text
-backend/
-│
-├── controllers/
-│   └── bookController.js
-│
-├── services/
-│   └── bookService.js
-│
-├── repositories/
-│   └── bookRepository.js
-│
-├── models/
-│   └── bookModel.js
-│
-├── routes/
-│   └── bookRoutes.js
-│
-├── middleware/
-│   ├── authMiddleware.js
-│   ├── errorMiddleware.js
-│   └── validationMiddleware.js
-│
-├── config/
-│   └── database.js
-│
-├── app.js
-└── server.js
-```
-
-A kérés feldolgozása nagyjából:
-
-```text
-HTTP Request
-     │
-     ▼
-   Route
-     │
-     ▼
- Middleware
-     │
-     ▼
- Controller
-     │
-     ▼
-  Service
-     │
-     ▼
- Repository
-     │
-     ▼
- Database
-     │
-     ▼
- Repository
-     │
-     ▼
-  Service
-     │
-     ▼
- Controller
-     │
-     ▼
-HTTP Response
-```
-
----
-
-# 14. Egy konkrét példa
-
-A kliens elküldi:
 
 ```http
-GET /api/books/15
+DELETE /api/books/10
 ```
 
-A feldolgozás:
+A backend elvégzi a megfelelő adatbázis-műveletet.
 
-### 1. Route
+Ez az úgynevezett **CRUD** műveletek egyike.
+
+---
+
+# 6. CRUD műveletek
+
+Az adatbázis-kezelés egyik alapfogalma a **CRUD**:
+
+| CRUD           | Jelentés   | Példa                   |
+| -------------- | ---------- | ----------------------- |
+| **C – Create** | Létrehozás | új könyv                |
+| **R – Read**   | Lekérdezés | könyvek megjelenítése   |
+| **U – Update** | Módosítás  | könyv árának módosítása |
+| **D – Delete** | Törlés     | könyv törlése           |
+
+Ez nagyon szorosan kapcsolódik a REST API-khoz:
 
 ```text
-GET /api/books/:id
-```
-
-↓
-
-### 2. Controller
-
-```text
-bookController.getBook(15)
-```
-
-↓
-
-### 3. Service
-
-```text
-bookService.getBook(15)
-```
-
-↓
-
-### 4. Repository
-
-```text
-bookRepository.findById(15)
-```
-
-↓
-
-### 5. Database
-
-```sql
-SELECT * FROM books WHERE id = 15;
-```
-
-↓
-
-### 6. Visszafelé
-
-```text
-Database
-   ↓
-Repository
-   ↓
-Service
-   ↓
-Controller
-   ↓
-HTTP Response
-```
-
-A kliens például ezt kapja:
-
-```json
-{
-    "id": 15,
-    "title": "Egri csillagok",
-    "author": "Gárdonyi Géza"
-}
+POST    → Create
+GET     → Read
+PUT/PATCH → Update
+DELETE  → Delete
 ```
 
 ---
 
-# 15. A legfontosabb rétegek összefoglalva
+# 7. Az adatok rendszerezése
 
-| Réteg                         | Feladata                          |
-| ----------------------------- | --------------------------------- |
-| **Presentation / Controller** | HTTP-kérések és válaszok kezelése |
-| **Business / Service**        | Üzleti logika                     |
-| **Data Access / Repository**  | Adatok elérése                    |
-| **Database**                  | Adatok tartós tárolása            |
-| **Model / Entity**            | Az adatok reprezentációja         |
-| **Middleware**                | Kérések köztes feldolgozása       |
-| **Validation**                | Bemeneti adatok ellenőrzése       |
-| **Authentication**            | Felhasználó azonosítása           |
-| **Authorization**             | Jogosultságok ellenőrzése         |
-| **Error Handling**            | Hibák központi kezelése           |
+Az adatbázis nem egyszerűen egy nagy szövegfájl.
 
-Fontos, hogy **nem létezik egyetlen kötelező backend-rétegmodell**. Egy kisebb alkalmazásban például elég lehet:
+Az adatokat valamilyen **strukturált rendszerben** tárolja.
+
+Relációs adatbázis esetén például:
 
 ```text
-Route
-  ↓
-Controller
-  ↓
-Database
+BOOKS
+┌────┬──────────────────────┬───────┐
+│ ID │ TITLE                │ PRICE │
+├────┼──────────────────────┼───────┤
+│ 1  │ Egri csillagok       │ 3990  │
+│ 2  │ A Pál utcai fiúk     │ 2990  │
+│ 3  │ Légy jó mindhalálig  │ 3490  │
+└────┴──────────────────────┴───────┘
 ```
 
-Egy nagyobb alkalmazásban viszont:
+---
+
+# 8. Kapcsolatok kezelése
+
+Az adatbázisok képesek az adatok közötti kapcsolatokat is kezelni.
+
+Például:
 
 ```text
-Route
- ↓
-Middleware
- ↓
-Controller
- ↓
-Service
- ↓
-Repository
- ↓
-ORM
- ↓
-Database
+SZERZŐ
+   │
+   │ 1:N
+   ▼
+KÖNYV
 ```
 
-A lényeg a **felelősségek elkülönítése**: a Controller elsősorban a HTTP-vel, a Service az üzleti logikával, a Repository az adateléréssel, az adatbázis pedig az adatok tárolásával foglalkozzon.
+Egy szerzőnek több könyve lehet.
+
+Például:
+
+```text
+Gárdonyi Géza
+    │
+    ├── Egri csillagok
+    ├── Isten rabjai
+    └── A láthatatlan ember
+```
+
+Relációs adatbázisban ezt külön táblák segítségével kezelhetjük.
+
+---
+
+# 9. Adatok gyors keresése
+
+Nagy mennyiségű adat esetén fontos, hogy az adatokat gyorsan megtaláljuk.
+
+Például több millió könyv között:
+
+```text
+Keresd meg:
+ID = 125487
+```
+
+Az adatbázis megfelelő **indexek** használatával ezt nagyon gyorsan megteheti.
+
+Az indexek hasonló szerepet töltenek be, mint egy könyv végén a tárgymutató:
+
+```text
+Név → oldalszám
+```
+
+Így nem kell minden adatot egyenként végignézni.
+
+---
+
+# 10. Adatok integritásának biztosítása
+
+Az adatbázis képes bizonyos szabályokat kikényszeríteni.
+
+Például:
+
+```text
+id → egyedi legyen
+email → ne legyen üres
+ár → ne legyen negatív
+```
+
+Relációs adatbázisban például használhatunk:
+
+- `PRIMARY KEY`
+- `FOREIGN KEY`
+- `UNIQUE`
+- `NOT NULL`
+- `CHECK`
+
+megszorításokat.
+
+---
+
+# 11. Tranzakciók kezelése
+
+Az adatbázisok egyik nagyon fontos képessége a **tranzakciók kezelése**.
+
+Tegyük fel, hogy egy banki átutalás során:
+
+```text
+Péter számlája
+100 000 Ft
+      ↓
+- 10 000 Ft
+      ↓
+90 000 Ft
+
+Anna számlája
+50 000 Ft
+      ↓
++ 10 000 Ft
+      ↓
+60 000 Ft
+```
+
+Nem lenne jó, ha az egyik művelet sikerülne, a másik pedig nem.
+
+A tranzakció lehetővé teszi, hogy a műveletek **egy egységként** legyenek kezelve:
+
+```text
+BEGIN
+   ↓
+Péter -10 000
+   ↓
+Anna +10 000
+   ↓
+COMMIT
+```
+
+Hiba esetén:
+
+```text
+ROLLBACK
+```
+
+és az adatbázis visszaállhat a korábbi állapotba.
+
+---
+
+# 12. Több felhasználó egyidejű kezelése
+
+Egy adatbázist egyszerre sok felhasználó is használhat.
+
+Például:
+
+```text
+Felhasználó 1 ─┐
+Felhasználó 2 ─┤
+Felhasználó 3 ─┼──► Adatbázis
+Felhasználó 4 ─┤
+Felhasználó 5 ─┘
+```
+
+Az adatbázis-kezelő rendszer feladata többek között az egyidejű hozzáférések megfelelő kezelése.
+
+---
+
+# 13. Biztonság
+
+Az adatbázisoknál fontos az adatok védelme.
+
+Megadható például:
+
+- ki férhet hozzá az adatbázishoz,
+- milyen adatokat olvashat,
+- milyen adatokat módosíthat,
+- milyen adatokat törölhet.
+
+Például:
+
+```text
+Admin
+ ├── olvasás
+ ├── módosítás
+ └── törlés
+
+Felhasználó
+ └── saját adatok olvasása/módosítása
+```
+
+A webalkalmazásban azonban a jogosultsági szabályok jelentős részét a backend is kezeli.
+
+---
+
+# 14. Különböző típusú adatbázisok
+
+Az adatbázisoknak több nagy típusa van.
+
+### Relációs adatbázisok
+
+Az adatokat jellemzően **táblákban** tárolják.
+
+Például:
+
+- MySQL
+- PostgreSQL
+- SQLite
+- Microsoft SQL Server
+- Oracle Database
+
+Sok esetben SQL nyelvet használunk.
+
+Például:
+
+```sql
+SELECT *
+FROM books;
+```
+
+---
+
+### NoSQL adatbázisok
+
+Nem feltétlenül táblás, relációs szerkezetet használnak.
+
+Például a MongoDB dokumentumokat tárol:
+
+```json
+{
+    "_id": 1,
+    "title": "Egri csillagok",
+    "price": 3990
+}
+```
+
+A korábbi Node.js/Express témáidhoz kapcsolódva a **MongoDB** egy ilyen NoSQL adatbázis.
+
+---
+
+# 15. Az adatbázis nem ugyanaz, mint az adatbázis-kezelő rendszer
+
+Fontos különbség.
+
+### Adatbázis
+
+Maguk az adatok:
+
+```text
+Books
+Users
+Orders
+Products
+```
+
+### Adatbázis-kezelő rendszer (DBMS)
+
+Az a szoftver, amely az adatbázis kezelését végzi.
+
+Például:
+
+```text
+MySQL
+PostgreSQL
+MongoDB
+SQLite
+SQL Server
+```
+
+Egyszerűen:
+
+```text
+DBMS
+  ↓
+kezeli
+  ↓
+ADATBÁZIS
+  ↓
+tárolja
+  ↓
+ADATOK
+```
+
+---
+
+# 16. Hol helyezkedik el az adatbázis a webalkalmazásban?
+
+Egy tipikus webalkalmazás:
+
+```text
+┌─────────────────┐
+│    FRONTEND     │
+│                 │
+│ HTML/CSS/JS     │
+│ React           │
+└────────┬────────┘
+         │
+         │ HTTP / HTTPS
+         ▼
+┌─────────────────┐
+│     BACKEND     │
+│                 │
+│ Node.js         │
+│ Express         │
+│ Django          │
+│ ASP.NET Core    │
+└────────┬────────┘
+         │
+         │ SQL / driver / ORM
+         ▼
+┌─────────────────┐
+│    ADATBÁZIS    │
+│                 │
+│ MySQL           │
+│ PostgreSQL      │
+│ MongoDB         │
+│ SQLite          │
+└─────────────────┘
+```
+
+A backend tehát **közvetítő szerepet tölt be** a frontend és az adatbázis között.
+
+---
+
+# 17. Példa egy könyvesbolt alkalmazásra
+
+Tegyük fel, hogy a felhasználó megnyitja:
+
+```text
+Könyvek
+```
+
+A frontend küld:
+
+```http
+GET /api/books
+```
+
+A backend:
+
+```text
+GET /api/books
+       ↓
+Backend
+       ↓
+Adatbázis lekérdezése
+       ↓
+Könyvek
+```
+
+Az adatbázis visszaadja:
+
+```text
+1 | Egri csillagok      | 3990
+2 | A Pál utcai fiúk    | 2990
+3 | Légy jó mindhalálig | 3490
+```
+
+A backend ezt JSON-ná alakíthatja:
+
+```json
+[
+    {
+        "id": 1,
+        "title": "Egri csillagok",
+        "price": 3990
+    },
+    {
+        "id": 2,
+        "title": "A Pál utcai fiúk",
+        "price": 2990
+    }
+]
+```
+
+majd elküldi a frontendnek.
+
+---
+
+# 18. Az adatbázis legfontosabb feladatai
+
+Összefoglalva az adatbázis:
+
+- **tárolja** az adatokat,
+- **lekérdezi** az adatokat,
+- **módosítja** az adatokat,
+- **törli** az adatokat,
+- **rendszerezi** az adatokat,
+- **kapcsolatokat** kezel az adatok között,
+- **gyors keresést** biztosít,
+- **integritási szabályokat** alkalmazhat,
+- **tranzakciókat** kezel,
+- **egyidejű hozzáféréseket** kezel,
+- és megfelelő környezetben **biztonságos hozzáférést** biztosít.
+
+A teljes kliens–szerver architektúrában tehát:
+
+```text
+        FELHASZNÁLÓ
+             │
+             ▼
+        ┌─────────┐
+        │ FRONTEND│
+        └────┬────┘
+             │
+        HTTP/HTTPS
+             │
+             ▼
+        ┌─────────┐
+        │ BACKEND │
+        └────┬────┘
+             │
+       adatbázis-művelet
+             │
+             ▼
+        ┌─────────┐
+        │ADATBÁZIS│
+        └─────────┘
+```
+
+**Röviden:** a frontend a felhasználóval kommunikál, a backend feldolgozza a kéréseket és az üzleti logikát, az **adatbázis pedig tartósan tárolja és kezeli az alkalmazás adatait**.

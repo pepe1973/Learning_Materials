@@ -36,361 +36,499 @@ html,body{margin:0;background-color:var(--mdv-color-bg)}html{--mdv-toc-width: 0;
 </style>
 </head>
 <body>
-<article class="mdv-root"><div class="mdv-content"><h1 id="mi-a-böngésző-és-mi-a-feladata">Mi a <code>böngésző</code> és mi a feladata?</h1>
-<p>A <strong>böngésző (web browser)</strong> egy olyan kliensprogram, amelynek segítségével a felhasználó <strong>weboldalakat és webalkalmazásokat érhet el az interneten vagy helyi hálózaton keresztül</strong>.</p>
-<p>Ismertebb böngészők például:</p>
+<article class="mdv-root"><div class="mdv-content"><h1 id="a-backend-architektúrának-milyen-rétegei-vannak">A <code>backend architektúrának</code> milyen <code>rétegei</code> vannak?</h1>
+<p>A <strong>backend architektúra</strong> feladata, hogy a szerveroldali alkalmazás különböző feladatait logikailag elkülönítse. Egy jól felépített backendben nem célszerű minden kódot egyetlen fájlba vagy egyetlen osztályba tenni.</p>
+<p>Egy tipikus backend például az alábbi rétegekre bontható:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">┌──────────────────────────────┐
+│      Presentation Layer      │
+│      Controller / API        │
+├──────────────────────────────┤
+│       Business Layer         │
+│       Service / Logic        │
+├──────────────────────────────┤
+│      Data Access Layer       │
+│       Repository / DAO       │
+├──────────────────────────────┤
+│       Database Layer         │
+│     SQL / NoSQL Database     │
+└──────────────────────────────┘
+</code></pre></div>
+<p>Ezekhez gyakran további, keresztülívelő komponensek is társulnak, például autentikáció, naplózás és hibakezelés.</p>
+<hr>
+<h1 id="1-presentation-layer-megjelenítésiapi-réteg">1. Presentation Layer – megjelenítési/API réteg</h1>
+<p>A <strong>Presentation Layer</strong> a backend és a külvilág közötti kapcsolatot biztosítja.</p>
+<p>Webes backend esetén általában itt találhatók:</p>
 <ul>
-<li>Google Chrome</li>
-<li>Mozilla Firefox</li>
-<li>Microsoft Edge</li>
-<li>Safari</li>
-<li>Opera</li>
+<li>HTTP endpointok,</li>
+<li>route-ok,</li>
+<li>controllerek,</li>
+<li>requestek kezelése,</li>
+<li>response-ok előállítása,</li>
+<li>HTTP státuszkódok kezelése.</li>
 </ul>
-<p>A böngésző a <strong>kliensoldalon</strong> helyezkedik el:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">┌──────────────────┐
-│    FELHASZNÁLÓ   │
-└────────┬─────────┘
-         │
-         ▼
-┌──────────────────┐
-│     BÖNGÉSZŐ     │
-│                  │
-│ Chrome / Firefox │
-│ Edge / Safari    │
-└────────┬─────────┘
-         │
-         │ HTTP / HTTPS
-         ▼
-┌──────────────────┐
-│     BACKEND      │
-│     SZERVER      │
-└────────┬─────────┘
-         │
-         ▼
-┌──────────────────┐
-│    ADATBÁZIS     │
-└──────────────────┘
-</code></pre></div>
-<hr>
-<h1 id="1-weboldalak-letöltése">1. Weboldalak letöltése</h1>
-<p>A böngésző egyik legfontosabb feladata, hogy <strong>HTTP vagy HTTPS kéréseket küldjön a szervereknek</strong>.</p>
-<p>Ha beírjuk a címsorba:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">https://example.com
-</code></pre></div>
-<p>a böngésző kapcsolatot kezdeményez a szerverrel.</p>
-<p>Egyszerűsítve:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Böngésző
-    │
-    │ GET /
-    ▼
-Webszerver
-    │
-    │ HTTP válasz
-    ▼
-Böngésző
-</code></pre></div>
-<hr>
-<h1 id="2-html-feldolgozása">2. HTML feldolgozása</h1>
-<p>A szerver például HTML-kódot küldhet:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="HTML"><pre data-mdv-highlighted="1" data-lang="HTML"><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h1</span><span class="token punctuation">&gt;</span></span>Könyvesbolt<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h1</span><span class="token punctuation">&gt;</span></span>
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span>Üdvözöljük!<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span>
-</code></pre></div>
-<p>A böngésző ezt <strong>értelmezi és megjeleníti</strong>.</p>
-<p>A felhasználó ebből már ezt látja:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Könyvesbolt
-
-Üdvözöljük!
-</code></pre></div>
-<p>A böngésző tehát nem egyszerűen letölti a HTML-t, hanem <strong>feldolgozza és kirendereli</strong>.</p>
-<hr>
-<h1 id="3-css-feldolgozása">3. CSS feldolgozása</h1>
-<p>A HTML elsősorban a dokumentum szerkezetét határozza meg, a CSS pedig a megjelenést.</p>
 <p>Például:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="CSS"><pre data-mdv-highlighted="1" data-lang="CSS"><code class="language-css"><span class="token selector">h1</span> <span class="token punctuation">{</span>
-    <span class="token property">font-size</span><span class="token punctuation">:</span> <span class="token number">32</span><span class="token unit">px</span><span class="token punctuation">;</span>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">GET /api/books
+POST /api/books
+GET /api/books/15
+PUT /api/books/15
+DELETE /api/books/15
+</code></pre></div>
+<p>Egy Express.js alkalmazásban például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript">app<span class="token punctuation">.</span><span class="token method function property-access">get</span><span class="token punctuation">(</span><span class="token string">'/api/books'</span><span class="token punctuation">,</span> <span class="token punctuation">(</span><span class="token parameter">req<span class="token punctuation">,</span> res</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token punctuation">{</span>
+    <span class="token comment">// ...</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>A Presentation Layer feladata elsősorban az, hogy <strong>fogadja a HTTP-kérést és továbbítsa a megfelelő üzleti logikának</strong>.</p>
+<hr>
+<h1 id="2-business-layer-üzleti-logikai-réteg">2. Business Layer – üzleti logikai réteg</h1>
+<p>A <strong>Business Layer</strong> tartalmazza az alkalmazás tényleges <strong>üzleti szabályait és logikáját</strong>.</p>
+<p>Például egy könyvesbolt esetén:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">- könyv árának kiszámítása
+- kedvezmény meghatározása
+- készlet ellenőrzése
+- rendelés létrehozása
+- rendelés jogosultságának ellenőrzése
+</code></pre></div>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token keyword">function</span> <span class="token function">calculateDiscount</span><span class="token punctuation">(</span><span class="token parameter">price<span class="token punctuation">,</span> percentage</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword control-flow">return</span> price <span class="token operator">-</span> <span class="token punctuation">(</span>price <span class="token operator">*</span> percentage<span class="token punctuation">)</span> <span class="token operator">/</span> <span class="token number">100</span><span class="token punctuation">;</span>
 <span class="token punctuation">}</span>
 </code></pre></div>
-<p>A böngésző feldolgozza a CSS-t, majd ennek megfelelően jeleníti meg az oldalt.</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">HTML
- ↓
-szerkezet
-
-CSS
- ↓
-megjelenés
-
-Böngésző
- ↓
-képernyő
+<p>A controllernek nem feltétlenül kell tudnia, hogyan történik a számítás:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Controller
+    │
+    │ calculateDiscount(...)
+    ▼
+Service
+    │
+    ▼
+eredmény
 </code></pre></div>
+<p>Ennek nagy előnye, hogy az üzleti logika <strong>függetlenebb lesz a HTTP-től</strong>.</p>
 <hr>
-<h1 id="4-javascript-futtatása">4. JavaScript futtatása</h1>
-<p>A modern weboldalak jelentős része JavaScriptet is használ.</p>
+<h1 id="3-service-layer-szolgáltatási-réteg">3. Service Layer – szolgáltatási réteg</h1>
+<p>A Service Layer sok architektúrában a Business Layer megvalósításának helye.</p>
 <p>Például:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token dom variable">document</span><span class="token punctuation">.</span><span class="token method function property-access">querySelector</span><span class="token punctuation">(</span><span class="token string">'button'</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token method function property-access">addEventListener</span><span class="token punctuation">(</span><span class="token string">'click'</span><span class="token punctuation">,</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token punctuation">{</span>
-    <span class="token function">alert</span><span class="token punctuation">(</span><span class="token string">'Sikeres kattintás!'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">BookController
+       │
+       ▼
+BookService
+       │
+       ▼
+BookRepository
+       │
+       ▼
+Database
 </code></pre></div>
-<p>A böngésző JavaScript-motorja végrehajtja ezt a kódot.</p>
-<p>A Chrome például a <strong>V8 JavaScript-motort</strong> használja.</p>
-<hr>
-<h1 id="5-webalkalmazások-futtatása">5. Webalkalmazások futtatása</h1>
-<p>A böngésző ma már nem csak statikus weboldalak megjelenítésére szolgál.</p>
-<p>Komplex alkalmazások is futtathatók benne:</p>
-<ul>
-<li>Gmail</li>
-<li>Google Docs</li>
-<li>online áruházak</li>
-<li>banki alkalmazások</li>
-<li>adminisztrációs felületek</li>
-<li>React alkalmazások</li>
-</ul>
-<p>Például:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">┌─────────────────────────┐
-│        BÖNGÉSZŐ         │
-│                         │
-│   React alkalmazás      │
-│          ↓              │
-│      JavaScript         │
-│          ↓              │
-│      HTTP / HTTPS       │
-│          ↓              │
-│       Backend API       │
-└─────────────────────────┘
-</code></pre></div>
-<hr>
-<h1 id="6-http-kérések-küldése">6. HTTP-kérések küldése</h1>
-<p>A böngésző a webes kommunikáció egyik legfontosabb kliense.</p>
-<p>Például JavaScriptből:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token function">fetch</span><span class="token punctuation">(</span><span class="token string">'/api/books'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-</code></pre></div>
-<p>A böngésző elküldi a HTTP-kérést:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="HTTP"><pre data-mdv-highlighted="1" data-lang="HTTP"><code class="language-http"><span class="token request-line"><span class="token method property">GET</span> <span class="token request-target url">/api/books</span> <span class="token http-version property">HTTP/1.1</span></span>
-</code></pre></div>
-<p>A szerver pedig válaszol:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="HTTP"><pre data-mdv-highlighted="1" data-lang="HTTP"><code class="language-http"><span class="token response-status"><span class="token http-version property">HTTP/1.1</span> <span class="token status-code number">200</span> <span class="token reason-phrase string">OK</span></span>
-<span class="token header"><span class="token header-name keyword">Content-Type</span><span class="token punctuation">:</span> <span class="token header-value">application/json</span></span>
-</code></pre></div>
-<hr>
-<h1 id="7-http-válaszok-feldolgozása">7. HTTP-válaszok feldolgozása</h1>
-<p>A böngésző képes feldolgozni a szerver válaszait.</p>
-<p>Például JSON esetén:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JSON"><pre data-mdv-highlighted="1" data-lang="JSON"><code class="language-json"><span class="token punctuation">[</span>
-    <span class="token punctuation">{</span>
-        <span class="token property">"title"</span><span class="token operator">:</span> <span class="token string">"Egri csillagok"</span>
+<p>A <code>BookService</code> például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token keyword">class</span> <span class="token class-name">BookService</span> <span class="token punctuation">{</span>
+    <span class="token keyword">async</span> <span class="token function">getBooks</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token comment">// üzleti logika</span>
+        <span class="token comment">// repository használata</span>
     <span class="token punctuation">}</span>
-<span class="token punctuation">]</span>
+<span class="token punctuation">}</span>
 </code></pre></div>
-<p>A JavaScript ezt feldolgozhatja:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token keyword">const</span> response <span class="token operator">=</span> <span class="token keyword control-flow">await</span> <span class="token function">fetch</span><span class="token punctuation">(</span><span class="token string">'/api/books'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token keyword">const</span> books <span class="token operator">=</span> <span class="token keyword control-flow">await</span> response<span class="token punctuation">.</span><span class="token method function property-access">json</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<p>A service tehát gyakran összeköti:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Controller
+     ↓
+Service
+     ↓
+Repository
 </code></pre></div>
-<p>Ezután a frontend megjelenítheti az adatokat.</p>
 <hr>
-<h1 id="8-dom-létrehozása">8. DOM létrehozása</h1>
-<p>A böngésző a HTML-ből egy <strong>DOM-ot (Document Object Model)</strong> hoz létre.</p>
+<h1 id="4-data-access-layer-adatelérési-réteg">4. Data Access Layer – adatelérési réteg</h1>
+<p>A <strong>Data Access Layer (DAL)</strong> feladata az adatok elérése.</p>
+<p>Ide tartozhat:</p>
+<ul>
+<li>repository,</li>
+<li>DAO (Data Access Object),</li>
+<li>ORM használata,</li>
+<li>SQL-lekérdezések,</li>
+<li>adatbázis-műveletek.</li>
+</ul>
 <p>Például:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="HTML"><pre data-mdv-highlighted="1" data-lang="HTML"><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>body</span><span class="token punctuation">&gt;</span></span>
-    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h1</span><span class="token punctuation">&gt;</span></span>Könyvek<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h1</span><span class="token punctuation">&gt;</span></span>
-    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span>Egri csillagok<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span>
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>body</span><span class="token punctuation">&gt;</span></span>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token keyword">class</span> <span class="token class-name">BookRepository</span> <span class="token punctuation">{</span>
+    <span class="token keyword">async</span> <span class="token function">getAll</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token comment">// adatbázis lekérdezése</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token keyword">async</span> <span class="token function">getById</span><span class="token punctuation">(</span><span class="token parameter">id</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token comment">// egy könyv lekérése</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token keyword">async</span> <span class="token function">create</span><span class="token punctuation">(</span><span class="token parameter">book</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token comment">// könyv létrehozása</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
 </code></pre></div>
-<p>A böngésző ezt egy objektumstruktúraként kezeli:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Document
-   │
-   └── html
-        │
-        └── body
-             ├── h1
-             │    └── "Könyvek"
-             │
-             └── p
-                  └── "Egri csillagok"
-</code></pre></div>
-<p>A JavaScript ezt a struktúrát módosíthatja.</p>
+<p>A Service Layer így nem feltétlenül közvetlenül az adatbázissal kommunikál.</p>
 <hr>
-<h1 id="9-felhasználói-események-kezelése">9. Felhasználói események kezelése</h1>
-<p>A böngésző érzékeli a felhasználói műveleteket.</p>
+<h1 id="5-database-layer-adatbázisréteg">5. Database Layer – adatbázisréteg</h1>
+<p>A legalacsonyabb szinten található maga az <strong>adatbázis</strong>.</p>
 <p>Például:</p>
 <ul>
-<li>kattintás,</li>
-<li>billentyűlenyomás,</li>
-<li>egérmozgás,</li>
-<li>görgetés,</li>
-<li>űrlap elküldése.</li>
+<li>SQLite</li>
+<li>MySQL</li>
+<li>PostgreSQL</li>
+<li>MongoDB</li>
+<li>SQL Server</li>
+<li>Oracle Database</li>
 </ul>
-<p>JavaScriptben például:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript">button<span class="token punctuation">.</span><span class="token method function property-access">addEventListener</span><span class="token punctuation">(</span><span class="token string">'click'</span><span class="token punctuation">,</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token punctuation">{</span>
-    <span class="token console class-name">console</span><span class="token punctuation">.</span><span class="token method function property-access">log</span><span class="token punctuation">(</span><span class="token string">'Kattintás történt.'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<p>Egy SQL-alapú alkalmazásnál például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Service
+   ↓
+Repository
+   ↓
+ORM / SQL
+   ↓
+PostgreSQL
 </code></pre></div>
+<p>Az adatbázis feladata az adatok <strong>tartós tárolása és kezelése</strong>.</p>
 <hr>
-<h1 id="10-űrlapok-kezelése">10. Űrlapok kezelése</h1>
-<p>A böngésző képes HTML-űrlapok kezelésére.</p>
+<h1 id="6-controller-szerepe">6. Controller szerepe</h1>
+<p>A Controller általában a Presentation Layer része.</p>
+<p>Feladata:</p>
+<ol>
+<li>HTTP-kérés fogadása</li>
+<li>paraméterek kiolvasása</li>
+<li>Service meghívása</li>
+<li>eredmény fogadása</li>
+<li>HTTP-válasz elkészítése</li>
+</ol>
 <p>Például:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="HTML"><pre data-mdv-highlighted="1" data-lang="HTML"><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>form</span><span class="token punctuation">&gt;</span></span>
-    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>input</span> <span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>text<span class="token punctuation">"</span></span> <span class="token punctuation">/&gt;</span></span>
-    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>input</span> <span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>password<span class="token punctuation">"</span></span> <span class="token punctuation">/&gt;</span></span>
-    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>button</span><span class="token punctuation">&gt;</span></span>Bejelentkezés<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>button</span><span class="token punctuation">&gt;</span></span>
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>form</span><span class="token punctuation">&gt;</span></span>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token keyword">async</span> <span class="token keyword">function</span> <span class="token function">getBooks</span><span class="token punctuation">(</span><span class="token parameter">req<span class="token punctuation">,</span> res</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">const</span> books <span class="token operator">=</span> <span class="token keyword control-flow">await</span> bookService<span class="token punctuation">.</span><span class="token method function property-access">getBooks</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    res<span class="token punctuation">.</span><span class="token method function property-access">json</span><span class="token punctuation">(</span>books<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
 </code></pre></div>
-<p>A böngésző:</p>
+<p>A controller ideális esetben <strong>nem tartalmaz jelentős üzleti logikát</strong>.</p>
+<hr>
+<h1 id="7-repository-szerepe">7. Repository szerepe</h1>
+<p>A Repository feladata az adatbázis elérésének elrejtése.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">BookService
+     │
+     │ getBooks()
+     ▼
+BookRepository
+     │
+     │ SELECT ...
+     ▼
+Database
+</code></pre></div>
+<p>A Service számára nem feltétlenül fontos, hogy a Repository:</p>
 <ul>
-<li>megjeleníti az űrlapot,</li>
-<li>fogadja a beírt adatokat,</li>
-<li>bizonyos HTML-validációkat végrehajt,</li>
-<li>elküldheti az adatokat a szervernek.</li>
+<li>SQL-t használ,</li>
+<li>ORM-et használ,</li>
+<li>MongoDB-t használ,</li>
+<li>vagy valamilyen más adattárolót.</li>
 </ul>
+<p>Ez javítja a rendszer elkülöníthetőségét.</p>
 <hr>
-<h1 id="11-cookie-k-és-webes-tárolók-kezelése">11. Cookie-k és webes tárolók kezelése</h1>
-<p>A böngésző különböző adatokat is képes tárolni.</p>
+<h1 id="8-model-entity-réteg">8. Model / Entity réteg</h1>
+<p>Sok backendben találunk <strong>Model</strong> vagy <strong>Entity</strong> osztályokat is.</p>
+<p>Ezek az alkalmazásban kezelt adatokat reprezentálják.</p>
 <p>Például:</p>
-<h3>Cookie</h3>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">sessionId=abc123
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token keyword">class</span> <span class="token class-name">Book</span> <span class="token punctuation">{</span>
+    <span class="token function">constructor</span><span class="token punctuation">(</span><span class="token parameter">id<span class="token punctuation">,</span> title<span class="token punctuation">,</span> author<span class="token punctuation">,</span> price</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span><span class="token property-access">id</span> <span class="token operator">=</span> id<span class="token punctuation">;</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span><span class="token property-access">title</span> <span class="token operator">=</span> title<span class="token punctuation">;</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span><span class="token property-access">author</span> <span class="token operator">=</span> author<span class="token punctuation">;</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span><span class="token property-access">price</span> <span class="token operator">=</span> price<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
 </code></pre></div>
-<h3 id="localstorage">localStorage</h3>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token dom variable">localStorage</span><span class="token punctuation">.</span><span class="token method function property-access">setItem</span><span class="token punctuation">(</span><span class="token string">'theme'</span><span class="token punctuation">,</span> <span class="token string">'dark'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<p>Egy adatbázisban ez például egy <code>books</code> táblához kapcsolódhat.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Book
+ │
+ ├── id
+ ├── title
+ ├── author
+ └── price
 </code></pre></div>
-<h3 id="sessionstorage">sessionStorage</h3>
-<p>Ezek különböző célokra használhatók, például munkamenethez, beállításokhoz vagy kliensoldali állapot tárolásához.</p>
+<p>Frameworktől függően a Model és az Entity fogalma eltérő jelentéssel is bírhat.</p>
 <hr>
-<h1 id="12-biztonsági-feladatok">12. Biztonsági feladatok</h1>
-<p>A böngésző fontos biztonsági mechanizmusokat is alkalmaz.</p>
-<p>Ilyen például a <strong>Same-Origin Policy</strong>, amely korlátozza, hogy egy weboldal milyen más eredetű erőforrásokhoz férhet hozzá.</p>
-<p>A böngésző emellett kezeli például:</p>
-<ul>
-<li>HTTPS/TLS kapcsolatokat,</li>
-<li>tanúsítványokat,</li>
-<li>cookie-k biztonsági attribútumait,</li>
-<li>CORS szabályokat,</li>
-<li>sandboxolást.</li>
-</ul>
-<p>Ezért a böngésző nem egyszerűen egy „HTML-megjelenítő”, hanem egy összetett, biztonsági szempontból is erősen szabályozott futtatási környezet.</p>
-<hr>
-<h1 id="13-a-böngésző-fontosabb-részei">13. A böngésző fontosabb részei</h1>
-<p>Egyszerűsített formában:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">┌─────────────────────────────┐
-│          BÖNGÉSZŐ            │
-│                             │
-│  ┌───────────────────────┐  │
-│  │ Rendering engine      │  │
-│  │ HTML + CSS feldolgozás│  │
-│  └───────────────────────┘  │
-│                             │
-│  ┌───────────────────────┐  │
-│  │ JavaScript engine     │  │
-│  │ JavaScript futtatása  │  │
-│  └───────────────────────┘  │
-│                             │
-│  ┌───────────────────────┐  │
-│  │ Networking             │  │
-│  │ HTTP / HTTPS           │  │
-│  └───────────────────────┘  │
-│                             │
-│  ┌───────────────────────┐  │
-│  │ Storage / Security    │  │
-│  │ Cookie, CORS, stb.    │  │
-│  └───────────────────────┘  │
-└─────────────────────────────┘
-</code></pre></div>
-<hr>
-<h1 id="14-böngésző-frontend-és-backend-kapcsolata">14. Böngésző, frontend és backend kapcsolata</h1>
-<p>Érdemes ezt a három fogalmat megkülönböztetni:</p>
-<h3 id="böngésző">Böngésző</h3>
-<p>Egy <strong>program</strong>, például Chrome vagy Firefox.</p>
-<h3 id="frontend">Frontend</h3>
-<p>A webalkalmazás <strong>kliensoldali része</strong>, amely a böngészőben fut.</p>
-<h3 id="backend">Backend</h3>
-<p>A <strong>szerveroldali alkalmazás</strong>, amely a kéréseket feldolgozza.</p>
+<h1 id="9-middleware-réteg">9. Middleware réteg</h1>
+<p>Webes backendekben gyakoriak a <strong>middleware-ek</strong>.</p>
+<p>Ezek a kérés feldolgozási folyamatába épülnek be.</p>
 <p>Például:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Felhasználó
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">HTTP Request
      │
      ▼
-┌─────────────┐
-│   Chrome    │  ← böngésző
-│             │
-│ React app   │  ← frontend
-└──────┬──────┘
-       │
-       │ HTTPS
-       ▼
-┌─────────────┐
-│  ASP.NET    │  ← backend
-│  / Node.js  │
-└──────┬──────┘
-       │
-       ▼
-┌─────────────┐
-│  Adatbázis  │
-└─────────────┘
+Authentication Middleware
+     │
+     ▼
+Validation Middleware
+     │
+     ▼
+Controller
+     │
+     ▼
+Service
 </code></pre></div>
-<hr>
-<h1 id="15-mi-történik-egy-weboldal-megnyitásakor">15. Mi történik egy weboldal megnyitásakor?</h1>
-<p>Ha például beírjuk:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">https://example.com
-</code></pre></div>
-<p>nagyon leegyszerűsítve a következő történik:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">1. URL megadása
-       ↓
-2. DNS-feloldás
-       ↓
-3. Kapcsolat létrehozása
-       ↓
-4. HTTPS esetén TLS-kézfogás
-       ↓
-5. HTTP-kérés küldése
-       ↓
-6. Szerver feldolgozza
-       ↓
-7. HTTP-válasz érkezik
-       ↓
-8. HTML feldolgozása
-       ↓
-9. CSS feldolgozása
-       ↓
-10. JavaScript futtatása
-       ↓
-11. Oldal kirenderelése
-       ↓
-12. Felhasználó látja az oldalt
-</code></pre></div>
-<hr>
-<h1 id="összefoglalás">Összefoglalás</h1>
-<p>A <strong>böngésző</strong> egy kliensprogram és egyben egy összetett futtatási környezet, amely lehetővé teszi weboldalak és webalkalmazások használatát.</p>
-<p>Legfontosabb feladatai:</p>
+<p>Tipikus middleware-feladatok:</p>
 <ul>
-<li><strong>HTTP/HTTPS kérések küldése</strong></li>
-<li><strong>HTTP-válaszok fogadása</strong></li>
-<li><strong>HTML feldolgozása</strong></li>
-<li><strong>CSS feldolgozása</strong></li>
-<li><strong>JavaScript futtatása</strong></li>
-<li><strong>weboldalak kirenderelése</strong></li>
-<li><strong>DOM kezelése</strong></li>
-<li><strong>felhasználói események kezelése</strong></li>
-<li><strong>űrlapok kezelése</strong></li>
-<li><strong>cookie-k és webes tárolók kezelése</strong></li>
-<li><strong>biztonsági szabályok betartatása</strong></li>
-<li><strong>frontend alkalmazások futtatása</strong></li>
+<li>autentikáció,</li>
+<li>jogosultság-ellenőrzés,</li>
+<li>naplózás,</li>
+<li>CORS,</li>
+<li>hibakezelés,</li>
+<li>request validáció,</li>
+<li>JSON feldolgozás.</li>
 </ul>
-<p>A legfontosabb összefüggés:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">┌──────────────┐
-│  BÖNGÉSZŐ    │
-│              │
-│  FRONTEND    │
-└──────┬───────┘
-       │
-       │ HTTP / HTTPS
-       ▼
-┌──────────────┐
-│   BACKEND    │
-└──────┬───────┘
-       │
-       ▼
-┌──────────────┐
-│  ADATBÁZIS   │
-└──────────────┘
+<p>Expressben például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript">app<span class="token punctuation">.</span><span class="token method function property-access">use</span><span class="token punctuation">(</span>express<span class="token punctuation">.</span><span class="token method function property-access">json</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
 </code></pre></div>
-<p><strong>Röviden:</strong> a böngésző a felhasználó oldalán futó program, amely a frontend kódot végrehajtja, a webes tartalmat megjeleníti, és HTTP/HTTPS segítségével kommunikál a backend szerverekkel.</p>
+<p>Ez egy middleware használata.</p>
+<hr>
+<h1 id="10-authentication-és-authorization">10. Authentication és Authorization</h1>
+<p>Ezek nem feltétlenül önálló rétegek, de szinte minden komoly backendben fontosak.</p>
+<h3 id="authentication">Authentication</h3>
+<p>Azt határozza meg:</p>
+<blockquote>
+<p><strong>Ki vagy?</strong></p>
+</blockquote>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">felhasználónév + jelszó
+        ↓
+       login
+        ↓
+      token
+</code></pre></div>
+<h3 id="authorization">Authorization</h3>
+<p>Azt határozza meg:</p>
+<blockquote>
+<p><strong>Mit tehetsz?</strong></p>
+</blockquote>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Admin       → törölhet könyvet
+User        → vásárolhat
+Guest       → csak megtekinthet
+</code></pre></div>
+<hr>
+<h1 id="11-validation-réteg">11. Validation réteg</h1>
+<p>A kliens által küldött adatokat ellenőrizni kell.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JSON"><pre data-mdv-highlighted="1" data-lang="JSON"><code class="language-json"><span class="token punctuation">{</span>
+    <span class="token property">"title"</span><span class="token operator">:</span> <span class="token string">""</span><span class="token punctuation">,</span>
+    <span class="token property">"price"</span><span class="token operator">:</span> <span class="token number">-500</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>Ezek valószínűleg hibás adatok.</p>
+<p>A validáció ellenőrizheti:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">title → kötelező
+price → pozitív szám
+author → kötelező
+</code></pre></div>
+<p>Fontos, hogy a frontend validációja <strong>nem helyettesíti a backend validációját</strong>.</p>
+<hr>
+<h1 id="12-error-handling-réteg">12. Error Handling réteg</h1>
+<p>A backendnek a hibákat is megfelelően kell kezelnie.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Controller
+    ↓
+Service
+    ↓
+Repository
+    ↓
+Database
+    X
+  hiba
+</code></pre></div>
+<p>A hiba továbbadható egy központi hibakezelőnek.</p>
+<p>Expressben például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript">app<span class="token punctuation">.</span><span class="token method function property-access">use</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token parameter">err<span class="token punctuation">,</span> req<span class="token punctuation">,</span> res<span class="token punctuation">,</span> next</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token punctuation">{</span>
+    <span class="token console class-name">console</span><span class="token punctuation">.</span><span class="token method function property-access">error</span><span class="token punctuation">(</span>err<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    res<span class="token punctuation">.</span><span class="token method function property-access">status</span><span class="token punctuation">(</span><span class="token number">500</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token method function property-access">json</span><span class="token punctuation">(</span><span class="token punctuation">{</span>
+        <span class="token literal-property property">message</span><span class="token operator">:</span> <span class="token string">'Szerverhiba'</span><span class="token punctuation">,</span>
+    <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<hr>
+<h1 id="13-egy-tipikus-backend-teljes-felépítése">13. Egy tipikus backend teljes felépítése</h1>
+<p>Egy Express.js projekt például így nézhet ki:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">backend/
+│
+├── controllers/
+│   └── bookController.js
+│
+├── services/
+│   └── bookService.js
+│
+├── repositories/
+│   └── bookRepository.js
+│
+├── models/
+│   └── bookModel.js
+│
+├── routes/
+│   └── bookRoutes.js
+│
+├── middleware/
+│   ├── authMiddleware.js
+│   ├── errorMiddleware.js
+│   └── validationMiddleware.js
+│
+├── config/
+│   └── database.js
+│
+├── app.js
+└── server.js
+</code></pre></div>
+<p>A kérés feldolgozása nagyjából:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">HTTP Request
+     │
+     ▼
+   Route
+     │
+     ▼
+ Middleware
+     │
+     ▼
+ Controller
+     │
+     ▼
+  Service
+     │
+     ▼
+ Repository
+     │
+     ▼
+ Database
+     │
+     ▼
+ Repository
+     │
+     ▼
+  Service
+     │
+     ▼
+ Controller
+     │
+     ▼
+HTTP Response
+</code></pre></div>
+<hr>
+<h1 id="14-egy-konkrét-példa">14. Egy konkrét példa</h1>
+<p>A kliens elküldi:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="HTTP"><pre data-mdv-highlighted="1" data-lang="HTTP"><code class="language-http">GET /api/books/15
+</code></pre></div>
+<p>A feldolgozás:</p>
+<h3 id="1-route">1. Route</h3>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">GET /api/books/:id
+</code></pre></div>
+<p>↓</p>
+<h3 id="2-controller">2. Controller</h3>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">bookController.getBook(15)
+</code></pre></div>
+<p>↓</p>
+<h3 id="3-service">3. Service</h3>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">bookService.getBook(15)
+</code></pre></div>
+<p>↓</p>
+<h3 id="4-repository">4. Repository</h3>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">bookRepository.findById(15)
+</code></pre></div>
+<p>↓</p>
+<h3 id="5-database">5. Database</h3>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="SQL"><pre data-mdv-highlighted="1" data-lang="SQL"><code class="language-sql"><span class="token keyword">SELECT</span> <span class="token operator">*</span> <span class="token keyword">FROM</span> books <span class="token keyword">WHERE</span> id <span class="token operator">=</span> <span class="token number">15</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>↓</p>
+<h3 id="6-visszafelé">6. Visszafelé</h3>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Database
+   ↓
+Repository
+   ↓
+Service
+   ↓
+Controller
+   ↓
+HTTP Response
+</code></pre></div>
+<p>A kliens például ezt kapja:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JSON"><pre data-mdv-highlighted="1" data-lang="JSON"><code class="language-json"><span class="token punctuation">{</span>
+    <span class="token property">"id"</span><span class="token operator">:</span> <span class="token number">15</span><span class="token punctuation">,</span>
+    <span class="token property">"title"</span><span class="token operator">:</span> <span class="token string">"Egri csillagok"</span><span class="token punctuation">,</span>
+    <span class="token property">"author"</span><span class="token operator">:</span> <span class="token string">"Gárdonyi Géza"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<hr>
+<h1 id="15-a-legfontosabb-rétegek-összefoglalva">15. A legfontosabb rétegek összefoglalva</h1>
+<table>
+<thead>
+<tr>
+<th>Réteg</th>
+<th>Feladata</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Presentation / Controller</strong></td>
+<td>HTTP-kérések és válaszok kezelése</td>
+</tr>
+<tr>
+<td><strong>Business / Service</strong></td>
+<td>Üzleti logika</td>
+</tr>
+<tr>
+<td><strong>Data Access / Repository</strong></td>
+<td>Adatok elérése</td>
+</tr>
+<tr>
+<td><strong>Database</strong></td>
+<td>Adatok tartós tárolása</td>
+</tr>
+<tr>
+<td><strong>Model / Entity</strong></td>
+<td>Az adatok reprezentációja</td>
+</tr>
+<tr>
+<td><strong>Middleware</strong></td>
+<td>Kérések köztes feldolgozása</td>
+</tr>
+<tr>
+<td><strong>Validation</strong></td>
+<td>Bemeneti adatok ellenőrzése</td>
+</tr>
+<tr>
+<td><strong>Authentication</strong></td>
+<td>Felhasználó azonosítása</td>
+</tr>
+<tr>
+<td><strong>Authorization</strong></td>
+<td>Jogosultságok ellenőrzése</td>
+</tr>
+<tr>
+<td><strong>Error Handling</strong></td>
+<td>Hibák központi kezelése</td>
+</tr>
+</tbody>
+</table>
+<p>Fontos, hogy <strong>nem létezik egyetlen kötelező backend-rétegmodell</strong>. Egy kisebb alkalmazásban például elég lehet:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Route
+  ↓
+Controller
+  ↓
+Database
+</code></pre></div>
+<p>Egy nagyobb alkalmazásban viszont:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Route
+ ↓
+Middleware
+ ↓
+Controller
+ ↓
+Service
+ ↓
+Repository
+ ↓
+ORM
+ ↓
+Database
+</code></pre></div>
+<p>A lényeg a <strong>felelősségek elkülönítése</strong>: a Controller elsősorban a HTTP-vel, a Service az üzleti logikával, a Repository az adateléréssel, az adatbázis pedig az adatok tárolásával foglalkozzon.</p>
 </div></article>
 </body>
 </html>
