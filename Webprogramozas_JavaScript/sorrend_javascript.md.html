@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-style="technical" data-wrap-code="on" style="--mdv-content-max: 1750px;">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>sorrend_javascript.md</title>
+<style>
+:root{--mdv-space-1: 4px;--mdv-space-2: 8px;--mdv-space-3: 12px;--mdv-space-4: 16px;--mdv-space-5: 20px;--mdv-space-6: 24px;--mdv-space-8: 32px;--mdv-font-sans: system-ui, -apple-system, blinkmacsystemfont, "Segoe UI", "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK JP", "Noto Sans CJK KR", "PingFang SC", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";--mdv-font-serif: "Iowan Old Style", "Palatino Linotype", palatino, "URW Palladio L", georgia, cambria, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK SC", "Noto Serif CJK JP";--mdv-font-mono: ui-monospace, sfmono-regular, "SF Mono", menlo, consolas, "Liberation Mono", "Courier New", monospace, "Noto Sans Mono CJK SC", fangsong, stfangsong;--mdv-font-body: var(--mdv-font-sans);--mdv-font-heading: var(--mdv-font-sans);--mdv-font-code: var(--mdv-font-mono);--mdv-radius-sm: 4px;--mdv-radius-md: 6px;--mdv-radius-lg: 12px;--mdv-radius-pill: 999px;--mdv-duration-fast: .12s}:root,:root[data-theme=light]{--mdv-color-bg: #fff;--mdv-color-text: #1f2937;--mdv-color-text-muted: #4b5563;--mdv-color-surface: #f3f4f6;--mdv-color-surface-hover: #e5e7eb;--mdv-color-border: #e5e7eb;--mdv-color-code-inline-bg: #e4e7eb;--mdv-color-table-stripe: #f8f9fa;--mdv-color-menu-bg: #f3f4f6;--mdv-color-icon: #dadee3;--mdv-color-icon-active: #bcc2cb;--mdv-color-icon-bg: #f4f5f6;--mdv-color-icon-bg-active: color-mix(in srgb, #f4f5f6 78%, transparent);--mdv-color-toc-bg: #f3f4f6;--mdv-color-accent: #3949ab;--mdv-color-accent-hover: #303f9f;--mdv-color-accent-contrast: #fff;--mdv-color-accent-soft: #e8eaf6;--mdv-color-danger: #dc2626;--mdv-color-danger-contrast: #fff;--mdv-color-focus-ring: #3949ab;--mdv-color-mark-bg: rgb(255 240 138 / .7);--mdv-color-warning-bg: #fff7ed;--mdv-color-warning-border: #f59e0b;--mdv-color-info-bg: #e8eaf6;--mdv-color-info-border: #3949ab;--mdv-color-tip-bg: #ecfdf5;--mdv-color-tip-border: #10b981;--mdv-color-danger-bg: #fef2f2;--mdv-color-note-bg: #f3f4f6}@media screen{:root[data-theme=dark]{--mdv-color-bg: #101013;--mdv-color-toc-bg: #06080a;--mdv-color-text: #e5e7eb;--mdv-color-text-muted: #9ca3af;--mdv-color-surface: #262626;--mdv-color-surface-hover: #3f3f46;--mdv-color-border: #3f3f46;--mdv-color-code-inline-bg: #3a3a42;--mdv-color-table-stripe: #262626;--mdv-color-menu-bg: #1e1e1e;--mdv-color-icon: #4b5563;--mdv-color-icon-active: #6b7280;--mdv-color-icon-bg: #2a2a30;--mdv-color-icon-bg-active: color-mix(in srgb, #2a2a30 78%, transparent);--mdv-color-accent: #7986cb;--mdv-color-accent-hover: #9fa8da;--mdv-color-accent-contrast: #1e1e1e;--mdv-color-accent-soft: #2c2f4a;--mdv-color-danger: #ef4444;--mdv-color-danger-contrast: #000;--mdv-color-focus-ring: #9fa8da;--mdv-color-mark-bg: rgb(250 204 21 / .35);--mdv-color-warning-bg: #3a2e15;--mdv-color-warning-border: #d97706;--mdv-color-info-bg: #252b48;--mdv-color-info-border: #7986cb;--mdv-color-tip-bg: #15331f;--mdv-color-tip-border: #34d399;--mdv-color-danger-bg: #4a1c1c;--mdv-color-note-bg: #26262e}}
+:root,:root[data-theme=light]{--mdv-syntax-comment: slategray;--mdv-syntax-punctuation: #999;--mdv-syntax-keyword: #07a;--mdv-syntax-string: #690;--mdv-syntax-number: #905;--mdv-syntax-function: #dd4a68;--mdv-syntax-class-name: #dd4a68;--mdv-syntax-tag: #905;--mdv-syntax-attr-name: #690;--mdv-syntax-attr-value: #07a;--mdv-syntax-operator: #9a6e3a;--mdv-syntax-variable: #e90;--mdv-syntax-property: #905;--mdv-syntax-builtin: #690;--mdv-syntax-regex: #e90;--mdv-syntax-deleted: #905;--mdv-syntax-inserted: #690}@media screen{:root[data-theme=dark]{--mdv-syntax-comment: hsl(30deg 20% 50%);--mdv-syntax-punctuation: inherit;--mdv-syntax-keyword: hsl(350deg 40% 70%);--mdv-syntax-string: hsl(75deg 70% 60%);--mdv-syntax-number: hsl(350deg 40% 70%);--mdv-syntax-function: inherit;--mdv-syntax-class-name: inherit;--mdv-syntax-tag: hsl(350deg 40% 70%);--mdv-syntax-attr-name: hsl(75deg 70% 60%);--mdv-syntax-attr-value: hsl(350deg 40% 70%);--mdv-syntax-operator: hsl(40deg 90% 60%);--mdv-syntax-variable: hsl(40deg 90% 60%);--mdv-syntax-property: hsl(350deg 40% 70%);--mdv-syntax-builtin: hsl(75deg 70% 60%);--mdv-syntax-regex: #e90;--mdv-syntax-deleted: red;--mdv-syntax-inserted: hsl(75deg 70% 60%)}}.mdv-root .token.comment,.mdv-root .token.prolog,.mdv-root .token.doctype,.mdv-root .token.cdata{font-style:italic;color:var(--mdv-syntax-comment)}.mdv-root .token.punctuation{color:var(--mdv-syntax-punctuation)}.mdv-root .token.namespace{opacity:.7}.mdv-root .token.property,.mdv-root .token.symbol{color:var(--mdv-syntax-property)}.mdv-root .token.boolean,.mdv-root .token.number,.mdv-root .token.constant{color:var(--mdv-syntax-number)}.mdv-root .token.selector,.mdv-root .token.string,.mdv-root .token.char,.mdv-root .token.attr-value{color:var(--mdv-syntax-string)}.mdv-root .token.atrule,.mdv-root .token.keyword,.mdv-root .token.important{color:var(--mdv-syntax-keyword)}.mdv-root .token.operator,.mdv-root .token.entity{color:var(--mdv-syntax-operator)}.mdv-root .token.url{color:var(--mdv-syntax-string)}.mdv-root .token.builtin{color:var(--mdv-syntax-builtin)}.mdv-root .token.function{color:var(--mdv-syntax-function)}.mdv-root .token.class-name{color:var(--mdv-syntax-class-name)}.mdv-root .token.regex{color:var(--mdv-syntax-regex)}.mdv-root .token.tag{color:var(--mdv-syntax-tag)}.mdv-root .token.attr-name{color:var(--mdv-syntax-attr-name)}.mdv-root .token.variable{color:var(--mdv-syntax-variable)}.mdv-root .token.deleted{color:var(--mdv-syntax-deleted)}.mdv-root .token.inserted{color:var(--mdv-syntax-inserted)}.mdv-root .token.important,.mdv-root .token.bold{font-weight:700}.mdv-root .token.italic{font-style:italic}
+:root[data-style=business]{--mdv-font-body: "Aptos", "Calibri", "Helvetica Neue", helvetica, arial, system-ui, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";--mdv-font-heading: "Aptos Display", "Aptos", "Calibri", "Helvetica Neue", helvetica, arial, system-ui, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC", sans-serif;--mdv-font-code: var(--mdv-font-mono)}:root[data-style=technical]{--mdv-font-body: var(--mdv-font-sans);--mdv-font-heading: var(--mdv-font-sans);--mdv-font-code: var(--mdv-font-mono)}:root[data-style=academic]{--mdv-font-body: "Charter", "Bitstream Charter", "Sitka Text", cambria, "Liberation Serif", georgia, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Noto Serif CJK SC";--mdv-font-heading: "Charter", "Bitstream Charter", "Sitka Text", cambria, "Liberation Serif", georgia, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Noto Serif CJK SC";--mdv-font-code: var(--mdv-font-mono)}:root[data-style=palatino]{--mdv-font-body: "Palatino", "Palatino Linotype", "Book Antiqua", "URW Palladio L", georgia, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Noto Serif CJK SC";--mdv-font-heading: "Palatino", "Palatino Linotype", "Book Antiqua", "URW Palladio L", georgia, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Noto Serif CJK SC";--mdv-font-code: var(--mdv-font-mono)}:root[data-style=heiti]{--mdv-font-body: "Heiti SC", "黑体", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", sans-serif, system-ui, "Apple Color Emoji", "Segoe UI Emoji";--mdv-font-heading: "Heiti SC", "黑体", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", sans-serif, system-ui;--mdv-font-code: var(--mdv-font-mono)}:root[data-style=mixed]{--mdv-font-body: -apple-system, blinkmacsystemfont, "Segoe UI", helvetica, arial, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", "Noto Sans CJK SC", "PingFang SC", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";--mdv-font-heading: -apple-system, blinkmacsystemfont, "Segoe UI", helvetica, arial, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", "Noto Sans CJK SC", "PingFang SC", sans-serif;--mdv-font-code: var(--mdv-font-mono)}:root[data-style=typewriter]{--mdv-font-body: "Courier Prime", "American Typewriter", "Courier New", courier, var(--mdv-font-mono), "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC";--mdv-font-heading: "Courier Prime", "American Typewriter", "Courier New", courier, var(--mdv-font-mono), "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC";--mdv-font-code: var(--mdv-font-mono)}:root[data-style=handwritten]{--mdv-font-body: "Caveat", "Bradley Hand", "Segoe Script", "Ink Free", "Marker Felt", "Comic Sans MS", cursive, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC";--mdv-font-heading: "Caveat", "Bradley Hand", "Segoe Script", "Ink Free", "Marker Felt", "Comic Sans MS", cursive, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC";--mdv-font-code: var(--mdv-font-mono)}
+html,body{margin:0;background-color:var(--mdv-color-bg)}html{--mdv-toc-width: 0;--mdv-gutter-left-offset: 0;--mdv-content-max: 800px}.mdv-root{box-sizing:border-box;margin-block:0;font-family:var(--mdv-font-body);font-size:calc(16px * var(--mdv-zoom, 1));line-height:1.6;color:var(--mdv-color-text);background-color:var(--mdv-color-bg)}.mdv-root .mdv-content{inline-size:min(100%,var(--mdv-content-max, 800px));margin-inline:auto;padding-block:2rem;padding-inline:1.5rem}.mdv-root *:not(:where(pre.mermaid *)),.mdv-root *:not(:where(pre.mermaid *)):before,.mdv-root *:not(:where(pre.mermaid *)):after{box-sizing:inherit}.mdv-root h1:not(:where(pre.mermaid *)),.mdv-root h2:not(:where(pre.mermaid *)),.mdv-root h3:not(:where(pre.mermaid *)),.mdv-root h4:not(:where(pre.mermaid *)),.mdv-root h5:not(:where(pre.mermaid *)),.mdv-root h6:not(:where(pre.mermaid *)){position:relative;margin-block:1.5em .5em;font-family:var(--mdv-font-heading);font-weight:600;line-height:1.25}.mdv-root h1:not(:where(pre.mermaid *)){font-size:2em}.mdv-root h2:not(:where(pre.mermaid *)){padding-block-end:.3em;font-size:1.5em;border-block-end:1px solid var(--mdv-color-border)}.mdv-root h3:not(:where(pre.mermaid *)){font-size:1.25em}.mdv-root h4:not(:where(pre.mermaid *)){font-size:1em}.mdv-root h5:not(:where(pre.mermaid *)){font-size:.875em}.mdv-root h6:not(:where(pre.mermaid *)){font-size:.85em;color:var(--mdv-color-text-muted)}.mdv-root p:not(:where(pre.mermaid *)),.mdv-root ul:not(:where(pre.mermaid *)),.mdv-root ol:not(:where(pre.mermaid *)),.mdv-root blockquote:not(:where(pre.mermaid *)){margin-block:0 1em}.mdv-root ul:not(:where(pre.mermaid *)),.mdv-root ol:not(:where(pre.mermaid *)){padding-inline-start:2em}.mdv-root li:not(:where(pre.mermaid *))+li:not(:where(pre.mermaid *)){margin-block-start:.25em}.mdv-root ol:not(:where(pre.mermaid *)) ol:not(:where(pre.mermaid *)){list-style-type:lower-roman}.mdv-root ol:not(:where(pre.mermaid *)) ol:not(:where(pre.mermaid *)) ol:not(:where(pre.mermaid *)){list-style-type:lower-alpha}.mdv-root blockquote:not(:where(pre.mermaid *)){margin-inline-start:0;padding-inline-start:1em;color:var(--mdv-color-text-muted);border-inline-start:.25em solid var(--mdv-color-border)}.mdv-root a:not(:where(pre.mermaid *)){color:var(--mdv-color-accent);text-decoration:none}.mdv-root a:not(:where(pre.mermaid *)):hover{text-decoration:underline}.mdv-root code:not(:where(pre.mermaid *)){padding-block:.2em;padding-inline:.4em;font-family:var(--mdv-font-code);font-size:85%;background-color:var(--mdv-color-code-inline-bg);border-radius:var(--mdv-radius-md)}.mdv-root pre:not(:where(pre.mermaid *)){position:relative;overflow:auto;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-code);font-size:85%;line-height:1.45;background-color:var(--mdv-color-surface);border-radius:var(--mdv-radius-md)}.mdv-root .mdv-code-block>pre:not(:where(pre.mermaid *)){padding-block-start:2em}.mdv-root pre:not(:where(pre.mermaid *)) code:not(:where(pre.mermaid *)){padding:0;font-size:100%;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;background-color:transparent;border-radius:0}.mdv-root .mdv-code-block{position:relative;display:block}.mdv-root ol+.mdv-code-block:has(+ol),.mdv-root ol+.mdv-code-block:has(+ul),.mdv-root ul+.mdv-code-block:has(+ol),.mdv-root ul+.mdv-code-block:has(+ul),.mdv-root ol+pre:not(.mermaid):has(+ol),.mdv-root ol+pre:not(.mermaid):has(+ul),.mdv-root ul+pre:not(.mermaid):has(+ol),.mdv-root ul+pre:not(.mermaid):has(+ul){margin-inline-start:2em}.mdv-root .mdv-code-block[data-lang]:before{position:absolute;z-index:1;inset-block-start:.5em;inset-inline-end:.5em;content:attr(data-lang);pointer-events:none;font-family:var(--mdv-font-sans);font-size:11px;font-weight:500;line-height:1;color:var(--mdv-color-text-muted);letter-spacing:.02em;text-transform:none}.mdv-root .mdv-code-block>.mdv-code-copy{position:absolute;inset-block-end:.5em;inset-inline-end:.5em;display:inline-flex;align-items:center;justify-content:center;inline-size:28px;block-size:28px;padding:0;color:var(--mdv-color-text-muted);cursor:pointer;background-color:var(--mdv-color-bg);border:1px solid var(--mdv-color-border);border-radius:var(--mdv-radius-md);opacity:0;transition:opacity var(--mdv-duration-fast) ease,color var(--mdv-duration-fast) ease,background-color var(--mdv-duration-fast) ease}.mdv-root .mdv-code-block:hover>.mdv-code-copy,.mdv-root .mdv-code-block>.mdv-code-copy:focus-visible{opacity:1}.mdv-root .mdv-code-block>.mdv-code-copy:hover{color:var(--mdv-color-text);background-color:var(--mdv-color-surface-hover)}.mdv-root .mdv-code-block>.mdv-code-copy:focus-visible{outline:2px solid var(--mdv-color-focus-ring);outline-offset:2px}.mdv-root .mdv-code-block>.mdv-code-copy.is-copied{color:var(--mdv-color-accent);border-color:var(--mdv-color-accent)}.mdv-root .mdv-code-block>.mdv-code-copy.is-failed{color:var(--mdv-color-danger);border-color:var(--mdv-color-danger)}.mdv-root .mdv-code-block>.mdv-code-copy svg{display:block}@media (hover: none){.mdv-root .mdv-code-block>.mdv-code-copy{opacity:1}}[data-wrap-code=off] .mdv-root pre:not(:where(pre.mermaid *)) code:not(:where(pre.mermaid *)){white-space:pre;overflow-wrap:normal;word-break:normal}.mdv-root table:not(:where(pre.mermaid *)){display:block;overflow:auto;margin-block-end:1em;border-collapse:collapse;border-spacing:0}.mdv-root table:not(:where(pre.mermaid *)) th:not(:where(pre.mermaid *)),.mdv-root table:not(:where(pre.mermaid *)) td:not(:where(pre.mermaid *)){padding-block:.4em;padding-inline:.75em;border:1px solid var(--mdv-color-border)}.mdv-root table:not(:where(pre.mermaid *)) th:not(:where(pre.mermaid *)){font-weight:600}.mdv-root tbody:not(:where(pre.mermaid *)) tr:not(:where(pre.mermaid *)):nth-child(2n){background-color:var(--mdv-color-table-stripe)}.mdv-root hr:not(:where(pre.mermaid *)){block-size:1px;margin-block:1.5em;background-color:var(--mdv-color-border);border:0}.mdv-root img:not(:where(pre.mermaid *)){max-inline-size:100%;block-size:auto}.mdv-root svg.mdv-inline-svg{max-inline-size:100%;block-size:auto}.mdv-root .mdv-broken-image{display:inline-flex;flex-direction:column;gap:var(--mdv-space-1);align-items:center;max-inline-size:100%;padding-block:var(--mdv-space-3);padding-inline:var(--mdv-space-4);font-family:var(--mdv-font-sans);color:var(--mdv-color-text-muted);text-align:center;vertical-align:middle;background-color:var(--mdv-color-surface);border:1px dashed var(--mdv-color-border);border-radius:var(--mdv-radius-md)}.mdv-root .mdv-broken-image__icon{display:inline-flex;color:var(--mdv-color-text-muted)}.mdv-root .mdv-broken-image__label{font-size:.85em;font-weight:600}.mdv-root .mdv-broken-image__alt{font-size:.85em;font-style:italic}.mdv-root .mdv-broken-image__url{max-inline-size:100%;overflow-wrap:anywhere;font-family:var(--mdv-font-code, monospace);font-size:.75em;opacity:.85}.mdv-root .mdv-heading-anchor{position:absolute;inset-inline-end:100%;display:inline-block;padding-inline-end:.25em;font-family:inherit;font-size:inherit;font-style:inherit;font-weight:inherit;line-height:inherit;color:#e5e7eb;text-decoration:none;vertical-align:baseline;background:transparent;opacity:0;transition:opacity var(--mdv-duration-fast) ease}.mdv-root .mdv-heading-anchor:hover{opacity:1}.mdv-root .mdv-heading-anchor:hover,.mdv-root .mdv-heading-anchor:focus,.mdv-root .mdv-heading-anchor:active,.mdv-root .mdv-heading-anchor:visited{color:#e5e7eb;text-decoration:none;background:transparent;outline:none}.mdv-root .mdv-heading-anchor:focus-visible{outline:2px solid var(--mdv-color-focus-ring);outline-offset:2px}[data-theme=dark] .mdv-root .mdv-heading-anchor{color:#3f3f46}.mdv-root h1:hover .mdv-heading-anchor,.mdv-root h2:hover .mdv-heading-anchor,.mdv-root h3:hover .mdv-heading-anchor,.mdv-root h4:hover .mdv-heading-anchor,.mdv-root h5:hover .mdv-heading-anchor,.mdv-root h6:hover .mdv-heading-anchor{opacity:1}[data-theme=dark] .mdv-root .mdv-heading-anchor:hover,[data-theme=dark] .mdv-root .mdv-heading-anchor:focus,[data-theme=dark] .mdv-root .mdv-heading-anchor:active,[data-theme=dark] .mdv-root .mdv-heading-anchor:visited{color:#3f3f46}.mdv-root .md-task-list-item{list-style:none;padding-inline-start:0;margin-inline-start:-1.25em}.mdv-root .md-task-marker{display:inline-block;inline-size:14px;block-size:14px;margin-inline-end:.5em;vertical-align:-2px;background-color:transparent;border:1px solid var(--mdv-color-border);border-radius:3px}.mdv-root .md-task-marker--checked{position:relative;background-color:var(--mdv-color-accent);border-color:var(--mdv-color-accent)}.mdv-root .md-task-marker--checked:after{position:absolute;inset-block-start:1px;inset-inline-start:4px;inline-size:4px;block-size:8px;content:"";border-block-end:2px solid var(--mdv-color-accent-contrast);border-inline-end:2px solid var(--mdv-color-accent-contrast);transform:rotate(45deg)}.mdv-root mark:not(:where(pre.mermaid *)){padding-inline:.15em;color:inherit;background-color:var(--mdv-color-mark-bg);border-radius:2px}.mdv-root ins:not(:where(pre.mermaid *)){text-decoration:underline;text-decoration-color:currentcolor}.mdv-root kbd:not(:where(pre.mermaid *)){padding-block:.1em;padding-inline:.4em;font-family:var(--mdv-font-code);font-size:.85em;background-color:var(--mdv-color-surface);border:1px solid var(--mdv-color-border);border-radius:3px}.mdv-root sub:not(:where(pre.mermaid *)),.mdv-root sup:not(:where(pre.mermaid *)){font-size:.75em;line-height:0}.mdv-root sub:not(:where(pre.mermaid *)){vertical-align:sub}.mdv-root sup:not(:where(pre.mermaid *)){vertical-align:super}.mdv-root abbr:not(:where(pre.mermaid *))[title]{cursor:help;text-decoration:underline dotted}.mdv-root dl:not(:where(pre.mermaid *)){margin-block:0 1em}.mdv-root dt:not(:where(pre.mermaid *)){margin-block-start:.5em;font-weight:600}.mdv-root dd:not(:where(pre.mermaid *)){margin-block-start:.25em;margin-inline-start:1.5em}.mdv-root details:not(:where(pre.mermaid *)){margin-block:1em}.mdv-root summary:not(:where(pre.mermaid *)){font-weight:600;cursor:pointer}.mdv-root .footnotes{padding-block-start:1em;margin-block-start:2em;font-size:.9em;color:var(--mdv-color-text-muted);border-block-start:1px solid var(--mdv-color-border)}.mdv-root .footnotes-sep{display:none}.mdv-root .footnotes-list{padding-inline-start:0;margin-block:0;list-style:none}.mdv-root .footnote-item{padding-inline-start:0}.mdv-root .footnote-item>p:not(:where(pre.mermaid *)){margin-block:0 .5em}.mdv-root .footnote-backref{color:var(--mdv-color-accent);text-decoration:none}.mdv-root .footnote-backref:hover{text-decoration:none}.mdv-root .md-container{padding-block:.5em;padding-inline:1.25em;margin-block:1em;border-inline-start:4px solid var(--mdv-color-border);border-radius:var(--mdv-radius-md)}.mdv-root .md-container>:first-child{margin-block-start:0}.mdv-root .md-container>:last-child{margin-block-end:0}.mdv-root .md-container:before{display:inline-flex;margin-inline-end:.4em;font-weight:600}.mdv-root .md-container__title{display:inline-block;margin:0 0 .5em;font-weight:600}.mdv-root .md-container:not(:has(.md-container__title))>:first-child{margin-block-start:.5em}.mdv-root .md-container--warning{background-color:var(--mdv-color-warning-bg);border-inline-start-color:var(--mdv-color-warning-border)}.mdv-root .md-container--warning:before{content:"⚠️"}.mdv-root .md-container--info{background-color:var(--mdv-color-info-bg);border-inline-start-color:var(--mdv-color-info-border)}.mdv-root .md-container--info:before{content:"ℹ️"}.mdv-root .md-container--tip{background-color:var(--mdv-color-tip-bg);border-inline-start-color:var(--mdv-color-tip-border)}.mdv-root .md-container--tip:before{content:"💡"}.mdv-root .md-container--danger{background-color:var(--mdv-color-danger-bg);border-inline-start-color:var(--mdv-color-danger)}.mdv-root .md-container--danger:before{content:"🚨"}.mdv-root .md-container--note{background-color:var(--mdv-color-note-bg);border-inline-start-color:var(--mdv-color-text-muted)}.mdv-root .md-container--note:before{content:"📝"}.mdv-root .mdv-frontmatter>summary:not(:where(pre.mermaid *)){font-weight:400}.mdv-root .mdv-footnote-highlight{padding-block:4px;padding-inline:8px;margin-block:-4px;margin-inline:-8px;border-radius:var(--mdv-radius-md);box-shadow:0 0 0 2px var(--mdv-color-accent);transition:box-shadow var(--mdv-duration-fast) ease}
+.mdv-root *:not(pre.mermaid *){box-sizing:border-box}.mdv-root pre.mermaid[data-processed=true]{margin-block:1.5rem;padding:0;font-family:initial;line-height:initial;letter-spacing:initial;text-align:center;background:none;cursor:zoom-in}.mdv-root pre.mermaid[data-processed=true] svg{display:block;max-inline-size:100%;block-size:auto;margin-inline:auto}.mdv-root .mdv-mermaid-error{margin-block:.5em 0;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-body);text-align:start;background-color:var(--mdv-color-danger-bg, rgb(255 103 103 / .08));border:1px solid var(--mdv-color-danger, #ff6767);border-radius:var(--mdv-radius-md, 6px);cursor:default}.mdv-root .mdv-mermaid-error pre{margin-block:.5em 0;padding:0;font-family:var(--mdv-font-code, monospace);font-size:.85em;white-space:pre-wrap;background:none}
+.mdv-root pre.mdv-graphviz[data-processed=true]{margin-block:1.5rem;padding:0;font-family:initial;line-height:initial;letter-spacing:initial;text-align:center;background:none;cursor:zoom-in}.mdv-root pre.mdv-graphviz[data-processed=true] svg{display:block;max-inline-size:100%;block-size:auto;margin-inline:auto}.mdv-root .mdv-graphviz-error{margin-block:.5em 0;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-body);text-align:start;background-color:var(--mdv-color-danger-bg, rgb(255 103 103 / .08));border:1px solid var(--mdv-color-danger, #ff6767);border-radius:var(--mdv-radius-md, 6px);cursor:default}.mdv-root .mdv-graphviz-error pre{margin-block:.5em 0;padding:0;font-family:var(--mdv-font-code, monospace);font-size:.85em;white-space:pre-wrap;background:none}
+.mdv-root pre.mdv-vega[data-processed=true],.mdv-root pre.mdv-vega-lite[data-processed=true]{margin-block:1.5rem;padding:0;font-family:initial;line-height:initial;letter-spacing:initial;text-align:center;background:none;cursor:zoom-in}.mdv-root pre.mdv-vega[data-processed=true] svg,.mdv-root pre.mdv-vega-lite[data-processed=true] svg{display:block;max-inline-size:100%;block-size:auto;margin-inline:auto}.mdv-root .mdv-vega-error,.mdv-root .mdv-vega-lite-error{margin-block:.5em 0;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-body);text-align:start;background-color:var(--mdv-color-danger-bg, rgb(255 103 103 / .08));border:1px solid var(--mdv-color-danger, #ff6767);border-radius:var(--mdv-radius-md, 6px);cursor:default}.mdv-root .mdv-vega-error pre,.mdv-root .mdv-vega-lite-error pre{margin-block:.5em 0;padding:0;font-family:var(--mdv-font-code, monospace);font-size:.85em;white-space:pre-wrap;background:none}
+.mdv-root span.mdv-math-inline{display:inline-block;overflow:visible;color:var(--mdv-color-text);padding-inline-end:.3em;font-family:var(--mdv-font-code, monospace)}.mdv-root span.mdv-math-inline[data-processed=true]{font-family:inherit}.mdv-root pre.mdv-math-block{display:block;margin-block:1.5rem;padding:0;padding-inline-end:.5em;overflow:visible;font-family:var(--mdv-font-code, monospace);font-size:1.1em;line-height:1.4;color:var(--mdv-color-text);text-align:center;background:none}.mdv-root pre.mdv-math-block[data-processed=true]{font-family:inherit;cursor:zoom-in}.mdv-root div.mdv-math-mathml{display:block;margin-block:1.5rem;overflow:visible;font-size:1.1em;color:var(--mdv-color-text);text-align:center}.mdv-root div.mdv-math-mathml[data-processed=true]{cursor:zoom-in}.mdv-root span.mdv-math-inline svg{display:inline-block;max-inline-size:100%;block-size:auto;overflow:visible}.mdv-root pre.mdv-math-block svg,.mdv-root div.mdv-math-mathml svg{display:block;max-inline-size:100%;block-size:auto;margin-inline:auto}.mdv-root mjx-container{overflow:visible;font-family:inherit;color:inherit}.mdv-root mjx-container[display=true]{display:block;margin-inline:auto}.mdv-root span.mdv-math-inline:empty,.mdv-root pre.mdv-math-block:empty,.mdv-root div.mdv-math-mathml:empty{display:none}.mdv-root .mdv-math-error{margin-block:.5em 0;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-body);text-align:start;background-color:var(--mdv-color-danger-bg, rgb(255 103 103 / .08));border:1px solid var(--mdv-color-danger, #ff6767);border-radius:var(--mdv-radius-md, 6px);cursor:default}.mdv-root .mdv-math-error pre{margin-block:.5em 0;padding:0;font-family:var(--mdv-font-code, monospace);font-size:.85em;white-space:pre-wrap;background:none}
+@media print{@page{size:a4 portrait}.viewer,.viewer.has-sidebar{display:block;padding-inline:0!important;padding-block:0!important;min-block-size:0;--mdv-toc-width: 0 !important;--mdv-gutter-left-offset: 0 !important}.viewer>*:not(#mdv-root){display:none!important}.gutter,.toolbar,.menu,.submenu,.overlay,.toc,nav.toc,.resize-handle,.anchor{display:none!important}.mdv-heading-anchor,.mdv-code-copy{display:none!important}.mdv-root,#mdv-root{inline-size:auto}.mdv-content{--mdv-content-max: none;inline-size:100%!important;max-inline-size:none!important;margin-inline:0!important}}
+
+/* I-25 export-only: click-to-zoom неработоспособен в самодостаточном файле
+   (нет SW/JS), поэтому возвращаем диаграммам/формулам обычный курсор. */
+.mdv-root .mdv-mermaid[data-processed='true'],
+.mdv-root pre.mermaid[data-processed='true'],
+.mdv-root pre.mdv-graphviz[data-processed='true'],
+.mdv-root pre.mdv-vega[data-processed='true'],
+.mdv-root pre.mdv-vega-lite[data-processed='true'],
+.mdv-root pre.mdv-math-block[data-processed='true'],
+.mdv-root div.mdv-math-mathml[data-processed='true'],
+.mdv-root .mdv-mermaid[data-processed='true'] svg,
+.mdv-root pre.mermaid[data-processed='true'] svg,
+.mdv-root pre.mdv-graphviz[data-processed='true'] svg,
+.mdv-root pre.mdv-vega[data-processed='true'] svg,
+.mdv-root pre.mdv-vega-lite[data-processed='true'] svg,
+.mdv-root pre.mdv-math-block[data-processed='true'] svg,
+.mdv-root div.mdv-math-mathml[data-processed='true'] svg {
+  cursor: default !important;
+}
+</style>
+</head>
+<body>
+<article class="mdv-root"><div class="mdv-content"><p>Természetesen. A JavaScriptet érdemes <strong>az alapvető nyelvi elemekből kiindulva, fokozatosan az aszinkron működés, a böngésző és végül a modern JavaScript-ökoszisztéma felé</strong> haladva megtanulni.</p>
+<h2 id="javascript-ajánlott-tanulási-sorrend">JavaScript ajánlott tanulási sorrend</h2>
+<h3 id="1-a-javascript-alapjai">1. A JavaScript alapjai</h3>
+<ul>
+<li>Mi a JavaScript?</li>
+<li>JavaScript és ECMAScript</li>
+<li>JavaScript története</li>
+<li>JavaScript futtatási környezetek</li>
+<li>JavaScript engine</li>
+<li>V8</li>
+<li>böngésző és Node.js kapcsolata</li>
+</ul>
+<hr>
+<h3 id="2-javascript-futtatása">2. JavaScript futtatása</h3>
+<ul>
+<li>JavaScript futtatása böngészőben</li>
+<li><code>&lt;script&gt;</code> elem</li>
+<li>külső <code>.js</code> fájl</li>
+<li>Developer Tools</li>
+<li>Console</li>
+<li>Node.js segítségével történő futtatás</li>
+<li><code>node</code> parancs</li>
+<li>REPL</li>
+</ul>
+<hr>
+<h3 id="3-változók-és-konstansok">3. Változók és konstansok</h3>
+<ul>
+<li>változó fogalma</li>
+<li><code>var</code></li>
+<li><code>let</code></li>
+<li><code>const</code></li>
+<li>deklaráció</li>
+<li>inicializálás</li>
+<li>értékadás</li>
+<li>újraértékadás</li>
+<li>hatókör (scope)</li>
+</ul>
+<hr>
+<h3 id="4-adattípusok">4. Adattípusok</h3>
+<p>Primitív típusok:</p>
+<ul>
+<li><code>string</code></li>
+<li><code>number</code></li>
+<li><code>bigint</code></li>
+<li><code>boolean</code></li>
+<li><code>undefined</code></li>
+<li><code>null</code></li>
+<li><code>symbol</code></li>
+</ul>
+<p>Összetett típus:</p>
+<ul>
+<li><code>object</code></li>
+</ul>
+<p>Fontos még:</p>
+<ul>
+<li><code>typeof</code></li>
+<li>primitív és referenciaértékek</li>
+</ul>
+<hr>
+<h3 id="5-operátorok">5. Operátorok</h3>
+<ul>
+<li>aritmetikai operátorok</li>
+<li>értékadó operátorok</li>
+<li>összehasonlító operátorok</li>
+<li>logikai operátorok</li>
+<li><code>++</code>, <code>--</code></li>
+<li>ternary operátor</li>
+<li><code>typeof</code></li>
+<li><code>instanceof</code></li>
+<li><code>?.</code></li>
+<li><code>??</code></li>
+<li>spread <code>...</code></li>
+<li>rest <code>...</code></li>
+</ul>
+<p>Különösen fontos:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token operator">===</span>
+<span class="token operator">!==</span>
+<span class="token operator">==</span>
+<span class="token operator">!=</span>
+</code></pre></div>
+<p>és ezek használatának különbsége.</p>
+<hr>
+<h3 id="6-vezérlési-szerkezetek">6. Vezérlési szerkezetek</h3>
+<ul>
+<li><code>if</code></li>
+<li><code>else</code></li>
+<li><code>else if</code></li>
+<li><code>switch</code></li>
+<li>ternary operator</li>
+</ul>
+<hr>
+<h3 id="7-ciklusok">7. Ciklusok</h3>
+<ul>
+<li><code>for</code></li>
+<li><code>while</code></li>
+<li><code>do...while</code></li>
+<li><code>for...of</code></li>
+<li><code>for...in</code></li>
+<li><code>break</code></li>
+<li><code>continue</code></li>
+</ul>
+<hr>
+<h3 id="8-függvények">8. Függvények</h3>
+<ul>
+<li>függvény deklaráció</li>
+<li>függvényhívás</li>
+<li>paraméter</li>
+<li>argumentum</li>
+<li>visszatérési érték</li>
+<li><code>return</code></li>
+<li>default paraméter</li>
+<li>rest paraméter</li>
+<li>callback</li>
+</ul>
+<hr>
+<h3 id="9-arrow-function">9. Arrow function</h3>
+<ul>
+<li>arrow function szintaxisa</li>
+<li>paraméterek</li>
+<li>implicit return</li>
+<li>arrow function és hagyományos függvény különbsége</li>
+<li><code>this</code> viselkedése</li>
+</ul>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token keyword">const</span> <span class="token function-variable function">add</span> <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token parameter">a<span class="token punctuation">,</span> b</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> a <span class="token operator">+</span> b<span class="token punctuation">;</span>
+</code></pre></div>
+<hr>
+<h3 id="10-scope-és-execution-context">10. Scope és execution context</h3>
+<ul>
+<li>globális scope</li>
+<li>function scope</li>
+<li>block scope</li>
+<li>lexical scope</li>
+<li>execution context</li>
+<li>scope chain</li>
+<li>hoisting</li>
+</ul>
+<hr>
+<h3 id="11-stringek">11. Stringek</h3>
+<ul>
+<li>string létrehozása</li>
+<li>string indexelése</li>
+<li>string metódusok</li>
+<li><code>length</code></li>
+<li><code>toUpperCase()</code></li>
+<li><code>toLowerCase()</code></li>
+<li><code>includes()</code></li>
+<li><code>startsWith()</code></li>
+<li><code>endsWith()</code></li>
+<li><code>slice()</code></li>
+<li><code>substring()</code></li>
+<li><code>replace()</code></li>
+<li>template literal</li>
+<li><code>${}</code></li>
+</ul>
+<hr>
+<h3 id="12-tömbök">12. Tömbök</h3>
+<ul>
+<li>tömb létrehozása</li>
+<li>indexelés</li>
+<li>elemek módosítása</li>
+<li><code>length</code></li>
+<li><code>push()</code></li>
+<li><code>pop()</code></li>
+<li><code>shift()</code></li>
+<li><code>unshift()</code></li>
+<li><code>slice()</code></li>
+<li><code>splice()</code></li>
+</ul>
+<hr>
+<h3 id="13-tömbök-magasabb-szintű-metódusai">13. Tömbök magasabb szintű metódusai</h3>
+<p>Ezek különösen fontosak modern JavaScriptben:</p>
+<ul>
+<li><code>forEach()</code></li>
+<li><code>map()</code></li>
+<li><code>filter()</code></li>
+<li><code>find()</code></li>
+<li><code>findIndex()</code></li>
+<li><code>some()</code></li>
+<li><code>every()</code></li>
+<li><code>reduce()</code></li>
+<li><code>sort()</code></li>
+<li><code>includes()</code></li>
+</ul>
+<p>Frontend fejlesztésnél a következő három kiemelten fontos:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">map()
+filter()
+reduce()
+</code></pre></div>
+<hr>
+<h3 id="14-objektumok">14. Objektumok</h3>
+<ul>
+<li>objektum létrehozása</li>
+<li>property</li>
+<li>method</li>
+<li>property elérése</li>
+<li>pont operátor</li>
+<li>szögletes zárójel</li>
+<li>property módosítása</li>
+<li>property törlése</li>
+<li>beágyazott objektumok</li>
+<li>objektumok tömbben</li>
+</ul>
+<hr>
+<h3 id="15-objektumok-haladóbb-használata">15. Objektumok haladóbb használata</h3>
+<ul>
+<li>shorthand property</li>
+<li>computed property</li>
+<li>method shorthand</li>
+<li><code>Object.keys()</code></li>
+<li><code>Object.values()</code></li>
+<li><code>Object.entries()</code></li>
+<li><code>Object.assign()</code></li>
+<li>objektum másolása</li>
+<li>shallow copy</li>
+<li>deep copy alapjai</li>
+</ul>
+<hr>
+<h3 id="16-destructuring">16. Destructuring</h3>
+<h3 id="objektum-destructuring">Objektum destructuring</h3>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token keyword">const</span> <span class="token punctuation">{</span> name<span class="token punctuation">,</span> age <span class="token punctuation">}</span> <span class="token operator">=</span> user<span class="token punctuation">;</span>
+</code></pre></div>
+<h3 id="tömb-destructuring">Tömb destructuring</h3>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token keyword">const</span> <span class="token punctuation">[</span>first<span class="token punctuation">,</span> second<span class="token punctuation">]</span> <span class="token operator">=</span> numbers<span class="token punctuation">;</span>
+</code></pre></div>
+<ul>
+<li>default érték</li>
+<li>átnevezés</li>
+<li>nested destructuring</li>
+</ul>
+<hr>
+<h3 id="17-spread-és-rest-operátor">17. Spread és rest operátor</h3>
+<ul>
+<li>spread tömböknél</li>
+<li>spread objektumoknál</li>
+<li>rest paramétereknél</li>
+<li>spread és rest különbsége</li>
+<li>objektumok és tömbök másolása</li>
+</ul>
+<hr>
+<h3 id="18-this">18. <code>this</code></h3>
+<ul>
+<li>mi a <code>this</code>?</li>
+<li>globális környezet</li>
+<li>objektum metódusa</li>
+<li>konstruktor</li>
+<li><code>call()</code></li>
+<li><code>apply()</code></li>
+<li><code>bind()</code></li>
+<li>arrow function és <code>this</code></li>
+</ul>
+<p>Ez az egyik nehezebb JavaScript-téma, ezért az alapok után érdemes alaposan megtanulni.</p>
+<hr>
+<h3 id="19-prototípusok-és-öröklődés">19. Prototípusok és öröklődés</h3>
+<ul>
+<li>prototype</li>
+<li><code>prototype</code> property</li>
+<li>prototype chain</li>
+<li>prototípus-alapú öröklődés</li>
+<li><code>Object.create()</code></li>
+<li>constructor function</li>
+</ul>
+<hr>
+<h3 id="20-class">20. Class</h3>
+<ul>
+<li><code>class</code></li>
+<li>constructor</li>
+<li>példány</li>
+<li>metódusok</li>
+<li><code>extends</code></li>
+<li><code>super</code></li>
+<li>getter</li>
+<li>setter</li>
+<li>static property</li>
+<li>static method</li>
+<li>private field</li>
+</ul>
+<p>Fontos megérteni:</p>
+<blockquote>
+<p>A JavaScript <code>class</code> szintaxisa a prototípus-alapú működés kényelmesebb szintaktikai formája.</p>
+</blockquote>
+<hr>
+<h3 id="21-hibakezelés">21. Hibakezelés</h3>
+<ul>
+<li>hibák fogalma</li>
+<li><code>Error</code></li>
+<li><code>throw</code></li>
+<li><code>try</code></li>
+<li><code>catch</code></li>
+<li><code>finally</code></li>
+<li>saját hibák</li>
+<li><code>Error</code> típusok</li>
+</ul>
+<hr>
+<h3 id="22-modulok">22. Modulok</h3>
+<p>Modern JavaScriptben alapvető:</p>
+<ul>
+<li>modul fogalma</li>
+<li><code>export</code></li>
+<li><code>import</code></li>
+<li>named export</li>
+<li>default export</li>
+<li>alias</li>
+<li>modulok közötti függőség</li>
+<li>ES Modules</li>
+</ul>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token keyword module">export</span> <span class="token keyword">const</span> add <span class="token operator">=</span> <span class="token spread operator">...</span>
+</code></pre></div>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token keyword module">import</span> <span class="token imports"><span class="token punctuation">{</span> add <span class="token punctuation">}</span></span> <span class="token keyword module">from</span> <span class="token string">"./math.js"</span><span class="token punctuation">;</span>
+</code></pre></div>
+<hr>
+<h3 id="23-böngésző-és-dom">23. Böngésző és DOM</h3>
+<ul>
+<li>DOM fogalma</li>
+<li>HTML → DOM</li>
+<li>DOM fa</li>
+<li>elem kiválasztása</li>
+<li>elem létrehozása</li>
+<li>elem módosítása</li>
+<li>elem törlése</li>
+<li>attribútumok</li>
+<li>class kezelése</li>
+<li><code>textContent</code></li>
+<li><code>innerHTML</code></li>
+</ul>
+<hr>
+<h3 id="24-dom-elemek-kiválasztása">24. DOM-elemek kiválasztása</h3>
+<ul>
+<li><code>getElementById()</code></li>
+<li><code>getElementsByClassName()</code></li>
+<li><code>getElementsByTagName()</code></li>
+<li><code>querySelector()</code></li>
+<li><code>querySelectorAll()</code></li>
+</ul>
+<p>Különösen fontos:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token dom variable">document</span><span class="token punctuation">.</span><span class="token method function property-access">querySelector</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+<span class="token dom variable">document</span><span class="token punctuation">.</span><span class="token method function property-access">querySelectorAll</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+</code></pre></div>
+<hr>
+<h3 id="25-dom-módosítása">25. DOM módosítása</h3>
+<ul>
+<li><code>createElement()</code></li>
+<li><code>append()</code></li>
+<li><code>appendChild()</code></li>
+<li><code>prepend()</code></li>
+<li><code>remove()</code></li>
+<li><code>removeChild()</code></li>
+<li><code>textContent</code></li>
+<li><code>innerHTML</code></li>
+<li>attribútumok kezelése</li>
+<li>class kezelés</li>
+</ul>
+<hr>
+<h3 id="26-eseménykezelés">26. Eseménykezelés</h3>
+<ul>
+<li>event fogalma</li>
+<li><code>addEventListener()</code></li>
+<li>event objektum</li>
+<li>event handler</li>
+<li><code>click</code></li>
+<li><code>input</code></li>
+<li><code>change</code></li>
+<li><code>submit</code></li>
+<li><code>keydown</code></li>
+<li><code>keyup</code></li>
+</ul>
+<hr>
+<h3 id="27-event-propagation">27. Event propagation</h3>
+<ul>
+<li>bubbling</li>
+<li>capturing</li>
+<li>event propagation</li>
+<li><code>stopPropagation()</code></li>
+<li>event delegation</li>
+</ul>
+<hr>
+<h3 id="28-böngésző-api-k-és-bom">28. Böngésző API-k és BOM</h3>
+<ul>
+<li><code>window</code></li>
+<li><code>location</code></li>
+<li><code>history</code></li>
+<li><code>navigator</code></li>
+<li><code>screen</code></li>
+<li><code>localStorage</code></li>
+<li><code>sessionStorage</code></li>
+<li><code>setTimeout()</code></li>
+<li><code>setInterval()</code></li>
+</ul>
+<hr>
+<h3 id="29-json">29. JSON</h3>
+<ul>
+<li>JSON fogalma</li>
+<li>JSON és JavaScript objektum</li>
+<li><code>JSON.stringify()</code></li>
+<li><code>JSON.parse()</code></li>
+<li>JSON használata API-kommunikációban</li>
+</ul>
+<hr>
+<h3 id="30-aszinkron-javascript">30. Aszinkron JavaScript</h3>
+<p>Ez egy <strong>nagyon fontos mérföldkő</strong>.</p>
+<ul>
+<li>szinkron működés</li>
+<li>aszinkron működés</li>
+<li>blocking</li>
+<li>non-blocking</li>
+<li>callback</li>
+<li>callback hell</li>
+<li>event loop</li>
+<li>call stack</li>
+<li>task queue</li>
+<li>microtask queue</li>
+</ul>
+<hr>
+<h3 id="31-promise">31. Promise</h3>
+<ul>
+<li>Promise fogalma</li>
+<li>pending</li>
+<li>fulfilled</li>
+<li>rejected</li>
+<li><code>then()</code></li>
+<li><code>catch()</code></li>
+<li><code>finally()</code></li>
+<li>Promise láncolás</li>
+</ul>
+<hr>
+<h3 id="32-asyncawait">32. <code>async/await</code></h3>
+<ul>
+<li><code>async</code></li>
+<li><code>await</code></li>
+<li>Promise és <code>async/await</code></li>
+<li><code>try/catch</code></li>
+<li>hibakezelés</li>
+<li>több aszinkron művelet</li>
+<li>párhuzamos műveletek</li>
+</ul>
+<hr>
+<h3 id="33-fetch-api">33. Fetch API</h3>
+<ul>
+<li><code>fetch()</code></li>
+<li>GET</li>
+<li>POST</li>
+<li>PUT</li>
+<li>PATCH</li>
+<li>DELETE</li>
+<li>request body</li>
+<li>headers</li>
+<li>JSON</li>
+<li>response</li>
+<li>HTTP státuszkódok</li>
+<li>hibakezelés</li>
+</ul>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">JavaScript
+    │
+    ▼
+fetch()
+    │
+    ▼
+HTTP
+    │
+    ▼
+REST API
+</code></pre></div>
+<hr>
+<h3 id="34-closure">34. Closure</h3>
+<ul>
+<li>closure fogalma</li>
+<li>külső változók elérése</li>
+<li>lexical environment</li>
+<li>closure használata</li>
+<li>private state</li>
+<li>callbackek és closure</li>
+</ul>
+<p>Ez egy fontosabb, nehezebb JavaScript-téma.</p>
+<hr>
+<h3 id="35-higher-order-function">35. Higher-order function</h3>
+<ul>
+<li>függvény mint érték</li>
+<li>függvény paraméterként</li>
+<li>függvény visszatérési értékként</li>
+<li>callback</li>
+<li>higher-order function</li>
+</ul>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript">numbers<span class="token punctuation">.</span><span class="token method function property-access">map</span><span class="token punctuation">(</span><span class="token parameter">number</span> <span class="token arrow operator">=&gt;</span> number <span class="token operator">*</span> <span class="token number">2</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<hr>
+<h3 id="36-functional-programming-alapjai">36. Functional programming alapjai</h3>
+<ul>
+<li>pure function</li>
+<li>side effect</li>
+<li>immutability</li>
+<li>higher-order function</li>
+<li>function composition</li>
+<li>deklaratív programozás</li>
+</ul>
+<hr>
+<h3 id="37-regexp">37. RegExp</h3>
+<ul>
+<li>reguláris kifejezések</li>
+<li>pattern</li>
+<li>flag-ek</li>
+<li><code>test()</code></li>
+<li><code>match()</code></li>
+<li><code>replace()</code></li>
+<li><code>search()</code></li>
+</ul>
+<hr>
+<h3 id="38-dátum-és-idő">38. Dátum és idő</h3>
+<ul>
+<li><code>Date</code></li>
+<li>dátum létrehozása</li>
+<li>dátum formázása</li>
+<li>dátum összehasonlítása</li>
+<li>időzónák alapjai</li>
+<li><code>Intl</code></li>
+</ul>
+<hr>
+<h3 id="39-map-és-set">39. Map és Set</h3>
+<ul>
+<li><code>Map</code></li>
+<li><code>Set</code></li>
+<li><code>WeakMap</code></li>
+<li><code>WeakSet</code></li>
+<li>mikor használjuk őket?</li>
+<li>különbség az objektumhoz és tömbhöz képest</li>
+</ul>
+<hr>
+<h3 id="40-iterátorok-és-generátorok">40. Iterátorok és generátorok</h3>
+<p>Haladóbb témaként:</p>
+<ul>
+<li>iterable</li>
+<li>iterator</li>
+<li><code>Symbol.iterator</code></li>
+<li>generator</li>
+<li><code>yield</code></li>
+</ul>
+<hr>
+<h3 id="41-memory-management">41. Memory management</h3>
+<ul>
+<li>stack</li>
+<li>heap</li>
+<li>referencia</li>
+<li>garbage collector</li>
+<li>memory leak</li>
+<li>erőforrás-felszabadítás</li>
+<li>objektumok életciklusa</li>
+</ul>
+<hr>
+<h3 id="42-event-loop-mélyebben">42. Event Loop mélyebben</h3>
+<p>Ekkor már érdemes részletesen megérteni:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Call Stack
+    ↓
+Web APIs
+    ↓
+Task Queue
+    ↓
+Microtask Queue
+    ↓
+Event Loop
+</code></pre></div>
+<p>Különösen:</p>
+<ul>
+<li>Promise callback</li>
+<li><code>setTimeout</code></li>
+<li><code>queueMicrotask</code></li>
+<li>execution order</li>
+</ul>
+<hr>
+<h3 id="43-modern-javascript-es6">43. Modern JavaScript (ES6+)</h3>
+<p>Rendszerezve:</p>
+<ul>
+<li><code>let</code> / <code>const</code></li>
+<li>arrow function</li>
+<li>template literal</li>
+<li>destructuring</li>
+<li>spread/rest</li>
+<li>default parameter</li>
+<li>class</li>
+<li>modules</li>
+<li>Promise</li>
+<li>async/await</li>
+<li>optional chaining</li>
+<li>nullish coalescing</li>
+<li>modern array/object metódusok</li>
+</ul>
+<hr>
+<h3 id="44-javascript-és-a-böngésző-biztonsága">44. JavaScript és a böngésző biztonsága</h3>
+<ul>
+<li>Same-Origin Policy</li>
+<li>Origin</li>
+<li>CORS</li>
+<li>cookie</li>
+<li>session</li>
+<li>Web Storage</li>
+<li>XSS alapjai</li>
+<li>CSRF alapjai</li>
+</ul>
+<hr>
+<h3 id="45-javascript-és-frontend-frameworkök">45. JavaScript és frontend frameworkök</h3>
+<p>Ha az alap JavaScript már biztos, jöhet:</p>
+<ul>
+<li>React</li>
+<li>Vue</li>
+<li>Angular</li>
+</ul>
+<p>Ekkor már könnyebb megérteni, hogy a frameworkök milyen JavaScript-alapokra épülnek.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">JavaScript
+    │
+    ├── React
+    ├── Vue
+    └── Angular
+</code></pre></div>
+<hr>
+<h3 id="46-nodejs-és-javascript-a-szerveren">46. Node.js és JavaScript a szerveren</h3>
+<p>Ezután érdemes megismerni a JavaScript másik fontos környezetét:</p>
+<ul>
+<li>Node.js</li>
+<li>npm</li>
+<li>Node.js modulok</li>
+<li>CommonJS</li>
+<li>ES Modules</li>
+<li><code>fs</code></li>
+<li><code>path</code></li>
+<li><code>http</code></li>
+<li>eseménykezelés</li>
+<li>Event Loop Node.js-ben</li>
+<li>Express.js</li>
+</ul>
+<hr>
+<h1 id="rövidített-tanulási-útvonal">Rövidített tanulási útvonal</h1>
+<p>Ha az egészet egy jól követhető sorrendbe sűrítjük:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">1.  JavaScript alapfogalmak
+        ↓
+2.  Futtatási környezetek
+        ↓
+3.  Változók
+        ↓
+4.  Adattípusok
+        ↓
+5.  Operátorok
+        ↓
+6.  Vezérlési szerkezetek
+        ↓
+7.  Ciklusok
+        ↓
+8.  Függvények
+        ↓
+9.  Arrow function
+        ↓
+10. Scope + hoisting
+        ↓
+11. Stringek
+        ↓
+12. Tömbök
+        ↓
+13. Tömbmetódusok
+        ↓
+14. Objektumok
+        ↓
+15. Objektummetódusok
+        ↓
+16. Destructuring
+        ↓
+17. Spread / Rest
+        ↓
+18. this
+        ↓
+19. Prototípusok
+        ↓
+20. Class
+        ↓
+21. Hibakezelés
+        ↓
+22. Modulok
+        ↓
+23. DOM
+        ↓
+24. DOM kiválasztás
+        ↓
+25. DOM módosítás
+        ↓
+26. Eseménykezelés
+        ↓
+27. Event propagation
+        ↓
+28. BOM + Web API-k
+        ↓
+29. JSON
+        ↓
+30. Aszinkron JavaScript
+        ↓
+31. Promise
+        ↓
+32. async / await
+        ↓
+33. Fetch + HTTP
+        ↓
+34. Closure
+        ↓
+35. Higher-order function
+        ↓
+36. Functional programming
+        ↓
+37. RegExp
+        ↓
+38. Date + Intl
+        ↓
+39. Map / Set
+        ↓
+40. Iterátorok / generátorok
+        ↓
+41. Memory management
+        ↓
+42. Event Loop mélyebben
+        ↓
+43. Modern ES
+        ↓
+44. Web security
+        ↓
+45. React / Vue / Angular
+        ↓
+46. Node.js / Express.js
+</code></pre></div>
+<h3 id="ha-kifejezetten-frontend-fejlesztő-szeretnél-lenni">Ha kifejezetten frontend fejlesztő szeretnél lenni</h3>
+<p>Nem szükséges az összes témát egyformán mélyen megtanulnod. A <strong>legfontosabb útvonal</strong> inkább:</p>
+<p><strong>JavaScript alapok → tömbök/objektumok → függvények → destructuring/spread → DOM → események → modulok → Promise → async/await → fetch → closure → ES6+ → TypeScript → React/Vue/Angular.</strong></p>
+<p>A <strong>prototípusok, generátorok, <code>WeakMap</code>/<code>WeakSet</code>, RegExp és a JavaScript engine belső működése</strong> később, haladó szinten is megtanulható.</p>
+</div></article>
+</body>
+</html>

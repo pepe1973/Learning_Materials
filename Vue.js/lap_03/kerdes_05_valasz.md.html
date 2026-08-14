@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-style="technical" data-wrap-code="on" style="--mdv-content-max: 1750px;">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>kerdes_05_valasz.md</title>
+<style>
+:root{--mdv-space-1: 4px;--mdv-space-2: 8px;--mdv-space-3: 12px;--mdv-space-4: 16px;--mdv-space-5: 20px;--mdv-space-6: 24px;--mdv-space-8: 32px;--mdv-font-sans: system-ui, -apple-system, blinkmacsystemfont, "Segoe UI", "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK JP", "Noto Sans CJK KR", "PingFang SC", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";--mdv-font-serif: "Iowan Old Style", "Palatino Linotype", palatino, "URW Palladio L", georgia, cambria, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK SC", "Noto Serif CJK JP";--mdv-font-mono: ui-monospace, sfmono-regular, "SF Mono", menlo, consolas, "Liberation Mono", "Courier New", monospace, "Noto Sans Mono CJK SC", fangsong, stfangsong;--mdv-font-body: var(--mdv-font-sans);--mdv-font-heading: var(--mdv-font-sans);--mdv-font-code: var(--mdv-font-mono);--mdv-radius-sm: 4px;--mdv-radius-md: 6px;--mdv-radius-lg: 12px;--mdv-radius-pill: 999px;--mdv-duration-fast: .12s}:root,:root[data-theme=light]{--mdv-color-bg: #fff;--mdv-color-text: #1f2937;--mdv-color-text-muted: #4b5563;--mdv-color-surface: #f3f4f6;--mdv-color-surface-hover: #e5e7eb;--mdv-color-border: #e5e7eb;--mdv-color-code-inline-bg: #e4e7eb;--mdv-color-table-stripe: #f8f9fa;--mdv-color-menu-bg: #f3f4f6;--mdv-color-icon: #dadee3;--mdv-color-icon-active: #bcc2cb;--mdv-color-icon-bg: #f4f5f6;--mdv-color-icon-bg-active: color-mix(in srgb, #f4f5f6 78%, transparent);--mdv-color-toc-bg: #f3f4f6;--mdv-color-accent: #3949ab;--mdv-color-accent-hover: #303f9f;--mdv-color-accent-contrast: #fff;--mdv-color-accent-soft: #e8eaf6;--mdv-color-danger: #dc2626;--mdv-color-danger-contrast: #fff;--mdv-color-focus-ring: #3949ab;--mdv-color-mark-bg: rgb(255 240 138 / .7);--mdv-color-warning-bg: #fff7ed;--mdv-color-warning-border: #f59e0b;--mdv-color-info-bg: #e8eaf6;--mdv-color-info-border: #3949ab;--mdv-color-tip-bg: #ecfdf5;--mdv-color-tip-border: #10b981;--mdv-color-danger-bg: #fef2f2;--mdv-color-note-bg: #f3f4f6}@media screen{:root[data-theme=dark]{--mdv-color-bg: #101013;--mdv-color-toc-bg: #06080a;--mdv-color-text: #e5e7eb;--mdv-color-text-muted: #9ca3af;--mdv-color-surface: #262626;--mdv-color-surface-hover: #3f3f46;--mdv-color-border: #3f3f46;--mdv-color-code-inline-bg: #3a3a42;--mdv-color-table-stripe: #262626;--mdv-color-menu-bg: #1e1e1e;--mdv-color-icon: #4b5563;--mdv-color-icon-active: #6b7280;--mdv-color-icon-bg: #2a2a30;--mdv-color-icon-bg-active: color-mix(in srgb, #2a2a30 78%, transparent);--mdv-color-accent: #7986cb;--mdv-color-accent-hover: #9fa8da;--mdv-color-accent-contrast: #1e1e1e;--mdv-color-accent-soft: #2c2f4a;--mdv-color-danger: #ef4444;--mdv-color-danger-contrast: #000;--mdv-color-focus-ring: #9fa8da;--mdv-color-mark-bg: rgb(250 204 21 / .35);--mdv-color-warning-bg: #3a2e15;--mdv-color-warning-border: #d97706;--mdv-color-info-bg: #252b48;--mdv-color-info-border: #7986cb;--mdv-color-tip-bg: #15331f;--mdv-color-tip-border: #34d399;--mdv-color-danger-bg: #4a1c1c;--mdv-color-note-bg: #26262e}}
+:root,:root[data-theme=light]{--mdv-syntax-comment: slategray;--mdv-syntax-punctuation: #999;--mdv-syntax-keyword: #07a;--mdv-syntax-string: #690;--mdv-syntax-number: #905;--mdv-syntax-function: #dd4a68;--mdv-syntax-class-name: #dd4a68;--mdv-syntax-tag: #905;--mdv-syntax-attr-name: #690;--mdv-syntax-attr-value: #07a;--mdv-syntax-operator: #9a6e3a;--mdv-syntax-variable: #e90;--mdv-syntax-property: #905;--mdv-syntax-builtin: #690;--mdv-syntax-regex: #e90;--mdv-syntax-deleted: #905;--mdv-syntax-inserted: #690}@media screen{:root[data-theme=dark]{--mdv-syntax-comment: hsl(30deg 20% 50%);--mdv-syntax-punctuation: inherit;--mdv-syntax-keyword: hsl(350deg 40% 70%);--mdv-syntax-string: hsl(75deg 70% 60%);--mdv-syntax-number: hsl(350deg 40% 70%);--mdv-syntax-function: inherit;--mdv-syntax-class-name: inherit;--mdv-syntax-tag: hsl(350deg 40% 70%);--mdv-syntax-attr-name: hsl(75deg 70% 60%);--mdv-syntax-attr-value: hsl(350deg 40% 70%);--mdv-syntax-operator: hsl(40deg 90% 60%);--mdv-syntax-variable: hsl(40deg 90% 60%);--mdv-syntax-property: hsl(350deg 40% 70%);--mdv-syntax-builtin: hsl(75deg 70% 60%);--mdv-syntax-regex: #e90;--mdv-syntax-deleted: red;--mdv-syntax-inserted: hsl(75deg 70% 60%)}}.mdv-root .token.comment,.mdv-root .token.prolog,.mdv-root .token.doctype,.mdv-root .token.cdata{font-style:italic;color:var(--mdv-syntax-comment)}.mdv-root .token.punctuation{color:var(--mdv-syntax-punctuation)}.mdv-root .token.namespace{opacity:.7}.mdv-root .token.property,.mdv-root .token.symbol{color:var(--mdv-syntax-property)}.mdv-root .token.boolean,.mdv-root .token.number,.mdv-root .token.constant{color:var(--mdv-syntax-number)}.mdv-root .token.selector,.mdv-root .token.string,.mdv-root .token.char,.mdv-root .token.attr-value{color:var(--mdv-syntax-string)}.mdv-root .token.atrule,.mdv-root .token.keyword,.mdv-root .token.important{color:var(--mdv-syntax-keyword)}.mdv-root .token.operator,.mdv-root .token.entity{color:var(--mdv-syntax-operator)}.mdv-root .token.url{color:var(--mdv-syntax-string)}.mdv-root .token.builtin{color:var(--mdv-syntax-builtin)}.mdv-root .token.function{color:var(--mdv-syntax-function)}.mdv-root .token.class-name{color:var(--mdv-syntax-class-name)}.mdv-root .token.regex{color:var(--mdv-syntax-regex)}.mdv-root .token.tag{color:var(--mdv-syntax-tag)}.mdv-root .token.attr-name{color:var(--mdv-syntax-attr-name)}.mdv-root .token.variable{color:var(--mdv-syntax-variable)}.mdv-root .token.deleted{color:var(--mdv-syntax-deleted)}.mdv-root .token.inserted{color:var(--mdv-syntax-inserted)}.mdv-root .token.important,.mdv-root .token.bold{font-weight:700}.mdv-root .token.italic{font-style:italic}
+:root[data-style=business]{--mdv-font-body: "Aptos", "Calibri", "Helvetica Neue", helvetica, arial, system-ui, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";--mdv-font-heading: "Aptos Display", "Aptos", "Calibri", "Helvetica Neue", helvetica, arial, system-ui, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC", sans-serif;--mdv-font-code: var(--mdv-font-mono)}:root[data-style=technical]{--mdv-font-body: var(--mdv-font-sans);--mdv-font-heading: var(--mdv-font-sans);--mdv-font-code: var(--mdv-font-mono)}:root[data-style=academic]{--mdv-font-body: "Charter", "Bitstream Charter", "Sitka Text", cambria, "Liberation Serif", georgia, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Noto Serif CJK SC";--mdv-font-heading: "Charter", "Bitstream Charter", "Sitka Text", cambria, "Liberation Serif", georgia, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Noto Serif CJK SC";--mdv-font-code: var(--mdv-font-mono)}:root[data-style=palatino]{--mdv-font-body: "Palatino", "Palatino Linotype", "Book Antiqua", "URW Palladio L", georgia, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Noto Serif CJK SC";--mdv-font-heading: "Palatino", "Palatino Linotype", "Book Antiqua", "URW Palladio L", georgia, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Noto Serif CJK SC";--mdv-font-code: var(--mdv-font-mono)}:root[data-style=heiti]{--mdv-font-body: "Heiti SC", "黑体", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", sans-serif, system-ui, "Apple Color Emoji", "Segoe UI Emoji";--mdv-font-heading: "Heiti SC", "黑体", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", sans-serif, system-ui;--mdv-font-code: var(--mdv-font-mono)}:root[data-style=mixed]{--mdv-font-body: -apple-system, blinkmacsystemfont, "Segoe UI", helvetica, arial, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", "Noto Sans CJK SC", "PingFang SC", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";--mdv-font-heading: -apple-system, blinkmacsystemfont, "Segoe UI", helvetica, arial, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", "Noto Sans CJK SC", "PingFang SC", sans-serif;--mdv-font-code: var(--mdv-font-mono)}:root[data-style=typewriter]{--mdv-font-body: "Courier Prime", "American Typewriter", "Courier New", courier, var(--mdv-font-mono), "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC";--mdv-font-heading: "Courier Prime", "American Typewriter", "Courier New", courier, var(--mdv-font-mono), "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC";--mdv-font-code: var(--mdv-font-mono)}:root[data-style=handwritten]{--mdv-font-body: "Caveat", "Bradley Hand", "Segoe Script", "Ink Free", "Marker Felt", "Comic Sans MS", cursive, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC";--mdv-font-heading: "Caveat", "Bradley Hand", "Segoe Script", "Ink Free", "Marker Felt", "Comic Sans MS", cursive, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC";--mdv-font-code: var(--mdv-font-mono)}
+html,body{margin:0;background-color:var(--mdv-color-bg)}html{--mdv-toc-width: 0;--mdv-gutter-left-offset: 0;--mdv-content-max: 800px}.mdv-root{box-sizing:border-box;margin-block:0;font-family:var(--mdv-font-body);font-size:calc(16px * var(--mdv-zoom, 1));line-height:1.6;color:var(--mdv-color-text);background-color:var(--mdv-color-bg)}.mdv-root .mdv-content{inline-size:min(100%,var(--mdv-content-max, 800px));margin-inline:auto;padding-block:2rem;padding-inline:1.5rem}.mdv-root *:not(:where(pre.mermaid *)),.mdv-root *:not(:where(pre.mermaid *)):before,.mdv-root *:not(:where(pre.mermaid *)):after{box-sizing:inherit}.mdv-root h1:not(:where(pre.mermaid *)),.mdv-root h2:not(:where(pre.mermaid *)),.mdv-root h3:not(:where(pre.mermaid *)),.mdv-root h4:not(:where(pre.mermaid *)),.mdv-root h5:not(:where(pre.mermaid *)),.mdv-root h6:not(:where(pre.mermaid *)){position:relative;margin-block:1.5em .5em;font-family:var(--mdv-font-heading);font-weight:600;line-height:1.25}.mdv-root h1:not(:where(pre.mermaid *)){font-size:2em}.mdv-root h2:not(:where(pre.mermaid *)){padding-block-end:.3em;font-size:1.5em;border-block-end:1px solid var(--mdv-color-border)}.mdv-root h3:not(:where(pre.mermaid *)){font-size:1.25em}.mdv-root h4:not(:where(pre.mermaid *)){font-size:1em}.mdv-root h5:not(:where(pre.mermaid *)){font-size:.875em}.mdv-root h6:not(:where(pre.mermaid *)){font-size:.85em;color:var(--mdv-color-text-muted)}.mdv-root p:not(:where(pre.mermaid *)),.mdv-root ul:not(:where(pre.mermaid *)),.mdv-root ol:not(:where(pre.mermaid *)),.mdv-root blockquote:not(:where(pre.mermaid *)){margin-block:0 1em}.mdv-root ul:not(:where(pre.mermaid *)),.mdv-root ol:not(:where(pre.mermaid *)){padding-inline-start:2em}.mdv-root li:not(:where(pre.mermaid *))+li:not(:where(pre.mermaid *)){margin-block-start:.25em}.mdv-root ol:not(:where(pre.mermaid *)) ol:not(:where(pre.mermaid *)){list-style-type:lower-roman}.mdv-root ol:not(:where(pre.mermaid *)) ol:not(:where(pre.mermaid *)) ol:not(:where(pre.mermaid *)){list-style-type:lower-alpha}.mdv-root blockquote:not(:where(pre.mermaid *)){margin-inline-start:0;padding-inline-start:1em;color:var(--mdv-color-text-muted);border-inline-start:.25em solid var(--mdv-color-border)}.mdv-root a:not(:where(pre.mermaid *)){color:var(--mdv-color-accent);text-decoration:none}.mdv-root a:not(:where(pre.mermaid *)):hover{text-decoration:underline}.mdv-root code:not(:where(pre.mermaid *)){padding-block:.2em;padding-inline:.4em;font-family:var(--mdv-font-code);font-size:85%;background-color:var(--mdv-color-code-inline-bg);border-radius:var(--mdv-radius-md)}.mdv-root pre:not(:where(pre.mermaid *)){position:relative;overflow:auto;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-code);font-size:85%;line-height:1.45;background-color:var(--mdv-color-surface);border-radius:var(--mdv-radius-md)}.mdv-root .mdv-code-block>pre:not(:where(pre.mermaid *)){padding-block-start:2em}.mdv-root pre:not(:where(pre.mermaid *)) code:not(:where(pre.mermaid *)){padding:0;font-size:100%;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;background-color:transparent;border-radius:0}.mdv-root .mdv-code-block{position:relative;display:block}.mdv-root ol+.mdv-code-block:has(+ol),.mdv-root ol+.mdv-code-block:has(+ul),.mdv-root ul+.mdv-code-block:has(+ol),.mdv-root ul+.mdv-code-block:has(+ul),.mdv-root ol+pre:not(.mermaid):has(+ol),.mdv-root ol+pre:not(.mermaid):has(+ul),.mdv-root ul+pre:not(.mermaid):has(+ol),.mdv-root ul+pre:not(.mermaid):has(+ul){margin-inline-start:2em}.mdv-root .mdv-code-block[data-lang]:before{position:absolute;z-index:1;inset-block-start:.5em;inset-inline-end:.5em;content:attr(data-lang);pointer-events:none;font-family:var(--mdv-font-sans);font-size:11px;font-weight:500;line-height:1;color:var(--mdv-color-text-muted);letter-spacing:.02em;text-transform:none}.mdv-root .mdv-code-block>.mdv-code-copy{position:absolute;inset-block-end:.5em;inset-inline-end:.5em;display:inline-flex;align-items:center;justify-content:center;inline-size:28px;block-size:28px;padding:0;color:var(--mdv-color-text-muted);cursor:pointer;background-color:var(--mdv-color-bg);border:1px solid var(--mdv-color-border);border-radius:var(--mdv-radius-md);opacity:0;transition:opacity var(--mdv-duration-fast) ease,color var(--mdv-duration-fast) ease,background-color var(--mdv-duration-fast) ease}.mdv-root .mdv-code-block:hover>.mdv-code-copy,.mdv-root .mdv-code-block>.mdv-code-copy:focus-visible{opacity:1}.mdv-root .mdv-code-block>.mdv-code-copy:hover{color:var(--mdv-color-text);background-color:var(--mdv-color-surface-hover)}.mdv-root .mdv-code-block>.mdv-code-copy:focus-visible{outline:2px solid var(--mdv-color-focus-ring);outline-offset:2px}.mdv-root .mdv-code-block>.mdv-code-copy.is-copied{color:var(--mdv-color-accent);border-color:var(--mdv-color-accent)}.mdv-root .mdv-code-block>.mdv-code-copy.is-failed{color:var(--mdv-color-danger);border-color:var(--mdv-color-danger)}.mdv-root .mdv-code-block>.mdv-code-copy svg{display:block}@media (hover: none){.mdv-root .mdv-code-block>.mdv-code-copy{opacity:1}}[data-wrap-code=off] .mdv-root pre:not(:where(pre.mermaid *)) code:not(:where(pre.mermaid *)){white-space:pre;overflow-wrap:normal;word-break:normal}.mdv-root table:not(:where(pre.mermaid *)){display:block;overflow:auto;margin-block-end:1em;border-collapse:collapse;border-spacing:0}.mdv-root table:not(:where(pre.mermaid *)) th:not(:where(pre.mermaid *)),.mdv-root table:not(:where(pre.mermaid *)) td:not(:where(pre.mermaid *)){padding-block:.4em;padding-inline:.75em;border:1px solid var(--mdv-color-border)}.mdv-root table:not(:where(pre.mermaid *)) th:not(:where(pre.mermaid *)){font-weight:600}.mdv-root tbody:not(:where(pre.mermaid *)) tr:not(:where(pre.mermaid *)):nth-child(2n){background-color:var(--mdv-color-table-stripe)}.mdv-root hr:not(:where(pre.mermaid *)){block-size:1px;margin-block:1.5em;background-color:var(--mdv-color-border);border:0}.mdv-root img:not(:where(pre.mermaid *)){max-inline-size:100%;block-size:auto}.mdv-root svg.mdv-inline-svg{max-inline-size:100%;block-size:auto}.mdv-root .mdv-broken-image{display:inline-flex;flex-direction:column;gap:var(--mdv-space-1);align-items:center;max-inline-size:100%;padding-block:var(--mdv-space-3);padding-inline:var(--mdv-space-4);font-family:var(--mdv-font-sans);color:var(--mdv-color-text-muted);text-align:center;vertical-align:middle;background-color:var(--mdv-color-surface);border:1px dashed var(--mdv-color-border);border-radius:var(--mdv-radius-md)}.mdv-root .mdv-broken-image__icon{display:inline-flex;color:var(--mdv-color-text-muted)}.mdv-root .mdv-broken-image__label{font-size:.85em;font-weight:600}.mdv-root .mdv-broken-image__alt{font-size:.85em;font-style:italic}.mdv-root .mdv-broken-image__url{max-inline-size:100%;overflow-wrap:anywhere;font-family:var(--mdv-font-code, monospace);font-size:.75em;opacity:.85}.mdv-root .mdv-heading-anchor{position:absolute;inset-inline-end:100%;display:inline-block;padding-inline-end:.25em;font-family:inherit;font-size:inherit;font-style:inherit;font-weight:inherit;line-height:inherit;color:#e5e7eb;text-decoration:none;vertical-align:baseline;background:transparent;opacity:0;transition:opacity var(--mdv-duration-fast) ease}.mdv-root .mdv-heading-anchor:hover{opacity:1}.mdv-root .mdv-heading-anchor:hover,.mdv-root .mdv-heading-anchor:focus,.mdv-root .mdv-heading-anchor:active,.mdv-root .mdv-heading-anchor:visited{color:#e5e7eb;text-decoration:none;background:transparent;outline:none}.mdv-root .mdv-heading-anchor:focus-visible{outline:2px solid var(--mdv-color-focus-ring);outline-offset:2px}[data-theme=dark] .mdv-root .mdv-heading-anchor{color:#3f3f46}.mdv-root h1:hover .mdv-heading-anchor,.mdv-root h2:hover .mdv-heading-anchor,.mdv-root h3:hover .mdv-heading-anchor,.mdv-root h4:hover .mdv-heading-anchor,.mdv-root h5:hover .mdv-heading-anchor,.mdv-root h6:hover .mdv-heading-anchor{opacity:1}[data-theme=dark] .mdv-root .mdv-heading-anchor:hover,[data-theme=dark] .mdv-root .mdv-heading-anchor:focus,[data-theme=dark] .mdv-root .mdv-heading-anchor:active,[data-theme=dark] .mdv-root .mdv-heading-anchor:visited{color:#3f3f46}.mdv-root .md-task-list-item{list-style:none;padding-inline-start:0;margin-inline-start:-1.25em}.mdv-root .md-task-marker{display:inline-block;inline-size:14px;block-size:14px;margin-inline-end:.5em;vertical-align:-2px;background-color:transparent;border:1px solid var(--mdv-color-border);border-radius:3px}.mdv-root .md-task-marker--checked{position:relative;background-color:var(--mdv-color-accent);border-color:var(--mdv-color-accent)}.mdv-root .md-task-marker--checked:after{position:absolute;inset-block-start:1px;inset-inline-start:4px;inline-size:4px;block-size:8px;content:"";border-block-end:2px solid var(--mdv-color-accent-contrast);border-inline-end:2px solid var(--mdv-color-accent-contrast);transform:rotate(45deg)}.mdv-root mark:not(:where(pre.mermaid *)){padding-inline:.15em;color:inherit;background-color:var(--mdv-color-mark-bg);border-radius:2px}.mdv-root ins:not(:where(pre.mermaid *)){text-decoration:underline;text-decoration-color:currentcolor}.mdv-root kbd:not(:where(pre.mermaid *)){padding-block:.1em;padding-inline:.4em;font-family:var(--mdv-font-code);font-size:.85em;background-color:var(--mdv-color-surface);border:1px solid var(--mdv-color-border);border-radius:3px}.mdv-root sub:not(:where(pre.mermaid *)),.mdv-root sup:not(:where(pre.mermaid *)){font-size:.75em;line-height:0}.mdv-root sub:not(:where(pre.mermaid *)){vertical-align:sub}.mdv-root sup:not(:where(pre.mermaid *)){vertical-align:super}.mdv-root abbr:not(:where(pre.mermaid *))[title]{cursor:help;text-decoration:underline dotted}.mdv-root dl:not(:where(pre.mermaid *)){margin-block:0 1em}.mdv-root dt:not(:where(pre.mermaid *)){margin-block-start:.5em;font-weight:600}.mdv-root dd:not(:where(pre.mermaid *)){margin-block-start:.25em;margin-inline-start:1.5em}.mdv-root details:not(:where(pre.mermaid *)){margin-block:1em}.mdv-root summary:not(:where(pre.mermaid *)){font-weight:600;cursor:pointer}.mdv-root .footnotes{padding-block-start:1em;margin-block-start:2em;font-size:.9em;color:var(--mdv-color-text-muted);border-block-start:1px solid var(--mdv-color-border)}.mdv-root .footnotes-sep{display:none}.mdv-root .footnotes-list{padding-inline-start:0;margin-block:0;list-style:none}.mdv-root .footnote-item{padding-inline-start:0}.mdv-root .footnote-item>p:not(:where(pre.mermaid *)){margin-block:0 .5em}.mdv-root .footnote-backref{color:var(--mdv-color-accent);text-decoration:none}.mdv-root .footnote-backref:hover{text-decoration:none}.mdv-root .md-container{padding-block:.5em;padding-inline:1.25em;margin-block:1em;border-inline-start:4px solid var(--mdv-color-border);border-radius:var(--mdv-radius-md)}.mdv-root .md-container>:first-child{margin-block-start:0}.mdv-root .md-container>:last-child{margin-block-end:0}.mdv-root .md-container:before{display:inline-flex;margin-inline-end:.4em;font-weight:600}.mdv-root .md-container__title{display:inline-block;margin:0 0 .5em;font-weight:600}.mdv-root .md-container:not(:has(.md-container__title))>:first-child{margin-block-start:.5em}.mdv-root .md-container--warning{background-color:var(--mdv-color-warning-bg);border-inline-start-color:var(--mdv-color-warning-border)}.mdv-root .md-container--warning:before{content:"⚠️"}.mdv-root .md-container--info{background-color:var(--mdv-color-info-bg);border-inline-start-color:var(--mdv-color-info-border)}.mdv-root .md-container--info:before{content:"ℹ️"}.mdv-root .md-container--tip{background-color:var(--mdv-color-tip-bg);border-inline-start-color:var(--mdv-color-tip-border)}.mdv-root .md-container--tip:before{content:"💡"}.mdv-root .md-container--danger{background-color:var(--mdv-color-danger-bg);border-inline-start-color:var(--mdv-color-danger)}.mdv-root .md-container--danger:before{content:"🚨"}.mdv-root .md-container--note{background-color:var(--mdv-color-note-bg);border-inline-start-color:var(--mdv-color-text-muted)}.mdv-root .md-container--note:before{content:"📝"}.mdv-root .mdv-frontmatter>summary:not(:where(pre.mermaid *)){font-weight:400}.mdv-root .mdv-footnote-highlight{padding-block:4px;padding-inline:8px;margin-block:-4px;margin-inline:-8px;border-radius:var(--mdv-radius-md);box-shadow:0 0 0 2px var(--mdv-color-accent);transition:box-shadow var(--mdv-duration-fast) ease}
+.mdv-root *:not(pre.mermaid *){box-sizing:border-box}.mdv-root pre.mermaid[data-processed=true]{margin-block:1.5rem;padding:0;font-family:initial;line-height:initial;letter-spacing:initial;text-align:center;background:none;cursor:zoom-in}.mdv-root pre.mermaid[data-processed=true] svg{display:block;max-inline-size:100%;block-size:auto;margin-inline:auto}.mdv-root .mdv-mermaid-error{margin-block:.5em 0;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-body);text-align:start;background-color:var(--mdv-color-danger-bg, rgb(255 103 103 / .08));border:1px solid var(--mdv-color-danger, #ff6767);border-radius:var(--mdv-radius-md, 6px);cursor:default}.mdv-root .mdv-mermaid-error pre{margin-block:.5em 0;padding:0;font-family:var(--mdv-font-code, monospace);font-size:.85em;white-space:pre-wrap;background:none}
+.mdv-root pre.mdv-graphviz[data-processed=true]{margin-block:1.5rem;padding:0;font-family:initial;line-height:initial;letter-spacing:initial;text-align:center;background:none;cursor:zoom-in}.mdv-root pre.mdv-graphviz[data-processed=true] svg{display:block;max-inline-size:100%;block-size:auto;margin-inline:auto}.mdv-root .mdv-graphviz-error{margin-block:.5em 0;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-body);text-align:start;background-color:var(--mdv-color-danger-bg, rgb(255 103 103 / .08));border:1px solid var(--mdv-color-danger, #ff6767);border-radius:var(--mdv-radius-md, 6px);cursor:default}.mdv-root .mdv-graphviz-error pre{margin-block:.5em 0;padding:0;font-family:var(--mdv-font-code, monospace);font-size:.85em;white-space:pre-wrap;background:none}
+.mdv-root pre.mdv-vega[data-processed=true],.mdv-root pre.mdv-vega-lite[data-processed=true]{margin-block:1.5rem;padding:0;font-family:initial;line-height:initial;letter-spacing:initial;text-align:center;background:none;cursor:zoom-in}.mdv-root pre.mdv-vega[data-processed=true] svg,.mdv-root pre.mdv-vega-lite[data-processed=true] svg{display:block;max-inline-size:100%;block-size:auto;margin-inline:auto}.mdv-root .mdv-vega-error,.mdv-root .mdv-vega-lite-error{margin-block:.5em 0;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-body);text-align:start;background-color:var(--mdv-color-danger-bg, rgb(255 103 103 / .08));border:1px solid var(--mdv-color-danger, #ff6767);border-radius:var(--mdv-radius-md, 6px);cursor:default}.mdv-root .mdv-vega-error pre,.mdv-root .mdv-vega-lite-error pre{margin-block:.5em 0;padding:0;font-family:var(--mdv-font-code, monospace);font-size:.85em;white-space:pre-wrap;background:none}
+.mdv-root span.mdv-math-inline{display:inline-block;overflow:visible;color:var(--mdv-color-text);padding-inline-end:.3em;font-family:var(--mdv-font-code, monospace)}.mdv-root span.mdv-math-inline[data-processed=true]{font-family:inherit}.mdv-root pre.mdv-math-block{display:block;margin-block:1.5rem;padding:0;padding-inline-end:.5em;overflow:visible;font-family:var(--mdv-font-code, monospace);font-size:1.1em;line-height:1.4;color:var(--mdv-color-text);text-align:center;background:none}.mdv-root pre.mdv-math-block[data-processed=true]{font-family:inherit;cursor:zoom-in}.mdv-root div.mdv-math-mathml{display:block;margin-block:1.5rem;overflow:visible;font-size:1.1em;color:var(--mdv-color-text);text-align:center}.mdv-root div.mdv-math-mathml[data-processed=true]{cursor:zoom-in}.mdv-root span.mdv-math-inline svg{display:inline-block;max-inline-size:100%;block-size:auto;overflow:visible}.mdv-root pre.mdv-math-block svg,.mdv-root div.mdv-math-mathml svg{display:block;max-inline-size:100%;block-size:auto;margin-inline:auto}.mdv-root mjx-container{overflow:visible;font-family:inherit;color:inherit}.mdv-root mjx-container[display=true]{display:block;margin-inline:auto}.mdv-root span.mdv-math-inline:empty,.mdv-root pre.mdv-math-block:empty,.mdv-root div.mdv-math-mathml:empty{display:none}.mdv-root .mdv-math-error{margin-block:.5em 0;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-body);text-align:start;background-color:var(--mdv-color-danger-bg, rgb(255 103 103 / .08));border:1px solid var(--mdv-color-danger, #ff6767);border-radius:var(--mdv-radius-md, 6px);cursor:default}.mdv-root .mdv-math-error pre{margin-block:.5em 0;padding:0;font-family:var(--mdv-font-code, monospace);font-size:.85em;white-space:pre-wrap;background:none}
+@media print{@page{size:a4 portrait}.viewer,.viewer.has-sidebar{display:block;padding-inline:0!important;padding-block:0!important;min-block-size:0;--mdv-toc-width: 0 !important;--mdv-gutter-left-offset: 0 !important}.viewer>*:not(#mdv-root){display:none!important}.gutter,.toolbar,.menu,.submenu,.overlay,.toc,nav.toc,.resize-handle,.anchor{display:none!important}.mdv-heading-anchor,.mdv-code-copy{display:none!important}.mdv-root,#mdv-root{inline-size:auto}.mdv-content{--mdv-content-max: none;inline-size:100%!important;max-inline-size:none!important;margin-inline:0!important}}
+
+/* I-25 export-only: click-to-zoom неработоспособен в самодостаточном файле
+   (нет SW/JS), поэтому возвращаем диаграммам/формулам обычный курсор. */
+.mdv-root .mdv-mermaid[data-processed='true'],
+.mdv-root pre.mermaid[data-processed='true'],
+.mdv-root pre.mdv-graphviz[data-processed='true'],
+.mdv-root pre.mdv-vega[data-processed='true'],
+.mdv-root pre.mdv-vega-lite[data-processed='true'],
+.mdv-root pre.mdv-math-block[data-processed='true'],
+.mdv-root div.mdv-math-mathml[data-processed='true'],
+.mdv-root .mdv-mermaid[data-processed='true'] svg,
+.mdv-root pre.mermaid[data-processed='true'] svg,
+.mdv-root pre.mdv-graphviz[data-processed='true'] svg,
+.mdv-root pre.mdv-vega[data-processed='true'] svg,
+.mdv-root pre.mdv-vega-lite[data-processed='true'] svg,
+.mdv-root pre.mdv-math-block[data-processed='true'] svg,
+.mdv-root div.mdv-math-mathml[data-processed='true'] svg {
+  cursor: default !important;
+}
+</style>
+</head>
+<body>
+<article class="mdv-root"><div class="mdv-content"><h1 id="hogyan-tudunk-javascript-tartalmat-beszúrni-vuejs-template-be-végén-feladatokkal">Hogyan tudunk <code>JavaScript</code> tartalmat beszúrni <code>Vue.js template-be</code>? (Végén feladatokkal!)</h1>
+<p>Vue.js esetén a <strong>JavaScript-kifejezéseket</strong> elsősorban a <strong><code>{{ }}</code> interpolációval</strong> tudjuk beilleszteni a template HTML-szerű részébe.</p>
+<p>A <code>{{ }}</code> között JavaScript-kifejezést írhatunk, amelynek eredményét a Vue megjeleníti.</p>
+<hr>
+<h1 id="1-egyszerű-változó-megjelenítése">1. Egyszerű változó megjelenítése</h1>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;script setup&gt;
+const name = 'Péter';
+&lt;/script&gt;
+
+&lt;template&gt;
+    &lt;h1&gt;Hello {{ name }}!&lt;/h1&gt;
+&lt;/template&gt;
+</code></pre></div>
+<p>A böngészőben:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Hello Péter!
+</code></pre></div>
+<p>jelenik meg.</p>
+<p>A:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">{{ name }}
+</code></pre></div>
+<p>azt jelenti:</p>
+<blockquote>
+<p>A Vue értékelje ki a <code>name</code> változót, és az eredményét helyezze be ide.</p>
+</blockquote>
+<hr>
+<h1 id="2-javascript-kifejezések-használata">2. JavaScript-kifejezések használata</h1>
+<p>Nem csak változókat írhatunk a <code>{{ }}</code> közé.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;script setup&gt;
+const a = 10;
+const b = 20;
+&lt;/script&gt;
+
+&lt;template&gt;
+    &lt;p&gt;{{ a + b }}&lt;/p&gt;
+&lt;/template&gt;
+</code></pre></div>
+<p>Eredmény:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">30
+</code></pre></div>
+<p>A <code>{{ }}</code> tehát <strong>JavaScript-kifejezések kiértékelésére</strong> is alkalmas.</p>
+<hr>
+<h1 id="3-szövegek-összefűzése">3. Szövegek összefűzése</h1>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;script setup&gt;
+const firstName = 'Péter';
+const lastName = 'Kovács';
+&lt;/script&gt;
+
+&lt;template&gt;
+    &lt;p&gt;{{ firstName + ' ' + lastName }}&lt;/p&gt;
+&lt;/template&gt;
+</code></pre></div>
+<p>Eredmény:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Péter Kovács
+</code></pre></div>
+<p>Használhatunk template stringet is:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;p&gt;{{ `${firstName} ${lastName}` }}&lt;/p&gt;
+</code></pre></div>
+<hr>
+<h1 id="4-tulajdonság-elérése-objektumból">4. Tulajdonság elérése objektumból</h1>
+<p>Ha van egy objektumunk:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;script setup&gt;
+const book = {
+    title: 'Egri csillagok',
+    author: 'Gárdonyi Géza',
+};
+&lt;/script&gt;
+</code></pre></div>
+<p>akkor:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;template&gt;
+    &lt;h2&gt;{{ book.title }}&lt;/h2&gt;
+    &lt;p&gt;{{ book.author }}&lt;/p&gt;
+&lt;/template&gt;
+</code></pre></div>
+<p>Az objektum tulajdonságait a JavaScript szokásos pontozásos szintaxisával érjük el:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">book.title
+book.author
+</code></pre></div>
+<hr>
+<h1 id="5-tömbök-használata">5. Tömbök használata</h1>
+<p>Tömb elemeit is elérhetjük:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;script setup&gt;
+const books = ['Egri csillagok', 'A Pál utcai fiúk', 'Tüskevár'];
+&lt;/script&gt;
+
+&lt;template&gt;
+    &lt;p&gt;{{ books[0] }}&lt;/p&gt;
+&lt;/template&gt;
+</code></pre></div>
+<p>Eredmény:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Egri csillagok
+</code></pre></div>
+<hr>
+<h1 id="6-metódusok-használata">6. Metódusok használata</h1>
+<p>JavaScript-metódusokat is használhatunk:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;script setup&gt;
+const name = 'Péter';
+&lt;/script&gt;
+
+&lt;template&gt;
+    &lt;p&gt;{{ name.toUpperCase() }}&lt;/p&gt;
+&lt;/template&gt;
+</code></pre></div>
+<p>Eredmény:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">PÉTER
+</code></pre></div>
+<p>Másik példa:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;p&gt;{{ name.length }}&lt;/p&gt;
+</code></pre></div>
+<p>Ez a név karaktereinek számát jeleníti meg.</p>
+<hr>
+<h1 id="7-feltételes-kifejezés">7. Feltételes kifejezés</h1>
+<p>A ternáris operátort is használhatjuk:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;script setup&gt;
+const age = 20;
+&lt;/script&gt;
+
+&lt;template&gt;
+    &lt;p&gt;
+        {{ age &gt;= 18 ? 'Felnőtt' : 'Kiskorú' }}
+    &lt;/p&gt;
+&lt;/template&gt;
+</code></pre></div>
+<p>Ha <code>age</code> legalább 18, akkor:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Felnőtt
+</code></pre></div>
+<p>ellenkező esetben:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Kiskorú
+</code></pre></div>
+<p>jelenik meg.</p>
+<hr>
+<h1 id="8-javascript-tartalom-attribútumban">8. JavaScript-tartalom attribútumban</h1>
+<p>A <code>{{ }}</code> <strong>nem használható attribútumok dinamikus értékének megadására</strong>.</p>
+<p>Például ez nem megfelelő:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;img src="{{ imageUrl }}" /&gt;
+</code></pre></div>
+<p>Ehelyett a <code>v-bind</code> vagy annak rövid formája használatos:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;img :src="imageUrl" /&gt;
+</code></pre></div>
+<p>Ugyanez például <code>href</code> esetén:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;a :href="url"&gt;
+    Weboldal
+&lt;/a&gt;
+</code></pre></div>
+<p>Tehát:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">{{ expression }}
+       ↓
+HTML tartalma
+
+:attribute="expression"
+       ↓
+HTML attribútuma
+</code></pre></div>
+<hr>
+<h1 id="9-javascript-kifejezés-eseménykezelésben">9. JavaScript-kifejezés eseménykezelésben</h1>
+<p>JavaScript-kódot eseménykezelőknél is megadhatunk.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;script setup&gt;
+import { ref } from 'vue';
+
+const count = ref(0);
+&lt;/script&gt;
+
+&lt;template&gt;
+    &lt;p&gt;{{ count }}&lt;/p&gt;
+
+    &lt;button @click="count++"&gt;Növelés&lt;/button&gt;
+&lt;/template&gt;
+</code></pre></div>
+<p>A:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">@click="count++"
+</code></pre></div>
+<p>egy JavaScript-kifejezést tartalmaz.</p>
+<p>A gomb megnyomásakor a <code>count</code> értéke eggyel növekszik.</p>
+<hr>
+<h1 id="10-függvény-meghívása">10. Függvény meghívása</h1>
+<p>JavaScript-függvényt is meghívhatunk:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;script setup&gt;
+const name = 'Péter';
+
+function greet() {
+    return `Szia, ${name}!`;
+}
+&lt;/script&gt;
+
+&lt;template&gt;
+    &lt;p&gt;{{ greet() }}&lt;/p&gt;
+&lt;/template&gt;
+</code></pre></div>
+<p>A template-ben:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">{{ greet() }}
+</code></pre></div>
+<p>meghívjuk a <code>greet()</code> függvényt, és a visszatérési értéke jelenik meg.</p>
+<hr>
+<h1 id="11-fontos-korlátozás">11. Fontos korlátozás</h1>
+<p>A <code>{{ }}</code> között <strong>JavaScript-kifejezéseket</strong> használunk, nem tetszőleges JavaScript-programot.</p>
+<p>Például ez helyes:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">{{ price * quantity }}
+</code></pre></div>
+<p>Ez is:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">{{ name.toUpperCase() }}
+</code></pre></div>
+<p>Viszont összetett utasításokat, például <code>if</code>, <code>for</code>, változódeklarációt nem írunk közvetlenül a <code>{{ }}</code> közé.</p>
+<p>Nem így:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">{{ if (age &gt;= 18) { ... } }}
+</code></pre></div>
+<p>Ha összetettebb logikára van szükség, azt a <code>&lt;script setup&gt;</code> részben célszerű megvalósítani.</p>
+<hr>
+<h1 id="12-számítások-a-script-setup-részben">12. Számítások a <code>&lt;script setup&gt;</code> részben</h1>
+<p>Összetettebb számítás esetén használhatunk például <code>computed</code> értéket:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;script setup&gt;
+import { ref, computed } from 'vue';
+
+const price = ref(3000);
+const quantity = ref(2);
+
+const total = computed(() =&gt; {
+    return price.value * quantity.value;
+});
+&lt;/script&gt;
+
+&lt;template&gt;
+    &lt;p&gt;Összesen: {{ total }} Ft&lt;/p&gt;
+&lt;/template&gt;
+</code></pre></div>
+<p>A template így egyszerű és áttekinthető marad.</p>
+<hr>
+<h1 id="13-interpoláció-és-reaktivitás">13. Interpoláció és reaktivitás</h1>
+<p>A <code>{{ }}</code> egyik legfontosabb tulajdonsága, hogy <strong>reaktív adatokkal együtt használható</strong>.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;script setup&gt;
+import { ref } from 'vue';
+
+const count = ref(0);
+&lt;/script&gt;
+
+&lt;template&gt;
+    &lt;p&gt;Érték: {{ count }}&lt;/p&gt;
+
+    &lt;button @click="count++"&gt;Növelés&lt;/button&gt;
+&lt;/template&gt;
+</code></pre></div>
+<p>Kezdetben:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Érték: 0
+</code></pre></div>
+<p>A gomb megnyomása után:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Érték: 1
+</code></pre></div>
+<p>majd:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Érték: 2
+</code></pre></div>
+<p>és így tovább.</p>
+<p>A Vue automatikusan frissíti a megjelenített értéket.</p>
+<hr>
+<h1 id="14-a-legfontosabb-szabályok">14. A legfontosabb szabályok</h1>
+<p>Vue template-ben a JavaScript-tartalom beszúrásának legfontosabb módjai:</p>
+<h3 id="szövegbe">Szövegbe:</h3>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">{{ expression }}
+</code></pre></div>
+<h3 id="attribútumba">Attribútumba:</h3>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">:attribute="expression"
+</code></pre></div>
+<h3 id="eseményhez">Eseményhez:</h3>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">@click="expression"
+</code></pre></div>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;template&gt;
+    &lt;h1&gt;{{ title }}&lt;/h1&gt;
+
+    &lt;img :src="imageUrl" /&gt;
+
+    &lt;button @click="count++"&gt;Kattintás&lt;/button&gt;
+&lt;/template&gt;
+</code></pre></div>
+<hr>
+<h1 id="összefoglalás">Összefoglalás</h1>
+<p>Vue.js template-ben JavaScript-tartalmat elsősorban <strong>interpolációval</strong> tudunk megjeleníteni:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">{{ JavaScript - kifejezés }}
+</code></pre></div>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;p&gt;{{ name }}&lt;/p&gt;
+
+&lt;p&gt;{{ price * quantity }}&lt;/p&gt;
+
+&lt;p&gt;{{ name.toUpperCase() }}&lt;/p&gt;
+
+&lt;p&gt;{{ age &gt;= 18 ? "Felnőtt" : "Kiskorú" }}&lt;/p&gt;
+</code></pre></div>
+<p>Dinamikus attribútumoknál a <code>v-bind</code> rövid formáját használjuk:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;img :src="imageUrl" /&gt;
+</code></pre></div>
+<p>Eseményeknél pedig:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;button @click="count++"&gt;
+    Növelés
+&lt;/button&gt;
+</code></pre></div>
+<p><strong>Lényegében tehát:</strong></p>
+<blockquote>
+<p><strong><code>{{ }}</code> → JavaScript-kifejezés eredményének megjelenítése a template-ben.</strong><br>
+<strong><code>:</code> → JavaScript-adat hozzákötése egy attribútumhoz.</strong><br>
+<strong><code>@</code> → JavaScript-kifejezés végrehajtása egy esemény hatására.</strong></p>
+</blockquote>
+<hr>
+<h1 id="gyakorló-feladatok">Gyakorló feladatok</h1>
+<p>Az alábbi <strong>20 feladatot megoldás nélkül</strong> kell elkészíteni.</p>
+<h3 id="1-feladat-egyszerű-változó">1. feladat – Egyszerű változó</h3>
+<p>Hozz létre egy <code>name</code> változót, amely egy nevet tartalmaz.</p>
+<p>Jelenítsd meg a nevet egy <code>&lt;h1&gt;</code> elemben interpoláció segítségével.</p>
+<hr>
+<h3 id="2-feladat-két-szám-összeadása">2. feladat – Két szám összeadása</h3>
+<p>Hozz létre két változót:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">a
+b
+</code></pre></div>
+<p>Jelenítsd meg a két változó összegét egy <code>&lt;p&gt;</code> elemben.</p>
+<hr>
+<h3 id="3-feladat-szorzás">3. feladat – Szorzás</h3>
+<p>Hozz létre egy <code>price</code> és egy <code>quantity</code> változót.</p>
+<p>Jelenítsd meg a termék teljes árát a <code>{{ }}</code> segítségével.</p>
+<hr>
+<h3 id="4-feladat-szöveg-összefűzése">4. feladat – Szöveg összefűzése</h3>
+<p>Hozz létre:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">firstName
+lastName
+</code></pre></div>
+<p>változókat.</p>
+<p>Jelenítsd meg a teljes nevet egyetlen <code>&lt;p&gt;</code> elemben.</p>
+<hr>
+<h3 id="5-feladat-template-string">5. feladat – Template string</h3>
+<p>Hozz létre egy <code>name</code> és egy <code>age</code> változót.</p>
+<p>Jelenítsd meg az alábbihoz hasonló szöveget:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Péter 25 éves.
+</code></pre></div>
+<p>A megoldásban template stringet használj.</p>
+<hr>
+<h3 id="6-feladat-objektum-tulajdonságai">6. feladat – Objektum tulajdonságai</h3>
+<p>Hozz létre egy <code>book</code> objektumot az alábbi tulajdonságokkal:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">title
+author
+price
+</code></pre></div>
+<p>Jelenítsd meg mindhárom adatot a template-ben.</p>
+<hr>
+<h3 id="7-feladat-tömb-elemének-megjelenítése">7. feladat – Tömb elemének megjelenítése</h3>
+<p>Hozz létre egy <code>books</code> tömböt legalább három könyvcímmel.</p>
+<p>Jelenítsd meg a tömb első elemét.</p>
+<hr>
+<h3 id="8-feladat-touppercase">8. feladat – <code>toUpperCase()</code></h3>
+<p>Hozz létre egy <code>name</code> változót.</p>
+<p>Jelenítsd meg a nevet csupa nagybetűvel a template-ben.</p>
+<hr>
+<h3 id="9-feladat-length">9. feladat – <code>length</code></h3>
+<p>Hozz létre egy <code>name</code> változót.</p>
+<p>Jelenítsd meg, hogy hány karakterből áll a név.</p>
+<hr>
+<h3 id="10-feladat-ternáris-operátor">10. feladat – Ternáris operátor</h3>
+<p>Hozz létre egy <code>age</code> változót.</p>
+<p>A template-ben jelenjen meg:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Felnőtt
+</code></pre></div>
+<p>ha az életkor legalább 18, egyébként:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Kiskorú
+</code></pre></div>
+<hr>
+<h3 id="11-feladat-dinamikus-src">11. feladat – Dinamikus <code>src</code></h3>
+<p>Hozz létre egy <code>imageUrl</code> változót.</p>
+<p>Egy <code>&lt;img&gt;</code> elem <code>src</code> attribútumát kösd a változóhoz.</p>
+<p>A <code>{{ }}</code> interpolációt ne használd az attribútum értékéhez.</p>
+<hr>
+<h3 id="12-feladat-dinamikus-href">12. feladat – Dinamikus <code>href</code></h3>
+<p>Hozz létre egy <code>url</code> változót.</p>
+<p>Egy <code>&lt;a&gt;</code> elem <code>href</code> attribútumát kösd hozzá.</p>
+<p>A link szövege legyen:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Weboldal megnyitása
+</code></pre></div>
+<hr>
+<h3 id="13-feladat-gomb-és-esemény">13. feladat – Gomb és esemény</h3>
+<p>Hozz létre egy <code>count</code> reaktív változót, amelynek kezdeti értéke <code>0</code>.</p>
+<p>Jelenítsd meg az értékét, és készíts egy gombot, amely minden kattintáskor növeli eggyel.</p>
+<hr>
+<h3 id="14-feladat-függvény-meghívása">14. feladat – Függvény meghívása</h3>
+<p>Hozz létre egy <code>greet()</code> függvényt, amely egy üdvözlő szöveget ad vissza.</p>
+<p>Jelenítsd meg a függvény visszatérési értékét a template-ben.</p>
+<hr>
+<h3 id="15-feladat-objektum-és-számítás">15. feladat – Objektum és számítás</h3>
+<p>Hozz létre egy <code>book</code> objektumot:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">title
+price
+quantity
+</code></pre></div>
+<p>Jelenítsd meg:</p>
+<ul>
+<li>a könyv címét,</li>
+<li>az egységárat,</li>
+<li>a darabszámot,</li>
+<li>a teljes árat.</li>
+</ul>
+<p>A teljes árat JavaScript-kifejezéssel számítsd ki.</p>
+<hr>
+<h3 id="16-feladat-reaktív-szöveg">16. feladat – Reaktív szöveg</h3>
+<p>Hozz létre egy <code>message</code> reaktív változót.</p>
+<p>Jelenítsd meg a változó értékét.</p>
+<p>Készíts egy gombot, amely megváltoztatja a megjelenített szöveget.</p>
+<hr>
+<h3 id="17-feladat-feltételes-megjelenítés-kifejezéssel">17. feladat – Feltételes megjelenítés kifejezéssel</h3>
+<p>Hozz létre egy <code>isLoggedIn</code> változót.</p>
+<p>A template-ben ternáris operátor segítségével jelenítsd meg:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Bejelentkezve
+</code></pre></div>
+<p>vagy:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Nincs bejelentkezve
+</code></pre></div>
+<hr>
+<h3 id="18-feladat-computed-használata">18. feladat – <code>computed</code> használata</h3>
+<p>Hozz létre:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">price
+quantity
+</code></pre></div>
+<p>reaktív változókat.</p>
+<p>Hozz létre egy <code>computed</code> értéket, amely kiszámítja a teljes árat.</p>
+<p>A template-ben csak a számított értéket jelenítsd meg.</p>
+<hr>
+<h3 id="19-feladat-könyv-adatainak-megjelenítése">19. feladat – Könyv adatainak megjelenítése</h3>
+<p>Hozz létre egy <code>book</code> objektumot:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">title
+author
+year
+price
+</code></pre></div>
+<p>A template-ben jelenítsd meg az összes adatot.</p>
+<p>A könyv ára mellett jelenjen meg a <code>Ft</code> szöveg is.</p>
+<hr>
+<h3 id="20-feladat-összetett-vue-feladat">20. feladat – Összetett Vue-feladat</h3>
+<p>Készíts egy egyszerű könyvmegjelenítő komponenst.</p>
+<p>Legyen benne egy <code>book</code> objektum:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">title
+author
+price
+quantity
+imageUrl
+url
+</code></pre></div>
+<p>A template-ben:</p>
+<ul>
+<li>jelenítsd meg a könyv címét,</li>
+<li>jelenítsd meg a szerzőt,</li>
+<li>számítsd ki és jelenítsd meg a teljes árat,</li>
+<li>jelenítsd meg a könyv képét,</li>
+<li>készíts dinamikus linket a könyvhöz,</li>
+<li>használj legalább egy JavaScript-metódust,</li>
+<li>használj egy ternáris kifejezést,</li>
+<li>készíts egy gombot, amely módosít egy reaktív értéket.</li>
+</ul>
+<p>A feladatot <strong>megoldás nélkül</strong> készítsd el.</p>
+</div></article>
+</body>
+</html>

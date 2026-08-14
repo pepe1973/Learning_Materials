@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="hu">
+    <head>
+        <meta charset="UTF-8" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1.0"
+        />
+        <link
+            rel="shortcut icon"
+            href="./programming.png"
+            type="image/x-icon"
+        />
+        <link
+            rel="stylesheet"
+            href="./stilus.css"
+        />
+        <title>JSX, komponensek és props</title>
+    </head>
+    <body>
+        <div id="tarto">
+            <div id="bal-tarto">
+                <div id="korok-tarto">
+                    <div>
+                        <a
+                            class="kor-tarto"
+                            href="./index.html"
+                            title="React.js alapfogalmak"
+                            >1</a
+                        >
+                    </div>
+                    <div>
+                        <a
+                            class="kor-tarto"
+                            href="./lap_02.html"
+                            title="React.js projekt"
+                            >2</a
+                        >
+                    </div>
+                    <div>
+                        <a
+                            class="kor-tarto active"
+                            href="./lap_03.html"
+                            title="JSX, komponensek és props"
+                            >3</a
+                        >
+                    </div>
+                    <div>
+                        <a
+                            class="kor-tarto"
+                            href="./lap_04.html"
+                            title="Állapotok és események"
+                            >4</a
+                        >
+                    </div>
+                    <div>
+                        <a
+                            class="kor-tarto"
+                            href="./lap_05.html"
+                            title="Feltételes renderelés és listák, tömbök kezelése"
+                            >5</a
+                        >
+                    </div>
+                    <div>
+                        <a
+                            class="kor-tarto"
+                            href="./lap_06.html"
+                            title="Hook-ok"
+                            >6</a
+                        >
+                    </div>
+                </div>
+                <div id="nyilak-tarto">
+                    <span
+                        ><a href="../index.html"
+                            >JSX, komponensek és props</a
+                        ></span
+                    >
+                </div>
+                <div id="feladat-tarto">
+                    <ol>
+                        <li>
+                            Mi a
+                            <span class="kiemel">JSX</span>?<span class="nyil"
+                                >&#129094;</span
+                            >
+                            <a
+                                href="./lap_03/kerdes_01_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Milyen a
+                            <span class="kiemel">JSX szintaxisa</span>?
+                            <span class="nyil">&#129094;</span>
+                            <a
+                                href="./lap_03/kerdes_02_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Mi a különbség a
+                            <span class="kiemel">HTML</span> és a
+                            <span class="kiemel">JSX</span> között?<span
+                                class="nyil"
+                                >&#129094;</span
+                            >
+                            <a
+                                href="./lap_03/kerdes_03_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Hogyan tudunk stílust adni
+                            <span class="kiemel">JSX elemeknek</span>?<span
+                                class="nyil"
+                                >&#129094;</span
+                            >
+                            <a
+                                href="./lap_03/kerdes_04_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Hogyan tudunk
+                            <span class="kiemel">JavaScript</span> tartalmat
+                            beszúrni <span class="kiemel">JSX</span> kódba?<span
+                                class="nyil"
+                                >&#129094;</span
+                            >
+                            <a
+                                href="./lap_03/kerdes_05_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Hogyan tudunk
+                            <span class="kiemel">kommenteket</span> elhelyezni
+                            <span class="kiemel">JSX</span> kódba?<span
+                                class="nyil"
+                                >&#129094;</span
+                            >
+                            <a
+                                href="./lap_03/kerdes_06_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Mit értünk
+                            <span class="kiemel">JSX elemek visszaadása</span>
+                            alatt?<span class="nyil">&#129094;</span>
+                            <a
+                                href="./lap_03/kerdes_07_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Mit értünk
+                            <span class="kiemel">komponens</span>
+                            alatt?<span class="nyil">&#129094;</span>
+                            <a
+                                href="./lap_03/kerdes_08_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Mit értünk
+                            <span class="kiemel">funkcionális komponens</span>
+                            alatt?<span class="nyil">&#129094;</span>
+                            <a
+                                href="./lap_03/kerdes_09_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Hogyan tudunk
+                            <span class="kiemel"
+                                >komponenseket egymásba ágyazni</span
+                            >?
+                            <span class="nyil">&#129094;</span>
+                            <a
+                                href="./lap_03/kerdes_10_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Mi a kapcsolat a
+                            <span class="kiemel">szülő-</span> és a
+                            <span class="kiemel">gyermekkomponensek</span>
+                            között?<span class="nyil">&#129094;</span>
+                            <a
+                                href="./lap_03/kerdes_11_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Mit értünk a
+                            <span class="kiemel"
+                                >komponens újrafelhasználása</span
+                            >
+                            alatt?<span class="nyil">&#129094;</span>
+                            <a
+                                href="./lap_03/kerdes_12_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Mik azok a
+                            <span class="kiemel">props</span>-ok alatt?<span
+                                class="nyil"
+                                >&#129094;</span
+                            >
+                            <a
+                                href="./lap_03/kerdes_13_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Hogyan tudunk
+                            <span class="kiemel">tömböket </span> és
+                            <span class="kiemel">objektumokat</span> átadni? Mi
+                            az a
+                            <span class="kiemel">props destructuring</span
+                            >?<span class="nyil">&#129094;</span>
+                            <a
+                                href="./lap_03/kerdes_14_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Mi az a
+                            <span class="kiemel">children</span> prop?<span
+                                class="nyil"
+                                >&#129094;</span
+                            >
+                            <a
+                                href="./lap_03/kerdes_15_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                    </ol>
+                </div>
+            </div>
+            <div id="jobb-tarto">
+                <iframe
+                    name="betolt"
+                    src="./lap_03/kerdes_01_valasz.md.html"
+                ></iframe>
+            </div>
+        </div>
+    </body>
+</html>

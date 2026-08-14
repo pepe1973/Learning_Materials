@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-style="technical" data-wrap-code="on" style="--mdv-content-max: 1750px;">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>sorrend_css.md</title>
+<style>
+:root{--mdv-space-1: 4px;--mdv-space-2: 8px;--mdv-space-3: 12px;--mdv-space-4: 16px;--mdv-space-5: 20px;--mdv-space-6: 24px;--mdv-space-8: 32px;--mdv-font-sans: system-ui, -apple-system, blinkmacsystemfont, "Segoe UI", "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK JP", "Noto Sans CJK KR", "PingFang SC", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";--mdv-font-serif: "Iowan Old Style", "Palatino Linotype", palatino, "URW Palladio L", georgia, cambria, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK SC", "Noto Serif CJK JP";--mdv-font-mono: ui-monospace, sfmono-regular, "SF Mono", menlo, consolas, "Liberation Mono", "Courier New", monospace, "Noto Sans Mono CJK SC", fangsong, stfangsong;--mdv-font-body: var(--mdv-font-sans);--mdv-font-heading: var(--mdv-font-sans);--mdv-font-code: var(--mdv-font-mono);--mdv-radius-sm: 4px;--mdv-radius-md: 6px;--mdv-radius-lg: 12px;--mdv-radius-pill: 999px;--mdv-duration-fast: .12s}:root,:root[data-theme=light]{--mdv-color-bg: #fff;--mdv-color-text: #1f2937;--mdv-color-text-muted: #4b5563;--mdv-color-surface: #f3f4f6;--mdv-color-surface-hover: #e5e7eb;--mdv-color-border: #e5e7eb;--mdv-color-code-inline-bg: #e4e7eb;--mdv-color-table-stripe: #f8f9fa;--mdv-color-menu-bg: #f3f4f6;--mdv-color-icon: #dadee3;--mdv-color-icon-active: #bcc2cb;--mdv-color-icon-bg: #f4f5f6;--mdv-color-icon-bg-active: color-mix(in srgb, #f4f5f6 78%, transparent);--mdv-color-toc-bg: #f3f4f6;--mdv-color-accent: #3949ab;--mdv-color-accent-hover: #303f9f;--mdv-color-accent-contrast: #fff;--mdv-color-accent-soft: #e8eaf6;--mdv-color-danger: #dc2626;--mdv-color-danger-contrast: #fff;--mdv-color-focus-ring: #3949ab;--mdv-color-mark-bg: rgb(255 240 138 / .7);--mdv-color-warning-bg: #fff7ed;--mdv-color-warning-border: #f59e0b;--mdv-color-info-bg: #e8eaf6;--mdv-color-info-border: #3949ab;--mdv-color-tip-bg: #ecfdf5;--mdv-color-tip-border: #10b981;--mdv-color-danger-bg: #fef2f2;--mdv-color-note-bg: #f3f4f6}@media screen{:root[data-theme=dark]{--mdv-color-bg: #101013;--mdv-color-toc-bg: #06080a;--mdv-color-text: #e5e7eb;--mdv-color-text-muted: #9ca3af;--mdv-color-surface: #262626;--mdv-color-surface-hover: #3f3f46;--mdv-color-border: #3f3f46;--mdv-color-code-inline-bg: #3a3a42;--mdv-color-table-stripe: #262626;--mdv-color-menu-bg: #1e1e1e;--mdv-color-icon: #4b5563;--mdv-color-icon-active: #6b7280;--mdv-color-icon-bg: #2a2a30;--mdv-color-icon-bg-active: color-mix(in srgb, #2a2a30 78%, transparent);--mdv-color-accent: #7986cb;--mdv-color-accent-hover: #9fa8da;--mdv-color-accent-contrast: #1e1e1e;--mdv-color-accent-soft: #2c2f4a;--mdv-color-danger: #ef4444;--mdv-color-danger-contrast: #000;--mdv-color-focus-ring: #9fa8da;--mdv-color-mark-bg: rgb(250 204 21 / .35);--mdv-color-warning-bg: #3a2e15;--mdv-color-warning-border: #d97706;--mdv-color-info-bg: #252b48;--mdv-color-info-border: #7986cb;--mdv-color-tip-bg: #15331f;--mdv-color-tip-border: #34d399;--mdv-color-danger-bg: #4a1c1c;--mdv-color-note-bg: #26262e}}
+:root,:root[data-theme=light]{--mdv-syntax-comment: slategray;--mdv-syntax-punctuation: #999;--mdv-syntax-keyword: #07a;--mdv-syntax-string: #690;--mdv-syntax-number: #905;--mdv-syntax-function: #dd4a68;--mdv-syntax-class-name: #dd4a68;--mdv-syntax-tag: #905;--mdv-syntax-attr-name: #690;--mdv-syntax-attr-value: #07a;--mdv-syntax-operator: #9a6e3a;--mdv-syntax-variable: #e90;--mdv-syntax-property: #905;--mdv-syntax-builtin: #690;--mdv-syntax-regex: #e90;--mdv-syntax-deleted: #905;--mdv-syntax-inserted: #690}@media screen{:root[data-theme=dark]{--mdv-syntax-comment: hsl(30deg 20% 50%);--mdv-syntax-punctuation: inherit;--mdv-syntax-keyword: hsl(350deg 40% 70%);--mdv-syntax-string: hsl(75deg 70% 60%);--mdv-syntax-number: hsl(350deg 40% 70%);--mdv-syntax-function: inherit;--mdv-syntax-class-name: inherit;--mdv-syntax-tag: hsl(350deg 40% 70%);--mdv-syntax-attr-name: hsl(75deg 70% 60%);--mdv-syntax-attr-value: hsl(350deg 40% 70%);--mdv-syntax-operator: hsl(40deg 90% 60%);--mdv-syntax-variable: hsl(40deg 90% 60%);--mdv-syntax-property: hsl(350deg 40% 70%);--mdv-syntax-builtin: hsl(75deg 70% 60%);--mdv-syntax-regex: #e90;--mdv-syntax-deleted: red;--mdv-syntax-inserted: hsl(75deg 70% 60%)}}.mdv-root .token.comment,.mdv-root .token.prolog,.mdv-root .token.doctype,.mdv-root .token.cdata{font-style:italic;color:var(--mdv-syntax-comment)}.mdv-root .token.punctuation{color:var(--mdv-syntax-punctuation)}.mdv-root .token.namespace{opacity:.7}.mdv-root .token.property,.mdv-root .token.symbol{color:var(--mdv-syntax-property)}.mdv-root .token.boolean,.mdv-root .token.number,.mdv-root .token.constant{color:var(--mdv-syntax-number)}.mdv-root .token.selector,.mdv-root .token.string,.mdv-root .token.char,.mdv-root .token.attr-value{color:var(--mdv-syntax-string)}.mdv-root .token.atrule,.mdv-root .token.keyword,.mdv-root .token.important{color:var(--mdv-syntax-keyword)}.mdv-root .token.operator,.mdv-root .token.entity{color:var(--mdv-syntax-operator)}.mdv-root .token.url{color:var(--mdv-syntax-string)}.mdv-root .token.builtin{color:var(--mdv-syntax-builtin)}.mdv-root .token.function{color:var(--mdv-syntax-function)}.mdv-root .token.class-name{color:var(--mdv-syntax-class-name)}.mdv-root .token.regex{color:var(--mdv-syntax-regex)}.mdv-root .token.tag{color:var(--mdv-syntax-tag)}.mdv-root .token.attr-name{color:var(--mdv-syntax-attr-name)}.mdv-root .token.variable{color:var(--mdv-syntax-variable)}.mdv-root .token.deleted{color:var(--mdv-syntax-deleted)}.mdv-root .token.inserted{color:var(--mdv-syntax-inserted)}.mdv-root .token.important,.mdv-root .token.bold{font-weight:700}.mdv-root .token.italic{font-style:italic}
+:root[data-style=business]{--mdv-font-body: "Aptos", "Calibri", "Helvetica Neue", helvetica, arial, system-ui, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";--mdv-font-heading: "Aptos Display", "Aptos", "Calibri", "Helvetica Neue", helvetica, arial, system-ui, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC", sans-serif;--mdv-font-code: var(--mdv-font-mono)}:root[data-style=technical]{--mdv-font-body: var(--mdv-font-sans);--mdv-font-heading: var(--mdv-font-sans);--mdv-font-code: var(--mdv-font-mono)}:root[data-style=academic]{--mdv-font-body: "Charter", "Bitstream Charter", "Sitka Text", cambria, "Liberation Serif", georgia, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Noto Serif CJK SC";--mdv-font-heading: "Charter", "Bitstream Charter", "Sitka Text", cambria, "Liberation Serif", georgia, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Noto Serif CJK SC";--mdv-font-code: var(--mdv-font-mono)}:root[data-style=palatino]{--mdv-font-body: "Palatino", "Palatino Linotype", "Book Antiqua", "URW Palladio L", georgia, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Noto Serif CJK SC";--mdv-font-heading: "Palatino", "Palatino Linotype", "Book Antiqua", "URW Palladio L", georgia, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Noto Serif CJK SC";--mdv-font-code: var(--mdv-font-mono)}:root[data-style=heiti]{--mdv-font-body: "Heiti SC", "黑体", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", sans-serif, system-ui, "Apple Color Emoji", "Segoe UI Emoji";--mdv-font-heading: "Heiti SC", "黑体", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", sans-serif, system-ui;--mdv-font-code: var(--mdv-font-mono)}:root[data-style=mixed]{--mdv-font-body: -apple-system, blinkmacsystemfont, "Segoe UI", helvetica, arial, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", "Noto Sans CJK SC", "PingFang SC", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";--mdv-font-heading: -apple-system, blinkmacsystemfont, "Segoe UI", helvetica, arial, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", "Noto Sans CJK SC", "PingFang SC", sans-serif;--mdv-font-code: var(--mdv-font-mono)}:root[data-style=typewriter]{--mdv-font-body: "Courier Prime", "American Typewriter", "Courier New", courier, var(--mdv-font-mono), "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC";--mdv-font-heading: "Courier Prime", "American Typewriter", "Courier New", courier, var(--mdv-font-mono), "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC";--mdv-font-code: var(--mdv-font-mono)}:root[data-style=handwritten]{--mdv-font-body: "Caveat", "Bradley Hand", "Segoe Script", "Ink Free", "Marker Felt", "Comic Sans MS", cursive, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC";--mdv-font-heading: "Caveat", "Bradley Hand", "Segoe Script", "Ink Free", "Marker Felt", "Comic Sans MS", cursive, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC";--mdv-font-code: var(--mdv-font-mono)}
+html,body{margin:0;background-color:var(--mdv-color-bg)}html{--mdv-toc-width: 0;--mdv-gutter-left-offset: 0;--mdv-content-max: 800px}.mdv-root{box-sizing:border-box;margin-block:0;font-family:var(--mdv-font-body);font-size:calc(16px * var(--mdv-zoom, 1));line-height:1.6;color:var(--mdv-color-text);background-color:var(--mdv-color-bg)}.mdv-root .mdv-content{inline-size:min(100%,var(--mdv-content-max, 800px));margin-inline:auto;padding-block:2rem;padding-inline:1.5rem}.mdv-root *:not(:where(pre.mermaid *)),.mdv-root *:not(:where(pre.mermaid *)):before,.mdv-root *:not(:where(pre.mermaid *)):after{box-sizing:inherit}.mdv-root h1:not(:where(pre.mermaid *)),.mdv-root h2:not(:where(pre.mermaid *)),.mdv-root h3:not(:where(pre.mermaid *)),.mdv-root h4:not(:where(pre.mermaid *)),.mdv-root h5:not(:where(pre.mermaid *)),.mdv-root h6:not(:where(pre.mermaid *)){position:relative;margin-block:1.5em .5em;font-family:var(--mdv-font-heading);font-weight:600;line-height:1.25}.mdv-root h1:not(:where(pre.mermaid *)){font-size:2em}.mdv-root h2:not(:where(pre.mermaid *)){padding-block-end:.3em;font-size:1.5em;border-block-end:1px solid var(--mdv-color-border)}.mdv-root h3:not(:where(pre.mermaid *)){font-size:1.25em}.mdv-root h4:not(:where(pre.mermaid *)){font-size:1em}.mdv-root h5:not(:where(pre.mermaid *)){font-size:.875em}.mdv-root h6:not(:where(pre.mermaid *)){font-size:.85em;color:var(--mdv-color-text-muted)}.mdv-root p:not(:where(pre.mermaid *)),.mdv-root ul:not(:where(pre.mermaid *)),.mdv-root ol:not(:where(pre.mermaid *)),.mdv-root blockquote:not(:where(pre.mermaid *)){margin-block:0 1em}.mdv-root ul:not(:where(pre.mermaid *)),.mdv-root ol:not(:where(pre.mermaid *)){padding-inline-start:2em}.mdv-root li:not(:where(pre.mermaid *))+li:not(:where(pre.mermaid *)){margin-block-start:.25em}.mdv-root ol:not(:where(pre.mermaid *)) ol:not(:where(pre.mermaid *)){list-style-type:lower-roman}.mdv-root ol:not(:where(pre.mermaid *)) ol:not(:where(pre.mermaid *)) ol:not(:where(pre.mermaid *)){list-style-type:lower-alpha}.mdv-root blockquote:not(:where(pre.mermaid *)){margin-inline-start:0;padding-inline-start:1em;color:var(--mdv-color-text-muted);border-inline-start:.25em solid var(--mdv-color-border)}.mdv-root a:not(:where(pre.mermaid *)){color:var(--mdv-color-accent);text-decoration:none}.mdv-root a:not(:where(pre.mermaid *)):hover{text-decoration:underline}.mdv-root code:not(:where(pre.mermaid *)){padding-block:.2em;padding-inline:.4em;font-family:var(--mdv-font-code);font-size:85%;background-color:var(--mdv-color-code-inline-bg);border-radius:var(--mdv-radius-md)}.mdv-root pre:not(:where(pre.mermaid *)){position:relative;overflow:auto;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-code);font-size:85%;line-height:1.45;background-color:var(--mdv-color-surface);border-radius:var(--mdv-radius-md)}.mdv-root .mdv-code-block>pre:not(:where(pre.mermaid *)){padding-block-start:2em}.mdv-root pre:not(:where(pre.mermaid *)) code:not(:where(pre.mermaid *)){padding:0;font-size:100%;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;background-color:transparent;border-radius:0}.mdv-root .mdv-code-block{position:relative;display:block}.mdv-root ol+.mdv-code-block:has(+ol),.mdv-root ol+.mdv-code-block:has(+ul),.mdv-root ul+.mdv-code-block:has(+ol),.mdv-root ul+.mdv-code-block:has(+ul),.mdv-root ol+pre:not(.mermaid):has(+ol),.mdv-root ol+pre:not(.mermaid):has(+ul),.mdv-root ul+pre:not(.mermaid):has(+ol),.mdv-root ul+pre:not(.mermaid):has(+ul){margin-inline-start:2em}.mdv-root .mdv-code-block[data-lang]:before{position:absolute;z-index:1;inset-block-start:.5em;inset-inline-end:.5em;content:attr(data-lang);pointer-events:none;font-family:var(--mdv-font-sans);font-size:11px;font-weight:500;line-height:1;color:var(--mdv-color-text-muted);letter-spacing:.02em;text-transform:none}.mdv-root .mdv-code-block>.mdv-code-copy{position:absolute;inset-block-end:.5em;inset-inline-end:.5em;display:inline-flex;align-items:center;justify-content:center;inline-size:28px;block-size:28px;padding:0;color:var(--mdv-color-text-muted);cursor:pointer;background-color:var(--mdv-color-bg);border:1px solid var(--mdv-color-border);border-radius:var(--mdv-radius-md);opacity:0;transition:opacity var(--mdv-duration-fast) ease,color var(--mdv-duration-fast) ease,background-color var(--mdv-duration-fast) ease}.mdv-root .mdv-code-block:hover>.mdv-code-copy,.mdv-root .mdv-code-block>.mdv-code-copy:focus-visible{opacity:1}.mdv-root .mdv-code-block>.mdv-code-copy:hover{color:var(--mdv-color-text);background-color:var(--mdv-color-surface-hover)}.mdv-root .mdv-code-block>.mdv-code-copy:focus-visible{outline:2px solid var(--mdv-color-focus-ring);outline-offset:2px}.mdv-root .mdv-code-block>.mdv-code-copy.is-copied{color:var(--mdv-color-accent);border-color:var(--mdv-color-accent)}.mdv-root .mdv-code-block>.mdv-code-copy.is-failed{color:var(--mdv-color-danger);border-color:var(--mdv-color-danger)}.mdv-root .mdv-code-block>.mdv-code-copy svg{display:block}@media (hover: none){.mdv-root .mdv-code-block>.mdv-code-copy{opacity:1}}[data-wrap-code=off] .mdv-root pre:not(:where(pre.mermaid *)) code:not(:where(pre.mermaid *)){white-space:pre;overflow-wrap:normal;word-break:normal}.mdv-root table:not(:where(pre.mermaid *)){display:block;overflow:auto;margin-block-end:1em;border-collapse:collapse;border-spacing:0}.mdv-root table:not(:where(pre.mermaid *)) th:not(:where(pre.mermaid *)),.mdv-root table:not(:where(pre.mermaid *)) td:not(:where(pre.mermaid *)){padding-block:.4em;padding-inline:.75em;border:1px solid var(--mdv-color-border)}.mdv-root table:not(:where(pre.mermaid *)) th:not(:where(pre.mermaid *)){font-weight:600}.mdv-root tbody:not(:where(pre.mermaid *)) tr:not(:where(pre.mermaid *)):nth-child(2n){background-color:var(--mdv-color-table-stripe)}.mdv-root hr:not(:where(pre.mermaid *)){block-size:1px;margin-block:1.5em;background-color:var(--mdv-color-border);border:0}.mdv-root img:not(:where(pre.mermaid *)){max-inline-size:100%;block-size:auto}.mdv-root svg.mdv-inline-svg{max-inline-size:100%;block-size:auto}.mdv-root .mdv-broken-image{display:inline-flex;flex-direction:column;gap:var(--mdv-space-1);align-items:center;max-inline-size:100%;padding-block:var(--mdv-space-3);padding-inline:var(--mdv-space-4);font-family:var(--mdv-font-sans);color:var(--mdv-color-text-muted);text-align:center;vertical-align:middle;background-color:var(--mdv-color-surface);border:1px dashed var(--mdv-color-border);border-radius:var(--mdv-radius-md)}.mdv-root .mdv-broken-image__icon{display:inline-flex;color:var(--mdv-color-text-muted)}.mdv-root .mdv-broken-image__label{font-size:.85em;font-weight:600}.mdv-root .mdv-broken-image__alt{font-size:.85em;font-style:italic}.mdv-root .mdv-broken-image__url{max-inline-size:100%;overflow-wrap:anywhere;font-family:var(--mdv-font-code, monospace);font-size:.75em;opacity:.85}.mdv-root .mdv-heading-anchor{position:absolute;inset-inline-end:100%;display:inline-block;padding-inline-end:.25em;font-family:inherit;font-size:inherit;font-style:inherit;font-weight:inherit;line-height:inherit;color:#e5e7eb;text-decoration:none;vertical-align:baseline;background:transparent;opacity:0;transition:opacity var(--mdv-duration-fast) ease}.mdv-root .mdv-heading-anchor:hover{opacity:1}.mdv-root .mdv-heading-anchor:hover,.mdv-root .mdv-heading-anchor:focus,.mdv-root .mdv-heading-anchor:active,.mdv-root .mdv-heading-anchor:visited{color:#e5e7eb;text-decoration:none;background:transparent;outline:none}.mdv-root .mdv-heading-anchor:focus-visible{outline:2px solid var(--mdv-color-focus-ring);outline-offset:2px}[data-theme=dark] .mdv-root .mdv-heading-anchor{color:#3f3f46}.mdv-root h1:hover .mdv-heading-anchor,.mdv-root h2:hover .mdv-heading-anchor,.mdv-root h3:hover .mdv-heading-anchor,.mdv-root h4:hover .mdv-heading-anchor,.mdv-root h5:hover .mdv-heading-anchor,.mdv-root h6:hover .mdv-heading-anchor{opacity:1}[data-theme=dark] .mdv-root .mdv-heading-anchor:hover,[data-theme=dark] .mdv-root .mdv-heading-anchor:focus,[data-theme=dark] .mdv-root .mdv-heading-anchor:active,[data-theme=dark] .mdv-root .mdv-heading-anchor:visited{color:#3f3f46}.mdv-root .md-task-list-item{list-style:none;padding-inline-start:0;margin-inline-start:-1.25em}.mdv-root .md-task-marker{display:inline-block;inline-size:14px;block-size:14px;margin-inline-end:.5em;vertical-align:-2px;background-color:transparent;border:1px solid var(--mdv-color-border);border-radius:3px}.mdv-root .md-task-marker--checked{position:relative;background-color:var(--mdv-color-accent);border-color:var(--mdv-color-accent)}.mdv-root .md-task-marker--checked:after{position:absolute;inset-block-start:1px;inset-inline-start:4px;inline-size:4px;block-size:8px;content:"";border-block-end:2px solid var(--mdv-color-accent-contrast);border-inline-end:2px solid var(--mdv-color-accent-contrast);transform:rotate(45deg)}.mdv-root mark:not(:where(pre.mermaid *)){padding-inline:.15em;color:inherit;background-color:var(--mdv-color-mark-bg);border-radius:2px}.mdv-root ins:not(:where(pre.mermaid *)){text-decoration:underline;text-decoration-color:currentcolor}.mdv-root kbd:not(:where(pre.mermaid *)){padding-block:.1em;padding-inline:.4em;font-family:var(--mdv-font-code);font-size:.85em;background-color:var(--mdv-color-surface);border:1px solid var(--mdv-color-border);border-radius:3px}.mdv-root sub:not(:where(pre.mermaid *)),.mdv-root sup:not(:where(pre.mermaid *)){font-size:.75em;line-height:0}.mdv-root sub:not(:where(pre.mermaid *)){vertical-align:sub}.mdv-root sup:not(:where(pre.mermaid *)){vertical-align:super}.mdv-root abbr:not(:where(pre.mermaid *))[title]{cursor:help;text-decoration:underline dotted}.mdv-root dl:not(:where(pre.mermaid *)){margin-block:0 1em}.mdv-root dt:not(:where(pre.mermaid *)){margin-block-start:.5em;font-weight:600}.mdv-root dd:not(:where(pre.mermaid *)){margin-block-start:.25em;margin-inline-start:1.5em}.mdv-root details:not(:where(pre.mermaid *)){margin-block:1em}.mdv-root summary:not(:where(pre.mermaid *)){font-weight:600;cursor:pointer}.mdv-root .footnotes{padding-block-start:1em;margin-block-start:2em;font-size:.9em;color:var(--mdv-color-text-muted);border-block-start:1px solid var(--mdv-color-border)}.mdv-root .footnotes-sep{display:none}.mdv-root .footnotes-list{padding-inline-start:0;margin-block:0;list-style:none}.mdv-root .footnote-item{padding-inline-start:0}.mdv-root .footnote-item>p:not(:where(pre.mermaid *)){margin-block:0 .5em}.mdv-root .footnote-backref{color:var(--mdv-color-accent);text-decoration:none}.mdv-root .footnote-backref:hover{text-decoration:none}.mdv-root .md-container{padding-block:.5em;padding-inline:1.25em;margin-block:1em;border-inline-start:4px solid var(--mdv-color-border);border-radius:var(--mdv-radius-md)}.mdv-root .md-container>:first-child{margin-block-start:0}.mdv-root .md-container>:last-child{margin-block-end:0}.mdv-root .md-container:before{display:inline-flex;margin-inline-end:.4em;font-weight:600}.mdv-root .md-container__title{display:inline-block;margin:0 0 .5em;font-weight:600}.mdv-root .md-container:not(:has(.md-container__title))>:first-child{margin-block-start:.5em}.mdv-root .md-container--warning{background-color:var(--mdv-color-warning-bg);border-inline-start-color:var(--mdv-color-warning-border)}.mdv-root .md-container--warning:before{content:"⚠️"}.mdv-root .md-container--info{background-color:var(--mdv-color-info-bg);border-inline-start-color:var(--mdv-color-info-border)}.mdv-root .md-container--info:before{content:"ℹ️"}.mdv-root .md-container--tip{background-color:var(--mdv-color-tip-bg);border-inline-start-color:var(--mdv-color-tip-border)}.mdv-root .md-container--tip:before{content:"💡"}.mdv-root .md-container--danger{background-color:var(--mdv-color-danger-bg);border-inline-start-color:var(--mdv-color-danger)}.mdv-root .md-container--danger:before{content:"🚨"}.mdv-root .md-container--note{background-color:var(--mdv-color-note-bg);border-inline-start-color:var(--mdv-color-text-muted)}.mdv-root .md-container--note:before{content:"📝"}.mdv-root .mdv-frontmatter>summary:not(:where(pre.mermaid *)){font-weight:400}.mdv-root .mdv-footnote-highlight{padding-block:4px;padding-inline:8px;margin-block:-4px;margin-inline:-8px;border-radius:var(--mdv-radius-md);box-shadow:0 0 0 2px var(--mdv-color-accent);transition:box-shadow var(--mdv-duration-fast) ease}
+.mdv-root *:not(pre.mermaid *){box-sizing:border-box}.mdv-root pre.mermaid[data-processed=true]{margin-block:1.5rem;padding:0;font-family:initial;line-height:initial;letter-spacing:initial;text-align:center;background:none;cursor:zoom-in}.mdv-root pre.mermaid[data-processed=true] svg{display:block;max-inline-size:100%;block-size:auto;margin-inline:auto}.mdv-root .mdv-mermaid-error{margin-block:.5em 0;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-body);text-align:start;background-color:var(--mdv-color-danger-bg, rgb(255 103 103 / .08));border:1px solid var(--mdv-color-danger, #ff6767);border-radius:var(--mdv-radius-md, 6px);cursor:default}.mdv-root .mdv-mermaid-error pre{margin-block:.5em 0;padding:0;font-family:var(--mdv-font-code, monospace);font-size:.85em;white-space:pre-wrap;background:none}
+.mdv-root pre.mdv-graphviz[data-processed=true]{margin-block:1.5rem;padding:0;font-family:initial;line-height:initial;letter-spacing:initial;text-align:center;background:none;cursor:zoom-in}.mdv-root pre.mdv-graphviz[data-processed=true] svg{display:block;max-inline-size:100%;block-size:auto;margin-inline:auto}.mdv-root .mdv-graphviz-error{margin-block:.5em 0;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-body);text-align:start;background-color:var(--mdv-color-danger-bg, rgb(255 103 103 / .08));border:1px solid var(--mdv-color-danger, #ff6767);border-radius:var(--mdv-radius-md, 6px);cursor:default}.mdv-root .mdv-graphviz-error pre{margin-block:.5em 0;padding:0;font-family:var(--mdv-font-code, monospace);font-size:.85em;white-space:pre-wrap;background:none}
+.mdv-root pre.mdv-vega[data-processed=true],.mdv-root pre.mdv-vega-lite[data-processed=true]{margin-block:1.5rem;padding:0;font-family:initial;line-height:initial;letter-spacing:initial;text-align:center;background:none;cursor:zoom-in}.mdv-root pre.mdv-vega[data-processed=true] svg,.mdv-root pre.mdv-vega-lite[data-processed=true] svg{display:block;max-inline-size:100%;block-size:auto;margin-inline:auto}.mdv-root .mdv-vega-error,.mdv-root .mdv-vega-lite-error{margin-block:.5em 0;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-body);text-align:start;background-color:var(--mdv-color-danger-bg, rgb(255 103 103 / .08));border:1px solid var(--mdv-color-danger, #ff6767);border-radius:var(--mdv-radius-md, 6px);cursor:default}.mdv-root .mdv-vega-error pre,.mdv-root .mdv-vega-lite-error pre{margin-block:.5em 0;padding:0;font-family:var(--mdv-font-code, monospace);font-size:.85em;white-space:pre-wrap;background:none}
+.mdv-root span.mdv-math-inline{display:inline-block;overflow:visible;color:var(--mdv-color-text);padding-inline-end:.3em;font-family:var(--mdv-font-code, monospace)}.mdv-root span.mdv-math-inline[data-processed=true]{font-family:inherit}.mdv-root pre.mdv-math-block{display:block;margin-block:1.5rem;padding:0;padding-inline-end:.5em;overflow:visible;font-family:var(--mdv-font-code, monospace);font-size:1.1em;line-height:1.4;color:var(--mdv-color-text);text-align:center;background:none}.mdv-root pre.mdv-math-block[data-processed=true]{font-family:inherit;cursor:zoom-in}.mdv-root div.mdv-math-mathml{display:block;margin-block:1.5rem;overflow:visible;font-size:1.1em;color:var(--mdv-color-text);text-align:center}.mdv-root div.mdv-math-mathml[data-processed=true]{cursor:zoom-in}.mdv-root span.mdv-math-inline svg{display:inline-block;max-inline-size:100%;block-size:auto;overflow:visible}.mdv-root pre.mdv-math-block svg,.mdv-root div.mdv-math-mathml svg{display:block;max-inline-size:100%;block-size:auto;margin-inline:auto}.mdv-root mjx-container{overflow:visible;font-family:inherit;color:inherit}.mdv-root mjx-container[display=true]{display:block;margin-inline:auto}.mdv-root span.mdv-math-inline:empty,.mdv-root pre.mdv-math-block:empty,.mdv-root div.mdv-math-mathml:empty{display:none}.mdv-root .mdv-math-error{margin-block:.5em 0;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-body);text-align:start;background-color:var(--mdv-color-danger-bg, rgb(255 103 103 / .08));border:1px solid var(--mdv-color-danger, #ff6767);border-radius:var(--mdv-radius-md, 6px);cursor:default}.mdv-root .mdv-math-error pre{margin-block:.5em 0;padding:0;font-family:var(--mdv-font-code, monospace);font-size:.85em;white-space:pre-wrap;background:none}
+@media print{@page{size:a4 portrait}.viewer,.viewer.has-sidebar{display:block;padding-inline:0!important;padding-block:0!important;min-block-size:0;--mdv-toc-width: 0 !important;--mdv-gutter-left-offset: 0 !important}.viewer>*:not(#mdv-root){display:none!important}.gutter,.toolbar,.menu,.submenu,.overlay,.toc,nav.toc,.resize-handle,.anchor{display:none!important}.mdv-heading-anchor,.mdv-code-copy{display:none!important}.mdv-root,#mdv-root{inline-size:auto}.mdv-content{--mdv-content-max: none;inline-size:100%!important;max-inline-size:none!important;margin-inline:0!important}}
+
+/* I-25 export-only: click-to-zoom неработоспособен в самодостаточном файле
+   (нет SW/JS), поэтому возвращаем диаграммам/формулам обычный курсор. */
+.mdv-root .mdv-mermaid[data-processed='true'],
+.mdv-root pre.mermaid[data-processed='true'],
+.mdv-root pre.mdv-graphviz[data-processed='true'],
+.mdv-root pre.mdv-vega[data-processed='true'],
+.mdv-root pre.mdv-vega-lite[data-processed='true'],
+.mdv-root pre.mdv-math-block[data-processed='true'],
+.mdv-root div.mdv-math-mathml[data-processed='true'],
+.mdv-root .mdv-mermaid[data-processed='true'] svg,
+.mdv-root pre.mermaid[data-processed='true'] svg,
+.mdv-root pre.mdv-graphviz[data-processed='true'] svg,
+.mdv-root pre.mdv-vega[data-processed='true'] svg,
+.mdv-root pre.mdv-vega-lite[data-processed='true'] svg,
+.mdv-root pre.mdv-math-block[data-processed='true'] svg,
+.mdv-root div.mdv-math-mathml[data-processed='true'] svg {
+  cursor: default !important;
+}
+</style>
+</head>
+<body>
+<article class="mdv-root"><div class="mdv-content"><p>Természetesen. A CSS-t érdemes <strong>az alapfogalmaktól a box modellen, pozicionáláson és Flexboxon át a Gridig, majd a reszponzív és modern CSS-technológiákig</strong> felépítve megtanulni.</p>
+<h1 id="css-ajánlott-tanulási-sorrend">CSS ajánlott tanulási sorrend</h1>
+<h3 id="1-mi-a-css">1. Mi a CSS?</h3>
+<ul>
+<li>Mi a CSS?</li>
+<li>CSS története</li>
+<li>CSS és HTML kapcsolata</li>
+<li>CSS és JavaScript kapcsolata</li>
+<li>CSS szerepe a frontendben</li>
+<li>CSS szabály felépítése</li>
+<li>deklaráció</li>
+<li>property</li>
+<li>value</li>
+</ul>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="CSS"><pre data-mdv-highlighted="1" data-lang="CSS"><code class="language-css"><span class="token selector">p</span> <span class="token punctuation">{</span>
+    <span class="token property">color</span><span class="token punctuation">:</span> <span class="token color">blue</span><span class="token punctuation">;</span>
+    <span class="token property">font-size</span><span class="token punctuation">:</span> <span class="token number">18</span><span class="token unit">px</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<hr>
+<h3 id="2-css-beillesztési-módok">2. CSS beillesztési módok</h3>
+<ul>
+<li>inline CSS</li>
+<li>internal CSS</li>
+<li>external CSS</li>
+<li><code>&lt;style&gt;</code></li>
+<li><code>&lt;link&gt;</code></li>
+<li>CSS fájlok</li>
+<li>CSS import</li>
+</ul>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="HTML"><pre data-mdv-highlighted="1" data-lang="HTML"><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>link</span> <span class="token attr-name">rel</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>stylesheet<span class="token punctuation">"</span></span> <span class="token attr-name">href</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>style.css<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>
+</code></pre></div>
+<hr>
+<h3 id="3-css-selectors">3. CSS Selectors</h3>
+<ul>
+<li>element selector</li>
+<li>class selector</li>
+<li>ID selector</li>
+<li>universal selector</li>
+<li>attribute selector</li>
+<li>descendant selector</li>
+<li>child selector</li>
+<li>adjacent sibling</li>
+<li>general sibling</li>
+</ul>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="CSS"><pre data-mdv-highlighted="1" data-lang="CSS"><code class="language-css"><span class="token selector">p</span> <span class="token punctuation">{</span> <span class="token punctuation">}</span>
+
+<span class="token selector"><span class="token class">.title</span></span> <span class="token punctuation">{</span> <span class="token punctuation">}</span>
+
+<span class="token selector"><span class="token id">#main</span></span> <span class="token punctuation">{</span> <span class="token punctuation">}</span>
+
+<span class="token selector">div p</span> <span class="token punctuation">{</span> <span class="token punctuation">}</span>
+
+<span class="token selector">div <span class="token combinator">&gt;</span> p</span> <span class="token punctuation">{</span> <span class="token punctuation">}</span>
+</code></pre></div>
+<hr>
+<h3 id="4-cascade">4. Cascade</h3>
+<p>A CSS egyik legfontosabb alapfogalma.</p>
+<ul>
+<li>cascade</li>
+<li>szabályok prioritása</li>
+<li>forrás sorrendje</li>
+<li>specificity</li>
+<li>inheritance</li>
+<li><code>!important</code></li>
+</ul>
+<p>Meg kell érteni, hogy <strong>miért érvényesül az egyik CSS-szabály a másik helyett</strong>.</p>
+<hr>
+<h3 id="5-specificity">5. Specificity</h3>
+<ul>
+<li>element specificity</li>
+<li>class specificity</li>
+<li>ID specificity</li>
+<li>inline style</li>
+<li>specificity kiszámítása</li>
+<li>selectorok összehasonlítása</li>
+</ul>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="CSS"><pre data-mdv-highlighted="1" data-lang="CSS"><code class="language-css"><span class="token selector">p</span> <span class="token punctuation">{</span> <span class="token property">color</span><span class="token punctuation">:</span> <span class="token color">red</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
+<span class="token selector"><span class="token class">.text</span></span> <span class="token punctuation">{</span> <span class="token property">color</span><span class="token punctuation">:</span> <span class="token color">blue</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
+<span class="token selector"><span class="token id">#main</span></span> <span class="token punctuation">{</span> <span class="token property">color</span><span class="token punctuation">:</span> <span class="token color">green</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
+</code></pre></div>
+<hr>
+<h3 id="6-inheritance">6. Inheritance</h3>
+<ul>
+<li>öröklődés fogalma</li>
+<li>öröklődő property-k</li>
+<li>nem öröklődő property-k</li>
+<li><code>inherit</code></li>
+<li><code>initial</code></li>
+<li><code>unset</code></li>
+<li><code>revert</code></li>
+</ul>
+<hr>
+<h3 id="7-színek">7. Színek</h3>
+<ul>
+<li>színnevek</li>
+<li>HEX</li>
+<li>RGB</li>
+<li>RGBA</li>
+<li>HSL</li>
+<li>HSLA</li>
+<li>alpha/transparency</li>
+<li><code>currentColor</code></li>
+</ul>
+<hr>
+<h3 id="8-mértékegységek">8. Mértékegységek</h3>
+<p>Abszolút:</p>
+<ul>
+<li><code>px</code></li>
+</ul>
+<p>Relatív:</p>
+<ul>
+<li><code>%</code></li>
+<li><code>em</code></li>
+<li><code>rem</code></li>
+<li><code>vw</code></li>
+<li><code>vh</code></li>
+<li><code>vmin</code></li>
+<li><code>vmax</code></li>
+</ul>
+<p>Modern egységek:</p>
+<ul>
+<li><code>dvh</code></li>
+<li><code>svh</code></li>
+<li><code>lvh</code></li>
+</ul>
+<p>Fontos megérteni az <strong><code>em</code> és <code>rem</code> közötti különbséget</strong>.</p>
+<hr>
+<h3 id="9-betűk-és-szöveg">9. Betűk és szöveg</h3>
+<ul>
+<li><code>font-family</code></li>
+<li><code>font-size</code></li>
+<li><code>font-weight</code></li>
+<li><code>font-style</code></li>
+<li><code>line-height</code></li>
+<li><code>text-align</code></li>
+<li><code>text-decoration</code></li>
+<li><code>text-transform</code></li>
+<li><code>letter-spacing</code></li>
+<li><code>word-spacing</code></li>
+<li><code>text-indent</code></li>
+<li><code>text-shadow</code></li>
+</ul>
+<hr>
+<h3 id="10-webfontok">10. Webfontok</h3>
+<ul>
+<li>webfont fogalma</li>
+<li><code>@font-face</code></li>
+<li>fontfájlok</li>
+<li>fallback fontok</li>
+<li>font loading</li>
+<li>Google Fonts alapjai</li>
+</ul>
+<hr>
+<h3 id="11-box-model">11. Box Model</h3>
+<p>Ez a CSS egyik <strong>legfontosabb témaköre</strong>.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">┌───────────────────────────────┐
+│            margin             │
+│   ┌───────────────────────┐   │
+│   │        border         │   │
+│   │   ┌───────────────┐   │   │
+│   │   │    padding    │   │   │
+│   │   │  ┌─────────┐  │   │   │
+│   │   │  │ content │  │   │   │
+│   │   │  └─────────┘  │   │   │
+│   │   └───────────────┘   │   │
+│   └───────────────────────┘   │
+└───────────────────────────────┘
+</code></pre></div>
+<p>Tanuld meg:</p>
+<ul>
+<li>content</li>
+<li>padding</li>
+<li>border</li>
+<li>margin</li>
+<li><code>box-sizing</code></li>
+<li><code>content-box</code></li>
+<li><code>border-box</code></li>
+</ul>
+<hr>
+<h3 id="12-width-és-height">12. Width és height</h3>
+<ul>
+<li><code>width</code></li>
+<li><code>height</code></li>
+<li><code>min-width</code></li>
+<li><code>max-width</code></li>
+<li><code>min-height</code></li>
+<li><code>max-height</code></li>
+<li><code>auto</code></li>
+<li><code>%</code></li>
+<li>viewport alapú méretezés</li>
+</ul>
+<hr>
+<h3 id="13-display">13. Display</h3>
+<ul>
+<li><code>block</code></li>
+<li><code>inline</code></li>
+<li><code>inline-block</code></li>
+<li><code>none</code></li>
+<li><code>flex</code></li>
+<li><code>grid</code></li>
+</ul>
+<p>Meg kell érteni, hogyan változtatja meg a <code>display</code> egy elem viselkedését.</p>
+<hr>
+<h3 id="14-overflow">14. Overflow</h3>
+<ul>
+<li><code>overflow</code></li>
+<li><code>overflow-x</code></li>
+<li><code>overflow-y</code></li>
+<li><code>visible</code></li>
+<li><code>hidden</code></li>
+<li><code>scroll</code></li>
+<li><code>auto</code></li>
+</ul>
+<hr>
+<h3 id="15-background">15. Background</h3>
+<ul>
+<li><code>background-color</code></li>
+<li><code>background-image</code></li>
+<li><code>background-repeat</code></li>
+<li><code>background-position</code></li>
+<li><code>background-size</code></li>
+<li><code>background-attachment</code></li>
+<li>gradientek</li>
+</ul>
+<hr>
+<h3 id="16-border">16. Border</h3>
+<ul>
+<li><code>border</code></li>
+<li><code>border-width</code></li>
+<li><code>border-style</code></li>
+<li><code>border-color</code></li>
+<li><code>border-radius</code></li>
+<li>outline</li>
+</ul>
+<hr>
+<h3 id="17-árnyékok">17. Árnyékok</h3>
+<ul>
+<li><code>box-shadow</code></li>
+<li><code>text-shadow</code></li>
+<li>több árnyék</li>
+<li>inset shadow</li>
+</ul>
+<hr>
+<h3 id="18-pseudo-classok">18. Pseudo-classok</h3>
+<ul>
+<li><code>:hover</code></li>
+<li><code>:active</code></li>
+<li><code>:focus</code></li>
+<li><code>:focus-visible</code></li>
+<li><code>:visited</code></li>
+<li><code>:disabled</code></li>
+<li><code>:checked</code></li>
+<li><code>:first-child</code></li>
+<li><code>:last-child</code></li>
+<li><code>:nth-child()</code></li>
+<li><code>:not()</code></li>
+<li><code>:is()</code></li>
+<li><code>:where()</code></li>
+</ul>
+<hr>
+<h3 id="19-pseudo-elementek">19. Pseudo-elementek</h3>
+<ul>
+<li><code>::before</code></li>
+<li><code>::after</code></li>
+<li><code>::first-letter</code></li>
+<li><code>::first-line</code></li>
+<li><code>::selection</code></li>
+<li><code>::placeholder</code></li>
+</ul>
+<hr>
+<h3 id="20-position">20. Position</h3>
+<ul>
+<li><code>static</code></li>
+<li><code>relative</code></li>
+<li><code>absolute</code></li>
+<li><code>fixed</code></li>
+<li><code>sticky</code></li>
+</ul>
+<p>Fontos fogalmak:</p>
+<ul>
+<li>containing block</li>
+<li><code>top</code></li>
+<li><code>right</code></li>
+<li><code>bottom</code></li>
+<li><code>left</code></li>
+<li><code>inset</code></li>
+<li>pozicionálási kontextus</li>
+</ul>
+<hr>
+<h3 id="21-z-index">21. Z-index</h3>
+<ul>
+<li>stacking order</li>
+<li><code>z-index</code></li>
+<li>stacking context</li>
+<li>egymást átfedő elemek</li>
+<li><code>position</code> és <code>z-index</code> kapcsolata</li>
+</ul>
+<hr>
+<h3 id="22-flexbox">22. Flexbox</h3>
+<p>Ez az egyik legfontosabb CSS-technológia.</p>
+<ul>
+<li>flex container</li>
+<li>flex item</li>
+<li><code>display: flex</code></li>
+<li><code>flex-direction</code></li>
+<li><code>justify-content</code></li>
+<li><code>align-items</code></li>
+<li><code>align-content</code></li>
+<li><code>flex-wrap</code></li>
+<li><code>gap</code></li>
+<li><code>flex-grow</code></li>
+<li><code>flex-shrink</code></li>
+<li><code>flex-basis</code></li>
+<li><code>flex</code></li>
+<li><code>order</code></li>
+<li><code>align-self</code></li>
+</ul>
+<hr>
+<h3 id="23-flexbox-gyakorlati-használata">23. Flexbox gyakorlati használata</h3>
+<ul>
+<li>vízszintes menü</li>
+<li>függőleges elrendezés</li>
+<li>középre igazítás</li>
+<li>kártyák</li>
+<li>navigáció</li>
+<li>fejléc</li>
+<li>lábléc</li>
+<li>reszponzív elemek</li>
+</ul>
+<hr>
+<h3 id="24-css-grid">24. CSS Grid</h3>
+<p>A másik legfontosabb layout-technológia.</p>
+<ul>
+<li>grid container</li>
+<li>grid item</li>
+<li><code>display: grid</code></li>
+<li><code>grid-template-columns</code></li>
+<li><code>grid-template-rows</code></li>
+<li><code>gap</code></li>
+<li><code>grid-column</code></li>
+<li><code>grid-row</code></li>
+<li><code>grid-area</code></li>
+<li><code>fr</code></li>
+<li><code>repeat()</code></li>
+<li><code>minmax()</code></li>
+<li><code>auto-fit</code></li>
+<li><code>auto-fill</code></li>
+</ul>
+<hr>
+<h3 id="25-grid-gyakorlati-használata">25. Grid gyakorlati használata</h3>
+<ul>
+<li>weboldal layout</li>
+<li>többoszlopos elrendezés</li>
+<li>dashboard</li>
+<li>kártyarendszer</li>
+<li>galéria</li>
+<li>összetett oldalszerkezet</li>
+</ul>
+<hr>
+<h3 id="26-flexbox-és-grid-összehasonlítása">26. Flexbox és Grid összehasonlítása</h3>
+<p>Meg kell érteni:</p>
+<p><strong>Flexbox → egydimenziós elrendezés</strong></p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">sor VAGY oszlop
+</code></pre></div>
+<p><strong>Grid → kétdimenziós elrendezés</strong></p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">sor ÉS oszlop
+</code></pre></div>
+<p>És azt is, hogy a kettő <strong>nem egymás alternatívája minden esetben</strong>, hanem gyakran együtt használjuk őket.</p>
+<hr>
+<h3 id="27-reszponzív-webdesign">27. Reszponzív webdesign</h3>
+<ul>
+<li>responsive design</li>
+<li>mobile-first</li>
+<li>desktop-first</li>
+<li>viewport</li>
+<li>rugalmas méretezés</li>
+<li>reszponzív layout</li>
+<li>breakpointok</li>
+</ul>
+<hr>
+<h3 id="28-media-query">28. Media Query</h3>
+<ul>
+<li><code>@media</code></li>
+<li>viewport szélesség</li>
+<li><code>min-width</code></li>
+<li><code>max-width</code></li>
+<li>orientation</li>
+<li>prefers-color-scheme</li>
+<li>prefers-reduced-motion</li>
+</ul>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="CSS"><pre data-mdv-highlighted="1" data-lang="CSS"><code class="language-css"><span class="token atrule"><span class="token rule">@media</span> <span class="token punctuation">(</span><span class="token property">max-width</span><span class="token punctuation">:</span> <span class="token number">768</span><span class="token unit">px</span><span class="token punctuation">)</span></span> <span class="token punctuation">{</span>
+    <span class="token selector"><span class="token class">.container</span></span> <span class="token punctuation">{</span>
+        <span class="token property">width</span><span class="token punctuation">:</span> <span class="token number">100</span><span class="token unit">%</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<hr>
+<h3 id="29-modern-reszponzív-css">29. Modern reszponzív CSS</h3>
+<ul>
+<li><code>clamp()</code></li>
+<li><code>min()</code></li>
+<li><code>max()</code></li>
+<li><code>minmax()</code></li>
+<li>container query</li>
+<li><code>@container</code></li>
+<li>fluid typography</li>
+<li>fluid spacing</li>
+</ul>
+<hr>
+<h3 id="30-css-változók">30. CSS változók</h3>
+<ul>
+<li>CSS custom properties</li>
+<li><code>--variable</code></li>
+<li><code>var()</code></li>
+<li>globális változók</li>
+<li>lokális változók</li>
+<li>theme-ek</li>
+<li>dark mode</li>
+</ul>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="CSS"><pre data-mdv-highlighted="1" data-lang="CSS"><code class="language-css"><span class="token selector"><span class="token pseudo-class">:root</span></span> <span class="token punctuation">{</span>
+    <span class="token variable">--primary-color</span><span class="token punctuation">:</span> <span class="token hexcode color">#2563eb</span><span class="token punctuation">;</span>
+    <span class="token variable">--spacing</span><span class="token punctuation">:</span> <span class="token number">1</span><span class="token unit">rem</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token selector">button</span> <span class="token punctuation">{</span>
+    <span class="token property">background</span><span class="token punctuation">:</span> <span class="token function">var</span><span class="token punctuation">(</span><span class="token variable">--primary-color</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<hr>
+<h3 id="31-css-functions">31. CSS Functions</h3>
+<ul>
+<li><code>calc()</code></li>
+<li><code>min()</code></li>
+<li><code>max()</code></li>
+<li><code>clamp()</code></li>
+<li><code>var()</code></li>
+<li><code>rgb()</code></li>
+<li><code>hsl()</code></li>
+<li><code>url()</code></li>
+</ul>
+<hr>
+<h3 id="32-transitions">32. Transitions</h3>
+<ul>
+<li><code>transition-property</code></li>
+<li><code>transition-duration</code></li>
+<li><code>transition-timing-function</code></li>
+<li><code>transition-delay</code></li>
+<li>hover animációk</li>
+<li>állapotváltozások</li>
+</ul>
+<hr>
+<h3 id="33-transform">33. Transform</h3>
+<ul>
+<li><code>translate()</code></li>
+<li><code>translateX()</code></li>
+<li><code>translateY()</code></li>
+<li><code>scale()</code></li>
+<li><code>rotate()</code></li>
+<li><code>skew()</code></li>
+<li><code>transform-origin</code></li>
+</ul>
+<hr>
+<h3 id="34-animációk">34. Animációk</h3>
+<ul>
+<li><code>@keyframes</code></li>
+<li><code>animation-name</code></li>
+<li><code>animation-duration</code></li>
+<li><code>animation-delay</code></li>
+<li><code>animation-iteration-count</code></li>
+<li><code>animation-direction</code></li>
+<li><code>animation-fill-mode</code></li>
+<li><code>animation-play-state</code></li>
+<li>timing function</li>
+</ul>
+<hr>
+<h3 id="35-css-és-akadálymentesség">35. CSS és akadálymentesség</h3>
+<ul>
+<li>kontraszt</li>
+<li>fókuszállapot</li>
+<li>billentyűzetes navigáció</li>
+<li><code>:focus-visible</code></li>
+<li><code>prefers-reduced-motion</code></li>
+<li>megfelelő szövegméret</li>
+<li>színek helyes használata</li>
+<li>látható interakciós állapotok</li>
+</ul>
+<hr>
+<h3 id="36-css-architektúra">36. CSS architektúra</h3>
+<p>Nagyobb projektnél:</p>
+<ul>
+<li>CSS fájlok szervezése</li>
+<li>komponensenkénti CSS</li>
+<li>globális CSS</li>
+<li>utility classok</li>
+<li>BEM</li>
+<li>CSS Modules</li>
+<li>CSS-in-JS alapjai</li>
+</ul>
+<hr>
+<h3 id="37-css-reset-és-normalize">37. CSS reset és Normalize</h3>
+<ul>
+<li>browser default style</li>
+<li>CSS reset</li>
+<li>Normalize</li>
+<li><code>box-sizing</code></li>
+<li>margin reset</li>
+<li>heading reset</li>
+<li>button/input reset</li>
+</ul>
+<hr>
+<h3 id="38-modern-css-nesting">38. Modern CSS nesting</h3>
+<ul>
+<li>CSS nesting</li>
+<li>nested rules</li>
+<li>nesting használata</li>
+<li>előnyök és korlátok</li>
+</ul>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="CSS"><pre data-mdv-highlighted="1" data-lang="CSS"><code class="language-css"><span class="token selector"><span class="token class">.card</span></span> <span class="token punctuation">{</span>
+    <span class="token property">padding</span><span class="token punctuation">:</span> <span class="token number">20</span><span class="token unit">px</span><span class="token punctuation">;</span>
+
+    <span class="token selector">&amp; h2</span> <span class="token punctuation">{</span>
+        <span class="token property">font-size</span><span class="token punctuation">:</span> <span class="token number">1.5</span><span class="token unit">rem</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<hr>
+<h3 id="39-modern-css-selectors">39. Modern CSS Selectors</h3>
+<p>Érdemes alaposan megtanulni:</p>
+<ul>
+<li><code>:is()</code></li>
+<li><code>:where()</code></li>
+<li><code>:has()</code></li>
+<li><code>:not()</code></li>
+<li>attribute selectorok</li>
+<li>kombinátorok</li>
+</ul>
+<p>A <code>:has()</code> különösen érdekes, mert bizonyos esetekben <strong>szülőelem kiválasztását lehetővé tevő logikát</strong> biztosít.</p>
+<hr>
+<h3 id="40-container-queries">40. Container Queries</h3>
+<p>A reszponzív komponensalapú fejlesztés egyik fontos eszköze:</p>
+<ul>
+<li><code>container-type</code></li>
+<li><code>container-name</code></li>
+<li><code>@container</code></li>
+<li>komponens méretéhez igazodó CSS</li>
+</ul>
+<hr>
+<h3 id="41-css-grid-haladó-szinten">41. CSS Grid haladó szinten</h3>
+<ul>
+<li>implicit grid</li>
+<li>explicit grid</li>
+<li>grid line</li>
+<li>named grid lines</li>
+<li>named areas</li>
+<li><code>auto-fit</code></li>
+<li><code>auto-fill</code></li>
+<li><code>minmax()</code></li>
+<li>nested grid</li>
+<li>subgrid</li>
+</ul>
+<hr>
+<h3 id="42-css-teljesítmény">42. CSS teljesítmény</h3>
+<ul>
+<li>felesleges selectorok</li>
+<li>nagy CSS fájlok</li>
+<li>critical CSS</li>
+<li>CSS betöltés</li>
+<li>render-blocking CSS</li>
+<li>unused CSS</li>
+<li>CSS optimalizálás</li>
+</ul>
+<hr>
+<h3 id="43-css-és-a-böngésző-renderelése">43. CSS és a böngésző renderelése</h3>
+<p>Itt kapcsolódik össze az eddig tanult frontend-ismeretekkel:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">HTML
+  ↓
+DOM
+  ↓
+CSS
+  ↓
+CSSOM
+  ↓
+Render Tree
+  ↓
+Layout
+  ↓
+Paint
+  ↓
+Composite
+</code></pre></div>
+<p>Meg kell érteni:</p>
+<ul>
+<li>CSSOM</li>
+<li>render tree</li>
+<li>style calculation</li>
+<li>layout</li>
+<li>paint</li>
+<li>compositing</li>
+<li>reflow</li>
+<li>repaint</li>
+</ul>
+<hr>
+<h3 id="44-css-frameworkök-és-preprocesszorok">44. CSS frameworkök és preprocesszorok</h3>
+<p>Csak a natív CSS biztos ismerete után:</p>
+<ul>
+<li>Bootstrap</li>
+<li>Tailwind CSS</li>
+<li>Sass / SCSS</li>
+<li>CSS framework fogalma</li>
+<li>utility-first CSS</li>
+<li>component-based CSS</li>
+</ul>
+<hr>
+<h1 id="rövidített-tanulási-útvonal">Rövidített tanulási útvonal</h1>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">1.  CSS alapfogalmak
+        ↓
+2.  CSS beillesztése
+        ↓
+3.  Selectors
+        ↓
+4.  Cascade
+        ↓
+5.  Specificity
+        ↓
+6.  Inheritance
+        ↓
+7.  Színek
+        ↓
+8.  Mértékegységek
+        ↓
+9.  Szöveg és betűk
+        ↓
+10. Box Model
+        ↓
+11. Width / Height
+        ↓
+12. Display
+        ↓
+13. Overflow
+        ↓
+14. Background
+        ↓
+15. Border / Shadow
+        ↓
+16. Pseudo-classok
+        ↓
+17. Pseudo-elementek
+        ↓
+18. Position
+        ↓
+19. Z-index
+        ↓
+20. Flexbox
+        ↓
+21. CSS Grid
+        ↓
+22. Flexbox vs Grid
+        ↓
+23. Responsive design
+        ↓
+24. Media Query
+        ↓
+25. CSS Variables
+        ↓
+26. CSS Functions
+        ↓
+27. Transition
+        ↓
+28. Transform
+        ↓
+29. Animation
+        ↓
+30. Accessibility
+        ↓
+31. CSS Architecture
+        ↓
+32. Reset / Normalize
+        ↓
+33. Modern CSS Selectors
+        ↓
+34. CSS Nesting
+        ↓
+35. Container Queries
+        ↓
+36. Advanced Grid
+        ↓
+37. CSS Performance
+        ↓
+38. Browser Rendering
+        ↓
+39. Sass / Tailwind / Bootstrap
+</code></pre></div>
+<h2 id="ha-frontend-fejlesztés-a-cél">Ha frontend fejlesztés a cél</h2>
+<p>A <strong>legfontosabb tanulási útvonalat</strong> még rövidebbre venném:</p>
+<p><strong>CSS alapok → Selectors → Cascade/Specificity → Box Model → Display → Position → Flexbox → Grid → Responsive Design → Media Queries → CSS Variables → Transitions/Transforms → Animations → Accessibility → Modern CSS → CSS Architecture.</strong></p>
+<p>És a korábban felépített tudásodhoz kapcsolva a három alapvető frontend technológia sorrendje nagyon jól néz ki így:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">HTML
+ │
+ ├── dokumentum szerkezete
+ ├── szemantika
+ └── tartalom
+       ↓
+CSS
+ │
+ ├── megjelenés
+ ├── layout
+ └── reszponzivitás
+       ↓
+JavaScript
+ │
+ ├── viselkedés
+ ├── DOM
+ └── események
+       ↓
+Frontend framework
+ │
+ ├── React
+ ├── Vue
+ └── Angular
+</code></pre></div>
+<p>Ezután jöhet a <strong>TypeScript → REST API → backend → adatbázis → teljes frontend/backend alkalmazás</strong> irány.</p>
+</div></article>
+</body>
+</html>
