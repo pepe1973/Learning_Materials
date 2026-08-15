@@ -36,226 +36,557 @@ html,body{margin:0;background-color:var(--mdv-color-bg)}html{--mdv-toc-width: 0;
 </style>
 </head>
 <body>
-<article class="mdv-root"><div class="mdv-content"><h1 id="mi-a-state-és-a-renderelés-kapcsolata">Mi a <code>state</code> és a <code>renderelés</code> kapcsolata?</h1>
-<p>A Reactben a <strong>state és a renderelés szorosan összefügg</strong>: amikor egy komponens state-je megváltozik, a React <strong>újrarendereli a komponenst</strong>, hogy a felhasználói felület az új állapotnak megfelelő legyen.</p>
-<p>Egyszerűen:</p>
-<blockquote>
-<p><strong>State változás → új render → frissített UI</strong></p>
-</blockquote>
+<article class="mdv-root"><div class="mdv-content"><h1 id="hogyan-történik-az-űrlapok-és-az-input-mezők-kezelése-vuejs-esetén">Hogyan történik az <code>űrlapok</code> és az <code>input mezők</code> kezelése <code>Vue.js</code> esetén?</h1>
+<p>A Vue.js-ben az űrlapok és az input mezők kezelésének alapja a <strong>reaktív adatok</strong> és a <strong><code>v-model</code> direktíva</strong> használata.</p>
+<p>A Vue segítségével egyszerűen összekapcsolhatjuk az input mező értékét egy reaktív változóval. Így a felhasználó által beírt adat automatikusan bekerül a komponens állapotába.</p>
 <hr>
-<h2 id="1-egyszerű-példa">1. Egyszerű példa</h2>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword module">import</span> <span class="token imports"><span class="token punctuation">{</span> useState <span class="token punctuation">}</span></span> <span class="token keyword module">from</span> <span class="token string">'react'</span><span class="token punctuation">;</span>
+<h1 id="1-egyszerű-input-mező">1. Egyszerű input mező</h1>
+<p>Készítsünk egy reaktív változót:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;script setup&gt;
+import { ref } from 'vue';
 
-<span class="token keyword">function</span> <span class="token function"><span class="token maybe-class-name">Counter</span></span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword">const</span> <span class="token punctuation">[</span>count<span class="token punctuation">,</span> setCount<span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token function">useState</span><span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+const name = ref('');
+&lt;/script&gt;
 
-    <span class="token keyword control-flow">return</span> <span class="token punctuation">(</span>
-        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-            </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">Érték: </span><span class="token punctuation">{</span>count<span class="token punctuation">}</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-
-            </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>button</span> <span class="token attr-name">onClick</span><span class="token script language-javascript"><span class="token script-punctuation punctuation">=</span><span class="token punctuation">{</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token function">setCount</span><span class="token punctuation">(</span>count <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">}</span></span><span class="token punctuation">&gt;</span></span><span class="token plain-text">Növelés</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>button</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-        </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
-    <span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
+&lt;template&gt;
+    &lt;input v-model="name" /&gt;
+&lt;/template&gt;
 </code></pre></div>
-<p>Kezdetben:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">count = 0
+<p>A kapcsolat:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Felhasználó gépel
+       ↓
+   &lt;input&gt;
+       ↓
+    v-model
+       ↓
+   name.value
 </code></pre></div>
-<p>A React rendereli:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="HTML"><pre data-mdv-highlighted="1" data-lang="HTML"><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span>Érték: 0<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span>
-</code></pre></div>
-<p>A felhasználó megnyomja a gombot:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token function">setCount</span><span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-</code></pre></div>
-<p>A state megváltozik:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">count: 0 → 1
-</code></pre></div>
-<p>A React újrarendereli a komponenst, és az eredmény:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="HTML"><pre data-mdv-highlighted="1" data-lang="HTML"><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span>Érték: 1<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span>
-</code></pre></div>
-<hr>
-<h1 id="2-mi-történik-a-háttérben">2. Mi történik a háttérben?</h1>
-<p>A folyamat leegyszerűsítve:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Felhasználói esemény
-        │
-        ▼
-   setState()
-        │
-        ▼
-  State megváltozik
-        │
-        ▼
- React új renderelést
-   kezdeményez
-        │
-        ▼
-Komponens újra lefut
-        │
-        ▼
- Új JSX eredmény
-        │
-        ▼
- React összehasonlítja
- a korábbi eredménnyel
-        │
-        ▼
- Szükséges DOM-frissítések
-        │
-        ▼
-     Friss UI
-</code></pre></div>
-<hr>
-<h1 id="3-mit-jelent-az-hogy-újrarenderelés">3. Mit jelent az, hogy „újrarenderelés”?</h1>
-<p>Fontos, hogy a <strong>renderelés nem azt jelenti, hogy a teljes HTML-oldalt újra létrehozza a böngésző</strong>.</p>
-<p>A komponens függvénye újra lefut:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">function</span> <span class="token function"><span class="token maybe-class-name">Counter</span></span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword">const</span> <span class="token punctuation">[</span>count<span class="token punctuation">,</span> setCount<span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token function">useState</span><span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-
-    <span class="token keyword control-flow">return</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">{</span>count<span class="token punctuation">}</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
-</code></pre></div>
-<p>Ha <code>count</code> megváltozik, a React újraértékeli a komponenst, és létrehozza az új renderelési eredményt.</p>
-<p>Például:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Régi render:
-&lt;p&gt;0&lt;/p&gt;
-
-Új render:
-&lt;p&gt;1&lt;/p&gt;
-</code></pre></div>
-<p>A React ezután meghatározza, hogy <strong>milyen tényleges DOM-változtatás szükséges</strong>.</p>
-<hr>
-<h1 id="4-a-state-nem-közvetlenül-a-dom-ot-módosítja">4. A state nem közvetlenül a DOM-ot módosítja</h1>
-<p>Ez egy fontos különbség.</p>
-<p>Nem ezt írjuk:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token dom variable">document</span><span class="token punctuation">.</span><span class="token method function property-access">querySelector</span><span class="token punctuation">(</span><span class="token string">'p'</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token property-access">textContent</span> <span class="token operator">=</span> <span class="token string">'1'</span><span class="token punctuation">;</span>
-</code></pre></div>
-<p>hanem:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token function">setCount</span><span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-</code></pre></div>
-<p>A React feladata ezután:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">State
-  ↓
-Render
-  ↓
-React kiszámítja a változást
-  ↓
-DOM frissítése
-</code></pre></div>
-<p>Ez a React <strong>deklaratív működésének</strong> egyik alapja.</p>
-<p>Mi azt mondjuk meg, hogy az adott state mellett <strong>mit szeretnénk látni</strong>, a DOM tényleges módosítását pedig a React kezeli.</p>
-<hr>
-<h1 id="5-nem-minden-state-változás-eredményez-látványos-dom-változást">5. Nem minden state-változás eredményez látványos DOM-változást</h1>
-<p>Például:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">function</span> <span class="token function"><span class="token maybe-class-name">Example</span></span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword">const</span> <span class="token punctuation">[</span>count<span class="token punctuation">,</span> setCount<span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token function">useState</span><span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-
-    <span class="token keyword control-flow">return</span> <span class="token punctuation">(</span>
-        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-            </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">Állapotváltozás</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-
-            </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>button</span> <span class="token attr-name">onClick</span><span class="token script language-javascript"><span class="token script-punctuation punctuation">=</span><span class="token punctuation">{</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token function">setCount</span><span class="token punctuation">(</span>count <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">}</span></span><span class="token punctuation">&gt;</span></span><span class="token plain-text">Növelés</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>button</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-        </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
-    <span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
-</code></pre></div>
-<p>A <code>count</code> változik, ezért új render történik, de a megjelenő:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="HTML"><pre data-mdv-highlighted="1" data-lang="HTML"><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span>Állapotváltozás<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span>
-</code></pre></div>
-<p>nem változik.</p>
-<p>Tehát:</p>
-<blockquote>
-<p><strong>Az újrarenderelés és a DOM tényleges módosítása nem ugyanaz.</strong></p>
-</blockquote>
-<p>A React újrarenderelheti a komponenst, majd megállapíthatja, hogy bizonyos DOM-elemekhez nem kell hozzányúlnia.</p>
-<hr>
-<h1 id="6-state-ui-kapcsolat">6. State → UI kapcsolat</h1>
-<p>A React egyik alapgondolata:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">UI = f(state)
-</code></pre></div>
-<p>Vagyis a felhasználói felületet tekinthetjük a state alapján előállított eredménynek.</p>
-<p>Például:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">function</span> <span class="token function"><span class="token maybe-class-name">Message</span></span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword">const</span> <span class="token punctuation">[</span>loggedIn<span class="token punctuation">,</span> setLoggedIn<span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token function">useState</span><span class="token punctuation">(</span><span class="token boolean">false</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-
-    <span class="token keyword control-flow">return</span> <span class="token punctuation">(</span>
-        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-            </span><span class="token punctuation">{</span>loggedIn <span class="token operator">?</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">Bejelentkezve</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span> <span class="token operator">:</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">Nincs bejelentkezve</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">}</span><span class="token plain-text">
-        </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
-    <span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
-</code></pre></div>
-<p>Ha:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">loggedIn = false
+<p>Ha a felhasználó ezt írja be:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Péter
 </code></pre></div>
 <p>akkor:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Nincs bejelentkezve
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript">name<span class="token punctuation">.</span><span class="token property-access">value</span><span class="token punctuation">;</span>
 </code></pre></div>
-<p>jelenik meg.</p>
-<p>Ha:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">loggedIn = true
+<p>értéke:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Péter
 </code></pre></div>
-<p>akkor:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Bejelentkezve
-</code></pre></div>
-<p>jelenik meg.</p>
-<p>A state tehát meghatározza, hogy <strong>milyen UI-t kell megjeleníteni</strong>.</p>
+<p>lesz.</p>
 <hr>
-<h1 id="7-state-és-renderelés-egy-ábrán">7. State és renderelés egy ábrán</h1>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">          STATE
-            │
-            │ változás
-            ▼
-       setState()
-            │
-            ▼
-      Új renderelés
-            │
-            ▼
-      Új JSX eredmény
-            │
-            ▼
-     React összehasonlítás
-            │
-            ▼
-       DOM frissítés
-            │
-            ▼
-       Felhasználói UI
+<h1 id="2-miért-hasznos-a-v-model">2. Miért hasznos a <code>v-model</code>?</h1>
+<p>A <code>v-model</code> úgynevezett <strong>kétirányú adatkötést</strong> (<em>two-way binding</em>) valósít meg.</p>
+<p>Ez azt jelenti, hogy:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">JavaScript állapot ──────&gt; input értéke
+       ↑                       │
+       │                       │
+       └──── v-model ──────────┘
+</code></pre></div>
+<p>Ha az állapot változik, az input is frissül.</p>
+<p>Ha a felhasználó módosítja az inputot, az állapot is frissül.</p>
+<hr>
+<h1 id="3-input-értékének-megjelenítése">3. Input értékének megjelenítése</h1>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;script setup&gt;
+import { ref } from 'vue';
+
+const name = ref('');
+&lt;/script&gt;
+
+&lt;template&gt;
+    &lt;input v-model="name" /&gt;
+
+    &lt;p&gt;Üdvözöllek, {{ name }}!&lt;/p&gt;
+&lt;/template&gt;
+</code></pre></div>
+<p>Ha a felhasználó beírja:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Péter
+</code></pre></div>
+<p>akkor automatikusan megjelenik:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Üdvözöllek, Péter!
+</code></pre></div>
+<p>Ehhez nem kell külön <code>@input</code> eseménykezelőt írnunk.</p>
+<hr>
+<h1 id="4-v-model-nélkül">4. <code>v-model</code> nélkül</h1>
+<p>A <code>v-model</code> valójában több Vue-mechanizmust fog össze.</p>
+<p>Egy inputnál például megoldhatjuk külön is:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;input :value="name" @input="name = $event.target.value" /&gt;
+</code></pre></div>
+<p>Ez lényegében azt jelenti:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">:value
+   ↓
+állapot → input
+
+@input
+   ↓
+input → állapot
+</code></pre></div>
+<p>A <code>v-model</code> ennek egy kényelmesebb formája:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;input v-model="name" /&gt;
+</code></pre></div>
+<p>Ezért használjuk nagyon gyakran.</p>
+<hr>
+<h1 id="5-szöveges-input">5. Szöveges input</h1>
+<p>A legegyszerűbb eset:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;script setup&gt;
+import { ref } from 'vue';
+
+const email = ref('');
+&lt;/script&gt;
+
+&lt;template&gt;
+    &lt;input
+        type="email"
+        v-model="email"
+    /&gt;
+
+    &lt;p&gt;{{ email }}&lt;/p&gt;
+&lt;/template&gt;
+</code></pre></div>
+<p>Az <code>email</code> változó mindig az input aktuális értékét tartalmazza.</p>
+<hr>
+<h1 id="6-textarea">6. <code>textarea</code></h1>
+<p>A <code>textarea</code> mezőnél ugyanúgy használhatjuk a <code>v-model</code>-t:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;script setup&gt;
+import { ref } from 'vue';
+
+const message = ref('');
+&lt;/script&gt;
+
+&lt;template&gt;
+    &lt;textarea v-model="message"&gt;&lt;/textarea&gt;
+
+    &lt;p&gt;{{ message }}&lt;/p&gt;
+&lt;/template&gt;
 </code></pre></div>
 <hr>
-<h2 id="8-fontos-megkülönböztetés">8. Fontos megkülönböztetés</h2>
-<p>Három fogalmat érdemes különválasztani:</p>
+<h1 id="7-checkbox">7. Checkbox</h1>
+<p>Checkbox esetén:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;script setup&gt;
+import { ref } from 'vue';
+
+const accepted = ref(false);
+&lt;/script&gt;
+
+&lt;template&gt;
+    &lt;label&gt;
+        &lt;input
+            type="checkbox"
+            v-model="accepted"
+        /&gt;
+
+        Elfogadom a feltételeket
+    &lt;/label&gt;
+
+    &lt;p&gt;{{ accepted }}&lt;/p&gt;
+&lt;/template&gt;
+</code></pre></div>
+<p>A változó értéke:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">false
+</code></pre></div>
+<p>vagy:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">true
+</code></pre></div>
+<p>lesz.</p>
+<hr>
+<h1 id="8-több-checkbox">8. Több checkbox</h1>
+<p>Több értéket is tárolhatunk egy tömbben.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;script setup&gt;
+import { ref } from 'vue';
+
+const languages = ref([]);
+&lt;/script&gt;
+
+&lt;template&gt;
+    &lt;label&gt;
+        &lt;input
+            type="checkbox"
+            value="JavaScript"
+            v-model="languages"
+        /&gt;
+        JavaScript
+    &lt;/label&gt;
+
+    &lt;label&gt;
+        &lt;input
+            type="checkbox"
+            value="Python"
+            v-model="languages"
+        /&gt;
+        Python
+    &lt;/label&gt;
+
+    &lt;label&gt;
+        &lt;input
+            type="checkbox"
+            value="C#"
+            v-model="languages"
+        /&gt;
+        C#
+    &lt;/label&gt;
+
+    &lt;p&gt;{{ languages }}&lt;/p&gt;
+&lt;/template&gt;
+</code></pre></div>
+<p>Ha a felhasználó a JavaScriptet és a Pythont választja:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">["JavaScript", "Python"]
+</code></pre></div>
+<p>lesz a <code>languages</code> értéke.</p>
+<hr>
+<h1 id="9-radio-button">9. Radio button</h1>
+<p>Radio gomboknál általában egyetlen értéket választunk.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;script setup&gt;
+import { ref } from 'vue';
+
+const language = ref('');
+&lt;/script&gt;
+
+&lt;template&gt;
+    &lt;label&gt;
+        &lt;input
+            type="radio"
+            value="JavaScript"
+            v-model="language"
+        /&gt;
+        JavaScript
+    &lt;/label&gt;
+
+    &lt;label&gt;
+        &lt;input
+            type="radio"
+            value="Python"
+            v-model="language"
+        /&gt;
+        Python
+    &lt;/label&gt;
+
+    &lt;p&gt;Választott nyelv: {{ language }}&lt;/p&gt;
+&lt;/template&gt;
+</code></pre></div>
+<p>Ha a Python van kiválasztva:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">language = "Python"
+</code></pre></div>
+<hr>
+<h1 id="10-select">10. <code>select</code></h1>
+<p>A lenyíló lista kezelésére is használhatjuk:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;script setup&gt;
+import { ref } from 'vue';
+
+const language = ref('');
+&lt;/script&gt;
+
+&lt;template&gt;
+    &lt;select v-model="language"&gt;
+        &lt;option value=""&gt;Válassz!&lt;/option&gt;
+        &lt;option value="javascript"&gt;JavaScript&lt;/option&gt;
+        &lt;option value="python"&gt;Python&lt;/option&gt;
+        &lt;option value="csharp"&gt;C#&lt;/option&gt;
+    &lt;/select&gt;
+
+    &lt;p&gt;{{ language }}&lt;/p&gt;
+&lt;/template&gt;
+</code></pre></div>
+<p>A kiválasztott érték automatikusan bekerül a <code>language</code> változóba.</p>
+<hr>
+<h1 id="11-űrlap-kezelése">11. Űrlap kezelése</h1>
+<p>Egy teljes űrlap például így nézhet ki:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;script setup&gt;
+import { ref } from 'vue';
+
+const name = ref('');
+const email = ref('');
+
+function submitForm() {
+    console.log(name.value);
+    console.log(email.value);
+}
+&lt;/script&gt;
+
+&lt;template&gt;
+    &lt;form @submit.prevent="submitForm"&gt;
+        &lt;input
+            type="text"
+            v-model="name"
+            placeholder="Név"
+        /&gt;
+
+        &lt;input
+            type="email"
+            v-model="email"
+            placeholder="E-mail"
+        /&gt;
+
+        &lt;button type="submit"&gt;Küldés&lt;/button&gt;
+    &lt;/form&gt;
+&lt;/template&gt;
+</code></pre></div>
+<p>Itt a folyamat:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Felhasználó kitölti az űrlapot
+             ↓
+          v-model
+             ↓
+     reaktív változók
+             ↓
+        submit esemény
+             ↓
+       submitForm()
+</code></pre></div>
+<hr>
+<h1 id="12-miért-használjuk-a-prevent-módosítót">12. Miért használjuk a <code>.prevent</code> módosítót?</h1>
+<p>A böngésző alapértelmezés szerint egy <code>&lt;form&gt;</code> elküldésekor újratöltheti az oldalt.</p>
+<p>Vue-ban ezért gyakran ezt írjuk:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;form @submit.prevent="submitForm"&gt;
+</code></pre></div>
+<p>A <code>.prevent</code> megakadályozza az alapértelmezett működést.</p>
+<p>Ez lényegében olyan, mintha:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token keyword">function</span> <span class="token function">submitForm</span><span class="token punctuation">(</span><span class="token parameter">event</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    event<span class="token punctuation">.</span><span class="token method function property-access">preventDefault</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>megoldást alkalmaznánk.</p>
+<hr>
+<h1 id="13-az-eseményobjektum-használata">13. Az eseményobjektum használata</h1>
+<p>Természetesen közvetlenül az eseményobjektumot is kezelhetjük:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;form @submit="submitForm"&gt;
+</code></pre></div>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token keyword">function</span> <span class="token function">submitForm</span><span class="token punctuation">(</span><span class="token parameter">event</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    event<span class="token punctuation">.</span><span class="token method function property-access">preventDefault</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token console class-name">console</span><span class="token punctuation">.</span><span class="token method function property-access">log</span><span class="token punctuation">(</span><span class="token string">'Űrlap elküldése'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>A <code>v-model</code> használata mellett azonban a mezők értékeit általában egyszerűbb a reaktív változókból elérni.</p>
+<hr>
+<h1 id="14-input-módosítók">14. Input módosítók</h1>
+<p>A <code>v-model</code> több módosítóval is rendelkezik.</p>
+<h2 id="trim"><code>.trim</code></h2>
+<p>Eltávolítja a szöveg elején és végén található felesleges szóközöket:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;input v-model.trim="name" /&gt;
+</code></pre></div>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">"  Péter  "
+</code></pre></div>
+<p>helyett:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">"Péter"
+</code></pre></div>
+<p>kerülhet az állapotba.</p>
+<hr>
+<h1 id="15-number">15. <code>.number</code></h1>
+<p>Számként próbálja kezelni az input értékét:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;input type="number" v-model.number="age" /&gt;
+</code></pre></div>
+<p>Így például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">25
+</code></pre></div>
+<p>számként kerülhet az állapotba, nem szövegként.</p>
+<hr>
+<h1 id="16-lazy">16. <code>.lazy</code></h1>
+<p>A <code>v-model.lazy</code> az értéket nem minden gépeléskor frissíti, hanem általában a <code>change</code> eseménynél:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;input v-model.lazy="name" /&gt;
+</code></pre></div>
+<p>Normál esetben:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">gépelés → azonnali frissítés
+</code></pre></div>
+<p><code>.lazy</code> esetén:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">gépelés → nincs azonnali frissítés
+       ↓
+change esemény
+       ↓
+frissítés
+</code></pre></div>
+<hr>
+<h1 id="17-több-mező-kezelése">17. Több mező kezelése</h1>
+<p>Egy regisztrációs űrlap például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;script setup&gt;
+import { ref } from 'vue';
+
+const name = ref('');
+const email = ref('');
+const password = ref('');
+&lt;/script&gt;
+
+&lt;template&gt;
+    &lt;form&gt;
+        &lt;input
+            type="text"
+            v-model="name"
+            placeholder="Név"
+        /&gt;
+
+        &lt;input
+            type="email"
+            v-model="email"
+            placeholder="E-mail"
+        /&gt;
+
+        &lt;input
+            type="password"
+            v-model="password"
+            placeholder="Jelszó"
+        /&gt;
+    &lt;/form&gt;
+&lt;/template&gt;
+</code></pre></div>
+<p>Az állapot:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">name
+email
+password
+</code></pre></div>
+<p>külön-külön tartalmazza az egyes mezők értékét.</p>
+<hr>
+<h1 id="18-űrlapadatok-objektumban">18. Űrlapadatok objektumban</h1>
+<p>Nagyobb űrlapnál célszerű lehet egy objektumban tárolni az adatokat.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;script setup&gt;
+import { reactive } from 'vue';
+
+const form = reactive({
+    name: '',
+    email: '',
+    password: '',
+});
+&lt;/script&gt;
+
+&lt;template&gt;
+    &lt;input v-model="form.name" /&gt;
+    &lt;input v-model="form.email" /&gt;
+    &lt;input v-model="form.password" /&gt;
+&lt;/template&gt;
+</code></pre></div>
+<p>Így az űrlap adatai egyetlen objektumban találhatók:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript">form<span class="token punctuation">.</span><span class="token property-access">name</span><span class="token punctuation">;</span>
+form<span class="token punctuation">.</span><span class="token property-access">email</span><span class="token punctuation">;</span>
+form<span class="token punctuation">.</span><span class="token property-access">password</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Ez különösen hasznos összetettebb űrlapok esetén.</p>
+<hr>
+<h1 id="19-űrlap-elküldése">19. Űrlap elküldése</h1>
+<p>Egy teljesebb példa:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;script setup&gt;
+import { reactive } from 'vue';
+
+const form = reactive({
+    name: '',
+    email: '',
+});
+
+function submitForm() {
+    console.log(form);
+}
+&lt;/script&gt;
+
+&lt;template&gt;
+    &lt;form @submit.prevent="submitForm"&gt;
+        &lt;input
+            v-model="form.name"
+            placeholder="Név"
+        /&gt;
+
+        &lt;input
+            v-model="form.email"
+            placeholder="E-mail"
+        /&gt;
+
+        &lt;button type="submit"&gt;Küldés&lt;/button&gt;
+    &lt;/form&gt;
+&lt;/template&gt;
+</code></pre></div>
+<p>A <code>submitForm()</code> meghívásakor a <code>form</code> objektum tartalmazza az aktuálisan megadott adatokat.</p>
+<hr>
+<h1 id="20-adatok-elküldése-backendnek">20. Adatok elküldése backendnek</h1>
+<p>Az űrlapadatokat később például egy API-nak is elküldhetjük.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token keyword">async</span> <span class="token keyword">function</span> <span class="token function">submitForm</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">const</span> response <span class="token operator">=</span> <span class="token keyword control-flow">await</span> <span class="token function">fetch</span><span class="token punctuation">(</span><span class="token string">'/api/users'</span><span class="token punctuation">,</span> <span class="token punctuation">{</span>
+        <span class="token literal-property property">method</span><span class="token operator">:</span> <span class="token string">'POST'</span><span class="token punctuation">,</span>
+        <span class="token literal-property property">headers</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+            <span class="token string-property property">'Content-Type'</span><span class="token operator">:</span> <span class="token string">'application/json'</span><span class="token punctuation">,</span>
+        <span class="token punctuation">}</span><span class="token punctuation">,</span>
+        <span class="token literal-property property">body</span><span class="token operator">:</span> <span class="token known-class-name class-name">JSON</span><span class="token punctuation">.</span><span class="token method function property-access">stringify</span><span class="token punctuation">(</span>form<span class="token punctuation">)</span><span class="token punctuation">,</span>
+    <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>A Vue feladata ebben az esetben elsősorban az, hogy:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">input
+  ↓
+v-model
+  ↓
+reaktív állapot
+  ↓
+submitForm()
+  ↓
+fetch()
+  ↓
+backend / API
+</code></pre></div>
+<hr>
+<h1 id="összefoglaló-táblázat">Összefoglaló táblázat</h1>
 <table>
 <thead>
 <tr>
-<th>Fogalom</th>
-<th>Jelentés</th>
+<th>Elem</th>
+<th>Vue megoldás</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>State változás</strong></td>
-<td>Az állapot új értéket kap</td>
+<td>Szöveges input</td>
+<td><code>v-model</code></td>
 </tr>
 <tr>
-<td><strong>Render</strong></td>
-<td>A komponens újra lefut, és új JSX-eredmény keletkezik</td>
+<td><code>textarea</code></td>
+<td><code>v-model</code></td>
 </tr>
 <tr>
-<td><strong>DOM-frissítés</strong></td>
-<td>A React a tényleges DOM-ban elvégzi a szükséges változtatásokat</td>
+<td>Checkbox</td>
+<td><code>v-model</code></td>
+</tr>
+<tr>
+<td>Radio button</td>
+<td><code>v-model</code></td>
+</tr>
+<tr>
+<td><code>select</code></td>
+<td><code>v-model</code></td>
+</tr>
+<tr>
+<td>Űrlap</td>
+<td><code>@submit</code></td>
+</tr>
+<tr>
+<td>Oldal újratöltésének megakadályozása</td>
+<td><code>@submit.prevent</code></td>
+</tr>
+<tr>
+<td>Szóközök eltávolítása</td>
+<td><code>v-model.trim</code></td>
+</tr>
+<tr>
+<td>Számérték kezelése</td>
+<td><code>v-model.number</code></td>
+</tr>
+<tr>
+<td>Frissítés <code>change</code> eseménynél</td>
+<td><code>v-model.lazy</code></td>
 </tr>
 </tbody>
 </table>
-<p>Tehát nem teljesen pontos azt mondani, hogy:</p>
+<hr>
+<h1 id="a-legfontosabb-gondolat">A legfontosabb gondolat</h1>
+<p>Vue.js-ben az űrlapok kezelésének legfontosabb eszköze a <strong><code>v-model</code></strong>.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;input v-model="name" /&gt;
+</code></pre></div>
+<p>A <code>v-model</code> összekapcsolja:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">HTML input
+     ↕
+reaktív állapot
+</code></pre></div>
+<p>Az űrlap elküldését pedig általában:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;form @submit.prevent="submitForm"&gt;
+</code></pre></div>
+<p>formában kezeljük.</p>
+<p><strong>Tehát röviden:</strong></p>
 <blockquote>
-<p>„A state változásakor a teljes DOM újraépül.”</p>
+<p><strong><code>v-model</code> → mezők értékének kezelése</strong><br>
+<strong><code>@submit</code> → űrlap elküldésének kezelése</strong><br>
+<strong><code>.prevent</code> → alapértelmezett elküldés megakadályozása</strong><br>
+<strong><code>ref()</code> / <code>reactive()</code> → az űrlap adatainak reaktív tárolása</strong></p>
 </blockquote>
-<p>Pontosabban:</p>
-<blockquote>
-<p><strong>A state változása új renderelést válthat ki, amelynek eredményét a React összeveti a korábbi render eredményével, majd csak a szükséges DOM-változtatásokat hajtja végre.</strong></p>
-</blockquote>
-<p>Ez kapcsolódik a <strong>virtuális DOM</strong> és a <strong>reconciliation</strong> fogalmához is.</p>
 </div></article>
 </body>
 </html>

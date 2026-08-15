@@ -36,663 +36,869 @@ html,body{margin:0;background-color:var(--mdv-color-bg)}html{--mdv-toc-width: 0;
 </style>
 </head>
 <body>
-<article class="mdv-root"><div class="mdv-content"><h1 id="hogyan-tudjuk-kezelni-a-tömböket-reactjs-esetén-a-végén-feladatokkal">Hogyan tudjuk kezelni a <code>tömböket</code> <code>React.js</code> esetén? (A végén feladatokkal!)</h1>
-<p>A React alkalmazásokban nagyon gyakran dolgozunk <strong>tömbökkel (array)</strong>. Például:</p>
+<article class="mdv-root"><div class="mdv-content"><h1 id="hogyan-tudjuk-kezelni-a-dinamikus-listákat-vuejs-esetén-végén-feladatokkal">Hogyan tudjuk kezelni a <code>dinamikus listákat</code> <code>Vue.js</code> esetén? (Végén feladatokkal!)</h1>
+<p>A <strong>dinamikus lista</strong> olyan lista, amelynek tartalma futás közben <strong>változhat</strong>. Például a felhasználó új elemeket adhat hozzá, törölhet elemeket, módosíthatja őket, vagy különböző feltételek alapján szűrheti a listát.</p>
+<p>Vue.js esetén a dinamikus listák kezelésének legfontosabb eszközei:</p>
 <ul>
-<li>felhasználók listája,</li>
-<li>könyvek listája,</li>
-<li>termékek,</li>
-<li>feladatok,</li>
-<li>üzenetek,</li>
-<li>kosár elemei stb.</li>
+<li><code>ref()</code></li>
+<li><code>reactive()</code></li>
+<li><code>v-for</code></li>
+<li><code>:key</code></li>
+<li>eseménykezelés, például <code>@click</code></li>
+<li><code>v-model</code></li>
+<li><code>computed()</code></li>
+<li>JavaScript tömbmetódusok, például <code>push()</code>, <code>splice()</code>, <code>filter()</code>, <code>find()</code>.</li>
 </ul>
-<p>A legfontosabb különbség a hagyományos JavaScripthez képest az, hogy ha a tömb <strong>state</strong>, akkor <strong>nem szabad közvetlenül módosítani</strong>. Ehelyett új tömböt kell létrehozni, és azt kell átadni a state setterének.</p>
+<p>A legfontosabb előny, hogy a Vue <strong>reaktívan követi a lista változásait</strong>, ezért a felület automatikusan frissül.</p>
 <hr>
-<h1 id="1-tömb-létrehozása">1. Tömb létrehozása</h1>
-<p>Egy egyszerű tömb:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">const</span> books <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token string">'Django'</span><span class="token punctuation">,</span> <span class="token string">'React'</span><span class="token punctuation">,</span> <span class="token string">'Node.js'</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+<h1 id="1-mit-jelent-a-dinamikus-lista">1. Mit jelent a dinamikus lista?</h1>
+<p>Egy statikus lista például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;template&gt;
+    &lt;ul&gt;
+        &lt;li&gt;Alma&lt;/li&gt;
+        &lt;li&gt;Körte&lt;/li&gt;
+        &lt;li&gt;Szilva&lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/template&gt;
 </code></pre></div>
-<p>Reactben ezt egyszerűen megjeleníthetjük:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">function</span> <span class="token function"><span class="token maybe-class-name">App</span></span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword">const</span> books <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token string">'Django'</span><span class="token punctuation">,</span> <span class="token string">'React'</span><span class="token punctuation">,</span> <span class="token string">'Node.js'</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+<p>Itt a lista elemei előre meghatározottak.</p>
+<p>Ezzel szemben dinamikus lista esetén az elemeket egy tömbből származtatjuk:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;script setup&gt;
+import { ref } from 'vue';
 
-    <span class="token keyword control-flow">return</span> <span class="token punctuation">(</span>
-        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>ul</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-            </span><span class="token punctuation">{</span>books<span class="token punctuation">.</span><span class="token method function property-access">map</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token parameter">book</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token punctuation">(</span>
-                <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>li</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">{</span>book<span class="token punctuation">}</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>li</span><span class="token punctuation">&gt;</span></span>
-            <span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">}</span><span class="token plain-text">
-        </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>ul</span><span class="token punctuation">&gt;</span></span>
-    <span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
+const fruits = ref(['Alma', 'Körte', 'Szilva']);
+&lt;/script&gt;
 </code></pre></div>
-<p>Itt a legfontosabb módszer a <strong><code>map()</code></strong>.</p>
+<p>A template-ben:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;template&gt;
+    &lt;ul&gt;
+        &lt;li
+            v-for="fruit in fruits"
+            :key="fruit"
+        &gt;
+            {{ fruit }}
+        &lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/template&gt;
+</code></pre></div>
+<p>Ha a <code>fruits</code> tömb megváltozik, a Vue a listát is automatikusan frissíti.</p>
 <hr>
-<h1 id="2-tömb-megjelenítése-map-segítségével">2. Tömb megjelenítése <code>map()</code> segítségével</h1>
-<p>A Reactben tömbből általában a JavaScript <code>map()</code> metódusával készítünk JSX-elemeket.</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">const</span> books <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token string">'Django'</span><span class="token punctuation">,</span> <span class="token string">'React'</span><span class="token punctuation">,</span> <span class="token string">'Node.js'</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+<h1 id="2-a-v-for-szerepe">2. A <code>v-for</code> szerepe</h1>
+<p>A dinamikus listák megjelenítésének egyik legfontosabb Vue-eszköze a <code>v-for</code>.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;li v-for="fruit in fruits"&gt;
+    {{ fruit }}
+&lt;/li&gt;
 </code></pre></div>
-<p>A <code>map()</code>:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token punctuation">{</span>
-    books<span class="token punctuation">.</span><span class="token method function property-access">map</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token parameter">book</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>li</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">{</span>book<span class="token punctuation">}</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>li</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
+<p>Ez azt jelenti:</p>
+<blockquote>
+<p>A <code>fruits</code> tömb minden eleméhez hozz létre egy <code>&lt;li&gt;</code> elemet.</p>
+</blockquote>
+<p>Ha a tömb:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token punctuation">[</span><span class="token string">'Alma'</span><span class="token punctuation">,</span> <span class="token string">'Körte'</span><span class="token punctuation">,</span> <span class="token string">'Szilva'</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
 </code></pre></div>
-<p>eredménye lényegében:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>li</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">Django</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>li</span><span class="token punctuation">&gt;</span></span>
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>li</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">React</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>li</span><span class="token punctuation">&gt;</span></span>
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>li</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">Node.js</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>li</span><span class="token punctuation">&gt;</span></span>
+<p>akkor a Vue lényegében ezt jeleníti meg:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="HTML"><pre data-mdv-highlighted="1" data-lang="HTML"><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>li</span><span class="token punctuation">&gt;</span></span>Alma<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>li</span><span class="token punctuation">&gt;</span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>li</span><span class="token punctuation">&gt;</span></span>Körte<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>li</span><span class="token punctuation">&gt;</span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>li</span><span class="token punctuation">&gt;</span></span>Szilva<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>li</span><span class="token punctuation">&gt;</span></span>
 </code></pre></div>
-<p>Tehát:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Tömb
- │
- ▼
-map()
- │
- ├── "Django"   → &lt;li&gt;Django&lt;/li&gt;
- ├── "React"    → &lt;li&gt;React&lt;/li&gt;
- └── "Node.js"  → &lt;li&gt;Node.js&lt;/li&gt;
-</code></pre></div>
+<p>A <code>v-for</code> tehát összekapcsolja a <strong>tömböt és a felületet</strong>.</p>
 <hr>
-<h1 id="3-a-key-attribútum">3. A <code>key</code> attribútum</h1>
-<p>Ha tömbből több React-elemet renderelünk, minden elemnek célszerű <strong>egyedi <code>key</code> értéket</strong> adni.</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">const</span> books <span class="token operator">=</span> <span class="token punctuation">[</span>
-    <span class="token punctuation">{</span> <span class="token literal-property property">id</span><span class="token operator">:</span> <span class="token number">1</span><span class="token punctuation">,</span> <span class="token literal-property property">title</span><span class="token operator">:</span> <span class="token string">'Django'</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
-    <span class="token punctuation">{</span> <span class="token literal-property property">id</span><span class="token operator">:</span> <span class="token number">2</span><span class="token punctuation">,</span> <span class="token literal-property property">title</span><span class="token operator">:</span> <span class="token string">'React'</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
-    <span class="token punctuation">{</span> <span class="token literal-property property">id</span><span class="token operator">:</span> <span class="token number">3</span><span class="token punctuation">,</span> <span class="token literal-property property">title</span><span class="token operator">:</span> <span class="token string">'Node.js'</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
-<span class="token punctuation">]</span><span class="token punctuation">;</span>
+<h1 id="3-miért-szükséges-a-key">3. Miért szükséges a <code>:key</code>?</h1>
+<p>Dinamikus listáknál különösen fontos az egyedi <code>key</code>.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;li v-for="fruit in fruits" :key="fruit.id"&gt;
+    {{ fruit.name }}
+&lt;/li&gt;
 </code></pre></div>
-<p>Megjelenítés:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>ul</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-    </span><span class="token punctuation">{</span>books<span class="token punctuation">.</span><span class="token method function property-access">map</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token parameter">book</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token punctuation">(</span>
-        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>li</span> <span class="token attr-name">key</span><span class="token script language-javascript"><span class="token script-punctuation punctuation">=</span><span class="token punctuation">{</span>book<span class="token punctuation">.</span><span class="token property-access">id</span><span class="token punctuation">}</span></span><span class="token punctuation">&gt;</span></span><span class="token punctuation">{</span>book<span class="token punctuation">.</span><span class="token property-access">title</span><span class="token punctuation">}</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>li</span><span class="token punctuation">&gt;</span></span>
-    <span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">}</span><span class="token plain-text">
-</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>ul</span><span class="token punctuation">&gt;</span></span>
-</code></pre></div>
-<p>A <code>key</code> segítségével a React hatékonyabban tudja követni, hogy a listában melyik elem melyik.</p>
-<h3 id="fontos">Fontos</h3>
-<p>Lehetőleg ne ezt használjuk:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx">key <span class="token operator">=</span> <span class="token punctuation">{</span> index <span class="token punctuation">}</span><span class="token punctuation">;</span>
-</code></pre></div>
-<p>ha a lista elemei hozzáadhatók, törölhetők vagy átrendezhetők.</p>
-<p>Jobb:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx">key<span class="token operator">=</span><span class="token punctuation">{</span>book<span class="token punctuation">.</span><span class="token property-access">id</span><span class="token punctuation">}</span>
+<p>A <code>key</code> segítségével a Vue azonosítani tudja az egyes listaelemeket.</p>
+<p>Ez különösen fontos akkor, amikor:</p>
+<ul>
+<li>elemet adunk hozzá;</li>
+<li>elemet törlünk;</li>
+<li>elemeket rendezünk;</li>
+<li>elemeket cserélünk;</li>
+<li>a lista sorrendje megváltozik.</li>
+</ul>
+<p>Ha objektumokat használunk, általában az egyedi <code>id</code> a legjobb választás:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">:key="fruit.id"
 </code></pre></div>
 <hr>
-<h1 id="4-tömb-state-ként">4. Tömb state-ként</h1>
-<p>Ha a tömb változhat, akkor state-ként tároljuk:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">const</span> <span class="token punctuation">[</span>books<span class="token punctuation">,</span> setBooks<span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token function">useState</span><span class="token punctuation">(</span><span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-</code></pre></div>
-<p>Kezdetben:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">books = []
-</code></pre></div>
-<hr>
-<h1 id="5-elem-hozzáadása-a-tömbhöz">5. Elem hozzáadása a tömbhöz</h1>
-<p>Tegyük fel, hogy van:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">const</span> <span class="token punctuation">[</span>books<span class="token punctuation">,</span> setBooks<span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token function">useState</span><span class="token punctuation">(</span><span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-</code></pre></div>
-<p>Új könyvet így adhatunk hozzá:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token function">setBooks</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token parameter">previousBooks</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token punctuation">[</span><span class="token spread operator">...</span>previousBooks<span class="token punctuation">,</span> newBook<span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-</code></pre></div>
-<p>A <code>...</code> a <strong>spread operátor</strong>.</p>
-<p>Például:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">const</span> books <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token string">'Django'</span><span class="token punctuation">,</span> <span class="token string">'React'</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+<h1 id="4-reaktív-lista-ref-segítségével">4. Reaktív lista <code>ref()</code> segítségével</h1>
+<p>Dinamikus lista esetén gyakran <code>ref()</code> segítségével hozzuk létre a tömböt:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;script setup&gt;
+import { ref } from 'vue';
 
-<span class="token keyword">const</span> newBooks <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token spread operator">...</span>books<span class="token punctuation">,</span> <span class="token string">'Node.js'</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+const tasks = ref([]);
+&lt;/script&gt;
 </code></pre></div>
-<p>Az eredmény:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">[
-    "Django",
-    "React",
-    "Node.js"
-]
+<p>A tömb kezdetben üres.</p>
+<p>Ha hozzáadunk egy elemet:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript">tasks<span class="token punctuation">.</span><span class="token property-access">value</span><span class="token punctuation">.</span><span class="token method function property-access">push</span><span class="token punctuation">(</span><span class="token string">'Tanulás'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
 </code></pre></div>
+<p>akkor a Vue érzékeli a változást.</p>
+<p>Ha a template:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;ul&gt;
+    &lt;li
+        v-for="task in tasks"
+        :key="task"
+    &gt;
+        {{ task }}
+    &lt;/li&gt;
+&lt;/ul&gt;
+</code></pre></div>
+<p>akkor az új elem automatikusan megjelenik.</p>
 <hr>
-<h1 id="6-miért-nem-használjuk-a-push-metódust">6. Miért nem használjuk a <code>push()</code> metódust?</h1>
-<p>Ezt ne csináljuk state esetén:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx">books<span class="token punctuation">.</span><span class="token method function property-access">push</span><span class="token punctuation">(</span>newBook<span class="token punctuation">)</span><span class="token punctuation">;</span>
-</code></pre></div>
-<p>majd:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token function">setBooks</span><span class="token punctuation">(</span>books<span class="token punctuation">)</span><span class="token punctuation">;</span>
-</code></pre></div>
-<p>A probléma az, hogy a <code>push()</code> <strong>közvetlenül módosítja az eredeti tömböt</strong>.</p>
-<p>Reactben inkább:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token function">setBooks</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token parameter">previousBooks</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token punctuation">[</span><span class="token spread operator">...</span>previousBooks<span class="token punctuation">,</span> newBook<span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-</code></pre></div>
-<p>Ez új tömböt hoz létre.</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">régi tömb
-   │
-   ├── Django
-   └── React
+<h1 id="5-elem-hozzáadása-a-listához">5. Elem hozzáadása a listához</h1>
+<p>Egy gomb segítségével például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;script setup&gt;
+import { ref } from 'vue';
 
-        ↓ spread
+const tasks = ref([]);
 
-új tömb
-   │
-   ├── Django
-   ├── React
-   └── Node.js
+function addTask() {
+    tasks.value.push('Új feladat');
+}
+&lt;/script&gt;
+
+&lt;template&gt;
+    &lt;button @click="addTask"&gt;Hozzáadás&lt;/button&gt;
+
+    &lt;ul&gt;
+        &lt;li
+            v-for="task in tasks"
+            :key="task"
+        &gt;
+            {{ task }}
+        &lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/template&gt;
+</code></pre></div>
+<p>A gomb minden megnyomásakor új elem kerül a tömbbe.</p>
+<hr>
+<h1 id="6-felhasználó-által-megadott-elem-hozzáadása">6. Felhasználó által megadott elem hozzáadása</h1>
+<p>Gyakoribb, hogy az elem nem előre meghatározott szöveg.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;script setup&gt;
+import { ref } from 'vue';
+
+const newTask = ref('');
+const tasks = ref([]);
+
+function addTask() {
+    tasks.value.push(newTask.value);
+    newTask.value = '';
+}
+&lt;/script&gt;
+
+&lt;template&gt;
+    &lt;input v-model="newTask" /&gt;
+
+    &lt;button @click="addTask"&gt;Hozzáadás&lt;/button&gt;
+
+    &lt;ul&gt;
+        &lt;li
+            v-for="task in tasks"
+            :key="task"
+        &gt;
+            {{ task }}
+        &lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/template&gt;
+</code></pre></div>
+<p>A folyamat:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">input
+  ↓
+v-model
+  ↓
+newTask
+  ↓
+addTask()
+  ↓
+tasks.push()
+  ↓
+Vue érzékeli a változást
+  ↓
+lista frissül
 </code></pre></div>
 <hr>
 <h1 id="7-elem-törlése">7. Elem törlése</h1>
-<p>Tegyük fel, hogy az <code>id</code> alapján szeretnénk törölni:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token function">setBooks</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token parameter">previousBooks</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> previousBooks<span class="token punctuation">.</span><span class="token method function property-access">filter</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token parameter">book</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> book<span class="token punctuation">.</span><span class="token property-access">id</span> <span class="token operator">!==</span> id<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<p>Dinamikus listáknál gyakori feladat az elem törlése.</p>
+<p>Objektumok esetén például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token keyword">function</span> <span class="token function">deleteTask</span><span class="token punctuation">(</span><span class="token parameter">id</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    tasks<span class="token punctuation">.</span><span class="token property-access">value</span> <span class="token operator">=</span> tasks<span class="token punctuation">.</span><span class="token property-access">value</span><span class="token punctuation">.</span><span class="token method function property-access">filter</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token parameter">task</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> task<span class="token punctuation">.</span><span class="token property-access">id</span> <span class="token operator">!==</span> id<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
 </code></pre></div>
-<p>A <code>filter()</code> új tömböt hoz létre.</p>
+<p>A template:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;li v-for="task in tasks" :key="task.id"&gt;
+    {{ task.title }}
+
+    &lt;button @click="deleteTask(task.id)"&gt;
+        Törlés
+    &lt;/button&gt;
+&lt;/li&gt;
+</code></pre></div>
+<p>A gomb megnyomásakor csak az adott elem kerül ki a tömbből.</p>
+<hr>
+<h1 id="8-miért-hasznos-az-id">8. Miért hasznos az <code>id</code>?</h1>
+<p>Dinamikus listákban célszerű az elemeknek egyedi azonosítót adni.</p>
 <p>Például:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token punctuation">[</span>
-    <span class="token punctuation">{</span> <span class="token literal-property property">id</span><span class="token operator">:</span> <span class="token number">1</span><span class="token punctuation">,</span> <span class="token literal-property property">title</span><span class="token operator">:</span> <span class="token string">'Django'</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
-    <span class="token punctuation">{</span> <span class="token literal-property property">id</span><span class="token operator">:</span> <span class="token number">2</span><span class="token punctuation">,</span> <span class="token literal-property property">title</span><span class="token operator">:</span> <span class="token string">'React'</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
-    <span class="token punctuation">{</span> <span class="token literal-property property">id</span><span class="token operator">:</span> <span class="token number">3</span><span class="token punctuation">,</span> <span class="token literal-property property">title</span><span class="token operator">:</span> <span class="token string">'Node.js'</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
-<span class="token punctuation">]</span><span class="token punctuation">;</span>
-</code></pre></div>
-<p>Ha a <code>2</code> azonosítójú elemet töröljük:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx">previousBooks<span class="token punctuation">.</span><span class="token method function property-access">filter</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token parameter">book</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> book<span class="token punctuation">.</span><span class="token property-access">id</span> <span class="token operator">!==</span> <span class="token number">2</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-</code></pre></div>
-<p>eredménye:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token punctuation">[</span>
-    <span class="token punctuation">{</span> <span class="token literal-property property">id</span><span class="token operator">:</span> <span class="token number">1</span><span class="token punctuation">,</span> <span class="token literal-property property">title</span><span class="token operator">:</span> <span class="token string">'Django'</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
-    <span class="token punctuation">{</span> <span class="token literal-property property">id</span><span class="token operator">:</span> <span class="token number">3</span><span class="token punctuation">,</span> <span class="token literal-property property">title</span><span class="token operator">:</span> <span class="token string">'Node.js'</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
-<span class="token punctuation">]</span><span class="token punctuation">;</span>
-</code></pre></div>
-<hr>
-<h1 id="8-elem-módosítása">8. Elem módosítása</h1>
-<p>A <code>map()</code> segítségével egy elem módosítható:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token function">setBooks</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token parameter">previousBooks</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span>
-    previousBooks<span class="token punctuation">.</span><span class="token method function property-access">map</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token parameter">book</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span>
-        book<span class="token punctuation">.</span><span class="token property-access">id</span> <span class="token operator">===</span> id <span class="token operator">?</span> <span class="token punctuation">{</span> <span class="token spread operator">...</span>book<span class="token punctuation">,</span> <span class="token literal-property property">title</span><span class="token operator">:</span> <span class="token string">'Új cím'</span> <span class="token punctuation">}</span> <span class="token operator">:</span> book<span class="token punctuation">,</span>
-    <span class="token punctuation">)</span><span class="token punctuation">,</span>
-<span class="token punctuation">)</span><span class="token punctuation">;</span>
-</code></pre></div>
-<p>A logika:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Minden könyv
-     │
-     ▼
-map()
-     │
-     ├── id === keresett id
-     │       ↓
-     │    módosítjuk
-     │
-     └── egyéb
-             ↓
-         változatlanul hagyjuk
-</code></pre></div>
-<hr>
-<h1 id="9-objektumokat-tartalmazó-tömb">9. Objektumokat tartalmazó tömb</h1>
-<p>A gyakorlatban gyakran nem egyszerű értékekből áll a tömb, hanem objektumokból:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">const</span> books <span class="token operator">=</span> <span class="token punctuation">[</span>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token keyword">const</span> tasks <span class="token operator">=</span> <span class="token function">ref</span><span class="token punctuation">(</span><span class="token punctuation">[</span>
     <span class="token punctuation">{</span>
         <span class="token literal-property property">id</span><span class="token operator">:</span> <span class="token number">1</span><span class="token punctuation">,</span>
-        <span class="token literal-property property">title</span><span class="token operator">:</span> <span class="token string">'Django'</span><span class="token punctuation">,</span>
-        <span class="token literal-property property">author</span><span class="token operator">:</span> <span class="token string">'John'</span><span class="token punctuation">,</span>
+        <span class="token literal-property property">title</span><span class="token operator">:</span> <span class="token string">'Tanulás'</span><span class="token punctuation">,</span>
     <span class="token punctuation">}</span><span class="token punctuation">,</span>
     <span class="token punctuation">{</span>
         <span class="token literal-property property">id</span><span class="token operator">:</span> <span class="token number">2</span><span class="token punctuation">,</span>
-        <span class="token literal-property property">title</span><span class="token operator">:</span> <span class="token string">'React'</span><span class="token punctuation">,</span>
-        <span class="token literal-property property">author</span><span class="token operator">:</span> <span class="token string">'James'</span><span class="token punctuation">,</span>
+        <span class="token literal-property property">title</span><span class="token operator">:</span> <span class="token string">'Bevásárlás'</span><span class="token punctuation">,</span>
     <span class="token punctuation">}</span><span class="token punctuation">,</span>
-<span class="token punctuation">]</span><span class="token punctuation">;</span>
+    <span class="token punctuation">{</span>
+        <span class="token literal-property property">id</span><span class="token operator">:</span> <span class="token number">3</span><span class="token punctuation">,</span>
+        <span class="token literal-property property">title</span><span class="token operator">:</span> <span class="token string">'Programozás'</span><span class="token punctuation">,</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+<span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
 </code></pre></div>
-<p>Megjelenítés:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>ul</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-    </span><span class="token punctuation">{</span>books<span class="token punctuation">.</span><span class="token method function property-access">map</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token parameter">book</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token punctuation">(</span>
-        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>li</span> <span class="token attr-name">key</span><span class="token script language-javascript"><span class="token script-punctuation punctuation">=</span><span class="token punctuation">{</span>book<span class="token punctuation">.</span><span class="token property-access">id</span><span class="token punctuation">}</span></span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-            </span><span class="token punctuation">{</span>book<span class="token punctuation">.</span><span class="token property-access">title</span><span class="token punctuation">}</span><span class="token plain-text"> - </span><span class="token punctuation">{</span>book<span class="token punctuation">.</span><span class="token property-access">author</span><span class="token punctuation">}</span><span class="token plain-text">
-        </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>li</span><span class="token punctuation">&gt;</span></span>
-    <span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">}</span><span class="token plain-text">
-</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>ul</span><span class="token punctuation">&gt;</span></span>
+<p>Ezután:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">:key="task.id"
 </code></pre></div>
+<p>és:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">@click="deleteTask(task.id)"
+</code></pre></div>
+<p>segítségével pontosan azonosíthatjuk az elemet.</p>
 <hr>
-<h1 id="10-tömb-szűrése">10. Tömb szűrése</h1>
-<p>A <code>filter()</code> nemcsak törléshez használható.</p>
-<p>Például csak az elérhető könyveket szeretnénk megjeleníteni:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">const</span> availableBooks <span class="token operator">=</span> books<span class="token punctuation">.</span><span class="token method function property-access">filter</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token parameter">book</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> book<span class="token punctuation">.</span><span class="token property-access">available</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<h1 id="9-lista-módosítása">9. Lista módosítása</h1>
+<p>Egy dinamikus lista elemei módosíthatók is.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token keyword">function</span> <span class="token function">completeTask</span><span class="token punctuation">(</span><span class="token parameter">task</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    task<span class="token punctuation">.</span><span class="token property-access">completed</span> <span class="token operator">=</span> <span class="token operator">!</span>task<span class="token punctuation">.</span><span class="token property-access">completed</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>A template:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;li v-for="task in tasks" :key="task.id"&gt;
+    {{ task.title }}
+
+    &lt;button @click="completeTask(task)"&gt;
+        Kész / Nem kész
+    &lt;/button&gt;
+&lt;/li&gt;
+</code></pre></div>
+<p>Ha a feladat állapota megváltozik, a Vue frissíti a megjelenítést.</p>
+<hr>
+<h1 id="10-dinamikus-lista-és-v-model">10. Dinamikus lista és <code>v-model</code></h1>
+<p>Ha a lista elemei szerkeszthetők, használhatunk <code>v-model</code>-t.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;li v-for="task in tasks" :key="task.id"&gt;
+    &lt;input v-model="task.title"&gt;
+&lt;/li&gt;
+</code></pre></div>
+<p>Így minden listaelemhez tartozik egy szerkeszthető input.</p>
+<p>A felhasználó módosítása közvetlenül a reaktív objektumban jelenik meg.</p>
+<hr>
+<h1 id="11-lista-szűrése">11. Lista szűrése</h1>
+<p>Dinamikus listáknál nagyon gyakori a keresés és szűrés.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token keyword">const</span> search <span class="token operator">=</span> <span class="token function">ref</span><span class="token punctuation">(</span><span class="token string">''</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Majd egy <code>computed()</code> segítségével:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token keyword">const</span> filteredTasks <span class="token operator">=</span> <span class="token function">computed</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token punctuation">{</span>
+    <span class="token keyword control-flow">return</span> tasks<span class="token punctuation">.</span><span class="token property-access">value</span><span class="token punctuation">.</span><span class="token method function property-access">filter</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token parameter">task</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span>
+        task<span class="token punctuation">.</span><span class="token property-access">title</span><span class="token punctuation">.</span><span class="token method function property-access">toLowerCase</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token method function property-access">includes</span><span class="token punctuation">(</span>search<span class="token punctuation">.</span><span class="token property-access">value</span><span class="token punctuation">.</span><span class="token method function property-access">toLowerCase</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+    <span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>A template:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;input v-model="search" placeholder="Keresés..." /&gt;
+</code></pre></div>
+<p>Így a lista a keresési szöveg változásával automatikusan változik.</p>
+<hr>
+<h1 id="12-miért-használunk-computed-ot">12. Miért használunk <code>computed()</code>-ot?</h1>
+<p>A <code>computed()</code> akkor hasznos, amikor az eredeti tömbből egy <strong>számított listát</strong> szeretnénk létrehozni.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">eredeti lista
+     ↓
+   filter()
+     ↓
+computed()
+     ↓
+szűrt lista
+</code></pre></div>
+<p>Az eredeti <code>tasks</code> tömböt nem kell módosítanunk.</p>
+<hr>
+<h1 id="13-feltételes-lista">13. Feltételes lista</h1>
+<p>A lista mellett feltételeket is használhatunk.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;ul v-if="tasks.length &gt; 0"&gt;
+
+    &lt;li
+        v-for="task in tasks"
+        :key="task.id"
+    &gt;
+        {{ task.title }}
+    &lt;/li&gt;
+
+&lt;/ul&gt;
+
+&lt;p v-else&gt;
+    Nincs feladat.
+&lt;/p&gt;
+</code></pre></div>
+<p>Ha a tömb üres:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Nincs feladat.
+</code></pre></div>
+<p>jelenik meg.</p>
+<p>Ha tartalmaz elemeket:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">A feladatlista
+</code></pre></div>
+<p>jelenik meg.</p>
+<hr>
+<h1 id="14-üres-lista-kezelése">14. Üres lista kezelése</h1>
+<p>Ez nagyon gyakori minta:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;template&gt;
+    &lt;div v-if="tasks.length"&gt;
+        &lt;ul&gt;
+            &lt;li
+                v-for="task in tasks"
+                :key="task.id"
+            &gt;
+                {{ task.title }}
+            &lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/div&gt;
+
+    &lt;p v-else&gt;A lista üres.&lt;/p&gt;
+&lt;/template&gt;
+</code></pre></div>
+<p>A:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">v-if="tasks.length"
+</code></pre></div>
+<p>feltétel igaz, ha a tömb legalább egy elemet tartalmaz.</p>
+<hr>
+<h1 id="15-lista-rendezése">15. Lista rendezése</h1>
+<p>A dinamikus lista rendezhető is.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token keyword">const</span> sortedTasks <span class="token operator">=</span> <span class="token function">computed</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token punctuation">{</span>
+    <span class="token keyword control-flow">return</span> <span class="token punctuation">[</span><span class="token spread operator">...</span>tasks<span class="token punctuation">.</span><span class="token property-access">value</span><span class="token punctuation">]</span><span class="token punctuation">.</span><span class="token method function property-access">sort</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token parameter">a<span class="token punctuation">,</span> b</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> a<span class="token punctuation">.</span><span class="token property-access">title</span><span class="token punctuation">.</span><span class="token method function property-access">localeCompare</span><span class="token punctuation">(</span>b<span class="token punctuation">.</span><span class="token property-access">title</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>A template:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;li v-for="task in sortedTasks" :key="task.id"&gt;
+    {{ task.title }}
+&lt;/li&gt;
+</code></pre></div>
+<p>Fontos, hogy a példában másolatot készítünk:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token punctuation">[</span><span class="token spread operator">...</span>tasks<span class="token punctuation">.</span><span class="token property-access">value</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>így nem módosítjuk közvetlenül az eredeti tömböt.</p>
+<hr>
+<h1 id="16-többféle-lista-megjelenítése">16. Többféle lista megjelenítése</h1>
+<p>A felhasználó például kiválaszthatja, hogy milyen elemeket szeretne látni:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Minden
+Aktív
+Befejezett
+</code></pre></div>
+<p>Ehhez használhatunk egy állapotváltozót:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token keyword">const</span> filter <span class="token operator">=</span> <span class="token function">ref</span><span class="token punctuation">(</span><span class="token string">'all'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
 </code></pre></div>
 <p>Majd:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token punctuation">{</span>
-    availableBooks<span class="token punctuation">.</span><span class="token method function property-access">map</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token parameter">book</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span> <span class="token attr-name">key</span><span class="token script language-javascript"><span class="token script-punctuation punctuation">=</span><span class="token punctuation">{</span>book<span class="token punctuation">.</span><span class="token property-access">id</span><span class="token punctuation">}</span></span><span class="token punctuation">&gt;</span></span><span class="token punctuation">{</span>book<span class="token punctuation">.</span><span class="token property-access">title</span><span class="token punctuation">}</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token keyword">const</span> filteredTasks <span class="token operator">=</span> <span class="token function">computed</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token punctuation">{</span>
+    <span class="token keyword control-flow">if</span> <span class="token punctuation">(</span>filter<span class="token punctuation">.</span><span class="token property-access">value</span> <span class="token operator">===</span> <span class="token string">'active'</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword control-flow">return</span> tasks<span class="token punctuation">.</span><span class="token property-access">value</span><span class="token punctuation">.</span><span class="token method function property-access">filter</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token parameter">task</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token operator">!</span>task<span class="token punctuation">.</span><span class="token property-access">completed</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token keyword control-flow">if</span> <span class="token punctuation">(</span>filter<span class="token punctuation">.</span><span class="token property-access">value</span> <span class="token operator">===</span> <span class="token string">'completed'</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword control-flow">return</span> tasks<span class="token punctuation">.</span><span class="token property-access">value</span><span class="token punctuation">.</span><span class="token method function property-access">filter</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token parameter">task</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> task<span class="token punctuation">.</span><span class="token property-access">completed</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token keyword control-flow">return</span> tasks<span class="token punctuation">.</span><span class="token property-access">value</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>A megjelenített lista ezután:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;li v-for="task in filteredTasks" :key="task.id"&gt;
+    {{ task.title }}
+&lt;/li&gt;
 </code></pre></div>
 <hr>
-<h1 id="11-filter-közvetlenül-jsx-ben">11. <code>filter()</code> közvetlenül JSX-ben</h1>
-<p>Akár közvetlenül is:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token punctuation">{</span>
-    books
-        <span class="token punctuation">.</span><span class="token method function property-access">filter</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token parameter">book</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> book<span class="token punctuation">.</span><span class="token property-access">available</span><span class="token punctuation">)</span>
-        <span class="token punctuation">.</span><span class="token method function property-access">map</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token parameter">book</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>li</span> <span class="token attr-name">key</span><span class="token script language-javascript"><span class="token script-punctuation punctuation">=</span><span class="token punctuation">{</span>book<span class="token punctuation">.</span><span class="token property-access">id</span><span class="token punctuation">}</span></span><span class="token punctuation">&gt;</span></span><span class="token punctuation">{</span>book<span class="token punctuation">.</span><span class="token property-access">title</span><span class="token punctuation">}</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>li</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
+<h1 id="17-listaelemek-komponensekben">17. Listaelemek komponensekben</h1>
+<p>Nagyobb alkalmazásokban nem feltétlenül célszerű minden listaelemet ugyanabban a komponensben kezelni.</p>
+<p>Létrehozhatunk például egy:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">TaskItem.vue
 </code></pre></div>
-<p>Ez azt jelenti:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">books
-  ↓
+<p>komponenst.</p>
+<p>A szülő:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;TaskItem v-for="task in tasks" :key="task.id" :task="task" /&gt;
+</code></pre></div>
+<p>A folyamat:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">tasks tömb
+    ↓
+v-for
+    ↓
+TaskItem
+    ↓
+task prop
+</code></pre></div>
+<p>Így a listaelemek külön komponensbe szervezhetők.</p>
+<hr>
+<h1 id="18-esemény-továbbítása-gyermekkomponensből">18. Esemény továbbítása gyermekkomponensből</h1>
+<p>Ha a <code>TaskItem</code> gyermekkomponensben van egy törlés gomb, akkor az eseményt továbbíthatja a szülőnek.</p>
+<p>Gyermek:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;button @click="$emit('delete', task.id)"&gt;
+    Törlés
+&lt;/button&gt;
+</code></pre></div>
+<p>Szülő:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;TaskItem
+    v-for="task in tasks"
+    :key="task.id"
+    :task="task"
+    @delete="deleteTask"
+/&gt;
+</code></pre></div>
+<p>Így:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">TaskItem
+   │
+   │ delete esemény
+   ↓
+szülőkomponens
+   │
+   ↓
+deleteTask()
+   │
+   ↓
+tasks tömb módosítása
+</code></pre></div>
+<p>Ez nagyon fontos minta nagyobb Vue-alkalmazásokban.</p>
+<hr>
+<h1 id="19-dinamikus-lista-és-reactive">19. Dinamikus lista és <code>reactive()</code></h1>
+<p>A <code>ref()</code> mellett <code>reactive()</code> is használható:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token keyword module">import</span> <span class="token imports"><span class="token punctuation">{</span> reactive <span class="token punctuation">}</span></span> <span class="token keyword module">from</span> <span class="token string">'vue'</span><span class="token punctuation">;</span>
+
+<span class="token keyword">const</span> tasks <span class="token operator">=</span> <span class="token function">reactive</span><span class="token punctuation">(</span><span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Ilyenkor nincs <code>.value</code>:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript">tasks<span class="token punctuation">.</span><span class="token method function property-access">push</span><span class="token punctuation">(</span><span class="token punctuation">{</span>
+    <span class="token literal-property property">id</span><span class="token operator">:</span> <span class="token number">1</span><span class="token punctuation">,</span>
+    <span class="token literal-property property">title</span><span class="token operator">:</span> <span class="token string">'Tanulás'</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Míg <code>ref()</code> esetén:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript">tasks<span class="token punctuation">.</span><span class="token property-access">value</span><span class="token punctuation">.</span><span class="token method function property-access">push</span><span class="token punctuation">(</span><span class="token punctuation">{</span>
+    <span class="token literal-property property">id</span><span class="token operator">:</span> <span class="token number">1</span><span class="token punctuation">,</span>
+    <span class="token literal-property property">title</span><span class="token operator">:</span> <span class="token string">'Tanulás'</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Mindkét megoldás reaktív.</p>
+<hr>
+<h1 id="20-komplex-dinamikus-lista">20. Komplex dinamikus lista</h1>
+<p>Egy valós alkalmazásban a lista például ilyen lehet:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token keyword">const</span> products <span class="token operator">=</span> <span class="token function">ref</span><span class="token punctuation">(</span><span class="token punctuation">[</span>
+    <span class="token punctuation">{</span>
+        <span class="token literal-property property">id</span><span class="token operator">:</span> <span class="token number">1</span><span class="token punctuation">,</span>
+        <span class="token literal-property property">name</span><span class="token operator">:</span> <span class="token string">'Laptop'</span><span class="token punctuation">,</span>
+        <span class="token literal-property property">price</span><span class="token operator">:</span> <span class="token number">350000</span><span class="token punctuation">,</span>
+        <span class="token literal-property property">available</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token punctuation">{</span>
+        <span class="token literal-property property">id</span><span class="token operator">:</span> <span class="token number">2</span><span class="token punctuation">,</span>
+        <span class="token literal-property property">name</span><span class="token operator">:</span> <span class="token string">'Monitor'</span><span class="token punctuation">,</span>
+        <span class="token literal-property property">price</span><span class="token operator">:</span> <span class="token number">120000</span><span class="token punctuation">,</span>
+        <span class="token literal-property property">available</span><span class="token operator">:</span> <span class="token boolean">false</span><span class="token punctuation">,</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token punctuation">{</span>
+        <span class="token literal-property property">id</span><span class="token operator">:</span> <span class="token number">3</span><span class="token punctuation">,</span>
+        <span class="token literal-property property">name</span><span class="token operator">:</span> <span class="token string">'Billentyűzet'</span><span class="token punctuation">,</span>
+        <span class="token literal-property property">price</span><span class="token operator">:</span> <span class="token number">25000</span><span class="token punctuation">,</span>
+        <span class="token literal-property property">available</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+<span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Ebből többféle dinamikus lista készíthető:</p>
+<ul>
+<li>összes termék;</li>
+<li>csak elérhető termékek;</li>
+<li>egy adott ár alatti termékek;</li>
+<li>keresési eredmények;</li>
+<li>ABC szerint rendezett termékek;</li>
+<li>ár szerint rendezett termékek.</li>
+</ul>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token keyword">const</span> availableProducts <span class="token operator">=</span> <span class="token function">computed</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token punctuation">{</span>
+    <span class="token keyword control-flow">return</span> products<span class="token punctuation">.</span><span class="token property-access">value</span><span class="token punctuation">.</span><span class="token method function property-access">filter</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token parameter">product</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> product<span class="token punctuation">.</span><span class="token property-access">available</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<hr>
+<h1 id="21-a-dinamikus-lista-tipikus-működése">21. A dinamikus lista tipikus működése</h1>
+<p>Egy egyszerű alkalmazásban a teljes folyamat gyakran így néz ki:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">              reaktív tömb
+                   │
+                   ↓
+                v-for
+                   │
+                   ↓
+             lista megjelenik
+                   │
+          ┌────────┼────────┐
+          ↓        ↓        ↓
+       hozzáadás  módosítás törlés
+          │        │        │
+          └────────┼────────┘
+                   ↓
+             tömb változik
+                   ↓
+             Vue érzékeli
+                   ↓
+            lista frissül
+</code></pre></div>
+<p>Ez a Vue reaktivitásának egyik nagyon fontos gyakorlati alkalmazása.</p>
+<hr>
+<h1 id="22-dinamikus-lista-teljes-példa">22. Dinamikus lista – teljes példa</h1>
+<p>Az alábbi példa egy egyszerű feladatlistát valósít meg:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;script setup&gt;
+import { ref } from 'vue';
+
+const newTask = ref('');
+
+const tasks = ref([
+    {
+        id: 1,
+        title: 'Vue tanulása',
+        completed: false,
+    },
+    {
+        id: 2,
+        title: 'Gyakorlás',
+        completed: true,
+    },
+]);
+
+function addTask() {
+    if (!newTask.value.trim()) {
+        return;
+    }
+
+    tasks.value.push({
+        id: Date.now(),
+        title: newTask.value,
+        completed: false,
+    });
+
+    newTask.value = '';
+}
+
+function deleteTask(id) {
+    tasks.value = tasks.value.filter((task) =&gt; task.id !== id);
+}
+&lt;/script&gt;
+
+&lt;template&gt;
+    &lt;input
+        v-model="newTask"
+        placeholder="Új feladat"
+    /&gt;
+
+    &lt;button @click="addTask"&gt;Hozzáadás&lt;/button&gt;
+
+    &lt;ul&gt;
+        &lt;li
+            v-for="task in tasks"
+            :key="task.id"
+        &gt;
+            &lt;input
+                type="checkbox"
+                v-model="task.completed"
+            /&gt;
+
+            {{ task.title }}
+
+            &lt;button @click="deleteTask(task.id)"&gt;Törlés&lt;/button&gt;
+        &lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/template&gt;
+</code></pre></div>
+<p>Ebben az egy példában már több fontos Vue-technika található:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">ref()
+v-model
+v-for
+:key
+@click
+push()
 filter()
-  ↓
-csak az elérhető könyvek
-  ↓
-map()
-  ↓
-JSX elemek
 </code></pre></div>
+<p>A Vue automatikusan frissíti a listát, amikor a <code>tasks</code> tömb megváltozik.</p>
 <hr>
-<h1 id="12-tömb-keresése-find-segítségével">12. Tömb keresése <code>find()</code> segítségével</h1>
-<p>Ha egyetlen elemet szeretnénk megtalálni:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">const</span> book <span class="token operator">=</span> books<span class="token punctuation">.</span><span class="token method function property-access">find</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token parameter">book</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> book<span class="token punctuation">.</span><span class="token property-access">id</span> <span class="token operator">===</span> <span class="token number">2</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-</code></pre></div>
-<p>Ha megtalálta:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token punctuation">{</span>
-    <span class="token literal-property property">id</span><span class="token operator">:</span> <span class="token number">2</span><span class="token punctuation">,</span>
-    <span class="token literal-property property">title</span><span class="token operator">:</span> <span class="token string">"React"</span>
-<span class="token punctuation">}</span>
-</code></pre></div>
-<p>értéket kapunk.</p>
-<p>Például:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">const</span> selectedBook <span class="token operator">=</span> books<span class="token punctuation">.</span><span class="token method function property-access">find</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token parameter">book</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> book<span class="token punctuation">.</span><span class="token property-access">id</span> <span class="token operator">===</span> selectedId<span class="token punctuation">)</span><span class="token punctuation">;</span>
-
-<span class="token keyword control-flow">return</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h2</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">{</span>selectedBook<span class="token operator">?.</span>title<span class="token punctuation">}</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h2</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">;</span>
-</code></pre></div>
-<p>A <code>?.</code> az <strong>optional chaining</strong> operátor.</p>
-<hr>
-<h1 id="13-ellenőrzés-some-segítségével">13. Ellenőrzés <code>some()</code> segítségével</h1>
-<p>A <code>some()</code> azt vizsgálja, hogy van-e legalább egy olyan elem, amely megfelel a feltételnek.</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">const</span> hasAvailableBook <span class="token operator">=</span> books<span class="token punctuation">.</span><span class="token method function property-access">some</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token parameter">book</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> book<span class="token punctuation">.</span><span class="token property-access">available</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-</code></pre></div>
-<p>Az eredmény:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">true
-</code></pre></div>
-<p>vagy:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">false
-</code></pre></div>
-<p>Reactben:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token punctuation">{</span>
-    books<span class="token punctuation">.</span><span class="token method function property-access">some</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token parameter">book</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> book<span class="token punctuation">.</span><span class="token property-access">available</span><span class="token punctuation">)</span> <span class="token operator">&amp;&amp;</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">Van elérhető könyv.</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
-</code></pre></div>
-<hr>
-<h1 id="14-minden-elem-ellenőrzése-every-segítségével">14. Minden elem ellenőrzése <code>every()</code> segítségével</h1>
-<p>Az <code>every()</code> azt vizsgálja, hogy <strong>minden elem</strong> megfelel-e a feltételnek.</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">const</span> allAvailable <span class="token operator">=</span> books<span class="token punctuation">.</span><span class="token method function property-access">every</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token parameter">book</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> book<span class="token punctuation">.</span><span class="token property-access">available</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-</code></pre></div>
-<p>Például:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token punctuation">{</span>
-    allAvailable <span class="token operator">&amp;&amp;</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">Minden könyv elérhető.</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
-</code></pre></div>
-<hr>
-<h1 id="15-tömb-hossza">15. Tömb hossza</h1>
-<p>A tömb elemszámát a <code>length</code> tulajdonsággal kapjuk meg:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx">books<span class="token punctuation">.</span><span class="token property-access">length</span><span class="token punctuation">;</span>
-</code></pre></div>
-<p>Például:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">Könyvek száma: </span><span class="token punctuation">{</span>books<span class="token punctuation">.</span><span class="token property-access">length</span><span class="token punctuation">}</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span>
-</code></pre></div>
-<p>Üres tömb:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">books.length === 0
-</code></pre></div>
-<p>Ezt feltételes megjelenítéshez is használhatjuk:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token punctuation">{</span>
-    books<span class="token punctuation">.</span><span class="token property-access">length</span> <span class="token operator">===</span> <span class="token number">0</span> <span class="token operator">&amp;&amp;</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">Nincs könyv.</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
-</code></pre></div>
-<hr>
-<h1 id="16-üres-tömb-kezelése">16. Üres tömb kezelése</h1>
-<p>Gyakori React-feladat:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token punctuation">{</span>
-    books<span class="token punctuation">.</span><span class="token property-access">length</span> <span class="token operator">&gt;</span> <span class="token number">0</span> <span class="token operator">?</span> <span class="token punctuation">(</span>
-        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">BookList</span></span> <span class="token attr-name">books</span><span class="token script language-javascript"><span class="token script-punctuation punctuation">=</span><span class="token punctuation">{</span>books<span class="token punctuation">}</span></span> <span class="token punctuation">/&gt;</span></span>
-    <span class="token punctuation">)</span> <span class="token operator">:</span> <span class="token punctuation">(</span>
-        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">Nincs egyetlen könyv sem.</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span>
-    <span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
-</code></pre></div>
-<p>Itt a ternáris operátor segítségével két különböző megjelenítést választunk.</p>
-<hr>
-<h1 id="17-tömb-átadása-komponensnek">17. Tömb átadása komponensnek</h1>
-<p>A tömböt props-ként is átadhatjuk:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">BookList</span></span> <span class="token attr-name">books</span><span class="token script language-javascript"><span class="token script-punctuation punctuation">=</span><span class="token punctuation">{</span>books<span class="token punctuation">}</span></span> <span class="token punctuation">/&gt;</span></span>
-</code></pre></div>
-<p>A gyermekkomponensben:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">function</span> <span class="token function"><span class="token maybe-class-name">BookList</span></span><span class="token punctuation">(</span><span class="token parameter"><span class="token punctuation">{</span> books <span class="token punctuation">}</span></span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword control-flow">return</span> <span class="token punctuation">(</span>
-        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>ul</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-            </span><span class="token punctuation">{</span>books<span class="token punctuation">.</span><span class="token method function property-access">map</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token parameter">book</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token punctuation">(</span>
-                <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>li</span> <span class="token attr-name">key</span><span class="token script language-javascript"><span class="token script-punctuation punctuation">=</span><span class="token punctuation">{</span>book<span class="token punctuation">.</span><span class="token property-access">id</span><span class="token punctuation">}</span></span><span class="token punctuation">&gt;</span></span><span class="token punctuation">{</span>book<span class="token punctuation">.</span><span class="token property-access">title</span><span class="token punctuation">}</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>li</span><span class="token punctuation">&gt;</span></span>
-            <span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">}</span><span class="token plain-text">
-        </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>ul</span><span class="token punctuation">&gt;</span></span>
-    <span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
-</code></pre></div>
-<p>Ez jól mutatja a React egyik alapelvét:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Szülő komponens
-      │
-      │ props
-      │ books
-      ▼
-Gyermek komponens
-      │
-      ▼
-     map()
-      │
-      ▼
-   lista
-</code></pre></div>
-<hr>
-<h1 id="18-tömb-és-komponens">18. Tömb és komponens</h1>
-<p>A listát külön komponensbe is szervezhetjük:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">function</span> <span class="token function"><span class="token maybe-class-name">Book</span></span><span class="token punctuation">(</span><span class="token parameter"><span class="token punctuation">{</span> book <span class="token punctuation">}</span></span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword control-flow">return</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>li</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">{</span>book<span class="token punctuation">.</span><span class="token property-access">title</span><span class="token punctuation">}</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>li</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
-
-<span class="token keyword">function</span> <span class="token function"><span class="token maybe-class-name">BookList</span></span><span class="token punctuation">(</span><span class="token parameter"><span class="token punctuation">{</span> books <span class="token punctuation">}</span></span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword control-flow">return</span> <span class="token punctuation">(</span>
-        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>ul</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-            </span><span class="token punctuation">{</span>books<span class="token punctuation">.</span><span class="token method function property-access">map</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token parameter">book</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token punctuation">(</span>
-                <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">Book</span></span>
-                    <span class="token attr-name">key</span><span class="token script language-javascript"><span class="token script-punctuation punctuation">=</span><span class="token punctuation">{</span>book<span class="token punctuation">.</span><span class="token property-access">id</span><span class="token punctuation">}</span></span>
-                    <span class="token attr-name">book</span><span class="token script language-javascript"><span class="token script-punctuation punctuation">=</span><span class="token punctuation">{</span>book<span class="token punctuation">}</span></span>
-                <span class="token punctuation">/&gt;</span></span>
-            <span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">}</span><span class="token plain-text">
-        </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>ul</span><span class="token punctuation">&gt;</span></span>
-    <span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
-</code></pre></div>
-<p>Ez nagyobb alkalmazásoknál sokkal áttekinthetőbb.</p>
-<hr>
-<h1 id="19-tömb-state-és-űrlap">19. Tömb state és űrlap</h1>
-<p>Tömböket űrlapokkal is gyakran kezelünk.</p>
-<p>Például egy egyszerű todo lista:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">const</span> <span class="token punctuation">[</span>todos<span class="token punctuation">,</span> setTodos<span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token function">useState</span><span class="token punctuation">(</span><span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token keyword">const</span> <span class="token punctuation">[</span>text<span class="token punctuation">,</span> setText<span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token function">useState</span><span class="token punctuation">(</span><span class="token string">''</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-</code></pre></div>
-<p>Új feladat:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">function</span> <span class="token function">addTodo</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword">const</span> todo <span class="token operator">=</span> <span class="token punctuation">{</span>
-        <span class="token literal-property property">id</span><span class="token operator">:</span> <span class="token known-class-name class-name">Date</span><span class="token punctuation">.</span><span class="token method function property-access">now</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
-        <span class="token literal-property property">text</span><span class="token operator">:</span> text<span class="token punctuation">,</span>
-    <span class="token punctuation">}</span><span class="token punctuation">;</span>
-
-    <span class="token function">setTodos</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token parameter">previousTodos</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token punctuation">[</span><span class="token spread operator">...</span>previousTodos<span class="token punctuation">,</span> todo<span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-
-    <span class="token function">setText</span><span class="token punctuation">(</span><span class="token string">''</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
-</code></pre></div>
-<p>Megjelenítés:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>ul</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-    </span><span class="token punctuation">{</span>todos<span class="token punctuation">.</span><span class="token method function property-access">map</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token parameter">todo</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token punctuation">(</span>
-        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>li</span> <span class="token attr-name">key</span><span class="token script language-javascript"><span class="token script-punctuation punctuation">=</span><span class="token punctuation">{</span>todo<span class="token punctuation">.</span><span class="token property-access">id</span><span class="token punctuation">}</span></span><span class="token punctuation">&gt;</span></span><span class="token punctuation">{</span>todo<span class="token punctuation">.</span><span class="token property-access">text</span><span class="token punctuation">}</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>li</span><span class="token punctuation">&gt;</span></span>
-    <span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">}</span><span class="token plain-text">
-</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>ul</span><span class="token punctuation">&gt;</span></span>
-</code></pre></div>
-<hr>
-<h1 id="20-a-legfontosabb-tömbműveletek-reactben">20. A legfontosabb tömbműveletek Reactben</h1>
+<h1 id="23-a-legfontosabb-vue-eszközök-dinamikus-listákhoz">23. A legfontosabb Vue-eszközök dinamikus listákhoz</h1>
 <table>
 <thead>
 <tr>
-<th>Metódus</th>
-<th>Mire használjuk?</th>
+<th>Eszköz</th>
+<th>Szerepe</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>map()</code></td>
-<td>Lista megjelenítése, elemek módosítása</td>
+<td><code>ref()</code></td>
+<td>Reaktív tömb létrehozása</td>
+</tr>
+<tr>
+<td><code>reactive()</code></td>
+<td>Reaktív tömb/objektum létrehozása</td>
+</tr>
+<tr>
+<td><code>v-for</code></td>
+<td>Lista elemeinek megjelenítése</td>
+</tr>
+<tr>
+<td><code>:key</code></td>
+<td>Listaelemek egyedi azonosítása</td>
+</tr>
+<tr>
+<td><code>v-model</code></td>
+<td>Input és listaállapot összekapcsolása</td>
+</tr>
+<tr>
+<td><code>@click</code></td>
+<td>Lista módosítását kiváltó esemény</td>
+</tr>
+<tr>
+<td><code>push()</code></td>
+<td>Elem hozzáadása</td>
+</tr>
+<tr>
+<td><code>splice()</code></td>
+<td>Elem törlése/módosítása</td>
 </tr>
 <tr>
 <td><code>filter()</code></td>
-<td>Szűrés, elem törlése</td>
+<td>Lista szűrése</td>
 </tr>
 <tr>
 <td><code>find()</code></td>
-<td>Egy elem megkeresése</td>
-</tr>
-<tr>
-<td><code>some()</code></td>
-<td>Van-e megfelelő elem?</td>
-</tr>
-<tr>
-<td><code>every()</code></td>
-<td>Minden elem megfelel?</td>
-</tr>
-<tr>
-<td><code>includes()</code></td>
-<td>Tartalmazza-e az értéket?</td>
-</tr>
-<tr>
-<td><code>length</code></td>
-<td>Elemek száma</td>
+<td>Elem megkeresése</td>
 </tr>
 <tr>
 <td><code>sort()</code></td>
-<td>Rendezés</td>
+<td>Lista rendezése</td>
 </tr>
 <tr>
-<td><code>reduce()</code></td>
-<td>Összesítés, csoportosítás</td>
+<td><code>computed()</code></td>
+<td>Számított/szűrt lista előállítása</td>
+</tr>
+<tr>
+<td><code>props</code></td>
+<td>Listaelem átadása gyermekkomponensnek</td>
+</tr>
+<tr>
+<td><code>$emit</code></td>
+<td>Esemény továbbítása a szülőkomponensnek</td>
 </tr>
 </tbody>
 </table>
-<p>State tömb esetén különösen fontos:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Hozzáadás → spread (...)
-Törlés    → filter()
-Módosítás → map()
-Megjelenítés → map()
-</code></pre></div>
-<hr>
-<h1 id="21-a-legfontosabb-szabály-ne-módosítsuk-közvetlenül-a-state-tömböt">21. A legfontosabb szabály: ne módosítsuk közvetlenül a state tömböt</h1>
-<p>❌ <strong>Helytelen:</strong></p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx">books<span class="token punctuation">.</span><span class="token method function property-access">push</span><span class="token punctuation">(</span>newBook<span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token function">setBooks</span><span class="token punctuation">(</span>books<span class="token punctuation">)</span><span class="token punctuation">;</span>
-</code></pre></div>
-<p>❌ <strong>Helytelen:</strong></p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx">books<span class="token punctuation">.</span><span class="token method function property-access">splice</span><span class="token punctuation">(</span>index<span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token function">setBooks</span><span class="token punctuation">(</span>books<span class="token punctuation">)</span><span class="token punctuation">;</span>
-</code></pre></div>
-<p>❌ <strong>Helytelen:</strong></p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx">books<span class="token punctuation">[</span>index<span class="token punctuation">]</span><span class="token punctuation">.</span><span class="token property-access">title</span> <span class="token operator">=</span> <span class="token string">'Új cím'</span><span class="token punctuation">;</span>
-<span class="token function">setBooks</span><span class="token punctuation">(</span>books<span class="token punctuation">)</span><span class="token punctuation">;</span>
-</code></pre></div>
-<p>Helyettük:</p>
-<p>✅ <strong>Hozzáadás:</strong></p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token function">setBooks</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token parameter">previous</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token punctuation">[</span><span class="token spread operator">...</span>previous<span class="token punctuation">,</span> newBook<span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-</code></pre></div>
-<p>✅ <strong>Törlés:</strong></p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token function">setBooks</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token parameter">previous</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> previous<span class="token punctuation">.</span><span class="token method function property-access">filter</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token parameter">book</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> book<span class="token punctuation">.</span><span class="token property-access">id</span> <span class="token operator">!==</span> id<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-</code></pre></div>
-<p>✅ <strong>Módosítás:</strong></p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token function">setBooks</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token parameter">previous</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span>
-    previous<span class="token punctuation">.</span><span class="token method function property-access">map</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token parameter">book</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span>
-        book<span class="token punctuation">.</span><span class="token property-access">id</span> <span class="token operator">===</span> id <span class="token operator">?</span> <span class="token punctuation">{</span> <span class="token spread operator">...</span>book<span class="token punctuation">,</span> <span class="token literal-property property">title</span><span class="token operator">:</span> <span class="token string">'Új cím'</span> <span class="token punctuation">}</span> <span class="token operator">:</span> book<span class="token punctuation">,</span>
-    <span class="token punctuation">)</span><span class="token punctuation">,</span>
-<span class="token punctuation">)</span><span class="token punctuation">;</span>
-</code></pre></div>
-<p>A lényeg az, hogy <strong>új tömböt hozzunk létre</strong>, ne a meglévő state tömböt módosítsuk.</p>
 <hr>
 <h1 id="összefoglalás">Összefoglalás</h1>
-<p>Reactben a tömbök kezelése leggyakrabban a következő műveletekre épül:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">                 TÖMB
-                  │
-       ┌──────────┼──────────┐
-       │          │          │
-       ▼          ▼          ▼
-    map()      filter()    spread
-       │          │          │
-       ▼          ▼          ▼
-  megjelenítés   törlés    hozzáadás
-       │
-       ▼
-   JSX lista
+<p>A <strong>dinamikus lista</strong> olyan lista, amelynek elemei futás közben változhatnak.</p>
+<p>Vue.js-ben a legfontosabb minta:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;script setup&gt;
+import { ref } from 'vue';
+
+const items = ref([]);
+&lt;/script&gt;
+
+&lt;template&gt;
+    &lt;ul&gt;
+        &lt;li
+            v-for="item in items"
+            :key="item.id"
+        &gt;
+            {{ item.name }}
+        &lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/template&gt;
 </code></pre></div>
-<p>Ha pedig egy elemet módosítani szeretnénk:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token function">map</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<p>A lista módosítása például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript">items<span class="token punctuation">.</span><span class="token property-access">value</span><span class="token punctuation">.</span><span class="token method function property-access">push</span><span class="token punctuation">(</span>newItem<span class="token punctuation">)</span><span class="token punctuation">;</span>
 </code></pre></div>
-<p>segítségével készítünk új tömböt.</p>
-<p><strong>A Reactben tehát a tömbök kezelésének egyik legfontosabb szabálya: a state-ként tárolt tömböt ne módosítsuk közvetlenül, hanem új tömb létrehozásával frissítsük.</strong></p>
+<p>vagy:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript">items<span class="token punctuation">.</span><span class="token property-access">value</span> <span class="token operator">=</span> items<span class="token punctuation">.</span><span class="token property-access">value</span><span class="token punctuation">.</span><span class="token method function property-access">filter</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token parameter">item</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> item<span class="token punctuation">.</span><span class="token property-access">id</span> <span class="token operator">!==</span> id<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>A Vue érzékeli a reaktív tömb változását, és <strong>automatikusan frissíti a megjelenített listát</strong>.</p>
+<p>A legfontosabb gondolat:</p>
+<blockquote>
+<p><strong>A dinamikus lista alapja egy reaktív tömb, amelynek elemeit <code>v-for</code> segítségével jelenítjük meg. A tömb módosítása után a Vue automatikusan gondoskodik a felület frissítéséről.</strong></p>
+</blockquote>
 <hr>
 <h1 id="gyakorló-feladatok-megoldás-nélkül">Gyakorló feladatok – megoldás nélkül</h1>
-<p>Az alábbi feladatok a tömbök Reactben történő <strong>megjelenítését, hozzáadását, módosítását, törlését, szűrését és keresését</strong> gyakoroltatják.</p>
-<h3 id="1-egyszerű-lista">1. Egyszerű lista</h3>
-<p>Hozz létre egy <code>books</code> tömböt három könyvcímmel, majd jelenítsd meg őket <code>&lt;ul&gt;</code> és <code>&lt;li&gt;</code> elemek segítségével.</p>
-<p>Használd a <code>map()</code> metódust.</p>
+<h2 id="1-feladat-egyszerű-dinamikus-lista">1. feladat – Egyszerű dinamikus lista</h2>
+<p>Hozz létre egy <code>tasks</code> nevű reaktív tömböt <code>ref()</code> segítségével.</p>
+<p>A tömb kezdetben tartalmazzon három feladatot.</p>
+<p>A feladatokat <code>v-for</code> segítségével jelenítsd meg.</p>
 <hr>
-<h3 id="2-könyvek-objektumokkal">2. Könyvek objektumokkal</h3>
-<p>Hozz létre egy tömböt, amely könyvobjektumokat tartalmaz:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token punctuation">{</span>
-    <span class="token literal-property property">id</span><span class="token operator">:</span> <span class="token number">1</span><span class="token punctuation">,</span>
-    <span class="token literal-property property">title</span><span class="token operator">:</span> <span class="token string">"React"</span><span class="token punctuation">,</span>
-    <span class="token literal-property property">author</span><span class="token operator">:</span> <span class="token string">"..."</span>
-<span class="token punctuation">}</span>
+<h2 id="2-feladat-új-elem-hozzáadása">2. feladat – Új elem hozzáadása</h2>
+<p>Készíts egy input mezőt és egy <strong>Hozzáadás</strong> gombot.</p>
+<p>A felhasználó által beírt szöveg kerüljön egy dinamikus feladatlistába.</p>
+<p>A hozzáadás után az input mező ürüljön ki.</p>
+<hr>
+<h2 id="3-feladat-dinamikus-törlés">3. feladat – Dinamikus törlés</h2>
+<p>Készíts egy feladatlistát.</p>
+<p>Minden feladat mellett legyen egy <strong>Törlés</strong> gomb.</p>
+<p>A gomb megnyomásakor csak az adott feladat törlődjön.</p>
+<hr>
+<h2 id="4-feladat-egyedi-azonosító">4. feladat – Egyedi azonosító</h2>
+<p>Hozz létre egy objektumokat tartalmazó <code>tasks</code> tömböt.</p>
+<p>Minden objektum rendelkezzen egyedi:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">id
+title
 </code></pre></div>
-<p>Jelenítsd meg minden könyv címét és szerzőjét.</p>
+<p>tulajdonsággal.</p>
+<p>A <code>v-for</code> használatakor az <code>id</code> legyen a <code>:key</code> értéke.</p>
 <hr>
-<h3 id="3-key-használata">3. <code>key</code> használata</h3>
-<p>Az előző feladat könyvlistáját egészítsd ki úgy, hogy minden <code>&lt;li&gt;</code> elem megfelelő, egyedi <code>key</code> értéket kapjon.</p>
-<hr>
-<h3 id="4-tömb-state-ként-1">4. Tömb state-ként</h3>
-<p>Hozz létre:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">const</span> <span class="token punctuation">[</span>books<span class="token punctuation">,</span> setBooks<span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token function">useState</span><span class="token punctuation">(</span><span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<h2 id="5-feladat-feladat-befejezése">5. feladat – Feladat befejezése</h2>
+<p>Minden feladat rendelkezzen egy:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">completed
 </code></pre></div>
-<p>Egy gomb megnyomásával adj hozzá egy új könyvet a tömbhöz.</p>
-<p>A hozzáadáshoz ne használj <code>push()</code> metódust.</p>
+<p>tulajdonsággal.</p>
+<p>Helyezz el minden feladat mellett egy checkboxot.</p>
+<p>A checkbox segítségével lehessen megváltoztatni a feladat befejezett állapotát.</p>
 <hr>
-<h3 id="5-több-könyv-hozzáadása">5. Több könyv hozzáadása</h3>
-<p>Készíts három gombot:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Django hozzáadása
-React hozzáadása
-Node.js hozzáadása
+<h2 id="6-feladat-dinamikus-számláló">6. feladat – Dinamikus számláló</h2>
+<p>Készíts egy dinamikus feladatlistát.</p>
+<p>A lista felett jelenítsd meg:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Feladatok száma: X
 </code></pre></div>
-<p>Mindegyik gomb a megfelelő könyvet adja hozzá a tömbhöz.</p>
+<p>Az <code>X</code> értéke mindig legyen aktuális.</p>
+<p>Új elem hozzáadásakor növekedjen, törléskor csökkenjen.</p>
 <hr>
-<h3 id="6-könyv-törlése">6. Könyv törlése</h3>
-<p>Jeleníts meg egy könyvlistát.</p>
-<p>Minden könyv mellett legyen egy <code>Törlés</code> gomb.</p>
-<p>A gomb megnyomásakor az adott könyv kerüljön ki a tömbből.</p>
-<p>Használd a <code>filter()</code> metódust.</p>
-<hr>
-<h3 id="7-todo-lista">7. Todo lista</h3>
-<p>Készíts egy egyszerű todo alkalmazást:</p>
-<ul>
-<li>input mező,</li>
-<li>hozzáadás gomb,</li>
-<li>todo lista.</li>
-</ul>
-<p>A feladatokat tömbben tárold state-ként.</p>
-<hr>
-<h3 id="8-todo-törlése">8. Todo törlése</h3>
-<p>Az előző feladatot egészítsd ki úgy, hogy minden todo mellett legyen egy <code>Törlés</code> gomb.</p>
-<p>A törlés az adott todo <code>id</code> értéke alapján történjen.</p>
-<hr>
-<h3 id="9-todo-módosítása">9. Todo módosítása</h3>
-<p>Egészítsd ki a todo alkalmazást egy <code>Kész</code> gombbal.</p>
-<p>A gomb megnyomásakor az adott todo:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token literal-property property">completed</span><span class="token operator">:</span> <span class="token boolean">false</span><span class="token punctuation">;</span>
+<h2 id="7-feladat-üres-lista-kezelése">7. feladat – Üres lista kezelése</h2>
+<p>Készíts egy dinamikus listát.</p>
+<p>Ha a lista üres, jelenjen meg:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">A lista üres.
 </code></pre></div>
-<p>értéke változzon:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token literal-property property">completed</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">;</span>
-</code></pre></div>
-<p>állapotra.</p>
-<p>Használd a <code>map()</code> metódust.</p>
+<p>Ha legalább egy elem van benne, jelenjen meg maga a lista.</p>
+<p>Használd a <code>v-if</code> és <code>v-else</code> direktívákat.</p>
 <hr>
-<h3 id="10-kész-és-folyamatban-lévő-feladatok">10. Kész és folyamatban lévő feladatok</h3>
-<p>A todo objektum rendelkezzen <code>completed</code> tulajdonsággal.</p>
-<p>Jelenítsd meg a listában:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Kész
-</code></pre></div>
-<p>vagy:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Folyamatban
-</code></pre></div>
-<p>értéket.</p>
+<h2 id="8-feladat-listaelem-szerkesztése">8. feladat – Listaelem szerkesztése</h2>
+<p>Készíts egy dinamikus könyvlistát.</p>
+<p>Minden könyv mellett legyen egy input mező, amelyben közvetlenül módosítható a könyv címe.</p>
+<p>Használj <code>v-model</code>-t.</p>
 <hr>
-<h3 id="11-könyvek-szűrése">11. Könyvek szűrése</h3>
-<p>Legyen egy könyvtömb, amelyben az objektumoknak van:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token literal-property property">available</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">;</span>
+<h2 id="9-feladat-keresés-dinamikus-listában">9. feladat – Keresés dinamikus listában</h2>
+<p>Készíts egy <code>products</code> tömböt.</p>
+<p>Készíts egy keresőmezőt.</p>
+<p>A felhasználó által megadott szöveg alapján csak azok a termékek jelenjenek meg, amelyek neve tartalmazza a keresési szöveget.</p>
+<p>Használj <code>computed()</code> és <code>filter()</code> megoldást.</p>
+<hr>
+<h2 id="10-feladat-kategória-szerinti-szűrés">10. feladat – Kategória szerinti szűrés</h2>
+<p>Készíts termékeket tartalmazó tömböt.</p>
+<p>Minden termék rendelkezzen:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">id
+name
+category
 </code></pre></div>
-<p>vagy:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token literal-property property">available</span><span class="token operator">:</span> <span class="token boolean">false</span><span class="token punctuation">;</span>
+<p>tulajdonsággal.</p>
+<p>Készíts egy olyan felületet, ahol a felhasználó kategória alapján szűrheti a listát.</p>
+<hr>
+<h2 id="11-feladat-rendezés">11. feladat – Rendezés</h2>
+<p>Készíts egy dinamikus könyvlistát.</p>
+<p>Legyen lehetőség a könyvek cím szerinti ABC-rendbe rendezésére.</p>
+<p>A rendezett listát <code>computed()</code> segítségével állítsd elő.</p>
+<hr>
+<h2 id="12-feladat-aktív-és-befejezett-feladatok">12. feladat – Aktív és befejezett feladatok</h2>
+<p>Készíts egy dinamikus feladatlistát.</p>
+<p>Minden feladat rendelkezzen <code>completed</code> tulajdonsággal.</p>
+<p>Készíts három lehetőséget:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Összes
+Aktív
+Befejezett
 </code></pre></div>
-<p>tulajdonsága.</p>
-<p>Csak az elérhető könyveket jelenítsd meg.</p>
-<p>Használd a <code>filter()</code> és <code>map()</code> metódusokat.</p>
+<p>A kiválasztott állapotnak megfelelő elemek jelenjenek meg.</p>
 <hr>
-<h3 id="12-keresés-a-tömbben">12. Keresés a tömbben</h3>
-<p>Készíts egy input mezőt, amelybe a felhasználó könyvcímet írhat.</p>
-<p>A lista csak azokat a könyveket jelenítse meg, amelyek címe tartalmazza a keresett szöveget.</p>
-<p>Használd a <code>filter()</code> és <code>includes()</code> metódusokat.</p>
-<hr>
-<h3 id="13-egy-könyv-megkeresése">13. Egy könyv megkeresése</h3>
-<p>Legyen egy <code>selectedBookId</code> state.</p>
-<p>Egy gomb vagy listaelem kiválasztásakor keresd meg a megfelelő könyvet a <code>find()</code> metódussal, majd jelenítsd meg részletesen.</p>
-<hr>
-<h3 id="14-terméklista">14. Terméklista</h3>
-<p>Készíts egy <code>products</code> tömböt:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token punctuation">{</span>
-    <span class="token literal-property property">id</span><span class="token operator">:</span> <span class="token number">1</span><span class="token punctuation">,</span>
-    <span class="token literal-property property">name</span><span class="token operator">:</span> <span class="token string">"Laptop"</span><span class="token punctuation">,</span>
-    <span class="token literal-property property">price</span><span class="token operator">:</span> <span class="token number">250000</span>
-<span class="token punctuation">}</span>
+<h2 id="13-feladat-listaelem-komponensben">13. feladat – Listaelem komponensben</h2>
+<p>Készíts egy:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">TaskItem.vue
 </code></pre></div>
-<p>Jelenítsd meg a termékeket névvel és árral.</p>
+<p>komponenst.</p>
+<p>A szülőkomponens egy <code>tasks</code> tömb alapján jelenítse meg a <code>TaskItem</code> komponenseket <code>v-for</code> segítségével.</p>
+<p>A feladatobjektumot <code>props</code> segítségével add át.</p>
 <hr>
-<h3 id="15-kosár">15. Kosár</h3>
-<p>Készíts egy terméklistát.</p>
+<h2 id="14-feladat-törlés-eseménnyel">14. feladat – Törlés eseménnyel</h2>
+<p>Az előző feladatban létrehozott <code>TaskItem</code> komponensben legyen egy <strong>Törlés</strong> gomb.</p>
+<p>A gyermekkomponens <code>$emit()</code> segítségével jelezze a szülőnek, hogy melyik feladatot kell törölni.</p>
+<p>A tényleges törlést a szülőkomponens végezze el.</p>
+<hr>
+<h2 id="15-feladat-dinamikus-terméklista">15. feladat – Dinamikus terméklista</h2>
+<p>Készíts terméklistát az alábbi adatokkal:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">id
+name
+price
+available
+</code></pre></div>
+<p>Jelenítsd meg a termék nevét, árát és elérhetőségét.</p>
+<p>Az elérhető és nem elérhető termékeket különböztesd meg.</p>
+<hr>
+<h2 id="16-feladat-termék-hozzáadása-űrlappal">16. feladat – Termék hozzáadása űrlappal</h2>
+<p>Készíts egy űrlapot, amellyel új termék adható a terméklistához.</p>
+<p>Az űrlap tartalmazza:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">termék neve
+ár
+</code></pre></div>
+<p>mezőket.</p>
+<p>Az elküldéskor új objektum kerüljön a reaktív tömbbe.</p>
+<hr>
+<h2 id="17-feladat-termék-törlése-és-módosítása">17. feladat – Termék törlése és módosítása</h2>
+<p>Az előző feladat terméklistáját egészítsd ki.</p>
 <p>Minden termék mellett legyen:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Kosárba
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Szerkesztés
+Törlés
 </code></pre></div>
 <p>gomb.</p>
-<p>A gomb megnyomásakor a termék kerüljön egy <code>cart</code> state tömbbe.</p>
+<p>A <strong>Törlés</strong> távolítsa el a terméket.</p>
+<p>A <strong>Szerkesztés</strong> tegye lehetővé a termék nevének és árának módosítását.</p>
 <hr>
-<h3 id="16-kosárból-törlés">16. Kosárból törlés</h3>
-<p>Az előző feladatot egészítsd ki.</p>
-<p>A kosárban minden termék mellett legyen:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Eltávolítás
-</code></pre></div>
-<p>gomb.</p>
-<p>A terméket <code>filter()</code> segítségével távolítsd el.</p>
-<hr>
-<h3 id="17-kosár-értéke">17. Kosár értéke</h3>
-<p>A kosárban lévő termékek rendelkezzenek <code>price</code> és <code>quantity</code> tulajdonsággal.</p>
-<p>Számítsd ki a teljes kosárértéket.</p>
-<p>Használd a <code>reduce()</code> metódust.</p>
-<hr>
-<h3 id="18-some-használata">18. <code>some()</code> használata</h3>
-<p>Vizsgáld meg egy könyvtömb segítségével, hogy van-e legalább egy olyan könyv, amelynek:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx">available <span class="token operator">===</span> <span class="token boolean">true</span><span class="token punctuation">;</span>
-</code></pre></div>
-<p>Ha van, jelenítsd meg:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Van elérhető könyv.
-</code></pre></div>
-<hr>
-<h3 id="19-every-használata">19. <code>every()</code> használata</h3>
-<p>Vizsgáld meg, hogy egy könyvtömb <strong>minden könyve</strong> elérhető-e.</p>
-<p>Ha igen:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Minden könyv elérhető.
-</code></pre></div>
-<p>Ha nem:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Nem minden könyv elérhető.
-</code></pre></div>
-<p>jelenjen meg.</p>
-<hr>
-<h3 id="20-komplex-könyvkezelő-alkalmazás">20. Komplex könyvkezelő alkalmazás</h3>
-<p>Készíts egy kis React könyvkezelő alkalmazást.</p>
-<p>Legyen benne:</p>
+<h2 id="18-feladat-lista-keresése-és-szűrése-együtt">18. feladat – Lista keresése és szűrése együtt</h2>
+<p>Készíts egy terméklistát.</p>
+<p>Legyen:</p>
 <ul>
-<li>könyvek tömbje state-ként,</li>
-<li>új könyv hozzáadása,</li>
-<li>könyv törlése,</li>
-<li>könyv módosítása,</li>
-<li>könyvek megjelenítése,</li>
-<li>könyvek keresése,</li>
-<li>elérhető könyvek szűrése,</li>
-<li>könyvek számának megjelenítése,</li>
-<li>üres lista esetén <code>Nincs könyv.</code> üzenet.</li>
+<li>keresőmező;</li>
+<li>kategóriaszűrő;</li>
+<li>csak elérhető termékek kapcsoló.</li>
 </ul>
-<p>A megoldás során használd:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">map()
-filter()
-find()
-some()
-every()
-reduce()
-spread operátor
+<p>A megjelenített lista egyszerre vegye figyelembe mindhárom feltételt.</p>
+<p>A szűrt listát <code>computed()</code> segítségével állítsd elő.</p>
+<hr>
+<h2 id="19-feladat-dinamikus-lista-komponensekkel">19. feladat – Dinamikus lista komponensekkel</h2>
+<p>Készíts:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">ProductList.vue
+ProductCard.vue
 </code></pre></div>
-<p>és figyelj arra, hogy <strong>a state-ként tárolt tömböt közvetlenül ne módosítsd</strong>.</p>
+<p>komponenseket.</p>
+<p>A <code>ProductList</code> kapjon egy termékeket tartalmazó tömböt propként.</p>
+<p>A <code>ProductCard</code> jelenítsen meg egyetlen terméket.</p>
+<p>A <code>ProductList</code> <code>v-for</code> segítségével hozza létre a kártyákat.</p>
+<p>A törléshez használj gyermek → szülő eseménytovábbítást.</p>
+<hr>
+<h2 id="20-feladat-teljes-dinamikus-feladatkezelő">20. feladat – Teljes dinamikus feladatkezelő</h2>
+<p>Készíts egy egyszerű <strong>Todo alkalmazást</strong> Vue.js-ben.</p>
+<p>Az alkalmazás tudja:</p>
+<ol>
+<li>új feladat hozzáadását;</li>
+<li>feladat törlését;</li>
+<li>feladat szerkesztését;</li>
+<li>feladat befejezetté tételét;</li>
+<li>feladat újbóli aktívvá tételét;</li>
+<li>összes feladat megjelenítését;</li>
+<li>csak az aktív feladatok megjelenítését;</li>
+<li>csak a befejezett feladatok megjelenítését;</li>
+<li>feladatok keresését;</li>
+<li>az aktuális feladatszám megjelenítését.</li>
+</ol>
+<p>Használj az alkalmazásban legalább:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">ref()
+v-model
+v-for
+:key
+v-if
+@click
+computed()
+filter()
+push()
+props
+$emit()
+</code></pre></div>
+<p>megoldásokat.</p>
 </div></article>
 </body>
 </html>

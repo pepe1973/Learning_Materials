@@ -36,211 +36,478 @@ html,body{margin:0;background-color:var(--mdv-color-bg)}html{--mdv-toc-width: 0;
 </style>
 </head>
 <body>
-<article class="mdv-root"><div class="mdv-content"><h1 id="mit-értünk-lokális-állapot-alatt">Mit értünk <code>lokális állapot</code> alatt?</h1>
-<p>A <strong>lokális állapot (local state)</strong> olyan state, amelyet <strong>egy adott komponens kezel és használ</strong>. Az állapot elsősorban annak a komponensnek a működéséhez kapcsolódik.</p>
-<p>Reactben a lokális állapot leggyakrabban a <code>useState()</code> Hook segítségével valósul meg.</p>
+<article class="mdv-root"><div class="mdv-content"><h1 id="mire-jó-az-eseményobjektum-vuejs-esetén-végén-feladatokkal">Mire jó az <code>eseményobjektum</code> <code>Vue.js</code> esetén? (Végén feladatokkal!)</h1>
+<p>Az <strong>eseményobjektum</strong> (<em>event object</em>) egy JavaScript objektum, amelyet a böngésző hoz létre egy esemény bekövetkezésekor.</p>
+<p>Információkat tartalmaz magáról az eseményről, például:</p>
+<ul>
+<li>milyen esemény történt,</li>
+<li>melyik elem váltotta ki,</li>
+<li>milyen billentyűt nyomott meg a felhasználó,</li>
+<li>hol történt az egérkattintás,</li>
+<li>és hogyan lehet az esemény alapértelmezett működését vagy továbbterjedését szabályozni.</li>
+</ul>
+<p>Vue.js-ben az eseményobjektumot általában az eseménykezelő függvény <strong>paramétereként</strong> kapjuk meg.</p>
 <hr>
 <h2 id="1-egyszerű-példa">1. Egyszerű példa</h2>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword module">import</span> <span class="token imports"><span class="token punctuation">{</span> useState <span class="token punctuation">}</span></span> <span class="token keyword module">from</span> <span class="token string">'react'</span><span class="token punctuation">;</span>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;script setup&gt;
+function handleClick(event) {
+    console.log(event);
+}
+&lt;/script&gt;
 
-<span class="token keyword">function</span> <span class="token function"><span class="token maybe-class-name">Counter</span></span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword">const</span> <span class="token punctuation">[</span>count<span class="token punctuation">,</span> setCount<span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token function">useState</span><span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-
-    <span class="token keyword control-flow">return</span> <span class="token punctuation">(</span>
-        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-            </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">Érték: </span><span class="token punctuation">{</span>count<span class="token punctuation">}</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-
-            </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>button</span> <span class="token attr-name">onClick</span><span class="token script language-javascript"><span class="token script-punctuation punctuation">=</span><span class="token punctuation">{</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token function">setCount</span><span class="token punctuation">(</span>count <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">}</span></span><span class="token punctuation">&gt;</span></span><span class="token plain-text">Növelés</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>button</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-        </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
-    <span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
+&lt;template&gt;
+    &lt;button @click="handleClick"&gt;Kattints!&lt;/button&gt;
+&lt;/template&gt;
 </code></pre></div>
-<p>A:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">const</span> <span class="token punctuation">[</span>count<span class="token punctuation">,</span> setCount<span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token function">useState</span><span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<p>Amikor a gombra kattintunk, a Vue átadja az eseményobjektumot a <code>handleClick()</code> függvénynek.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">felhasználó kattint
+       ↓
+   click esemény
+       ↓
+eseményobjektum
+       ↓
+handleClick(event)
 </code></pre></div>
-<p>a <code>Counter</code> komponens <strong>lokális állapota</strong>.</p>
-<p>A <code>count</code> értéke elsősorban a <code>Counter</code> komponenshez tartozik.</p>
 <hr>
-<h2 id="2-miért-lokális">2. Miért „lokális”?</h2>
-<p>Azért, mert az állapotot maga a komponens kezeli:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Counter
-│
-├── count
-└── setCount()
-</code></pre></div>
-<p>Más komponensek nem férnek hozzá automatikusan ehhez az állapothoz.</p>
+<h1 id="2-mire-használható">2. Mire használható?</h1>
+<p>Az eseményobjektumból információkat szerezhetünk az eseményről.</p>
 <p>Például:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">function</span> <span class="token function"><span class="token maybe-class-name">Counter</span></span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword">const</span> <span class="token punctuation">[</span>count<span class="token punctuation">,</span> setCount<span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token function">useState</span><span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-
-    <span class="token comment">// count csak ebben a komponensben érhető el</span>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token keyword">function</span> <span class="token function">handleClick</span><span class="token punctuation">(</span><span class="token parameter">event</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token console class-name">console</span><span class="token punctuation">.</span><span class="token method function property-access">log</span><span class="token punctuation">(</span>event<span class="token punctuation">.</span><span class="token property-access">type</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
 <span class="token punctuation">}</span>
 </code></pre></div>
-<p>Egy másik komponens:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">function</span> <span class="token function"><span class="token maybe-class-name">Header</span></span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token comment">// Itt nincs közvetlen hozzáférés a Counter count state-jéhez.</span>
-<span class="token punctuation">}</span>
+<p>A konzolban:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">click
 </code></pre></div>
+<p>jelenik meg.</p>
+<p>Az <code>event.type</code> tehát megmutatja, <strong>milyen esemény történt</strong>.</p>
 <hr>
-<h1 id="3-több-komponensnek-lehet-saját-lokális-state-je">3. Több komponensnek lehet saját lokális state-je</h1>
+<h1 id="3-eventtarget">3. <code>event.target</code></h1>
+<p>Az egyik legfontosabb tulajdonság a:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript">event<span class="token punctuation">.</span><span class="token property-access">target</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Ez megadja azt az elemet, amelyen az esemény történt.</p>
 <p>Például:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">function</span> <span class="token function"><span class="token maybe-class-name">Counter</span></span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword">const</span> <span class="token punctuation">[</span>count<span class="token punctuation">,</span> setCount<span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token function">useState</span><span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-
-    <span class="token keyword control-flow">return</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>button</span> <span class="token attr-name">onClick</span><span class="token script language-javascript"><span class="token script-punctuation punctuation">=</span><span class="token punctuation">{</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token function">setCount</span><span class="token punctuation">(</span>count <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">}</span></span><span class="token punctuation">&gt;</span></span><span class="token punctuation">{</span>count<span class="token punctuation">}</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>button</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">;</span>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;button @click="handleClick"&gt;
+    Mentés
+&lt;/button&gt;
+</code></pre></div>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token keyword">function</span> <span class="token function">handleClick</span><span class="token punctuation">(</span><span class="token parameter">event</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token console class-name">console</span><span class="token punctuation">.</span><span class="token method function property-access">log</span><span class="token punctuation">(</span>event<span class="token punctuation">.</span><span class="token property-access">target</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
 <span class="token punctuation">}</span>
 </code></pre></div>
-<p>Ha kétszer használjuk:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">function</span> <span class="token function"><span class="token maybe-class-name">App</span></span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword control-flow">return</span> <span class="token punctuation">(</span>
-        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span></span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-            </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">Counter</span></span> <span class="token punctuation">/&gt;</span></span><span class="token plain-text">
-            </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">Counter</span></span> <span class="token punctuation">/&gt;</span></span><span class="token plain-text">
-        </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span></span><span class="token punctuation">&gt;</span></span>
-    <span class="token punctuation">)</span><span class="token punctuation">;</span>
+<p>A <code>target</code> ebben az esetben a <code>&lt;button&gt;</code> elem lesz.</p>
+<p>Ez akkor különösen hasznos, amikor több elemhez ugyanazt az eseménykezelőt használjuk.</p>
+<hr>
+<h1 id="4-eventtargetvalue">4. <code>event.target.value</code></h1>
+<p>Input mezőknél gyakran szükségünk van a felhasználó által beírt értékre.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;input @input="handleInput" /&gt;
+</code></pre></div>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token keyword">function</span> <span class="token function">handleInput</span><span class="token punctuation">(</span><span class="token parameter">event</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token console class-name">console</span><span class="token punctuation">.</span><span class="token method function property-access">log</span><span class="token punctuation">(</span>event<span class="token punctuation">.</span><span class="token property-access">target</span><span class="token punctuation">.</span><span class="token property-access">value</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
 <span class="token punctuation">}</span>
 </code></pre></div>
-<p>akkor <strong>két külön state</strong> jön létre:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">App
-│
-├── Counter
-│     └── count = 0
-│
-└── Counter
-      └── count = 0
+<p>Ha a felhasználó ezt írja be:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Vue.js
 </code></pre></div>
-<p>Ha az első számlálót növeljük:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">App
-│
-├── Counter
-│     └── count = 1
-│
-└── Counter
-      └── count = 0
+<p>akkor:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript">event<span class="token punctuation">.</span><span class="token property-access">target</span><span class="token punctuation">.</span><span class="token property-access">value</span><span class="token punctuation">;</span>
 </code></pre></div>
-<p>A két komponenspéldány állapota egymástól független.</p>
+<p>értéke:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Vue.js
+</code></pre></div>
+<p>lesz.</p>
 <hr>
-<h1 id="4-mire-használható-a-lokális-state">4. Mire használható a lokális state?</h1>
-<p>Nagyon sok olyan adathoz, amely csak egy komponens működéséhez szükséges.</p>
-<h3 id="űrlapmező-értéke">Űrlapmező értéke</h3>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">const</span> <span class="token punctuation">[</span>name<span class="token punctuation">,</span> setName<span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token function">useState</span><span class="token punctuation">(</span><span class="token string">''</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<h1 id="5-eventcurrenttarget">5. <code>event.currentTarget</code></h1>
+<p>Van egy hasonló tulajdonság:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript">event<span class="token punctuation">.</span><span class="token property-access">currentTarget</span><span class="token punctuation">;</span>
 </code></pre></div>
-<h3 id="menü-megnyitása">Menü megnyitása</h3>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">const</span> <span class="token punctuation">[</span>isOpen<span class="token punctuation">,</span> setIsOpen<span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token function">useState</span><span class="token punctuation">(</span><span class="token boolean">false</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-</code></pre></div>
-<h3 id="kiválasztott-elem">Kiválasztott elem</h3>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">const</span> <span class="token punctuation">[</span>selected<span class="token punctuation">,</span> setSelected<span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token function">useState</span><span class="token punctuation">(</span><span class="token keyword null nil">null</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-</code></pre></div>
-<h3 id="számláló">Számláló</h3>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">const</span> <span class="token punctuation">[</span>count<span class="token punctuation">,</span> setCount<span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token function">useState</span><span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-</code></pre></div>
-<h3 id="betöltési-állapot">Betöltési állapot</h3>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">const</span> <span class="token punctuation">[</span>loading<span class="token punctuation">,</span> setLoading<span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token function">useState</span><span class="token punctuation">(</span><span class="token boolean">false</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-</code></pre></div>
-<hr>
-<h1 id="5-lokális-state-és-props">5. Lokális state és props</h1>
-<p>Fontos különbség:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Props:
-Szülő ─────────────► Gyermek
-
-Lokális state:
-          Komponens
-              │
-              ▼
-          saját state
-</code></pre></div>
-<p>Például:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">function</span> <span class="token function"><span class="token maybe-class-name">BookCard</span></span><span class="token punctuation">(</span><span class="token parameter"><span class="token punctuation">{</span> title <span class="token punctuation">}</span></span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword">const</span> <span class="token punctuation">[</span>favorite<span class="token punctuation">,</span> setFavorite<span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token function">useState</span><span class="token punctuation">(</span><span class="token boolean">false</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-
-    <span class="token keyword control-flow">return</span> <span class="token punctuation">(</span>
-        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>article</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-            </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h2</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">{</span>title<span class="token punctuation">}</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h2</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-
-            </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>button</span> <span class="token attr-name">onClick</span><span class="token script language-javascript"><span class="token script-punctuation punctuation">=</span><span class="token punctuation">{</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token function">setFavorite</span><span class="token punctuation">(</span><span class="token operator">!</span>favorite<span class="token punctuation">)</span><span class="token punctuation">}</span></span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-                </span><span class="token punctuation">{</span>favorite <span class="token operator">?</span> <span class="token string">'★'</span> <span class="token operator">:</span> <span class="token string">'☆'</span><span class="token punctuation">}</span><span class="token plain-text">
-            </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>button</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-        </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>article</span><span class="token punctuation">&gt;</span></span>
-    <span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
-</code></pre></div>
-<p>Itt:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx">title<span class="token punctuation">;</span>
-</code></pre></div>
-<p><strong>prop</strong>, míg:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx">favorite<span class="token punctuation">;</span>
-</code></pre></div>
-<p><strong>lokális state</strong>.</p>
-<hr>
-<h1 id="6-mikor-érdemes-lokális-state-et-használni">6. Mikor érdemes lokális state-et használni?</h1>
-<p>Általában akkor, ha az adat:</p>
+<p>A különbség:</p>
 <ul>
-<li>csak egy komponens működéséhez szükséges,</li>
-<li>nem kell több, egymástól távoli komponensnek,</li>
-<li>például egy gomb, űrlap vagy panel aktuális állapotát írja le.</li>
+<li><code>target</code> → amelyik elem <strong>eredetileg kiváltotta</strong> az eseményt</li>
+<li><code>currentTarget</code> → amelyik elemhez az eseménykezelő <strong>tartozik</strong></li>
 </ul>
-<p>Például egy lenyíló menü esetén:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">function</span> <span class="token function"><span class="token maybe-class-name">Menu</span></span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword">const</span> <span class="token punctuation">[</span>open<span class="token punctuation">,</span> setOpen<span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token function">useState</span><span class="token punctuation">(</span><span class="token boolean">false</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-
-    <span class="token keyword control-flow">return</span> <span class="token punctuation">(</span>
-        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-            </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>button</span> <span class="token attr-name">onClick</span><span class="token script language-javascript"><span class="token script-punctuation punctuation">=</span><span class="token punctuation">{</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token function">setOpen</span><span class="token punctuation">(</span><span class="token operator">!</span>open<span class="token punctuation">)</span><span class="token punctuation">}</span></span><span class="token punctuation">&gt;</span></span><span class="token plain-text">Menü</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>button</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-
-            </span><span class="token punctuation">{</span>open <span class="token operator">&amp;&amp;</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>nav</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">...</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>nav</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">}</span><span class="token plain-text">
-        </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
-    <span class="token punctuation">)</span><span class="token punctuation">;</span>
+<p>Ez főleg egymásba ágyazott HTML-elemeknél válik fontossá.</p>
+<hr>
+<h1 id="6-billentyűzet-események">6. Billentyűzet események</h1>
+<p>Az eseményobjektum billentyűzeteseményeknél is hasznos.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;input @keyup="handleKey" /&gt;
+</code></pre></div>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token keyword">function</span> <span class="token function">handleKey</span><span class="token punctuation">(</span><span class="token parameter">event</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token console class-name">console</span><span class="token punctuation">.</span><span class="token method function property-access">log</span><span class="token punctuation">(</span>event<span class="token punctuation">.</span><span class="token property-access">key</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
 <span class="token punctuation">}</span>
 </code></pre></div>
-<p>Az <code>open</code> állapotnak nincs szüksége arra, hogy globális legyen. Csak a <code>Menu</code> komponens használja.</p>
+<p>Ha például az <code>A</code> billentyűt nyomjuk meg:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">a
+</code></pre></div>
+<p>értéket kaphatunk.</p>
+<p>Enter esetén:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript">event<span class="token punctuation">.</span><span class="token property-access">key</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>értéke:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Enter
+</code></pre></div>
 <hr>
-<h1 id="7-lokális-és-globális-állapot">7. Lokális és globális állapot</h1>
-<p>Egyszerűen:</p>
+<h1 id="7-billentyűkód-és-módosító-billentyűk">7. Billentyűkód és módosító billentyűk</h1>
+<p>Az eseményobjektumból azt is megtudhatjuk, hogy például a <strong>Ctrl</strong>, <strong>Shift</strong> vagy <strong>Alt</strong> billentyű le volt-e nyomva.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token keyword">function</span> <span class="token function">handleKey</span><span class="token punctuation">(</span><span class="token parameter">event</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token console class-name">console</span><span class="token punctuation">.</span><span class="token method function property-access">log</span><span class="token punctuation">(</span>event<span class="token punctuation">.</span><span class="token property-access">ctrlKey</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token console class-name">console</span><span class="token punctuation">.</span><span class="token method function property-access">log</span><span class="token punctuation">(</span>event<span class="token punctuation">.</span><span class="token property-access">shiftKey</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token console class-name">console</span><span class="token punctuation">.</span><span class="token method function property-access">log</span><span class="token punctuation">(</span>event<span class="token punctuation">.</span><span class="token property-access">altKey</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>Ezek logikai értékek:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">true
+false
+</code></pre></div>
+<p>Például egy Ctrl + S billentyűkombináció vizsgálható:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token keyword">function</span> <span class="token function">handleKey</span><span class="token punctuation">(</span><span class="token parameter">event</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword control-flow">if</span> <span class="token punctuation">(</span>event<span class="token punctuation">.</span><span class="token property-access">ctrlKey</span> <span class="token operator">&amp;&amp;</span> event<span class="token punctuation">.</span><span class="token property-access">key</span> <span class="token operator">===</span> <span class="token string">'s'</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token comment">// ...</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<hr>
+<h1 id="8-egér-események">8. Egér események</h1>
+<p>Egérkattintásnál az eseményobjektum az egérrel kapcsolatos adatokat is tartalmazhat.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token keyword">function</span> <span class="token function">handleClick</span><span class="token punctuation">(</span><span class="token parameter">event</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token console class-name">console</span><span class="token punctuation">.</span><span class="token method function property-access">log</span><span class="token punctuation">(</span>event<span class="token punctuation">.</span><span class="token property-access">clientX</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token console class-name">console</span><span class="token punctuation">.</span><span class="token method function property-access">log</span><span class="token punctuation">(</span>event<span class="token punctuation">.</span><span class="token property-access">clientY</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>A <code>clientX</code> és <code>clientY</code> az egérmutató pozícióját adja meg a böngésző látható területéhez képest.</p>
+<hr>
+<h1 id="9-az-alapértelmezett-működés-megakadályozása">9. Az alapértelmezett működés megakadályozása</h1>
+<p>Az eseményobjektum egyik fontos feladata az alapértelmezett böngészőműködés megakadályozása.</p>
+<p>Ehhez használható:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript">event<span class="token punctuation">.</span><span class="token method function property-access">preventDefault</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;form @submit="submitForm"&gt;
+    &lt;button type="submit"&gt;
+        Küldés
+    &lt;/button&gt;
+&lt;/form&gt;
+</code></pre></div>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token keyword">function</span> <span class="token function">submitForm</span><span class="token punctuation">(</span><span class="token parameter">event</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    event<span class="token punctuation">.</span><span class="token method function property-access">preventDefault</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token console class-name">console</span><span class="token punctuation">.</span><span class="token method function property-access">log</span><span class="token punctuation">(</span><span class="token string">'Űrlap feldolgozása'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>A <code>preventDefault()</code> megakadályozza az űrlap alapértelmezett elküldését.</p>
+<p>Vue-ban ezt egyszerűbben is megoldhatjuk:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;form @submit.prevent="submitForm"&gt;
+</code></pre></div>
+<p>A <code>.prevent</code> módosító lényegében ezt a műveletet végzi el helyettünk.</p>
+<hr>
+<h1 id="10-az-esemény-továbbterjedésének-megakadályozása">10. Az esemény továbbterjedésének megakadályozása</h1>
+<p>Az eseményobjektummal az esemény továbbterjedését is megakadályozhatjuk:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript">event<span class="token punctuation">.</span><span class="token method function property-access">stopPropagation</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;div @click="outer"&gt;
+    &lt;button @click="inner"&gt;
+        Kattints!
+    &lt;/button&gt;
+&lt;/div&gt;
+</code></pre></div>
+<p>A gombra kattintva az esemény továbbterjedhet a <code>div</code> felé.</p>
+<p>Ha ezt meg akarjuk akadályozni:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token keyword">function</span> <span class="token function">inner</span><span class="token punctuation">(</span><span class="token parameter">event</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    event<span class="token punctuation">.</span><span class="token method function property-access">stopPropagation</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>Vue-ban erre használhatjuk a rövidebb:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;button @click.stop="inner"&gt;
+</code></pre></div>
+<p>formát is.</p>
+<hr>
+<h1 id="11-event-vue-ban">11. <code>$event</code> Vue-ban</h1>
+<p>Ha inline eseménykezelőt használunk, az eseményobjektumot a speciális:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">$event
+</code></pre></div>
+<p>változóval érhetjük el.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;button @click="showEvent($event)"&gt;
+    Kattints!
+&lt;/button&gt;
+</code></pre></div>
+<p>A függvény:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token keyword">function</span> <span class="token function">showEvent</span><span class="token punctuation">(</span><span class="token parameter">event</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token console class-name">console</span><span class="token punctuation">.</span><span class="token method function property-access">log</span><span class="token punctuation">(</span>event<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>A <code>$event</code> tehát az aktuális eseményobjektumot jelenti.</p>
+<hr>
+<h1 id="12-saját-adat-és-eseményobjektum-együtt">12. Saját adat és eseményobjektum együtt</h1>
+<p>Saját paramétert és az eseményobjektumot egyszerre is átadhatjuk:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;button @click="selectBook(10, $event)"&gt;
+    Kiválasztás
+&lt;/button&gt;
+</code></pre></div>
+<p>A függvény:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token keyword">function</span> <span class="token function">selectBook</span><span class="token punctuation">(</span><span class="token parameter">id<span class="token punctuation">,</span> event</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token console class-name">console</span><span class="token punctuation">.</span><span class="token method function property-access">log</span><span class="token punctuation">(</span>id<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token console class-name">console</span><span class="token punctuation">.</span><span class="token method function property-access">log</span><span class="token punctuation">(</span>event<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>Ebben az esetben:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">id     → 10
+event  → eseményobjektum
+</code></pre></div>
+<hr>
+<h1 id="13-eseményobjektum-és-v-model">13. Eseményobjektum és <code>v-model</code></h1>
+<p>Fontos különbséget tenni a kettő között.</p>
+<p>Egy hagyományos input eseménynél:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;input @input="handleInput" /&gt;
+</code></pre></div>
+<p>az eseményobjektumból kiolvashatjuk:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript">event<span class="token punctuation">.</span><span class="token property-access">target</span><span class="token punctuation">.</span><span class="token property-access">value</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Viszont <code>v-model</code> esetén általában nincs szükségünk közvetlenül az eseményobjektumra:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;input v-model="name" /&gt;
+</code></pre></div>
+<p>A Vue automatikusan kezeli az input értékének frissítését.</p>
+<hr>
+<h1 id="14-az-eseményobjektum-legfontosabb-tulajdonságai">14. Az eseményobjektum legfontosabb tulajdonságai</h1>
+<p>A leggyakrabban használt tulajdonságok:</p>
 <table>
 <thead>
 <tr>
-<th>Lokális state</th>
-<th>Globális state</th>
+<th>Tulajdonság</th>
+<th>Jelentése</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Egy komponenshez kötődik</td>
-<td>Több komponens számára elérhető</td>
+<td><code>event.type</code></td>
+<td>Az esemény típusa</td>
 </tr>
 <tr>
-<td><code>useState()</code> gyakori megoldás</td>
-<td>Context, Zustand, Redux stb. használható</td>
+<td><code>event.target</code></td>
+<td>Az eseményt kiváltó elem</td>
 </tr>
 <tr>
-<td>Egyszerűbb kezelni</td>
-<td>Összetettebb lehet</td>
+<td><code>event.currentTarget</code></td>
+<td>Az eseménykezelőhöz tartozó elem</td>
 </tr>
 <tr>
-<td>Pl. menü nyitottsága</td>
-<td>Pl. bejelentkezett felhasználó adatai</td>
+<td><code>event.target.value</code></td>
+<td>Input aktuális értéke</td>
+</tr>
+<tr>
+<td><code>event.key</code></td>
+<td>Megnyomott billentyű</td>
+</tr>
+<tr>
+<td><code>event.ctrlKey</code></td>
+<td>Ctrl le volt-e nyomva</td>
+</tr>
+<tr>
+<td><code>event.shiftKey</code></td>
+<td>Shift le volt-e nyomva</td>
+</tr>
+<tr>
+<td><code>event.altKey</code></td>
+<td>Alt le volt-e nyomva</td>
+</tr>
+<tr>
+<td><code>event.clientX</code></td>
+<td>Egér X koordinátája</td>
+</tr>
+<tr>
+<td><code>event.clientY</code></td>
+<td>Egér Y koordinátája</td>
 </tr>
 </tbody>
 </table>
-<p>Például:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">                Alkalmazás
-                    │
-          ┌─────────┴─────────┐
-          │                   │
-      globális state      lokális state
-          │                   │
-          ▼                   ▼
-   több komponens         egy komponens
+<p>És két nagyon fontos metódus:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">event.preventDefault()
+event.stopPropagation()
 </code></pre></div>
 <hr>
-<h2 id="lényeg">Lényeg</h2>
-<blockquote>
-<p><strong>A lokális állapot egy komponens saját, belső állapota, amelyet az adott komponens kezel, és amelynek változása befolyásolhatja annak megjelenését vagy működését.</strong></p>
-</blockquote>
-<p>Tipikus példa:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">const</span> <span class="token punctuation">[</span>isOpen<span class="token punctuation">,</span> setIsOpen<span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token function">useState</span><span class="token punctuation">(</span><span class="token boolean">false</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<h1 id="15-összefoglalás">15. Összefoglalás</h1>
+<p>Az <strong>eseményobjektum</strong> az eseménnyel kapcsolatos információkat és vezérlési lehetőségeket tartalmazó JavaScript objektum.</p>
+<p>Vue-ban például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;button @click="handleClick"&gt;
+    Kattints!
+&lt;/button&gt;
 </code></pre></div>
-<p>Ha az <code>isOpen</code> csak egy menü működéséhez szükséges, akkor <strong>lokális state-ként</strong> érdemes kezelni.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token keyword">function</span> <span class="token function">handleClick</span><span class="token punctuation">(</span><span class="token parameter">event</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token console class-name">console</span><span class="token punctuation">.</span><span class="token method function property-access">log</span><span class="token punctuation">(</span>event<span class="token punctuation">.</span><span class="token property-access">type</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token console class-name">console</span><span class="token punctuation">.</span><span class="token method function property-access">log</span><span class="token punctuation">(</span>event<span class="token punctuation">.</span><span class="token property-access">target</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>Az eseményobjektum segítségével többek között:</p>
+<ul>
+<li>megtudhatjuk, <strong>milyen esemény történt</strong>,</li>
+<li>megtudhatjuk, <strong>melyik elem váltotta ki</strong>,</li>
+<li>lekérhetjük egy input <strong>értékét</strong>,</li>
+<li>megtudhatjuk, <strong>melyik billentyűt</strong> nyomták meg,</li>
+<li>lekérhetjük az egér pozícióját,</li>
+<li>megakadályozhatjuk az esemény <strong>alapértelmezett működését</strong>,</li>
+<li>megakadályozhatjuk az esemény <strong>továbbterjedését</strong>.</li>
+</ul>
+<h3 id="a-legfontosabb-gondolat">A legfontosabb gondolat:</h3>
+<blockquote>
+<p><strong>Az eseményobjektum segítségével információkat szerezhetünk az eseményről, és szükség esetén befolyásolhatjuk annak működését.</strong></p>
+</blockquote>
+<hr>
+<h1 id="gyakorló-feladatok">Gyakorló feladatok</h1>
+<p>Az alábbi <strong>20 feladatot megoldás nélkül</strong> kell elkészíteni.</p>
+<h3 id="1-feladat-esemény-típusa">1. feladat – Esemény típusa</h3>
+<p>Készíts egy gombot <code>@click</code> eseménykezelővel.</p>
+<p>A függvény az eseményobjektum segítségével írja ki a konzolra az esemény típusát.</p>
+<hr>
+<h3 id="2-feladat-eventtarget">2. feladat – <code>event.target</code></h3>
+<p>Készíts egy gombot.</p>
+<p>Kattintáskor az eseménykezelő jelenítse meg a konzolon az eseményt kiváltó HTML-elemet.</p>
+<p>Használd az:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">event.target
+</code></pre></div>
+<p>tulajdonságot.</p>
+<hr>
+<h3 id="3-feladat-input-értéke">3. feladat – Input értéke</h3>
+<p>Készíts egy input mezőt.</p>
+<p><code>@input</code> esemény használatával jelenítsd meg folyamatosan a konzolon a felhasználó által beírt szöveget.</p>
+<p>Az értéket az eseményobjektumból szerezd meg.</p>
+<hr>
+<h3 id="4-feladat-input-és-eventtargetvalue">4. feladat – Input és <code>event.target.value</code></h3>
+<p>Készíts egy input mezőt.</p>
+<p>Minden gépelés után jelenjen meg a sablonban az aktuális érték.</p>
+<p>A feladatot <code>event.target.value</code> használatával oldd meg.</p>
+<hr>
+<h3 id="5-feladat-eseményobjektum-kiírása">5. feladat – Eseményobjektum kiírása</h3>
+<p>Készíts egy gombot.</p>
+<p>Kattintáskor írd ki a teljes eseményobjektumot a böngésző konzoljára.</p>
+<p>Vizsgáld meg a konzolban, milyen tulajdonságokat tartalmaz.</p>
+<hr>
+<h3 id="6-feladat-eventcurrenttarget">6. feladat – <code>event.currentTarget</code></h3>
+<p>Készíts egy külső <code>div</code>-et és benne egy gombot.</p>
+<p>Mindkét elemhez rendelj kattintási eseményt.</p>
+<p>Vizsgáld meg az <code>event.target</code> és az <code>event.currentTarget</code> közötti különbséget.</p>
+<hr>
+<h3 id="7-feladat-billentyű-neve">7. feladat – Billentyű neve</h3>
+<p>Készíts egy input mezőt.</p>
+<p><code>@keyup</code> segítségével írd ki a konzolra annak a billentyűnek a nevét, amelyet a felhasználó felengedett.</p>
+<p>Használd:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">event.key
+</code></pre></div>
+<hr>
+<h3 id="8-feladat-enter-felismerése">8. feladat – Enter felismerése</h3>
+<p>Készíts egy input mezőt.</p>
+<p><code>@keyup</code> eseménnyel figyeld a billentyűzetet.</p>
+<p>Ha a felhasználó az Enter billentyűt nyomja meg, jelenjen meg:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Keresés indítása
+</code></pre></div>
+<hr>
+<h3 id="9-feladat-ctrl-billentyű">9. feladat – Ctrl billentyű</h3>
+<p>Készíts egy input mezőt.</p>
+<p>Vizsgáld meg az eseményobjektum segítségével, hogy a felhasználó lenyomta-e közben a Ctrl billentyűt.</p>
+<p>Használd:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">event.ctrlKey
+</code></pre></div>
+<hr>
+<h3 id="10-feladat-shift-billentyű">10. feladat – Shift billentyű</h3>
+<p>Készíts egy input mezőt.</p>
+<p>A <code>keyup</code> esemény során vizsgáld meg, hogy a Shift billentyű aktív volt-e.</p>
+<p>Használd:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">event.shiftKey
+</code></pre></div>
+<hr>
+<h3 id="11-feladat-egér-x-koordinátája">11. feladat – Egér X koordinátája</h3>
+<p>Készíts egy nagyobb <code>div</code> elemet.</p>
+<p>Kattintáskor jelenítsd meg a konzolon az egér vízszintes pozícióját.</p>
+<p>Használd:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">event.clientX
+</code></pre></div>
+<hr>
+<h3 id="12-feladat-egér-y-koordinátája">12. feladat – Egér Y koordinátája</h3>
+<p>Az előző feladatot egészítsd ki úgy, hogy az egér függőleges pozícióját is jelenítsd meg.</p>
+<p>Használd:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">event.clientY
+</code></pre></div>
+<hr>
+<h3 id="13-feladat-event">13. feladat – <code>$event</code></h3>
+<p>Készíts egy gombot.</p>
+<p>Az eseményobjektumot <code>$event</code> segítségével add át egy saját függvénynek.</p>
+<p>A függvény írja ki az esemény típusát.</p>
+<hr>
+<h3 id="14-feladat-saját-paraméter-event">14. feladat – Saját paraméter + <code>$event</code></h3>
+<p>Készíts három könyvgombot:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Egri csillagok
+Tüskevár
+Pál utcai fiúk
+</code></pre></div>
+<p>A kattintáskor add át a függvénynek:</p>
+<ul>
+<li>a könyv címét,</li>
+<li>az eseményobjektumot.</li>
+</ul>
+<p>A függvény jelenítse meg mindkettőt.</p>
+<hr>
+<h3 id="15-feladat-preventdefault">15. feladat – <code>preventDefault()</code></h3>
+<p>Készíts egy linket:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="HTML"><pre data-mdv-highlighted="1" data-lang="HTML"><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>a</span> <span class="token attr-name">href</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>https://example.com<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>a</span><span class="token punctuation">&gt;</span></span>
+</code></pre></div>
+<p>Kattintáskor akadályozd meg az oldal navigációját az eseményobjektum segítségével.</p>
+<p>Használd:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">event.preventDefault()
+</code></pre></div>
+<hr>
+<h3 id="16-feladat-stoppropagation">16. feladat – <code>stopPropagation()</code></h3>
+<p>Készíts egy külső <code>div</code>-et és benne egy gombot.</p>
+<p>Mindkettő rendelkezzen <code>@click</code> eseménykezelővel.</p>
+<p>A gomb eseménykezelőjében akadályozd meg az esemény továbbterjedését.</p>
+<p>Használd:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">event.stopPropagation()
+</code></pre></div>
+<hr>
+<h3 id="17-feladat-target-és-value">17. feladat – <code>target</code> és <code>value</code></h3>
+<p>Készíts egy input mezőt és egy gombot.</p>
+<p>A gomb megnyomásakor az eseményobjektum segítségével vizsgáld meg a gomb elemét.</p>
+<p>Az input értékét külön reaktív változóban tárold.</p>
+<hr>
+<h3 id="18-feladat-űrlap-eseményobjektummal">18. feladat – Űrlap eseményobjektummal</h3>
+<p>Készíts egy egyszerű űrlapot egy név mezővel.</p>
+<p>Az űrlap elküldésekor:</p>
+<ol>
+<li>kapd meg az eseményobjektumot,</li>
+<li>akadályozd meg az alapértelmezett elküldést,</li>
+<li>olvasd ki a mező értékét,</li>
+<li>jelenítsd meg a konzolon.</li>
+</ol>
+<hr>
+<h3 id="19-feladat-könyvválasztás-eseményobjektummal">19. feladat – Könyvválasztás eseményobjektummal</h3>
+<p>Készíts egy könyvlistát <code>v-for</code> segítségével.</p>
+<p>Minden könyv mellett legyen egy <strong>Kiválasztás</strong> gomb.</p>
+<p>A gomb megnyomásakor a függvény kapja meg:</p>
+<ul>
+<li>a könyv azonosítóját,</li>
+<li>a könyv címét,</li>
+<li>az eseményobjektumot.</li>
+</ul>
+<p>A konzolon jelenítsd meg mindhárom adatot.</p>
+<hr>
+<h3 id="20-feladat-összetett-eseménykezelés">20. feladat – Összetett eseménykezelés</h3>
+<p>Készíts egy egyszerű Vue alkalmazást az alábbi elemekkel:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Név input
+Keresés input
+Keresés gomb
+Küldés gomb
+</code></pre></div>
+<p>Az alkalmazásban használd az eseményobjektumot a következőkre:</p>
+<ol>
+<li>A név inputból olvasd ki az aktuális értéket.</li>
+<li>A keresőmezőben figyeld az Enter billentyűt.</li>
+<li>A Keresés gombnál vizsgáld meg az <code>event.target</code> értékét.</li>
+<li>Az űrlap elküldését akadályozd meg <code>event.preventDefault()</code> segítségével.</li>
+<li>A megfelelő helyen használd az <code>event.stopPropagation()</code> metódust.</li>
+<li>Legalább egy helyen használd a <code>$event</code> változót.</li>
+</ol>
+<p><strong>Cél:</strong> gyakorold együtt az <code>event</code>, <code>event.target</code>, <code>event.target.value</code>, <code>event.key</code>, <code>$event</code>, <code>preventDefault()</code> és <code>stopPropagation()</code> használatát.</p>
 </div></article>
 </body>
 </html>

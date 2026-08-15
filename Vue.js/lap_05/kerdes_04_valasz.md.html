@@ -36,287 +36,450 @@ html,body{margin:0;background-color:var(--mdv-color-bg)}html{--mdv-toc-width: 0;
 </style>
 </head>
 <body>
-<article class="mdv-root"><div class="mdv-content"><h1 id="mit-értünk-feltételes-komponens-megjelenítés-alatt-reactjs-esetén">Mit értünk <code>feltételes komponens megjelenítés</code> alatt <code>React.js</code> esetén?</h1>
-<h1 id="feltételes-komponensmegjelenítés-reactben">Feltételes komponensmegjelenítés Reactben</h1>
-<p>A <strong>feltételes komponensmegjelenítés</strong> (conditional rendering) azt jelenti, hogy a React alkalmazás <strong>egy adott feltétel teljesülésétől függően jelenít meg vagy rejt el egy komponenst vagy JSX-elemet</strong>.</p>
-<p>Egyszerűen:</p>
-<blockquote>
-<p><strong>A program állapota alapján eldöntjük, hogy mit lásson a felhasználó.</strong></p>
-</blockquote>
-<p>Például egy bejelentkezett felhasználónak a profiloldalt, egy kijelentkezett felhasználónak pedig a bejelentkezési oldalt jelenítjük meg.</p>
+<article class="mdv-root"><div class="mdv-content"><h1 id="mit-értünk-feltételes-komponens-megjelenítés-alatt-vuejs-esetén">Mit értünk <code>feltételes komponens-megjelenítés</code> alatt <code>Vue.js</code> esetén?</h1>
+<p>A <strong>feltételes komponens-megjelenítés</strong> azt jelenti, hogy egy Vue-komponenst <strong>csak akkor jelenítünk meg</strong>, ha egy meghatározott feltétel teljesül.</p>
+<p>Például egy bejelentkezési oldal helyett a felhasználói profilt szeretnénk megjeleníteni, ha a felhasználó már bejelentkezett.</p>
+<p>A Vue.js erre elsősorban a <strong><code>v-if</code></strong>, <strong><code>v-else-if</code></strong> és <strong><code>v-else</code></strong> direktívákat biztosítja.</p>
 <hr>
-<h2 id="1-egyszerű-példa">1. Egyszerű példa</h2>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">function</span> <span class="token function"><span class="token maybe-class-name">App</span></span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword">const</span> isLoggedIn <span class="token operator">=</span> <span class="token boolean">true</span><span class="token punctuation">;</span>
+<h2 id="1-egyszerű-feltételes-komponens-megjelenítés">1. Egyszerű feltételes komponens-megjelenítés</h2>
+<p>Tegyük fel, hogy van egy <code>LoginForm.vue</code> komponensünk:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;template&gt;
+    &lt;div&gt;
+        &lt;h2&gt;Bejelentkezés&lt;/h2&gt;
+        &lt;input
+            type="text"
+            placeholder="Felhasználónév"
+        /&gt;
+        &lt;input
+            type="password"
+            placeholder="Jelszó"
+        /&gt;
+    &lt;/div&gt;
+&lt;/template&gt;
+</code></pre></div>
+<p>És egy <code>UserProfile.vue</code> komponensünk:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;template&gt;
+    &lt;div&gt;
+        &lt;h2&gt;Felhasználói profil&lt;/h2&gt;
+        &lt;p&gt;Üdvözöllek a profilodban!&lt;/p&gt;
+    &lt;/div&gt;
+&lt;/template&gt;
+</code></pre></div>
+<p>A szülőkomponensben eldönthetjük, melyik jelenjen meg:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;script setup&gt;
+import { ref } from 'vue';
+import LoginForm from './LoginForm.vue';
+import UserProfile from './UserProfile.vue';
 
-    <span class="token keyword control-flow">return</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">{</span>isLoggedIn <span class="token operator">&amp;&amp;</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">Profile</span></span> <span class="token punctuation">/&gt;</span></span><span class="token punctuation">}</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
-</code></pre></div>
-<p>Itt:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx">isLoggedIn <span class="token operator">&amp;&amp;</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">Profile</span></span> <span class="token punctuation">/&gt;</span></span><span class="token punctuation">;</span>
-</code></pre></div>
-<p>azt jelenti:</p>
-<blockquote>
-<p>Ha <code>isLoggedIn</code> igaz, jelenítsd meg a <code>Profile</code> komponenst.</p>
-</blockquote>
-<p>Ha:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx">isLoggedIn <span class="token operator">=</span> <span class="token boolean">true</span><span class="token punctuation">;</span>
-</code></pre></div>
-<p>akkor:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Profile
-   ↓
-megjelenik
-</code></pre></div>
-<p>Ha:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx">isLoggedIn <span class="token operator">=</span> <span class="token boolean">false</span><span class="token punctuation">;</span>
-</code></pre></div>
-<p>akkor:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Profile
-   ↓
-nem jelenik meg
-</code></pre></div>
-<hr>
-<h1 id="2-két-komponens-közötti-választás">2. Két komponens közötti választás</h1>
-<p>A leggyakoribb eset, amikor két különböző komponenst szeretnénk megjeleníteni.</p>
-<p>Erre használhatjuk a <strong>ternáris operátort</strong>:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">function</span> <span class="token function"><span class="token maybe-class-name">App</span></span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword">const</span> isLoggedIn <span class="token operator">=</span> <span class="token boolean">true</span><span class="token punctuation">;</span>
+const isLoggedIn = ref(false);
+&lt;/script&gt;
 
-    <span class="token keyword control-flow">return</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">{</span>isLoggedIn <span class="token operator">?</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">Dashboard</span></span> <span class="token punctuation">/&gt;</span></span> <span class="token operator">:</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">Login</span></span> <span class="token punctuation">/&gt;</span></span><span class="token punctuation">}</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
-</code></pre></div>
-<p>A React tehát:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">              isLoggedIn?
-                  │
-          ┌───────┴───────┐
-          │               │
-        true            false
-          │               │
-          ▼               ▼
-     &lt;Dashboard /&gt;      &lt;Login /&gt;
-</code></pre></div>
-<hr>
-<h1 id="3-feltételes-megjelenítés-segítségével">3. Feltételes megjelenítés <code>&amp;&amp;</code> segítségével</h1>
-<p>Ha csak azt akarjuk eldönteni, hogy <strong>megjelenjen-e valami</strong>, akkor nagyon kényelmes a <code>&amp;&amp;</code>:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">function</span> <span class="token function"><span class="token maybe-class-name">App</span></span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword">const</span> isAdmin <span class="token operator">=</span> <span class="token boolean">true</span><span class="token punctuation">;</span>
+&lt;template&gt;
+    &lt;LoginForm v-if="!isLoggedIn" /&gt;
 
-    <span class="token keyword control-flow">return</span> <span class="token punctuation">(</span>
-        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-            </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h1</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">Vezérlőpult</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h1</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-
-            </span><span class="token punctuation">{</span>isAdmin <span class="token operator">&amp;&amp;</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">AdminPanel</span></span> <span class="token punctuation">/&gt;</span></span><span class="token punctuation">}</span><span class="token plain-text">
-        </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
-    <span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
-</code></pre></div>
-<p>Ha <code>isAdmin</code> igaz, megjelenik:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Vezérlőpult
-AdminPanel
-</code></pre></div>
-<p>Ha hamis:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Vezérlőpult
-</code></pre></div>
-<hr>
-<h1 id="4-feltételes-megjelenítés-segítségével">4. Feltételes megjelenítés <code>||</code> segítségével</h1>
-<p>A <code>||</code> általában nem komponens megjelenítésére, hanem <strong>alapértelmezett érték megadására</strong> használható.</p>
-<p>Például:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">function</span> <span class="token function"><span class="token maybe-class-name">User</span></span><span class="token punctuation">(</span><span class="token parameter"><span class="token punctuation">{</span> name <span class="token punctuation">}</span></span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword control-flow">return</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h2</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">{</span>name <span class="token operator">||</span> <span class="token string">'Ismeretlen felhasználó'</span><span class="token punctuation">}</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h2</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
+    &lt;UserProfile v-else /&gt;
+&lt;/template&gt;
 </code></pre></div>
 <p>Ha:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx">name <span class="token operator">=</span> <span class="token string">'Péter'</span><span class="token punctuation">;</span>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">isLoggedIn = false
 </code></pre></div>
 <p>akkor:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Péter
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">LoginForm
 </code></pre></div>
+<p>jelenik meg.</p>
 <p>Ha:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx">name <span class="token operator">=</span> <span class="token string">''</span><span class="token punctuation">;</span>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">isLoggedIn = true
 </code></pre></div>
 <p>akkor:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Ismeretlen felhasználó
-</code></pre></div>
-<hr>
-<h1 id="5-feltétel-state-alapján">5. Feltétel state alapján</h1>
-<p>A feltételes komponensmegjelenítés egyik legfontosabb alkalmazása a <strong>state</strong> használata.</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword module">import</span> <span class="token imports"><span class="token punctuation">{</span> useState <span class="token punctuation">}</span></span> <span class="token keyword module">from</span> <span class="token string">'react'</span><span class="token punctuation">;</span>
-
-<span class="token keyword">function</span> <span class="token function"><span class="token maybe-class-name">App</span></span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword">const</span> <span class="token punctuation">[</span>isLoggedIn<span class="token punctuation">,</span> setIsLoggedIn<span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token function">useState</span><span class="token punctuation">(</span><span class="token boolean">false</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-
-    <span class="token keyword control-flow">return</span> <span class="token punctuation">(</span>
-        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-            </span><span class="token punctuation">{</span>isLoggedIn <span class="token operator">?</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">Dashboard</span></span> <span class="token punctuation">/&gt;</span></span> <span class="token operator">:</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">Login</span></span> <span class="token punctuation">/&gt;</span></span><span class="token punctuation">}</span><span class="token plain-text">
-
-            </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>button</span> <span class="token attr-name">onClick</span><span class="token script language-javascript"><span class="token script-punctuation punctuation">=</span><span class="token punctuation">{</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token function">setIsLoggedIn</span><span class="token punctuation">(</span><span class="token operator">!</span>isLoggedIn<span class="token punctuation">)</span><span class="token punctuation">}</span></span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-                Állapot váltása
-            </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>button</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-        </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
-    <span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
-</code></pre></div>
-<p>A gomb megnyomásakor a state megváltozik:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">false
-  ↓
-true
-</code></pre></div>
-<p>A React újrarendereli a komponenst, és a megjelenített komponens is megváltozik:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">&lt;Login /&gt;
-   ↓
-&lt;Dashboard /&gt;
-</code></pre></div>
-<hr>
-<h1 id="6-feltételes-megjelenítés-betöltés-esetén">6. Feltételes megjelenítés betöltés esetén</h1>
-<p>API-hívásoknál nagyon gyakori:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">function</span> <span class="token function"><span class="token maybe-class-name">Users</span></span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword">const</span> loading <span class="token operator">=</span> <span class="token boolean">true</span><span class="token punctuation">;</span>
-
-    <span class="token keyword control-flow">return</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">{</span>loading <span class="token operator">?</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">Loading</span></span> <span class="token punctuation">/&gt;</span></span> <span class="token operator">:</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">UserList</span></span> <span class="token punctuation">/&gt;</span></span><span class="token punctuation">}</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
-</code></pre></div>
-<p>Betöltés alatt:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">&lt;Loading /&gt;
-</code></pre></div>
-<p>Betöltés után:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">&lt;UserList /&gt;
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">UserProfile
 </code></pre></div>
 <p>jelenik meg.</p>
 <hr>
-<h1 id="7-hiba-kezelése">7. Hiba kezelése</h1>
-<p>Ugyanez használható hibák esetén:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">function</span> <span class="token function"><span class="token maybe-class-name">Users</span></span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword">const</span> error <span class="token operator">=</span> <span class="token boolean">true</span><span class="token punctuation">;</span>
-
-    <span class="token keyword control-flow">return</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">{</span>error <span class="token operator">?</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">ErrorMessage</span></span> <span class="token punctuation">/&gt;</span></span> <span class="token operator">:</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">UserList</span></span> <span class="token punctuation">/&gt;</span></span><span class="token punctuation">}</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
+<h1 id="2-hogyan-működik-a-v-if">2. Hogyan működik a <code>v-if</code>?</h1>
+<p>A:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;LoginForm v-if="!isLoggedIn" /&gt;
 </code></pre></div>
-<p>A feltételtől függően:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">error = true
-      ↓
-&lt;ErrorMessage /&gt;
+<p>azt jelenti:</p>
+<blockquote>
+<p>A <code>LoginForm</code> komponenst csak akkor rendereld, ha a <code>!isLoggedIn</code> feltétel igaz.</p>
+</blockquote>
+<p>A:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;UserProfile v-else /&gt;
 </code></pre></div>
-<p>vagy:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">error = false
-      ↓
-&lt;UserList /&gt;
+<p>pedig azt jelenti:</p>
+<blockquote>
+<p>Ha az előző feltétel hamis, rendereld a <code>UserProfile</code> komponenst.</p>
+</blockquote>
+<p>A működés:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">                 isLoggedIn
+                     │
+              ┌──────┴──────┐
+              │             │
+            false          true
+              │             │
+              ↓             ↓
+         LoginForm      UserProfile
 </code></pre></div>
 <hr>
-<h1 id="8-több-feltétel">8. Több feltétel</h1>
-<p>Több állapot esetén egymásba ágyazott ternáris operátor is használható:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">function</span> <span class="token function"><span class="token maybe-class-name">App</span></span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword">const</span> status <span class="token operator">=</span> <span class="token string">'loading'</span><span class="token punctuation">;</span>
+<h1 id="3-mi-történik-ha-megváltozik-az-állapot">3. Mi történik, ha megváltozik az állapot?</h1>
+<p>Ez különösen fontos a Vue <strong>reaktivitása</strong> miatt.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;script setup&gt;
+import { ref } from 'vue';
 
-    <span class="token keyword control-flow">return</span> <span class="token punctuation">(</span>
-        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-            </span><span class="token punctuation">{</span>status <span class="token operator">===</span> <span class="token string">'loading'</span> <span class="token operator">?</span> <span class="token punctuation">(</span>
-                <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">Loading</span></span> <span class="token punctuation">/&gt;</span></span>
-            <span class="token punctuation">)</span> <span class="token operator">:</span> status <span class="token operator">===</span> <span class="token string">'error'</span> <span class="token operator">?</span> <span class="token punctuation">(</span>
-                <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">ErrorMessage</span></span> <span class="token punctuation">/&gt;</span></span>
-            <span class="token punctuation">)</span> <span class="token operator">:</span> <span class="token punctuation">(</span>
-                <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">UserList</span></span> <span class="token punctuation">/&gt;</span></span>
-            <span class="token punctuation">)</span><span class="token punctuation">}</span><span class="token plain-text">
-        </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
-    <span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
+const isLoggedIn = ref(false);
+&lt;/script&gt;
 </code></pre></div>
-<p>Itt három lehetőség van:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">loading
-   ↓
-&lt;Loading /&gt;
-
-error
-   ↓
-&lt;ErrorMessage /&gt;
-
-egyéb
-   ↓
-&lt;UserList /&gt;
+<p>Ha például egy gombbal megváltoztatjuk:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;button @click="isLoggedIn = !isLoggedIn"&gt;
+    Bejelentkezés / kijelentkezés
+&lt;/button&gt;
 </code></pre></div>
-<p>Ha azonban túl sok feltételünk van, az egymásba ágyazott ternáris operátor gyorsan nehezen olvashatóvá válik. Ilyenkor célszerűbb lehet <code>if</code>, <code>switch</code> vagy külön komponens használata.</p>
+<p>akkor a Vue automatikusan újrarendereli az érintett részt.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">isLoggedIn = false
+      ↓
+ LoginForm
+      ↓
+gomb megnyomása
+      ↓
+isLoggedIn = true
+      ↓
+ UserProfile
+</code></pre></div>
+<p>Nekünk nem kell manuálisan módosítanunk a DOM-ot.</p>
 <hr>
-<h1 id="9-mi-történik-valójában">9. Mi történik valójában?</h1>
-<p>A feltételes renderelésnél nem arról van szó, hogy a React „elrejti” a komponenst.</p>
-<p>A React a feltétel alapján eldönti, hogy <strong>milyen elemek kerüljenek a renderelési eredménybe</strong>.</p>
+<h1 id="4-több-komponens-közötti-választás">4. Több komponens közötti választás</h1>
+<p>Nemcsak két komponens között választhatunk.</p>
 <p>Például:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token punctuation">{</span>
-    isAdmin <span class="token operator">&amp;&amp;</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">AdminPanel</span></span> <span class="token punctuation">/&gt;</span></span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;AdminPanel v-if="role === 'admin'" /&gt;
+
+&lt;EditorPanel v-else-if="role === 'editor'" /&gt;
+
+&lt;UserPanel v-else /&gt;
 </code></pre></div>
-<p>ha <code>isAdmin</code> hamis, akkor az <code>AdminPanel</code> nem kerül bele az adott renderelés eredményébe.</p>
-<p>Ez különbözik például egy CSS-es megoldástól:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="CSS"><pre data-mdv-highlighted="1" data-lang="CSS"><code class="language-css"><span class="token property">display</span><span class="token punctuation">:</span> none<span class="token punctuation">;</span>
+<p>Ha:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript">role <span class="token operator">=</span> <span class="token string">'admin'</span><span class="token punctuation">;</span>
 </code></pre></div>
-<p>A <code>display: none</code> esetén az elem továbbra is létezik a DOM-ban, csak nem látható. Feltételes renderelésnél az elem az adott renderelésben <strong>nem kerül be a DOM-ba</strong>.</p>
+<p>akkor:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">AdminPanel
+</code></pre></div>
+<p>jelenik meg.</p>
+<p>Ha:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript">role <span class="token operator">=</span> <span class="token string">'editor'</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>akkor:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">EditorPanel
+</code></pre></div>
+<p>jelenik meg.</p>
+<p>Minden más esetben:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">UserPanel
+</code></pre></div>
+<p>jelenik meg.</p>
 <hr>
-<h1 id="10-a-legfontosabb-módszerek">10. A legfontosabb módszerek</h1>
+<h1 id="5-feltétel-összetett-kifejezéssel">5. Feltétel összetett kifejezéssel</h1>
+<p>A <code>v-if</code> feltételében JavaScript-logikai operátorokat is használhatunk.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;AdminPanel v-if="isLoggedIn &amp;&amp; isAdmin" /&gt;
+</code></pre></div>
+<p>Az <code>AdminPanel</code> csak akkor jelenik meg, ha:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">isLoggedIn = true
+ÉS
+isAdmin = true
+</code></pre></div>
+<hr>
+<h1 id="6-használata">6. <code>||</code> használata</h1>
+<p>A <code>||</code> segítségével több alternatív feltételt is megadhatunk:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;EditorPanel v-if="isAdmin || isEditor" /&gt;
+</code></pre></div>
+<p>A komponens megjelenik, ha:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">isAdmin = true
+</code></pre></div>
+<p><strong>vagy</strong></p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">isEditor = true
+</code></pre></div>
+<hr>
+<h1 id="7-komponens-megjelenítése-jogosultság-alapján">7. Komponens megjelenítése jogosultság alapján</h1>
+<p>Ez egy gyakori valós alkalmazási példa.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;script setup&gt;
+const user = {
+    isLoggedIn: true,
+    isAdmin: false,
+    isEditor: true,
+};
+&lt;/script&gt;
+
+&lt;template&gt;
+    &lt;AdminPanel v-if="user.isLoggedIn &amp;&amp; user.isAdmin" /&gt;
+
+    &lt;EditorPanel v-else-if="user.isLoggedIn &amp;&amp; user.isEditor" /&gt;
+
+    &lt;LoginForm v-else /&gt;
+&lt;/template&gt;
+</code></pre></div>
+<p>A komponensek szerepe:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">bejelentkezett + admin
+        ↓
+   AdminPanel
+
+bejelentkezett + editor
+        ↓
+   EditorPanel
+
+minden más eset
+        ↓
+    LoginForm
+</code></pre></div>
+<hr>
+<h1 id="8-feltételes-komponens-és-v-show">8. Feltételes komponens és <code>v-show</code></h1>
+<p>A komponenseknél fontos különbséget tenni a <code>v-if</code> és a <code>v-show</code> között.</p>
+<h3 id="v-if"><code>v-if</code></h3>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;UserProfile v-if="isLoggedIn" /&gt;
+</code></pre></div>
+<p>A Vue a komponenst <strong>létrehozza vagy eltávolítja</strong> a renderelési fától függően.</p>
+<h3 id="v-show"><code>v-show</code></h3>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;UserProfile v-show="isLoggedIn" /&gt;
+</code></pre></div>
+<p>A komponens alapvetően továbbra is jelen van, csak a megjelenítését kapcsoljuk ki/be.</p>
+<p>Egyszerűen:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">v-if
+ ↓
+komponens létrehozása / eltávolítása
+
+v-show
+ ↓
+komponens megjelenítése / elrejtése
+</code></pre></div>
+<hr>
+<h1 id="9-mikor-használjuk-inkább-a-v-if-et">9. Mikor használjuk inkább a <code>v-if</code>-et?</h1>
+<p>A <code>v-if</code> akkor jó választás, ha a komponens <strong>ritkán változik</strong>, vagy ha nem szükséges folyamatosan a DOM-ban tartani.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;AdminPanel v-if="isAdmin" /&gt;
+</code></pre></div>
+<p>Ha az adminpanel csak ritkán szükséges, a <code>v-if</code> megfelelő.</p>
+<hr>
+<h1 id="10-mikor-lehet-hasznos-a-v-show">10. Mikor lehet hasznos a <code>v-show</code>?</h1>
+<p>Ha egy komponens gyakran vált látható és rejtett állapot között, a <code>v-show</code> lehet előnyösebb:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;HelpPanel v-show="showHelp" /&gt;
+</code></pre></div>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Megjelenít
+   ↓
+elrejt
+   ↓
+megjelenít
+   ↓
+elrejt
+</code></pre></div>
+<p>gyakran ismétlődhet.</p>
+<hr>
+<h1 id="11-feltételes-komponens-egy-gomb-segítségével">11. Feltételes komponens egy gomb segítségével</h1>
+<p>Egy egyszerű példa:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;script setup&gt;
+import { ref } from 'vue';
+import UserProfile from './UserProfile.vue';
+
+const showProfile = ref(false);
+&lt;/script&gt;
+
+&lt;template&gt;
+    &lt;button @click="showProfile = !showProfile"&gt;
+        Profil megjelenítése/elrejtése
+    &lt;/button&gt;
+
+    &lt;UserProfile v-if="showProfile" /&gt;
+&lt;/template&gt;
+</code></pre></div>
+<p>Amikor:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">showProfile = false
+</code></pre></div>
+<p>a komponens nem jelenik meg.</p>
+<p>Amikor:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">showProfile = true
+</code></pre></div>
+<p>megjelenik.</p>
+<hr>
+<h1 id="12-a-feltétel-és-a-komponens-állapota">12. A feltétel és a komponens állapota</h1>
+<p>A <code>v-if</code> egyik fontos tulajdonsága, hogy a komponens létrehozása és eltávolítása hatással lehet annak <strong>lokális állapotára</strong> is.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;Counter v-if="showCounter" /&gt;
+</code></pre></div>
+<p>Ha a <code>showCounter</code> értéke <code>false</code> lesz, a <code>Counter</code> komponens eltávolításra kerül.</p>
+<p>Ha később újra <code>true</code> lesz, a komponens <strong>új példánya</strong> jön létre.</p>
+<p>Ez azt is jelentheti, hogy a komponens korábbi lokális állapota elveszik.</p>
+<hr>
+<h1 id="13-feltételes-komponens-megjelenítés-computed-segítségével">13. Feltételes komponens-megjelenítés <code>computed()</code> segítségével</h1>
+<p>Összetettebb feltétel esetén használhatunk <code>computed()</code> értéket:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;script setup&gt;
+import { ref, computed } from 'vue';
+
+const isLoggedIn = ref(true);
+const isAdmin = ref(true);
+
+const showAdminPanel = computed(() =&gt; {
+    return isLoggedIn.value &amp;&amp; isAdmin.value;
+});
+&lt;/script&gt;
+
+&lt;template&gt;
+    &lt;AdminPanel v-if="showAdminPanel" /&gt;
+&lt;/template&gt;
+</code></pre></div>
+<p>Ez különösen akkor hasznos, ha a feltétel összetett.</p>
+<p>A template így könnyebben olvasható:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;AdminPanel v-if="showAdminPanel" /&gt;
+</code></pre></div>
+<p>ahelyett, hogy:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;AdminPanel v-if="isLoggedIn &amp;&amp; isAdmin &amp;&amp; hasPermission &amp;&amp; !isBlocked" /&gt;
+</code></pre></div>
+<hr>
+<h1 id="14-feltételes-komponens-megjelenítés-és-props">14. Feltételes komponens-megjelenítés és props</h1>
+<p>A megjelenítési feltételt a komponensnek átadott adatok alapján is meghatározhatjuk.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;UserCard v-if="user" :user="user" /&gt;
+</code></pre></div>
+<p>Itt a komponens csak akkor jelenik meg, ha a <code>user</code> objektum létezik.</p>
+<hr>
+<h1 id="15-fontos-a-v-if-nem-ugyanaz-mint-a-v-bind">15. Fontos: a <code>v-if</code> nem ugyanaz, mint a <code>v-bind</code></h1>
+<p>Ezt érdemes megjegyezni.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;UserCard v-if="isVisible" /&gt;
+</code></pre></div>
+<p>→ feltételes megjelenítés.</p>
+<p>Míg:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;UserCard :user="user" /&gt;
+</code></pre></div>
+<p>→ adat átadása a gyermekkomponensnek.</p>
+<p>A két funkció teljesen különböző.</p>
+<hr>
+<h1 id="16-feltételes-komponens-megjelenítés-összefoglaló-példája">16. Feltételes komponens-megjelenítés összefoglaló példája</h1>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;script setup&gt;
+import { ref } from 'vue';
+
+import LoginForm from './LoginForm.vue';
+import UserProfile from './UserProfile.vue';
+import AdminPanel from './AdminPanel.vue';
+
+const isLoggedIn = ref(true);
+const isAdmin = ref(false);
+&lt;/script&gt;
+
+&lt;template&gt;
+    &lt;LoginForm v-if="!isLoggedIn" /&gt;
+
+    &lt;AdminPanel v-else-if="isAdmin" /&gt;
+
+    &lt;UserProfile v-else /&gt;
+&lt;/template&gt;
+</code></pre></div>
+<p>A döntési folyamat:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">                 isLoggedIn?
+                  /       \
+               false       true
+                ↓           ↓
+           LoginForm    isAdmin?
+                         /     \
+                      true     false
+                       ↓         ↓
+                  AdminPanel UserProfile
+</code></pre></div>
+<p>Ez egy nagyon tipikus Vue-minta.</p>
+<hr>
+<h1 id="17-mikor-használjunk-feltételes-komponens-megjelenítést">17. Mikor használjunk feltételes komponens-megjelenítést?</h1>
+<p>Gyakori esetek:</p>
+<ul>
+<li>bejelentkezési oldal / felhasználói profil;</li>
+<li>adminfelület / normál felhasználói felület;</li>
+<li>betöltési állapot;</li>
+<li>hibaüzenet;</li>
+<li>sikeres eredmény;</li>
+<li>jogosultság alapján megjelenő funkció;</li>
+<li>üres lista / tartalommal rendelkező lista;</li>
+<li>mobil és asztali nézet;</li>
+<li>többféle űrlap megjelenítése;</li>
+<li>modális ablak megnyitása.</li>
+</ul>
+<p>Például betöltésnél:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;LoadingSpinner v-if="isLoading" /&gt;
+
+&lt;ProductList v-else :products="products" /&gt;
+</code></pre></div>
+<hr>
+<h1 id="18-v-if-és-v-else-elhelyezése">18. <code>v-if</code> és <code>v-else</code> elhelyezése</h1>
+<p>A <code>v-else</code> mindig az előző <code>v-if</code> vagy <code>v-else-if</code> elemhez kapcsolódik:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;LoginForm v-if="!isLoggedIn" /&gt;
+&lt;UserProfile v-else /&gt;
+</code></pre></div>
+<p>Ez helyes.</p>
+<p>Viszont:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;LoginForm v-if="!isLoggedIn" /&gt;
+
+&lt;div&gt;
+    ...
+&lt;/div&gt;
+
+&lt;UserProfile v-else /&gt;
+</code></pre></div>
+<p>nem helyes, mert a <code>v-else</code> nem közvetlenül a hozzá tartozó <code>v-if</code> után található.</p>
+<hr>
+<h1 id="19-a-feltételes-komponens-megjelenítés-lényege">19. A feltételes komponens-megjelenítés lényege</h1>
+<p>A Vue reaktivitásának köszönhetően a komponens megjelenítése automatikusan követi az állapotot.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">reaktív állapot
+      ↓
+  feltétel
+      ↓
+    v-if
+      ↓
+komponens megjelenítése
+</code></pre></div>
+<p>Ha az állapot megváltozik:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">állapot változik
+      ↓
+Vue újraértékeli a feltételt
+      ↓
+komponens megjelenik / eltűnik
+</code></pre></div>
+<p>Nincs szükség arra, hogy manuálisan módosítsuk a DOM-ot.</p>
+<hr>
+<h1 id="összefoglalás">Összefoglalás</h1>
+<p>A <strong>feltételes komponens-megjelenítés</strong> azt jelenti, hogy egy komponenst valamilyen állapot vagy feltétel alapján jelenítünk meg vagy rejtünk el.</p>
+<p>A leggyakoribb megoldás:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;UserProfile v-if="isLoggedIn" /&gt;
+</code></pre></div>
+<p>Több lehetőség esetén:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;LoginForm v-if="!isLoggedIn" /&gt;
+
+&lt;AdminPanel v-else-if="isAdmin" /&gt;
+
+&lt;UserProfile v-else /&gt;
+</code></pre></div>
+<p>Összetett feltétellel:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;AdminPanel v-if="isLoggedIn &amp;&amp; isAdmin" /&gt;
+</code></pre></div>
+<p>A legfontosabb direktívák:</p>
 <table>
 <thead>
 <tr>
-<th>Megoldás</th>
-<th>Használat</th>
-<th></th>
-<th></th>
+<th>Direktíva</th>
+<th>Feladat</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>&amp;&amp;</code></td>
-<td>Megjelenít vagy nem jelenít meg valamit</td>
-<td></td>
-<td></td>
+<td><code>v-if</code></td>
+<td>Komponens feltételes megjelenítése</td>
 </tr>
 <tr>
-<td><code>? :</code></td>
-<td>Két lehetőség közül választ</td>
-<td></td>
-<td></td>
+<td><code>v-else-if</code></td>
+<td>Alternatív feltétel</td>
 </tr>
 <tr>
-<td><code>if</code></td>
-<td>Összetettebb logika</td>
-<td></td>
-<td></td>
+<td><code>v-else</code></td>
+<td>Ha egyik előző feltétel sem teljesül</td>
 </tr>
 <tr>
-<td><code>switch</code></td>
-<td>Több különböző eset kezelése</td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td>`</td>
-<td></td>
-<td>`</td>
-<td>Alapértelmezett érték</td>
-</tr>
-<tr>
-<td><code>??</code></td>
-<td>Alapértelmezett érték <code>null</code>/<code>undefined</code> esetén</td>
-<td></td>
-<td></td>
+<td><code>v-show</code></td>
+<td>Komponens megjelenítése/elrejtése</td>
 </tr>
 </tbody>
 </table>
-<hr>
-<h2 id="összefoglalva">Összefoglalva</h2>
-<p>A <strong>feltételes komponensmegjelenítés</strong> a React egyik alapvető technikája:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">        Feltétel
-           │
-     ┌─────┴─────┐
-     │           │
-   igaz        hamis
-     │           │
-     ▼           ▼
-  Komponens    másik
-  megjelenik   komponens
-</code></pre></div>
-<p>Például:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token punctuation">{</span>
-    isLoggedIn <span class="token operator">?</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">Dashboard</span></span> <span class="token punctuation">/&gt;</span></span> <span class="token operator">:</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">Login</span></span> <span class="token punctuation">/&gt;</span></span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
-</code></pre></div>
-<p>A gyakorlatban a feltételes renderelés segítségével kezeljük többek között a <strong>bejelentkezési állapotot, jogosultságokat, betöltési állapotot, hibákat, üres adatokat és különböző felhasználói felületeket</strong>.</p>
+<p><strong>Lényeg:</strong> a Vue-ban a komponensek megjelenítését is ugyanúgy az alkalmazás <strong>reaktív állapotához</strong> köthetjük, mint a HTML-elemekét. A leggyakrabban erre a <code>v-if</code> direktívát használjuk.</p>
 </div></article>
 </body>
 </html>

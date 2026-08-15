@@ -36,321 +36,349 @@ html,body{margin:0;background-color:var(--mdv-color-bg)}html{--mdv-toc-width: 0;
 </style>
 </head>
 <body>
-<article class="mdv-root"><div class="mdv-content"><h1 id="hogyan-használjuk-az-és-a-operátorokat-reactjs-esetén-a-végén-feladatokkal">Hogyan használjuk az <code>&amp;&amp;</code> és a <code>|| operátorokat</code> <code>React.js</code> esetén? (A végén feladatokkal!)</h1>
-<h1 id="a-és-operátorok-használata-reactben">A <code>&amp;&amp;</code> és <code>||</code> operátorok használata Reactben</h1>
-<p>A <code>&amp;&amp;</code> és <code>||</code> <strong>JavaScript logikai operátorok</strong>, tehát nem React-specifikusak. Reactben azonban nagyon gyakran használjuk őket <strong>feltételes renderelésre</strong>.</p>
-<p>A legfontosabb különbség:</p>
-<ul>
-<li><code>&amp;&amp;</code> → <strong>akkor jelenítsünk meg valamit, ha egy feltétel igaz</strong></li>
-<li><code>||</code> → <strong>adjunk egy alapértelmezett értéket, ha az első érték hamis</strong></li>
-</ul>
+<article class="mdv-root"><div class="mdv-content"><h1 id="hogyan-használjuk-az-és-a-operátorokat-vuejs-esetén-végén-feladatokkal">Hogyan használjuk az <code>&amp;&amp;</code> és a <code>||</code> operátorokat <code>Vue.js</code> esetén? (Végén feladatokkal!)</h1>
+<p>A <code>&amp;&amp;</code> és a <code>||</code> operátorok <strong>JavaScript logikai operátorok</strong>, ezért Vue.js-ben is használhatjuk őket.</p>
+<p>Különösen hasznosak a <strong>template-ben történő feltételes megjelenítésnél</strong>, illetve összetettebb feltételek megfogalmazásánál.</p>
+<p>A két legfontosabb jelentésük:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">&amp;&amp;   → ÉS
+||   → VAGY
+</code></pre></div>
 <hr>
-<h1 id="1-a-operátor-alapja">1. A <code>&amp;&amp;</code> operátor alapja</h1>
-<p>JavaScriptben:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx">feltétel <span class="token operator">&amp;&amp;</span> érték<span class="token punctuation">;</span>
-</code></pre></div>
-<p>Ha a feltétel igaz:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">true &amp;&amp; érték
-→ érték
-</code></pre></div>
-<p>Ha hamis:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">false &amp;&amp; érték
-→ false
-</code></pre></div>
-<p>Reactben a <code>false</code> nem jelenik meg a felületen, ezért ezt nagyon jól fel tudjuk használni feltételes renderelésre.</p>
-<hr>
-<h1 id="2-egyszerű-react-példa">2. Egyszerű React példa</h1>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">function</span> <span class="token function"><span class="token maybe-class-name">App</span></span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword">const</span> isLoggedIn <span class="token operator">=</span> <span class="token boolean">true</span><span class="token punctuation">;</span>
+<h1 id="1-az-operátor">1. Az <code>&amp;&amp;</code> operátor</h1>
+<p>Az <code>&amp;&amp;</code> jelentése:</p>
+<blockquote>
+<p><strong>ÉS</strong></p>
+</blockquote>
+<p>A kifejezés akkor tekinthető igaznak, ha <strong>mindkét feltétel igaz</strong>.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token keyword">const</span> isLoggedIn <span class="token operator">=</span> <span class="token boolean">true</span><span class="token punctuation">;</span>
+<span class="token keyword">const</span> isAdmin <span class="token operator">=</span> <span class="token boolean">true</span><span class="token punctuation">;</span>
 
-    <span class="token keyword control-flow">return</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">{</span>isLoggedIn <span class="token operator">&amp;&amp;</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h1</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">Üdvözöllek!</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h1</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">}</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
+isLoggedIn <span class="token operator">&amp;&amp;</span> isAdmin<span class="token punctuation">;</span>
+</code></pre></div>
+<p>eredménye:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">true
 </code></pre></div>
 <p>Ha:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx">isLoggedIn <span class="token operator">=</span> <span class="token boolean">true</span><span class="token punctuation">;</span>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token keyword">const</span> isLoggedIn <span class="token operator">=</span> <span class="token boolean">true</span><span class="token punctuation">;</span>
+<span class="token keyword">const</span> isAdmin <span class="token operator">=</span> <span class="token boolean">false</span><span class="token punctuation">;</span>
 </code></pre></div>
-<p>akkor megjelenik:</p>
+<p>akkor:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">false
+</code></pre></div>
+<p>mert a két feltétel közül az egyik hamis.</p>
+<hr>
+<h1 id="2-használata-vue-template-ben">2. <code>&amp;&amp;</code> használata Vue template-ben</h1>
+<p>A Vue template-ben az <code>&amp;&amp;</code> segítségével egyszerű feltételes megjelenítést készíthetünk.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;script setup&gt;
+const isLoggedIn = true;
+&lt;/script&gt;
+
+&lt;template&gt;
+    &lt;p v-if="isLoggedIn &amp;&amp; true"&gt;Üdvözöllek!&lt;/p&gt;
+&lt;/template&gt;
+</code></pre></div>
+<p>Természetesen a fenti példában a második <code>true</code> értelmetlen, ezért a gyakorlatban inkább:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;p v-if="isLoggedIn &amp;&amp; isAdmin"&gt;
+    Adminisztráció
+&lt;/p&gt;
+</code></pre></div>
+<p>formában használjuk.</p>
+<hr>
+<h1 id="3-több-feltétel-az-segítségével">3. Több feltétel az <code>&amp;&amp;</code> segítségével</h1>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;script setup&gt;
+const isLoggedIn = true;
+const isAdmin = true;
+const hasPermission = true;
+&lt;/script&gt;
+
+&lt;template&gt;
+    &lt;button v-if="isLoggedIn &amp;&amp; isAdmin &amp;&amp; hasPermission"&gt;
+        Adminisztráció
+    &lt;/button&gt;
+&lt;/template&gt;
+</code></pre></div>
+<p>A gomb csak akkor jelenik meg, ha <strong>mindhárom feltétel igaz</strong>.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">isLoggedIn
+     ↓
+   true
+     +
+isAdmin
+     ↓
+   true
+     +
+hasPermission
+     ↓
+   true
+     =
+  megjelenik
+</code></pre></div>
+<p>Ha akár csak egy is <code>false</code>, a feltétel hamis.</p>
+<hr>
+<h1 id="4-használata-v-if-nélkül">4. <code>&amp;&amp;</code> használata <code>v-if</code> nélkül</h1>
+<p>Az <code>&amp;&amp;</code> JavaScript-kifejezésként is használható.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;script setup&gt;
+const isLoggedIn = true;
+&lt;/script&gt;
+
+&lt;template&gt;
+    {{ isLoggedIn &amp;&amp; 'Üdvözöllek!' }}
+&lt;/template&gt;
+</code></pre></div>
+<p>Itt az <code>&amp;&amp;</code> működésének egyik fontos JavaScript-tulajdonságát használjuk.</p>
+<p>Ha:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">isLoggedIn = true
+</code></pre></div>
+<p>akkor:</p>
 <div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Üdvözöllek!
 </code></pre></div>
-<p>Ha:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx">isLoggedIn <span class="token operator">=</span> <span class="token boolean">false</span><span class="token punctuation">;</span>
-</code></pre></div>
-<p>akkor semmi nem jelenik meg.</p>
-<hr>
-<h1 id="3-miért-működik-ez">3. Miért működik ez?</h1>
-<p>A JSX:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token punctuation">{</span>
-    isLoggedIn <span class="token operator">&amp;&amp;</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h1</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">Üdvözöllek!</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h1</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
-</code></pre></div>
-<p>lényegében ezt jelenti:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Ha isLoggedIn igaz
-       ↓
-jelenítsd meg a &lt;h1&gt;-et
-
-Ha isLoggedIn hamis
-       ↓
-ne jeleníts meg semmit
-</code></pre></div>
-<p>Ezért a <code>&amp;&amp;</code> kiváló olyan esetben, amikor:</p>
-<blockquote>
-<p><strong>Valamit vagy megjelenítünk, vagy nem jelenítünk meg.</strong></p>
-</blockquote>
-<hr>
-<h1 id="4-használata-state-tel">4. <code>&amp;&amp;</code> használata state-tel</h1>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword module">import</span> <span class="token imports"><span class="token punctuation">{</span> useState <span class="token punctuation">}</span></span> <span class="token keyword module">from</span> <span class="token string">'react'</span><span class="token punctuation">;</span>
-
-<span class="token keyword">function</span> <span class="token function"><span class="token maybe-class-name">App</span></span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword">const</span> <span class="token punctuation">[</span>isAdmin<span class="token punctuation">,</span> setIsAdmin<span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token function">useState</span><span class="token punctuation">(</span><span class="token boolean">false</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-
-    <span class="token keyword control-flow">return</span> <span class="token punctuation">(</span>
-        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-            </span><span class="token punctuation">{</span>isAdmin <span class="token operator">&amp;&amp;</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>button</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">Adminisztráció</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>button</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">}</span><span class="token plain-text">
-
-            </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>button</span> <span class="token attr-name">onClick</span><span class="token script language-javascript"><span class="token script-punctuation punctuation">=</span><span class="token punctuation">{</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token function">setIsAdmin</span><span class="token punctuation">(</span><span class="token operator">!</span>isAdmin<span class="token punctuation">)</span><span class="token punctuation">}</span></span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-                Állapot váltása
-            </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>button</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-        </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
-    <span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
-</code></pre></div>
-<p>Ha <code>isAdmin</code> igaz, megjelenik az adminisztrációs gomb.</p>
-<hr>
-<h1 id="5-több-feltétel-segítségével">5. Több feltétel <code>&amp;&amp;</code> segítségével</h1>
-<p>Több feltételt is összekapcsolhatunk:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token punctuation">{</span>
-    isLoggedIn <span class="token operator">&amp;&amp;</span> isAdmin <span class="token operator">&amp;&amp;</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>button</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">Adminisztráció</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>button</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
-</code></pre></div>
-<p>Ez csak akkor jelenik meg, ha:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">isLoggedIn = true
-        ÉS
-isAdmin = true
-</code></pre></div>
-<p>Tehát:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">true &amp;&amp; true
-→ megjelenik
-
-true &amp;&amp; false
-→ nem jelenik meg
-
-false &amp;&amp; true
-→ nem jelenik meg
-
-false &amp;&amp; false
-→ nem jelenik meg
-</code></pre></div>
-<hr>
-<h1 id="6-használata-hibaüzenethez">6. <code>&amp;&amp;</code> használata hibaüzenethez</h1>
-<p>Ez nagyon gyakori Reactben:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token punctuation">{</span>
-    error <span class="token operator">&amp;&amp;</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">{</span>error<span class="token punctuation">}</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
-</code></pre></div>
-<p>Ha:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx">error <span class="token operator">=</span> <span class="token string">''</span><span class="token punctuation">;</span>
-</code></pre></div>
-<p>akkor nem jelenik meg semmi.</p>
-<p>Ha:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx">error <span class="token operator">=</span> <span class="token string">'Hibás e-mail-cím!'</span><span class="token punctuation">;</span>
-</code></pre></div>
-<p>akkor:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Hibás e-mail-cím!
-</code></pre></div>
-<p>jelenik meg.</p>
-<hr>
-<h1 id="7-használata-loading-állapotnál">7. <code>&amp;&amp;</code> használata loading állapotnál</h1>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token punctuation">{</span>
-    loading <span class="token operator">&amp;&amp;</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">Betöltés...</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
-</code></pre></div>
-<p>Ha:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">loading = true
-</code></pre></div>
-<p>akkor:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Betöltés...
-</code></pre></div>
 <p>jelenik meg.</p>
 <p>Ha:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">loading = false
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">isLoggedIn = false
 </code></pre></div>
-<p>akkor nem jelenik meg.</p>
+<p>akkor a kifejezés eredménye a <code>false</code> érték lesz.</p>
+<p>Vue-ban ilyen esetekben általában a <code>v-if</code> <strong>áttekinthetőbb</strong>:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;p v-if="isLoggedIn"&gt;
+    Üdvözöllek!
+&lt;/p&gt;
+</code></pre></div>
 <hr>
-<h1 id="8-és-tömbök">8. <code>&amp;&amp;</code> és tömbök</h1>
-<p>Például:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token punctuation">{</span>
-    books<span class="token punctuation">.</span><span class="token property-access">length</span> <span class="token operator">&gt;</span> <span class="token number">0</span> <span class="token operator">&amp;&amp;</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">Vannak könyvek.</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
-</code></pre></div>
-<p>Ha a tömb nem üres:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">books.length &gt; 0
-→ true
-</code></pre></div>
-<p>akkor megjelenik az üzenet.</p>
-<p>Ha üres:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">books.length &gt; 0
-→ false
-</code></pre></div>
-<p>akkor nem jelenik meg.</p>
-<hr>
-<h1 id="9-a-operátor-alapja">9. A <code>||</code> operátor alapja</h1>
-<p>A <code>||</code> azt jelenti:</p>
+<h1 id="5-az-operátor">5. Az <code>||</code> operátor</h1>
+<p>Az <code>||</code> jelentése:</p>
 <blockquote>
 <p><strong>VAGY</strong></p>
 </blockquote>
-<p>JavaScriptben:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx">érték1 <span class="token operator">||</span> érték2<span class="token punctuation">;</span>
-</code></pre></div>
-<p>Ha az első érték truthy, akkor azt kapjuk vissza.</p>
-<p>Ha az első érték falsy, akkor a második értéket.</p>
+<p>A feltétel akkor igaz, ha <strong>legalább az egyik feltétel igaz</strong>.</p>
 <p>Például:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">const</span> name <span class="token operator">=</span> <span class="token string">''</span> <span class="token operator">||</span> <span class="token string">'Ismeretlen'</span><span class="token punctuation">;</span>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token keyword">const</span> isAdmin <span class="token operator">=</span> <span class="token boolean">false</span><span class="token punctuation">;</span>
+<span class="token keyword">const</span> isEditor <span class="token operator">=</span> <span class="token boolean">true</span><span class="token punctuation">;</span>
+
+isAdmin <span class="token operator">||</span> isEditor<span class="token punctuation">;</span>
 </code></pre></div>
 <p>eredménye:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Ismeretlen
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">true
 </code></pre></div>
-<p>Mert az üres string falsy.</p>
+<p>mert <code>isEditor</code> igaz.</p>
 <hr>
-<h1 id="10-használata-reactben-alapértelmezett-értékhez">10. <code>||</code> használata Reactben alapértelmezett értékhez</h1>
+<h1 id="6-használata-v-if-esetén">6. <code>||</code> használata <code>v-if</code> esetén</h1>
 <p>Például:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">function</span> <span class="token function"><span class="token maybe-class-name">User</span></span><span class="token punctuation">(</span><span class="token parameter"><span class="token punctuation">{</span> name <span class="token punctuation">}</span></span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword control-flow">return</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h2</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">Üdvözöllek, </span><span class="token punctuation">{</span>name <span class="token operator">||</span> <span class="token string">'Ismeretlen felhasználó'</span><span class="token punctuation">}</span><span class="token plain-text">!</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h2</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;p v-if="isAdmin || isEditor"&gt;
+    Tartalom szerkesztése
+&lt;/p&gt;
 </code></pre></div>
-<p>Ha:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx">name <span class="token operator">=</span> <span class="token string">'Péter'</span><span class="token punctuation">;</span>
+<p>Az elem akkor jelenik meg, ha:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">isAdmin = true
 </code></pre></div>
-<p>akkor:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Üdvözöllek, Péter!
-</code></pre></div>
-<p>Ha:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx">name <span class="token operator">=</span> <span class="token string">''</span><span class="token punctuation">;</span>
-</code></pre></div>
-<p>akkor:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Üdvözöllek, Ismeretlen felhasználó!
+<p><strong>vagy</strong></p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">isEditor = true
 </code></pre></div>
 <hr>
-<h1 id="11-input-értékénél">11. <code>||</code> input értékénél</h1>
+<h1 id="7-az-és-együtt">7. Az <code>&amp;&amp;</code> és <code>||</code> együtt</h1>
+<p>A két operátort kombinálhatjuk.</p>
 <p>Például:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">const</span> title <span class="token operator">=</span> book<span class="token punctuation">.</span><span class="token property-access">title</span> <span class="token operator">||</span> <span class="token string">'Nincs cím'</span><span class="token punctuation">;</span>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;button v-if="isLoggedIn &amp;&amp; (isAdmin || isEditor)"&gt;
+    Szerkesztés
+&lt;/button&gt;
 </code></pre></div>
-<p>Majd:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h2</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">{</span>title<span class="token punctuation">}</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h2</span><span class="token punctuation">&gt;</span></span>
+<p>A gomb akkor jelenik meg, ha:</p>
+<ol>
+<li>a felhasználó be van jelentkezve,</li>
+</ol>
+<p><strong>ÉS</strong></p>
+<ol start="2">
+<li>adminisztrátor <strong>VAGY</strong> szerkesztő.</li>
+</ol>
+<p>A zárójelek nagyon fontosak:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">isLoggedIn &amp;&amp; (isAdmin || isEditor)
 </code></pre></div>
-<p>Ha a könyvnek nincs címe, akkor:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Nincs cím
+<hr>
+<h1 id="8-a-logikai-kifejezés-értelmezése">8. A logikai kifejezés értelmezése</h1>
+<p>Az előző példát bontsuk fel:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">isLoggedIn &amp;&amp; (isAdmin || isEditor)
+</code></pre></div>
+<p>Először:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">isAdmin || isEditor
+</code></pre></div>
+<p>majd az eredmény:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">isLoggedIn &amp;&amp; eredmény
+</code></pre></div>
+<p>Tehát:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">             ┌── isAdmin
+             │
+isLoggedIn ──┤
+             │
+             └── isEditor
+</code></pre></div>
+<hr>
+<h1 id="9-alapértelmezett-érték-megadására">9. <code>||</code> alapértelmezett érték megadására</h1>
+<p>Az <code>||</code> egyik nagyon hasznos tulajdonsága, hogy <strong>alapértelmezett értéket</strong> adhatunk vele.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;script setup&gt;
+const userName = '';
+&lt;/script&gt;
+
+&lt;template&gt;
+    &lt;p&gt;
+        {{ userName || 'Ismeretlen felhasználó' }}
+    &lt;/p&gt;
+&lt;/template&gt;
+</code></pre></div>
+<p>Ha a <code>userName</code> üres:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Ismeretlen felhasználó
+</code></pre></div>
+<p>jelenik meg.</p>
+<p>Ha:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token keyword">const</span> userName <span class="token operator">=</span> <span class="token string">'Péter'</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>akkor:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Péter
 </code></pre></div>
 <p>jelenik meg.</p>
 <hr>
-<h1 id="12-és-együtt">12. <code>||</code> és <code>&amp;&amp;</code> együtt</h1>
-<p>A két operátort együtt is használhatjuk.</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token punctuation">{</span>
-    isLoggedIn <span class="token operator">&amp;&amp;</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">{</span>name <span class="token operator">||</span> <span class="token string">'Ismeretlen felhasználó'</span><span class="token punctuation">}</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
+<h1 id="10-alapértelmezett-érték-segítségével">10. Alapértelmezett érték <code>||</code> segítségével</h1>
+<p>Ez gyakori JavaScript/Vue minta:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token keyword">const</span> title <span class="token operator">=</span> book<span class="token punctuation">.</span><span class="token property-access">title</span> <span class="token operator">||</span> <span class="token string">'Nincs cím'</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Ha a <code>book.title</code> rendelkezik használható értékkel, azt kapjuk.</p>
+<p>Ha nincs, akkor:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Nincs cím
+</code></pre></div>
+<p>lesz az eredmény.</p>
+<hr>
+<h1 id="11-és-props">11. <code>||</code> és props</h1>
+<p>A <code>||</code> különösen hasznos lehet props-oknál.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;script setup&gt;
+const props = defineProps({
+    title: String,
+});
+
+const titleText = props.title || 'Nincs cím';
+&lt;/script&gt;
+</code></pre></div>
+<p>Ha a szülő nem ad át címet, az alapértelmezett szöveget használhatjuk.</p>
+<hr>
+<h1 id="12-feltételes-művelethez">12. <code>&amp;&amp;</code> feltételes művelethez</h1>
+<p>Az <code>&amp;&amp;</code> nem csak feltételek összehasonlítására használható.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;script setup&gt;
+const isAdmin = true;
+
+isAdmin &amp;&amp; console.log('Adminisztrátor');
+&lt;/script&gt;
+</code></pre></div>
+<p>Ha <code>isAdmin</code> igaz, akkor a <code>console.log()</code> végrehajtódik.</p>
+<p>Ez ugyanazt a gondolatot használja:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">feltétel &amp;&amp; művelet
+</code></pre></div>
+<p>Ha a feltétel hamis, a második rész nem kerül végrehajtásra.</p>
+<hr>
+<h1 id="13-eseménykezelésnél">13. <code>&amp;&amp;</code> eseménykezelésnél</h1>
+<p>Elméletileg például ilyen kifejezést is írhatunk:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;button @click="isAdmin &amp;&amp; deleteUser()"&gt;
+    Törlés
+&lt;/button&gt;
 </code></pre></div>
 <p>Ez azt jelenti:</p>
-<ol>
-<li>Ha a felhasználó nincs bejelentkezve → semmi.</li>
-<li>Ha be van jelentkezve → jelenítsük meg a nevét.</li>
-<li>Ha nincs neve → használjuk az <code>"Ismeretlen felhasználó"</code> szöveget.</li>
-</ol>
-<hr>
-<h1 id="13-vagy">13. <code>&amp;&amp;</code> vagy <code>||</code>?</h1>
-<p>Fontos megkülönböztetni:</p>
-<h3 id=""><code>&amp;&amp;</code></h3>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token punctuation">{</span>
-    isAdmin <span class="token operator">&amp;&amp;</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">AdminPanel</span></span> <span class="token punctuation">/&gt;</span></span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
-</code></pre></div>
-<p>Jelentése:</p>
 <blockquote>
-<p>Ha admin, jelenítsd meg az <code>AdminPanel</code>-t.</p>
+<p>A <code>deleteUser()</code> csak akkor fusson le, ha <code>isAdmin</code> igaz.</p>
 </blockquote>
-<h3 id="-1"><code>||</code></h3>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token punctuation">{</span>
-    name <span class="token operator">||</span> <span class="token string">'Ismeretlen'</span><span class="token punctuation">;</span>
+<p>Működőképes megoldás, de összetettebb logikánál általában jobb egy külön függvény:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token keyword">function</span> <span class="token function">handleDelete</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword control-flow">if</span> <span class="token punctuation">(</span>isAdmin<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token function">deleteUser</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
 <span class="token punctuation">}</span>
 </code></pre></div>
-<p>Jelentése:</p>
+<p>majd:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;button @click="handleDelete"&gt;
+    Törlés
+&lt;/button&gt;
+</code></pre></div>
+<p>Ez általában olvashatóbb.</p>
+<hr>
+<h1 id="14-és-v-if">14. <code>&amp;&amp;</code> és <code>v-if</code></h1>
+<p>Ha csak azt szeretnénk meghatározni, hogy egy elem megjelenjen-e, a Vue-ban általában célszerűbb:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;p v-if="isLoggedIn &amp;&amp; isAdmin"&gt;
+    Adminisztráció
+&lt;/p&gt;
+</code></pre></div>
+<p>mint:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;p&gt;
+    {{ isLoggedIn &amp;&amp; isAdmin &amp;&amp; "Adminisztráció" }}
+&lt;/p&gt;
+</code></pre></div>
+<p>Mindkettő használhatja a JavaScript logikát, de a <code>v-if</code> egyértelműbben fejezi ki:</p>
 <blockquote>
-<p>Ha van <code>name</code>, használd azt, egyébként használd az <code>"Ismeretlen"</code> értéket.</p>
+<p>ezt az elemet csak akkor rendereld, ha a feltétel igaz.</p>
 </blockquote>
 <hr>
-<h1 id="14-vagy-ternáris-operátor">14. <code>&amp;&amp;</code> vagy ternáris operátor?</h1>
-<p>Ez nagyon fontos az előző témához kapcsolódóan.</p>
-<h3 id="-2"><code>&amp;&amp;</code></h3>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token punctuation">{</span>
-    isLoggedIn <span class="token operator">&amp;&amp;</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">Dashboard</span></span> <span class="token punctuation">/&gt;</span></span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
-</code></pre></div>
-<p>Jelentése:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">igaz → Dashboard
-hamis → semmi
-</code></pre></div>
-<h3 id="ternáris">Ternáris:</h3>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token punctuation">{</span>
-    isLoggedIn <span class="token operator">?</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">Dashboard</span></span> <span class="token punctuation">/&gt;</span></span> <span class="token operator">:</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">Login</span></span> <span class="token punctuation">/&gt;</span></span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
-</code></pre></div>
-<p>Jelentése:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">igaz → Dashboard
-hamis → Login
-</code></pre></div>
-<p>Tehát:</p>
-<table>
-<thead>
-<tr>
-<th>Megoldás</th>
-<th>Mire használjuk?</th>
-<th></th>
-<th></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>&amp;&amp;</code></td>
-<td>Valamit megjelenítünk vagy nem</td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td><code>? :</code></td>
-<td>Két lehetőség közül választunk</td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td>`</td>
-<td></td>
-<td>`</td>
-<td>Alapértelmezett értéket adunk</td>
-</tr>
-</tbody>
-</table>
-<hr>
-<h1 id="15-fontos-veszély-a-0">15. Fontos veszély: a <code>0</code></h1>
-<p>A <code>&amp;&amp;</code> használatánál van egy gyakori probléma.</p>
+<h1 id="15-több-lehetőséggel">15. <code>||</code> több lehetőséggel</h1>
 <p>Például:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token punctuation">{</span>
-    books<span class="token punctuation">.</span><span class="token property-access">length</span> <span class="token operator">&amp;&amp;</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">Vannak könyvek.</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;p v-if="isAdmin || isEditor || isModerator"&gt;
+    Tartalom kezelése
+&lt;/p&gt;
 </code></pre></div>
-<p>Elsőre jónak tűnik, de ha:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">books.length = 0
+<p>A <code>&lt;p&gt;</code> akkor jelenik meg, ha a három jogosultság közül <strong>legalább egy</strong> igaz.</p>
+<hr>
+<h1 id="16-és-zárójelekkel">16. <code>&amp;&amp;</code> és <code>||</code> zárójelekkel</h1>
+<p>Összetett feltételeknél használjunk zárójeleket:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;div v-if="isLoggedIn &amp;&amp; (isAdmin || isEditor)"&gt;
+    Szerkesztőfelület
+&lt;/div&gt;
 </code></pre></div>
-<p>akkor a React bizonyos esetekben a <code>0</code> értéket is megjeleníti.</p>
-<p>Ezért jobb:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token punctuation">{</span>
-    books<span class="token punctuation">.</span><span class="token property-access">length</span> <span class="token operator">&gt;</span> <span class="token number">0</span> <span class="token operator">&amp;&amp;</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">Vannak könyvek.</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
+<p>Ez sokkal egyértelműbb, mint:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;div v-if="isLoggedIn &amp;&amp; isAdmin || isEditor"&gt;
 </code></pre></div>
-<p>Itt a feltétel ténylegesen boolean:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">0 &gt; 0 → false
+<p>A zárójelek egyértelművé teszik a szándékot.</p>
+<hr>
+<h1 id="17-és-a-ternáris-operátorral">17. <code>&amp;&amp;</code> és <code>||</code> a ternáris operátorral</h1>
+<p>A három operátor együtt is használható:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;p&gt;
+    {{
+        isLoggedIn &amp;&amp; isAdmin
+            ? "Adminisztrátor"
+            : "Felhasználó"
+    }}
+&lt;/p&gt;
+</code></pre></div>
+<p>A logika:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">isLoggedIn ÉS isAdmin
+          ↓
+        true?
+       /     \
+     igen    nem
+      ↓       ↓
+   Admin   Felhasználó
 </code></pre></div>
 <hr>
-<h1 id="16-és-falsy-értékek">16. <code>||</code> és falsy értékek</h1>
-<p>A <code>||</code> nem csak az üres stringet tekinti hamisnak.</p>
-<p>A JavaScriptben több <strong>falsy</strong> érték van, például:</p>
+<h1 id="18-és-nem-ugyanaz">18. <code>||</code> és <code>??</code> nem ugyanaz</h1>
+<p>Vue-ban is fontos különbség van az <code>||</code> és a <code>??</code> között.</p>
+<p>Az <code>||</code> minden <strong>falsy</strong> értéknél a másik értéket választja.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token keyword">const</span> count <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>
+
+<span class="token keyword">const</span> result <span class="token operator">=</span> count <span class="token operator">||</span> <span class="token number">10</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>eredménye:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">10
+</code></pre></div>
+<p>Pedig a <code>0</code> lehet teljesen érvényes érték.</p>
+<p>A <code>??</code> csak <code>null</code> vagy <code>undefined</code> esetén választja a másik értéket:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token keyword">const</span> count <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>
+
+<span class="token keyword">const</span> result <span class="token operator">=</span> count <span class="token operator">??</span> <span class="token number">10</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>eredménye:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">0
+</code></pre></div>
+<p>Ezért számoknál, üres stringeknél és más esetekben érdemes megfontolni, hogy <code>||</code> vagy <code>??</code> a megfelelő.</p>
+<hr>
+<h1 id="19-falsy-értékek">19. Falsy értékek</h1>
+<p>Az <code>||</code> működésének megértéséhez ismernünk kell néhány JavaScript <strong>falsy</strong> értéket.</p>
+<p>Például:</p>
 <div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">false
 0
 ""
@@ -358,319 +386,343 @@ null
 undefined
 NaN
 </code></pre></div>
-<p>Ezért:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">const</span> value <span class="token operator">=</span> <span class="token number">0</span> <span class="token operator">||</span> <span class="token number">100</span><span class="token punctuation">;</span>
+<p>Ezeket az <code>||</code> bal oldalán hamisnak tekinti.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token keyword">const</span> name <span class="token operator">=</span> <span class="token string">''</span> <span class="token operator">||</span> <span class="token string">'Névtelen'</span><span class="token punctuation">;</span>
 </code></pre></div>
 <p>eredménye:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">100
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Névtelen
 </code></pre></div>
-<p>Ez néha nem kívánatos.</p>
-<p>Például ha a <code>0</code> valódi érték, akkor a <code>||</code> helyett gyakran jobb a <strong>nullish coalescing operator (<code>??</code>)</strong>:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">const</span> value <span class="token operator">=</span> <span class="token number">0</span> <span class="token operator">??</span> <span class="token number">100</span><span class="token punctuation">;</span>
-</code></pre></div>
-<p>eredménye:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">0
+<p>Vue template-ben:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;p&gt;
+    {{ name || "Névtelen" }}
+&lt;/p&gt;
 </code></pre></div>
 <hr>
-<h1 id="17-és-különbsége">17. <code>||</code> és <code>??</code> különbsége</h1>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">const</span> value <span class="token operator">=</span> <span class="token number">0</span> <span class="token operator">||</span> <span class="token number">100</span><span class="token punctuation">;</span>
-</code></pre></div>
-<p>eredmény:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">100
-</code></pre></div>
-<p>Míg:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">const</span> value <span class="token operator">=</span> <span class="token number">0</span> <span class="token operator">??</span> <span class="token number">100</span><span class="token punctuation">;</span>
-</code></pre></div>
-<p>eredmény:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">0
-</code></pre></div>
-<p>A <code>??</code> csak akkor használja a második értéket, ha az első:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">null
-</code></pre></div>
-<p>vagy:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">undefined
-</code></pre></div>
-<p>Reactben ez különösen hasznos lehet API-ból érkező adatoknál.</p>
-<hr>
-<h1 id="18-gyakorlati-példa-api-adatokkal">18. Gyakorlati példa API-adatokkal</h1>
-<p>Tegyük fel:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">const</span> user <span class="token operator">=</span> <span class="token punctuation">{</span>
-    <span class="token literal-property property">name</span><span class="token operator">:</span> <span class="token string">''</span><span class="token punctuation">,</span>
-    <span class="token literal-property property">age</span><span class="token operator">:</span> <span class="token number">0</span><span class="token punctuation">,</span>
-<span class="token punctuation">}</span><span class="token punctuation">;</span>
-</code></pre></div>
-<p>Megjelenítés:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h2</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">{</span>user<span class="token punctuation">.</span><span class="token property-access">name</span> <span class="token operator">||</span> <span class="token string">'Nincs név'</span><span class="token punctuation">}</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h2</span><span class="token punctuation">&gt;</span></span>
-</code></pre></div>
-<p>Ez rendben van, mert az üres név helyett szeretnénk egy alapértelmezett szöveget.</p>
-<p>Viszont:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">{</span>user<span class="token punctuation">.</span><span class="token property-access">age</span> <span class="token operator">||</span> <span class="token string">'Nincs megadva'</span><span class="token punctuation">}</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span>
-</code></pre></div>
-<p>esetén a <code>0</code> helyett <code>"Nincs megadva"</code> jelenik meg.</p>
-<p>Ha a <code>0</code> érvényes érték:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">{</span>user<span class="token punctuation">.</span><span class="token property-access">age</span> <span class="token operator">??</span> <span class="token string">'Nincs megadva'</span><span class="token punctuation">}</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span>
-</code></pre></div>
-<p>jobb választás.</p>
-<hr>
-<h1 id="19-és-együtt">19. <code>&amp;&amp;</code>, <code>||</code> és <code>??</code> együtt</h1>
-<p>Egy React komponensben akár mindhárommal találkozhatunk:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">function</span> <span class="token function"><span class="token maybe-class-name">User</span></span><span class="token punctuation">(</span><span class="token parameter"><span class="token punctuation">{</span> user <span class="token punctuation">}</span></span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword control-flow">return</span> <span class="token punctuation">(</span>
-        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-            </span><span class="token punctuation">{</span>user <span class="token operator">&amp;&amp;</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h2</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">{</span>user<span class="token punctuation">.</span><span class="token property-access">name</span> <span class="token operator">||</span> <span class="token string">'Ismeretlen'</span><span class="token punctuation">}</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h2</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">}</span><span class="token plain-text">
+<h1 id="20-összetett-vue-példa">20. Összetett Vue-példa</h1>
+<p>Nézzünk egy példát, amelyben mindkét operátort használjuk:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;script setup&gt;
+import { ref } from 'vue';
 
-            </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">Életkor: </span><span class="token punctuation">{</span>user<span class="token operator">?.</span>age <span class="token operator">??</span> <span class="token string">'Nincs megadva'</span><span class="token punctuation">}</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-        </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
-    <span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
+const isLoggedIn = ref(true);
+const isAdmin = ref(false);
+const isEditor = ref(true);
+
+const userName = ref('');
+&lt;/script&gt;
+
+&lt;template&gt;
+    &lt;h2&gt;
+        {{ userName || 'Ismeretlen felhasználó' }}
+    &lt;/h2&gt;
+
+    &lt;p v-if="isLoggedIn"&gt;Bejelentkezve&lt;/p&gt;
+
+    &lt;button v-if="isLoggedIn &amp;&amp; (isAdmin || isEditor)"&gt;Szerkesztés&lt;/button&gt;
+&lt;/template&gt;
 </code></pre></div>
 <p>Itt:</p>
-<ul>
-<li><code>&amp;&amp;</code> → csak akkor jelenítjük meg a nevet, ha van <code>user</code></li>
-<li><code>||</code> → ha nincs név, alapértelmezett szöveget használunk</li>
-<li><code>??</code> → ha az életkor <code>null</code> vagy <code>undefined</code>, alapértelmezett szöveget használunk</li>
-</ul>
+<h3 id=""><code>||</code></h3>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">{{ userName || 'Ismeretlen felhasználó' }}
+</code></pre></div>
+<p><strong>alapértelmezett értéket</strong> biztosít.</p>
+<h3 id="-1"><code>&amp;&amp;</code></h3>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">isLoggedIn &amp;&amp; (isAdmin || isEditor)
+</code></pre></div>
+<p>azt jelenti:</p>
+<blockquote>
+<p>Be van jelentkezve <strong>ÉS</strong> adminisztrátor vagy szerkesztő.</p>
+</blockquote>
+<h3 id="-2"><code>||</code></h3>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">isAdmin || isEditor
+</code></pre></div>
+<p>azt jelenti:</p>
+<blockquote>
+<p>Adminisztrátor <strong>VAGY</strong> szerkesztő.</p>
+</blockquote>
 <hr>
-<h1 id="20-rövid-összefoglaló">20. Rövid összefoglaló</h1>
+<h1 id="és-röviden"><code>&amp;&amp;</code> és <code>||</code> röviden</h1>
+<table>
+<thead>
+<tr>
+<th>Operátor</th>
+<th>Jelentés</th>
+<th>Példa</th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&amp;&amp;</code></td>
+<td>ÉS</td>
+<td><code>isLoggedIn &amp;&amp; isAdmin</code></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>`</td>
+<td></td>
+<td>`</td>
+<td>VAGY</td>
+<td>`isAdmin</td>
+<td></td>
+<td>isEditor`</td>
+</tr>
+<tr>
+<td><code>!</code></td>
+<td>NEM</td>
+<td><code>!isLoggedIn</code></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
 <h3 id="-3"><code>&amp;&amp;</code></h3>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token punctuation">{</span>
-    condition <span class="token operator">&amp;&amp;</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">Component</span></span> <span class="token punctuation">/&gt;</span></span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
+<p>Mindkét feltételnek igaznak kell lennie:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">true &amp;&amp; true   → true
+true &amp;&amp; false  → false
+false &amp;&amp; true  → false
+false &amp;&amp; false → false
 </code></pre></div>
-<p><strong>Ha igaz → megjelenik.<br>
-Ha hamis → nem jelenik meg.</strong></p>
-<hr>
 <h3 id="-4"><code>||</code></h3>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token punctuation">{</span>
-    value <span class="token operator">||</span> <span class="token string">'Alapértelmezett érték'</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
+<p>Legalább az egyiknek igaznak kell lennie:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">true || true   → true
+true || false  → true
+false || true  → true
+false || false → false
 </code></pre></div>
-<p><strong>Ha az első érték truthy → azt használja.<br>
-Ha falsy → a másodikat.</strong></p>
 <hr>
-<h3 id="-5"><code>??</code></h3>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token punctuation">{</span>
-    value <span class="token operator">??</span> <span class="token string">'Alapértelmezett érték'</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
+<h1 id="összefoglalás">Összefoglalás</h1>
+<p>Vue.js esetén az <code>&amp;&amp;</code> és <code>||</code> <strong>nem Vue-specifikus operátorok</strong>, hanem a JavaScript logikai operátorai.</p>
+<p>Az <code>&amp;&amp;</code>:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;button v-if="isLoggedIn &amp;&amp; isAdmin"&gt;
+    Adminisztráció
+&lt;/button&gt;
 </code></pre></div>
-<p><strong>Csak <code>null</code> vagy <code>undefined</code> esetén használja a második értéket.</strong></p>
-<hr>
-<h3 id="a-három-operátor-összehasonlítása">A három operátor összehasonlítása</h3>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">        Feltételes renderelés
-                │
-                ├── &amp;&amp; → jelenítsd meg, ha igaz
-                │
-                ├── ? : → válassz két lehetőség közül
-                │
-                └── || → használj alapértelmezett értéket
+<p>→ <strong>mindkét feltételnek igaznak kell lennie.</strong></p>
+<p>Az <code>||</code>:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;button v-if="isAdmin || isEditor"&gt;
+    Szerkesztés
+&lt;/button&gt;
 </code></pre></div>
+<p>→ <strong>legalább az egyik feltételnek igaznak kell lennie.</strong></p>
+<p>Alapértelmezett értéknél:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">{{ userName || 'Névtelen' }}
+</code></pre></div>
+<p>→ ha <code>userName</code> nem tartalmaz használható értéket, a <code>"Névtelen"</code> jelenik meg.</p>
+<p>A legfontosabb gyakorlati szabály:</p>
+<blockquote>
+<p><strong><code>&amp;&amp;</code> = mindkettőnek igaznak kell lennie, <code>||</code> = legalább az egyiknek igaznak kell lennie.</strong></p>
+</blockquote>
 <hr>
 <h1 id="gyakorló-feladatok-megoldás-nélkül">Gyakorló feladatok – megoldás nélkül</h1>
-<p>Az alábbi feladatok célja a <strong><code>&amp;&amp;</code>, <code>||</code> és <code>??</code> operátorok Reactben történő gyakorlása</strong>. A feladatokat szándékosan megoldás nélkül adom meg.</p>
-<h3 id="1-bejelentkezési-üzenet">1. Bejelentkezési üzenet</h3>
-<p>Készíts egy <code>isLoggedIn</code> state-et. Ha igaz, jelenjen meg:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Üdvözöllek!
+<h2 id="1-feladat-két-feltétel">1. feladat – Két feltétel</h2>
+<p>Hozz létre két változót:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">isLoggedIn
+isAdmin
 </code></pre></div>
+<p>Egy <code>&lt;p&gt;</code> elem csak akkor jelenjen meg, ha <strong>mindkettő</strong> <code>true</code>.</p>
 <p>Használj <code>&amp;&amp;</code> operátort.</p>
 <hr>
-<h3 id="2-adminisztrációs-gomb">2. Adminisztrációs gomb</h3>
-<p>Legyen egy <code>isAdmin</code> boolean state. Az <code>Adminisztráció</code> gomb csak akkor jelenjen meg, ha a felhasználó adminisztrátor.</p>
-<hr>
-<h3 id="3-hibaüzenet">3. Hibaüzenet</h3>
-<p>Legyen:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">const</span> <span class="token punctuation">[</span>error<span class="token punctuation">,</span> setError<span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token function">useState</span><span class="token punctuation">(</span><span class="token string">''</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<h2 id="2-feladat-admin-vagy-szerkesztő">2. feladat – Admin vagy szerkesztő</h2>
+<p>Hozz létre:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">isAdmin
+isEditor
 </code></pre></div>
-<p>Ha az <code>error</code> nem üres, jelenítsd meg az értékét egy <code>&lt;p&gt;</code> elemben.</p>
-<hr>
-<h3 id="4-betöltési-üzenet">4. Betöltési üzenet</h3>
-<p>Legyen egy <code>loading</code> state.</p>
-<p>Ha <code>loading === true</code>, jelenjen meg:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Betöltés...
-</code></pre></div>
-<p>A megoldáshoz használj <code>&amp;&amp;</code> operátort.</p>
-<hr>
-<h3 id="5-könyvek-száma">5. Könyvek száma</h3>
-<p>Legyen egy <code>books</code> tömb.</p>
-<p>Ha legalább egy könyv van benne, jelenjen meg:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Vannak könyvek.
-</code></pre></div>
-<p>Ügyelj arra, hogy üres tömb esetén ne jelenjen meg <code>0</code> a képernyőn.</p>
-<hr>
-<h3 id="6-felhasználó-neve">6. Felhasználó neve</h3>
-<p>Legyen:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">const</span> name <span class="token operator">=</span> <span class="token string">''</span><span class="token punctuation">;</span>
-</code></pre></div>
-<p>Ha a név üres, jelenjen meg:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Ismeretlen felhasználó
-</code></pre></div>
+<p>Egy <strong>Szerkesztés</strong> gomb akkor jelenjen meg, ha a felhasználó adminisztrátor <strong>vagy</strong> szerkesztő.</p>
 <p>Használj <code>||</code> operátort.</p>
 <hr>
-<h3 id="7-termék-neve">7. Termék neve</h3>
-<p>Legyen egy <code>product</code> objektum:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token punctuation">{</span>
-    <span class="token literal-property property">name</span><span class="token operator">:</span> <span class="token string">""</span><span class="token punctuation">,</span>
-    <span class="token literal-property property">price</span><span class="token operator">:</span> <span class="token number">5000</span>
-<span class="token punctuation">}</span>
+<h2 id="3-feladat-bejelentkezés-és-jogosultság">3. feladat – Bejelentkezés és jogosultság</h2>
+<p>Készíts három változót:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">isLoggedIn
+isAdmin
+hasPermission
 </code></pre></div>
-<p>Jelenítsd meg a termék nevét úgy, hogy hiányzó név esetén:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Névtelen termék
-</code></pre></div>
-<p>jelenjen meg.</p>
+<p>Egy adminisztrációs panel csak akkor jelenjen meg, ha mindhárom feltétel igaz.</p>
 <hr>
-<h3 id="8-több-feltétel-segítségével">8. Több feltétel <code>&amp;&amp;</code> segítségével</h3>
-<p>Legyen:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx">isLoggedIn<span class="token punctuation">;</span>
-isAdmin<span class="token punctuation">;</span>
+<h2 id="4-feladat-több-szerepkör">4. feladat – Több szerepkör</h2>
+<p>Legyen három változó:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">isAdmin
+isEditor
+isModerator
 </code></pre></div>
-<p>Csak akkor jelenjen meg:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Adminisztrációs panel
-</code></pre></div>
-<p>ha <strong>mindkettő igaz</strong>.</p>
+<p>Egy <strong>Tartalomkezelés</strong> gomb jelenjen meg, ha legalább az egyik változó <code>true</code>.</p>
 <hr>
-<h3 id="9-profil-megjelenítése">9. Profil megjelenítése</h3>
-<p>Legyen egy <code>user</code> objektum.</p>
-<p>Ha létezik a <code>user</code>, jelenítsd meg:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Profil
-</code></pre></div>
-<p>Ha nincs <code>user</code>, ne jeleníts meg semmit.</p>
-<p>Használj <code>&amp;&amp;</code> operátort.</p>
-<hr>
-<h3 id="10-alapértelmezett-e-mail-cím">10. Alapértelmezett e-mail-cím</h3>
-<p>Legyen:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">const</span> email <span class="token operator">=</span> <span class="token string">''</span><span class="token punctuation">;</span>
-</code></pre></div>
-<p>Jelenítsd meg az e-mail-címet, de ha nincs megadva, akkor:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Nincs e-mail-cím
-</code></pre></div>
-<p>jelenjen meg.</p>
-<hr>
-<h3 id="11-életkor-és">11. Életkor és <code>||</code></h3>
-<p>Legyen:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">const</span> age <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>
-</code></pre></div>
-<p>Vizsgáld meg, mi történik:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx">age <span class="token operator">||</span> <span class="token string">'Nincs megadva'</span><span class="token punctuation">;</span>
-</code></pre></div>
-<p>Ezután készíts olyan megoldást, amelyben a <code>0</code> valódi értékként jelenik meg.</p>
-<hr>
-<h3 id="12-életkor-és">12. Életkor és <code>??</code></h3>
-<p>Használd a <code>??</code> operátort úgy, hogy:</p>
+<h2 id="5-feladat-összetett-feltétel">5. feladat – Összetett feltétel</h2>
+<p>Készíts egy feltételt, amely akkor igaz, ha:</p>
 <ul>
-<li><code>null</code> esetén → <code>Nincs megadva</code></li>
-<li><code>undefined</code> esetén → <code>Nincs megadva</code></li>
-<li><code>0</code> esetén → <code>0</code></li>
-<li><code>18</code> esetén → <code>18</code></li>
+<li>a felhasználó be van jelentkezve,</li>
+<li>és adminisztrátor vagy szerkesztő.</li>
 </ul>
-<p>jelenjen meg.</p>
+<p>Használj <code>&amp;&amp;</code>, <code>||</code> operátorokat és zárójeleket.</p>
 <hr>
-<h3 id="13-bejelentkezett-felhasználó-neve">13. Bejelentkezett felhasználó neve</h3>
-<p>Készíts komponenst, amely csak akkor jeleníti meg:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Felhasználó: Péter
+<h2 id="6-feladat-alapértelmezett-név">6. feladat – Alapértelmezett név</h2>
+<p>Hozz létre egy <code>userName</code> változót.</p>
+<p>Ha nincs neve, jelenjen meg:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Ismeretlen felhasználó
 </code></pre></div>
-<p>ha van <code>user</code> objektum.</p>
-<p>Ha van user, de nincs neve, használja:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Felhasználó: Ismeretlen
-</code></pre></div>
-<p>szöveget.</p>
+<p>Ha van neve, akkor az jelenjen meg.</p>
+<p>Használj <code>||</code> operátort.</p>
 <hr>
-<h3 id="14-kosár">14. Kosár</h3>
-<p>Legyen:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">const</span> cart <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+<h2 id="7-feladat-alapértelmezett-cím">7. feladat – Alapértelmezett cím</h2>
+<p>Hozz létre egy <code>bookTitle</code> változót.</p>
+<p>Jelenítsd meg a könyv címét, de ha nincs cím, jelenjen meg:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Nincs cím
 </code></pre></div>
-<p>Ha van legalább egy termék a kosárban, jelenjen meg:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">A kosár tartalma
-</code></pre></div>
-<p>Ha üres, ne jelenjen meg semmi.</p>
 <hr>
-<h3 id="15-értesítések">15. Értesítések</h3>
-<p>Legyen:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">const</span> notifications <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+<h2 id="8-feladat-alapértelmezett-leírás">8. feladat – Alapértelmezett leírás</h2>
+<p>Készíts egy <code>description</code> változót.</p>
+<p>A template-ben jelenítsd meg a leírást, vagy ha az üres, akkor:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Nincs leírás.
 </code></pre></div>
-<p>Ha vannak értesítések, jelenjen meg:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Új értesítések érkeztek!
-</code></pre></div>
-<p>Használj <code>&amp;&amp;</code> operátort.</p>
 <hr>
-<h3 id="16-profil-és-admin-funkció">16. Profil és admin funkció</h3>
-<p>Legyen:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx">user<span class="token punctuation">;</span>
-isAdmin<span class="token punctuation">;</span>
+<h2 id="9-feladat-online-felhasználó">9. feladat – Online felhasználó</h2>
+<p>Készíts:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">isLoggedIn
+isOnline
 </code></pre></div>
-<p>Az <code>Adminisztráció</code> gomb csak akkor jelenjen meg, ha:</p>
+<p>változókat.</p>
+<p>Egy <strong>Online felhasználó</strong> üzenet csak akkor jelenjen meg, ha a felhasználó be van jelentkezve <strong>és</strong> online.</p>
+<hr>
+<h2 id="10-feladat-üzenetek">10. feladat – Üzenetek</h2>
+<p>Készíts:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">hasNewMessages
+isAdmin
+</code></pre></div>
+<p>változókat.</p>
+<p>Egy értesítés akkor jelenjen meg, ha van új üzenet <strong>vagy</strong> a felhasználó adminisztrátor.</p>
+<hr>
+<h2 id="11-feladat-vásárlás">11. feladat – Vásárlás</h2>
+<p>Készíts:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">isLoggedIn
+hasProduct
+</code></pre></div>
+<p>változókat.</p>
+<p>A <strong>Vásárlás</strong> gomb csak akkor jelenjen meg, ha a felhasználó be van jelentkezve <strong>és</strong> van termék.</p>
+<hr>
+<h2 id="12-feladat-kedvezmény">12. feladat – Kedvezmény</h2>
+<p>Készíts:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">isMember
+hasCoupon
+</code></pre></div>
+<p>változókat.</p>
+<p>Egy <strong>Kedvezmény elérhető</strong> üzenet jelenjen meg, ha a felhasználó tag <strong>vagy</strong> rendelkezik kuponnal.</p>
+<hr>
+<h2 id="13-feladat-adminisztrációs-menü">13. feladat – Adminisztrációs menü</h2>
+<p>Készíts:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">isLoggedIn
+isAdmin
+isModerator
+</code></pre></div>
+<p>változókat.</p>
+<p>Az adminisztrációs menü akkor jelenjen meg, ha:</p>
 <ul>
-<li>létezik a <code>user</code>,</li>
-<li>és <code>isAdmin</code> igaz.</li>
+<li>be van jelentkezve,</li>
+<li>és adminisztrátor vagy moderátor.</li>
 </ul>
-<p>Használj több <code>&amp;&amp;</code> operátort.</p>
 <hr>
-<h3 id="17-api-ból-származó-adatok">17. API-ból származó adatok</h3>
-<p>Készíts egy objektumot:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">const</span> data <span class="token operator">=</span> <span class="token punctuation">{</span>
-    <span class="token literal-property property">title</span><span class="token operator">:</span> <span class="token string">''</span><span class="token punctuation">,</span>
-    <span class="token literal-property property">description</span><span class="token operator">:</span> <span class="token keyword null nil">null</span><span class="token punctuation">,</span>
-    <span class="token literal-property property">count</span><span class="token operator">:</span> <span class="token number">0</span><span class="token punctuation">,</span>
-<span class="token punctuation">}</span><span class="token punctuation">;</span>
+<h2 id="14-feladat-közvetlenül-a-template-ben">14. feladat – <code>&amp;&amp;</code> közvetlenül a template-ben</h2>
+<p>Készíts egy <code>isVisible</code> változót.</p>
+<p>A template-ben az <code>&amp;&amp;</code> segítségével jelenítsd meg a következő szöveget:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Üdvözöllek!
+</code></pre></div>
+<p>ha <code>isVisible</code> igaz.</p>
+<hr>
+<h2 id="15-feladat-dinamikus-css-osztály">15. feladat – Dinamikus CSS-osztály</h2>
+<p>Készíts:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">isActive
+isDisabled
+</code></pre></div>
+<p>változókat.</p>
+<p>Egy gomb csak akkor kapja az <code>active</code> CSS-osztályt, ha aktív <strong>és</strong> nincs letiltva.</p>
+<p>Használj <code>:class</code> kötést és <code>&amp;&amp;</code> operátort.</p>
+<hr>
+<h2 id="16-feladat-több-feltétel-kombinálása">16. feladat – Több feltétel kombinálása</h2>
+<p>Készíts:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">isLoggedIn
+isAdmin
+hasPermission
+isBlocked
+</code></pre></div>
+<p>változókat.</p>
+<p>Egy <strong>Adminisztráció</strong> gomb akkor jelenjen meg, ha:</p>
+<ul>
+<li>be van jelentkezve,</li>
+<li>adminisztrátor,</li>
+<li>rendelkezik jogosultsággal,</li>
+<li>és nincs letiltva.</li>
+</ul>
+<hr>
+<h2 id="17-feladat-és-v-if">17. feladat – <code>||</code> és <code>v-if</code></h2>
+<p>Készíts:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">isAdmin
+isEditor
+</code></pre></div>
+<p>változókat.</p>
+<p>A template-ben <code>v-if</code> segítségével jelenítsd meg a:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Szerkesztői felület
+</code></pre></div>
+<p>szöveget, ha bármelyik jogosultság igaz.</p>
+<hr>
+<h2 id="18-feladat-ternáris">18. feladat – Ternáris + <code>&amp;&amp;</code></h2>
+<p>Készíts:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">isLoggedIn
+isAdmin
+</code></pre></div>
+<p>változókat.</p>
+<p>Egy ternáris operátor segítségével jelenítsd meg:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Adminisztrátor
+</code></pre></div>
+<p>ha mindkét feltétel igaz, ellenkező esetben:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Felhasználó
+</code></pre></div>
+<hr>
+<h2 id="19-feladat-felhasználói-adatok">19. feladat – Felhasználói adatok</h2>
+<p>Készíts egy felhasználói objektumot:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">name
+isLoggedIn
+isAdmin
+isEditor
 </code></pre></div>
 <p>Jelenítsd meg:</p>
 <ul>
-<li><code>title</code> → hiány esetén <code>Nincs cím</code></li>
-<li><code>description</code> → <code>null</code> esetén <code>Nincs leírás</code></li>
-<li><code>count</code> → a <code>0</code> maradjon <code>0</code></li>
+<li>a nevet, vagy <code>"Névtelen"</code> szöveget, ha nincs név;</li>
+<li>a bejelentkezési állapotot;</li>
+<li>egy szerkesztési gombot, ha admin vagy szerkesztő.</li>
 </ul>
-<p>Használd megfelelően a <code>||</code> és <code>??</code> operátorokat.</p>
+<p>A megoldásban használd az <code>&amp;&amp;</code> és <code>||</code> operátorokat is.</p>
 <hr>
-<h3 id="18-betöltés-és-hiba">18. Betöltés és hiba</h3>
-<p>Legyen:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx">loading<span class="token punctuation">;</span>
-error<span class="token punctuation">;</span>
+<h2 id="20-feladat-összetett-vue-alkalmazás">20. feladat – Összetett Vue alkalmazás</h2>
+<p>Készíts egy egyszerű felhasználói felületet az alábbi állapotokkal:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">isLoggedIn
+isAdmin
+isEditor
+isOnline
+hasNewMessages
+userName
 </code></pre></div>
-<p>Ha <code>loading</code> igaz, jelenjen meg:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Betöltés...
-</code></pre></div>
-<p>Ha nincs betöltés, de van hiba:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Hiba történt!
-</code></pre></div>
-<p>Ha egyik sem áll fenn, jelenjen meg:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Sikeres betöltés!
-</code></pre></div>
-<p>Próbáld meg <code>&amp;&amp;</code> és <code>||</code> segítségével megoldani.</p>
-<hr>
-<h3 id="19-több-állapot-egy-komponensben">19. Több állapot egy komponensben</h3>
-<p>Készíts egy komponenst az alábbi state-ekkel:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx">isLoggedIn<span class="token punctuation">;</span>
-isAdmin<span class="token punctuation">;</span>
-hasNotifications<span class="token punctuation">;</span>
-</code></pre></div>
-<p>A következőket kezeld:</p>
-<ul>
-<li>ha nincs bejelentkezve → ne jelenjen meg admin gomb,</li>
-<li>ha admin → jelenjen meg az admin gomb,</li>
-<li>ha van értesítés → jelenjen meg az értesítési ikon.</li>
-</ul>
-<p>Mindhárom feltételes megjelenítéshez használj <code>&amp;&amp;</code> operátort.</p>
-<hr>
-<h3 id="20-mini-react-vezérlőpult">20. Mini React vezérlőpult</h3>
-<p>Készíts egy egyszerű vezérlőpultot a következő adatokkal:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">const</span> user <span class="token operator">=</span> <span class="token punctuation">{</span>
-    <span class="token literal-property property">name</span><span class="token operator">:</span> <span class="token string">''</span><span class="token punctuation">,</span>
-    <span class="token literal-property property">age</span><span class="token operator">:</span> <span class="token number">0</span><span class="token punctuation">,</span>
-<span class="token punctuation">}</span><span class="token punctuation">;</span>
-
-<span class="token keyword">const</span> isAdmin <span class="token operator">=</span> <span class="token boolean">true</span><span class="token punctuation">;</span>
-<span class="token keyword">const</span> notifications <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
-<span class="token keyword">const</span> error <span class="token operator">=</span> <span class="token string">''</span><span class="token punctuation">;</span>
-</code></pre></div>
-<p>A feladat:</p>
+<p>A következőket valósítsd meg:</p>
 <ol>
-<li>Jelenjen meg a felhasználó neve.</li>
-<li>Hiányzó név esetén jelenjen meg az <code>Ismeretlen felhasználó</code>.</li>
-<li>A <code>0</code> életkor maradjon <code>0</code>.</li>
-<li>Admin esetén jelenjen meg az <code>Adminisztráció</code> gomb.</li>
-<li>Értesítések esetén jelenjen meg az <code>Új értesítés!</code> üzenet.</li>
-<li>Hiba esetén jelenjen meg a hibaüzenet.</li>
-<li>A megfelelő helyeken használd a <code>&amp;&amp;</code>, <code>||</code> és <code>??</code> operátorokat.</li>
+<li>Ha nincs név, jelenjen meg a <code>"Névtelen"</code> szöveg.</li>
+<li>A bejelentkezett felhasználónál jelenjen meg az online/offline állapot.</li>
+<li>Az adminisztrációs gomb csak bejelentkezett adminisztrátornál jelenjen meg.</li>
+<li>A szerkesztési gomb adminisztrátor vagy szerkesztő számára jelenjen meg.</li>
+<li>Az új üzenetek jelzése akkor jelenjen meg, ha van új üzenet.</li>
+<li>A szerkesztési lehetőség csak akkor legyen látható, ha a felhasználó be van jelentkezve <strong>és</strong> adminisztrátor vagy szerkesztő.</li>
 </ol>
-<p><strong>Cél:</strong> a feladat végére tudd eldönteni, hogy egy adott helyzetben a <code>&amp;&amp;</code>, a <code>||</code>, a <code>??</code> vagy a ternáris <code>? :</code> operátor a megfelelő választás.</p>
+<p>A megoldásban használj:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">&amp;&amp;
+||
+v-if
+</code></pre></div>
+<p>operátorokat/direktívákat.</p>
 </div></article>
 </body>
 </html>

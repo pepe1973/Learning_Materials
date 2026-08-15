@@ -36,177 +36,262 @@ html,body{margin:0;background-color:var(--mdv-color-bg)}html{--mdv-toc-width: 0;
 </style>
 </head>
 <body>
-<article class="mdv-root"><div class="mdv-content"><h1 id="mit-értünk-jsx-elemek-visszaadása-alatt">Mit értünk <code>JSX elemek visszaadása</code> alatt?</h1>
-<p>Reactben egy komponensnek meg kell határoznia, <strong>milyen felhasználói felületet szeretne megjeleníteni</strong>. Ezt általában a JavaScript <code>return</code> utasításával tesszük meg.</p>
-<p>Például:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">function</span> <span class="token function"><span class="token maybe-class-name">App</span></span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword control-flow">return</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h1</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">Hello React!</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h1</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
-</code></pre></div>
-<p>Itt a:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword control-flow">return</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h1</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">Hello React!</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h1</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">;</span>
-</code></pre></div>
-<p>azt jelenti, hogy az <code>App</code> komponens <strong>visszaad egy JSX elemet</strong>.</p>
-<hr>
-<h2 id="1-mi-történik-a-return-során">1. Mi történik a <code>return</code> során?</h2>
-<p>Egy React komponens egyszerűen felfogható úgy, mint egy JavaScript-függvény:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Komponens
-   │
-   ▼
-JavaScript függvény
-   │
-   ▼
-JSX visszaadása
-   │
-   ▼
-React
-   │
-   ▼
-Felhasználói felület
-</code></pre></div>
-<p>Például:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">function</span> <span class="token function"><span class="token maybe-class-name">Welcome</span></span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword control-flow">return</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h1</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">Üdvözöllek!</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h1</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
-</code></pre></div>
-<p>A <code>Welcome</code> komponens meghívásakor a React megkapja a visszaadott JSX-et, és annak megfelelően építi fel a felhasználói felületet.</p>
-<hr>
-<h1 id="2-több-jsx-elem-visszaadása">2. Több JSX elem visszaadása</h1>
-<p>Nem adhatunk vissza egymás mellett több, egymástól független gyökérelemet:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token comment">// Hibás</span>
-<span class="token keyword">function</span> <span class="token function"><span class="token maybe-class-name">App</span></span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword control-flow">return</span> <span class="token punctuation">(</span>
-        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h1</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">Cím</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h1</span><span class="token punctuation">&gt;</span></span>
-        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">Szöveg</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span>
-    <span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
-</code></pre></div>
-<p>A JSX-elemeket egy közös gyökérelembe kell helyezni.</p>
-<p>Például:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">function</span> <span class="token function"><span class="token maybe-class-name">App</span></span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword control-flow">return</span> <span class="token punctuation">(</span>
-        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-            </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h1</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">Cím</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h1</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-            </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">Szöveg</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-        </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
-    <span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
-</code></pre></div>
-<hr>
-<h1 id="3-fragment-használata">3. Fragment használata</h1>
-<p>Nem feltétlenül kell plusz <code>&lt;div&gt;</code> elemet létrehoznunk.</p>
-<p>Használhatunk <strong>Fragmentet</strong>:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">function</span> <span class="token function"><span class="token maybe-class-name">App</span></span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword control-flow">return</span> <span class="token punctuation">(</span>
-        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span></span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-            </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h1</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">Cím</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h1</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-            </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">Szöveg</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-        </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span></span><span class="token punctuation">&gt;</span></span>
-    <span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
-</code></pre></div>
-<p>A:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span></span><span class="token punctuation">&gt;</span></span><span class="token plain-text">...</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span></span><span class="token punctuation">&gt;</span></span>
-</code></pre></div>
-<p>egy rövid szintaxis a React Fragment számára.</p>
-<hr>
-<h1 id="4-javascript-érték-visszaadása-jsx-ben">4. JavaScript érték visszaadása JSX-ben</h1>
-<p>A JSX-ben JavaScript-kifejezéseket is használhatunk:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">function</span> <span class="token function"><span class="token maybe-class-name">App</span></span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword">const</span> name <span class="token operator">=</span> <span class="token string">'Péter'</span><span class="token punctuation">;</span>
+<article class="mdv-root"><div class="mdv-content"><h1 id="hogyan-tudunk-kommenteket-elhelyezni-vue-kódba">Hogyan tudunk <code>kommenteket</code> elhelyezni <code>Vue</code> kódba?</h1>
+<p>A Vue.js kódban a kommentelés attól függ, hogy <strong>a template-ben, a JavaScript-kódban vagy a CSS-ben</strong> szeretnénk-e megjegyzést elhelyezni.</p>
+<p>A Vue Single-File Component (<code>.vue</code>) mindhárom területet tartalmazhatja:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;template&gt;...&lt;/template&gt;
 
-    <span class="token keyword control-flow">return</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h1</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">Hello, </span><span class="token punctuation">{</span>name<span class="token punctuation">}</span><span class="token plain-text">!</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h1</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
+&lt;script setup&gt;
+...
+&lt;/script&gt;
+
+&lt;style&gt;
+...
+&lt;/style&gt;
 </code></pre></div>
-<p>A React számára a visszaadott JSX tulajdonképpen leírja:</p>
+<p>Mindegyik részben a hozzá tartozó kommentelési szabályokat kell használni.</p>
+<hr>
+<h1 id="1-komment-a-template-részben">1. Komment a <code>&lt;template&gt;</code> részben</h1>
+<p>A template HTML-szerű szintaxist használ, ezért HTML-kommentet írunk:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;!-- Ez egy komment --&gt;
+</code></pre></div>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;template&gt;
+    &lt;!-- A főcím --&gt;
+    &lt;h1&gt;Webáruház&lt;/h1&gt;
+
+    &lt;p&gt;Üdvözöljük az oldalon!&lt;/p&gt;
+&lt;/template&gt;
+</code></pre></div>
+<p>A komment <strong>nem jelenik meg az oldal látható tartalmában</strong>.</p>
+<hr>
+<h1 id="2-többsoros-komment-a-template-ben">2. Többsoros komment a template-ben</h1>
+<p>HTML-kommenttel több sort is megjegyzésként kezelhetünk:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;template&gt;
+    &lt;!--
+        Ez egy
+        többsoros
+        komment.
+    --&gt;
+
+    &lt;h1&gt;Webáruház&lt;/h1&gt;
+&lt;/template&gt;
+</code></pre></div>
+<p>A komment teljes tartalma figyelmen kívül marad a megjelenítés szempontjából.</p>
+<hr>
+<h1 id="3-komment-a-script-setup-részben">3. Komment a <code>&lt;script setup&gt;</code> részben</h1>
+<p>A <code>&lt;script setup&gt;</code> JavaScript-kódot tartalmaz, ezért a JavaScript kommentelési szabályait használjuk.</p>
+<h3 id="egysoros-komment">Egysoros komment</h3>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;script setup&gt;
+// Ez egy JavaScript komment
+
+const name = 'Péter';
+&lt;/script&gt;
+</code></pre></div>
+<p>A <code>//</code> után az adott sor hátralévő része kommentnek számít.</p>
+<hr>
+<h1 id="4-többsoros-javascript-komment">4. Többsoros JavaScript-komment</h1>
+<p>A JavaScriptben a:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token comment">/*
+    Ez egy
+    többsoros
+    komment.
+*/</span>
+</code></pre></div>
+<p>szintaxist használhatjuk.</p>
+<p>Vue-ban például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;script setup&gt;
+/*
+    A könyv adatait
+    itt tároljuk.
+*/
+const book = {
+    title: 'Egri csillagok',
+    price: 3500,
+};
+&lt;/script&gt;
+</code></pre></div>
+<hr>
+<h1 id="5-komment-a-style-részben">5. Komment a <code>&lt;style&gt;</code> részben</h1>
+<p>A <code>&lt;style&gt;</code> blokk CSS-kódot tartalmaz.</p>
+<p>CSS-ben a komment szintaxisa:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="CSS"><pre data-mdv-highlighted="1" data-lang="CSS"><code class="language-css"><span class="token comment">/* Ez egy CSS komment */</span>
+</code></pre></div>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;style&gt;
+/* A főcím stílusa */
+h1 {
+    color: blue;
+    font-size: 30px;
+}
+&lt;/style&gt;
+</code></pre></div>
+<p>Többsoros komment is használható:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;style&gt;
+/*
+    Ez a CSS blokk
+    a címsor megjelenését
+    szabályozza.
+*/
+
+h1 {
+    color: blue;
+}
+&lt;/style&gt;
+</code></pre></div>
+<hr>
+<h1 id="6-komment-egy-teljes-vue-komponensben">6. Komment egy teljes Vue komponensben</h1>
+<p>Egy <code>.vue</code> fájlban mindhárom kommentelési forma előfordulhat:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;template&gt;
+    &lt;!-- A felhasználó neve --&gt;
+    &lt;h1&gt;{{ name }}&lt;/h1&gt;
+&lt;/template&gt;
+
+&lt;script setup&gt;
+// A felhasználó neve
+const name = 'Péter';
+
+/*
+    A komponens adatai
+    itt találhatók.
+*/
+&lt;/script&gt;
+
+&lt;style scoped&gt;
+/* A cím stílusa */
+h1 {
+    color: blue;
+}
+&lt;/style&gt;
+</code></pre></div>
+<p>Fontos megfigyelni:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">&lt;template&gt;       → &lt;!-- --&gt;
+&lt;script setup&gt;   → // vagy /* */
+&lt;style&gt;          → /* */
+</code></pre></div>
+<hr>
+<h1 id="7-kommentek-használata-kód-kikapcsolására">7. Kommentek használata kód kikapcsolására</h1>
+<p>A kommenteket gyakran használjuk egy kódrészlet ideiglenes kikapcsolására is.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;template&gt;
+    &lt;h1&gt;Webáruház&lt;/h1&gt;
+
+    &lt;!-- &lt;p&gt;Ez jelenleg ki van kapcsolva.&lt;/p&gt; --&gt;
+&lt;/template&gt;
+</code></pre></div>
+<p>A <code>&lt;p&gt;</code> elem nem jelenik meg az oldalon.</p>
+<p>JavaScript esetén:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;script setup&gt;
+const name = 'Péter';
+
+// const age = 25;
+&lt;/script&gt;
+</code></pre></div>
+<p>Az <code>age</code> változó így nem kerül végrehajtásra.</p>
+<hr>
+<h1 id="8-kommentek-a-vue-direktívák-mellett">8. Kommentek a Vue direktívák mellett</h1>
+<p>A kommentekkel dokumentálhatjuk azt is, hogy egy-egy Vue direktíva mire szolgál:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;template&gt;
+    &lt;!-- A név megjelenítése --&gt;
+    &lt;p&gt;{{ name }}&lt;/p&gt;
+
+    &lt;!-- Dinamikus kép --&gt;
+    &lt;img :src="imageUrl" /&gt;
+
+    &lt;!-- Kattintás kezelése --&gt;
+    &lt;button @click="count++"&gt;Növelés&lt;/button&gt;
+&lt;/template&gt;
+</code></pre></div>
+<p>Ez különösen hasznos lehet nagyobb komponenseknél.</p>
+<hr>
+<h1 id="9-fontos-a-komment-nem-javascript-interpoláció">9. Fontos: a komment nem JavaScript-interpoláció</h1>
+<p>A kommentet nem így írjuk:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">{{
+&lt;!-- komment --&gt;
+}}
+</code></pre></div>
+<p>Ez hibás.</p>
+<p>A <code>{{ }}</code> JavaScript-kifejezések megjelenítésére szolgál, például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">{{ name }}
+</code></pre></div>
+<p>A template kommentje pedig:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;!-- komment --&gt;
+</code></pre></div>
+<hr>
+<h1 id="10-kommentek-és-a-böngésző">10. Kommentek és a böngésző</h1>
+<p>A template-ben elhelyezett HTML-kommentek a renderelt HTML-ben is megjelenhetnek kommentként, de <strong>nem jelennek meg látható tartalomként az oldalon</strong>.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;template&gt;
+    &lt;!-- Ez egy megjegyzés --&gt;
+    &lt;h1&gt;Hello!&lt;/h1&gt;
+&lt;/template&gt;
+</code></pre></div>
+<p>A felhasználó csak ezt látja:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Hello!
+</code></pre></div>
+<p>A komment azonban a fejlesztői eszközökben megjelenhet.</p>
+<p>Ezért <strong>ne helyezzünk érzékeny vagy titkos információt HTML-kommentbe</strong>.</p>
+<hr>
+<h1 id="összefoglalás">Összefoglalás</h1>
+<p>Vue.js esetén a kommentelés formája attól függ, melyik részben dolgozunk:</p>
+<table>
+<thead>
+<tr>
+<th>Vue rész</th>
+<th>Komment szintaxisa</th>
+<th>Példa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;template&gt;</code></td>
+<td>HTML</td>
+<td><code>&lt;!-- komment --&gt;</code></td>
+</tr>
+<tr>
+<td><code>&lt;script setup&gt;</code></td>
+<td>JavaScript</td>
+<td><code>// komment</code></td>
+</tr>
+<tr>
+<td><code>&lt;script setup&gt;</code></td>
+<td>JavaScript</td>
+<td><code>/* komment */</code></td>
+</tr>
+<tr>
+<td><code>&lt;style&gt;</code></td>
+<td>CSS</td>
+<td><code>/* komment */</code></td>
+</tr>
+</tbody>
+</table>
+<p>Egy teljes <code>.vue</code> fájlban tehát például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;template&gt;
+    &lt;!-- HTML-komment --&gt;
+    &lt;h1&gt;{{ name }}&lt;/h1&gt;
+&lt;/template&gt;
+
+&lt;script setup&gt;
+// JavaScript-komment
+const name = 'Péter';
+
+/*
+   Többsoros
+   JavaScript-komment
+*/
+&lt;/script&gt;
+
+&lt;style scoped&gt;
+/* CSS-komment */
+h1 {
+    color: blue;
+}
+&lt;/style&gt;
+</code></pre></div>
+<p><strong>A legfontosabb szabály:</strong></p>
 <blockquote>
-<p>„Ezt a felületet szeretném látni ebben az állapotban.”</p>
+<p>A Vue nem saját, külön kommentelési szintaxist használ. A <code>.vue</code> fájl egyes részeiben az adott nyelv — HTML, JavaScript, CSS — kommentelési szabályait követjük.</p>
 </blockquote>
-<p>Ezért mondjuk, hogy a React <strong>deklaratív</strong>.</p>
-<hr>
-<h1 id="5-komponens-visszaadása">5. Komponens visszaadása</h1>
-<p>Egy komponens egy másik komponenst is felhasználhat:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">function</span> <span class="token function"><span class="token maybe-class-name">Header</span></span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword control-flow">return</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>header</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">Webáruház</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>header</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
-
-<span class="token keyword">function</span> <span class="token function"><span class="token maybe-class-name">App</span></span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword control-flow">return</span> <span class="token punctuation">(</span>
-        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-            </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">Header</span></span> <span class="token punctuation">/&gt;</span></span><span class="token plain-text">
-            </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h1</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">Könyvek</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h1</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-        </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
-    <span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
-</code></pre></div>
-<p>Itt az <code>App</code> JSX-e tartalmazza a:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">Header</span></span> <span class="token punctuation">/&gt;</span></span>
-</code></pre></div>
-<p>komponenst.</p>
-<hr>
-<h1 id="6-feltételes-jsx-visszaadása">6. Feltételes JSX visszaadása</h1>
-<p>A visszaadott JSX dinamikus is lehet:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">function</span> <span class="token function"><span class="token maybe-class-name">App</span></span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword">const</span> isLoggedIn <span class="token operator">=</span> <span class="token boolean">true</span><span class="token punctuation">;</span>
-
-    <span class="token keyword control-flow">return</span> <span class="token punctuation">(</span>
-        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">{</span>isLoggedIn <span class="token operator">?</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h1</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">Üdvözöllek!</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h1</span><span class="token punctuation">&gt;</span></span> <span class="token operator">:</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h1</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">Jelentkezz be!</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h1</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">}</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
-    <span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
-</code></pre></div>
-<p>A <code>isLoggedIn</code> értékétől függően más JSX jelenik meg.</p>
-<hr>
-<h1 id="7-tömbből-létrehozott-jsx">7. Tömbből létrehozott JSX</h1>
-<p>Például:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">function</span> <span class="token function"><span class="token maybe-class-name">BookList</span></span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword">const</span> books <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token string">'JavaScript'</span><span class="token punctuation">,</span> <span class="token string">'React'</span><span class="token punctuation">,</span> <span class="token string">'Node.js'</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
-
-    <span class="token keyword control-flow">return</span> <span class="token punctuation">(</span>
-        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>ul</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-            </span><span class="token punctuation">{</span>books<span class="token punctuation">.</span><span class="token method function property-access">map</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token parameter">book</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token punctuation">(</span>
-                <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>li</span> <span class="token attr-name">key</span><span class="token script language-javascript"><span class="token script-punctuation punctuation">=</span><span class="token punctuation">{</span>book<span class="token punctuation">}</span></span><span class="token punctuation">&gt;</span></span><span class="token punctuation">{</span>book<span class="token punctuation">}</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>li</span><span class="token punctuation">&gt;</span></span>
-            <span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">}</span><span class="token plain-text">
-        </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>ul</span><span class="token punctuation">&gt;</span></span>
-    <span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
-</code></pre></div>
-<p>Itt a <code>map()</code> egy JSX elemekből álló listát állít elő.</p>
-<hr>
-<h1 id="8-mit-jelent-valójában-a-visszaadás">8. Mit jelent valójában a „visszaadás”?</h1>
-<p>Fontos, hogy a JSX <code>return</code>-je <strong>nem azt jelenti, hogy a komponens közvetlenül HTML-t küld vissza a böngészőnek</strong>.</p>
-<p>Egyszerűsített folyamat:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">function App()
-      │
-      ▼
-return JSX
-      │
-      ▼
-React feldolgozza
-      │
-      ▼
-UI-reprezentáció
-      │
-      ▼
-DOM frissítése
-      │
-      ▼
-Böngésző
-</code></pre></div>
-<p>Tehát:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword control-flow">return</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h1</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">Hello!</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h1</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">;</span>
-</code></pre></div>
-<p>nem egy HTML-fájl visszaadását jelenti, hanem <strong>a komponens által kívánt felhasználói felület deklarálását</strong>.</p>
-<hr>
-<h2 id="röviden">Röviden</h2>
-<blockquote>
-<p><strong>JSX elemek visszaadása azt jelenti, hogy egy React komponens a <code>return</code> segítségével leírja, milyen felhasználói felületet kell a Reactnek megjelenítenie.</strong></p>
-</blockquote>
-<p>A legegyszerűbb példa:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">function</span> <span class="token function"><span class="token maybe-class-name">App</span></span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword control-flow">return</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h1</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">Hello React!</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h1</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
-</code></pre></div>
-<p>A <code>return</code> tehát a <strong>React komponens és a felhasználói felület közötti egyik legfontosabb kapcsolat</strong>.</p>
 </div></article>
 </body>
 </html>

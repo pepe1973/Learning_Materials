@@ -36,245 +36,587 @@ html,body{margin:0;background-color:var(--mdv-color-bg)}html{--mdv-toc-width: 0;
 </style>
 </head>
 <body>
-<article class="mdv-root"><div class="mdv-content"><h1 id="mit-jelent-a-lifting-state-up">Mit jelent a <code>Lifting State Up</code>?</h1>
-<p>A <strong>Lifting State Up</strong>, magyarul nagyjából <strong>az állapot feljebb emelése</strong>, egy gyakori React-minta.</p>
-<p>Azt jelenti, hogy amikor <strong>két vagy több gyermekkomponensnek ugyanazt az állapotot kell használnia</strong>, akkor az állapotot a <strong>közös szülőkomponensbe helyezzük át</strong>.</p>
-<blockquote>
-<p><strong>Az állapotot oda emeljük fel, ahol az azt használó komponensek közös szülője található.</strong></p>
-</blockquote>
+<article class="mdv-root"><div class="mdv-content"><h1 id="hogyan-tudunk-űrlapokat-validálni-és-hibákat-megjeleníteni-vuejs-esetén">Hogyan tudunk űrlapokat <code>validálni</code> és <code>hibákat megjeleníteni</code> <code>Vue.js</code> esetén?</h1>
+<p>Vue.js-ben az űrlapok validálását többféleképpen is megvalósíthatjuk. A legegyszerűbb esetben <strong>saját JavaScript-validációt</strong> írunk, amely ellenőrzi a mezők értékét, majd a hibákat <strong>reaktív változókban</strong> tároljuk.</p>
+<p>A folyamat:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Felhasználó kitölti az űrlapot
+          ↓
+       v-model
+          ↓
+   reaktív állapot
+          ↓
+     validáció
+          ↓
+     ┌────┴────┐
+     ↓         ↓
+   helyes     hibás
+     ↓         ↓
+  elküldés   hibaüzenet
+</code></pre></div>
 <hr>
-<h2 id="1-miért-van-erre-szükség">1. Miért van erre szükség?</h2>
-<p>Tegyük fel, hogy van két komponensünk:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">        App
-       /   \
-      /     \
-   ChildA  ChildB
-</code></pre></div>
-<p>A <code>ChildA</code> rendelkezik egy state-tel:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">const</span> <span class="token punctuation">[</span>value<span class="token punctuation">,</span> setValue<span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token function">useState</span><span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-</code></pre></div>
-<p>De a <code>ChildB</code>-nek is szüksége van ugyanennek az értéknek az ismeretére.</p>
-<p>A probléma:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">ChildA
-  │
-  └── state
-       │
-       ✕
-       │
-ChildB
-</code></pre></div>
-<p>A testvérkomponensek között nincs közvetlen state-adatátadás.</p>
-<hr>
-<h1 id="2-az-állapot-feljebb-emelése">2. Az állapot feljebb emelése</h1>
-<p>Az állapotot áthelyezzük a közös szülőbe:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">          App
-       state + setter
-        /         \
-       ▼           ▼
-   ChildA        ChildB
-</code></pre></div>
-<p>Az <code>App</code> kezeli az állapotot, a gyermekek pedig <strong>propsokon keresztül</strong> kapják meg.</p>
-<hr>
-<h1 id="3-egyszerű-példa">3. Egyszerű példa</h1>
-<p>Legyen egy közös számláló:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword module">import</span> <span class="token imports"><span class="token punctuation">{</span> useState <span class="token punctuation">}</span></span> <span class="token keyword module">from</span> <span class="token string">'react'</span><span class="token punctuation">;</span>
+<h1 id="1-egyszerű-validáció">1. Egyszerű validáció</h1>
+<p>Készítsünk egy nevet és egy e-mail-címet tartalmazó űrlapot:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;script setup&gt;
+import { reactive } from 'vue';
 
-<span class="token keyword">function</span> <span class="token function"><span class="token maybe-class-name">App</span></span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword">const</span> <span class="token punctuation">[</span>count<span class="token punctuation">,</span> setCount<span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token function">useState</span><span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+const form = reactive({
+    name: '',
+    email: '',
+});
 
-    <span class="token keyword control-flow">return</span> <span class="token punctuation">(</span>
-        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span></span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-            </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">Display</span></span> <span class="token attr-name">count</span><span class="token script language-javascript"><span class="token script-punctuation punctuation">=</span><span class="token punctuation">{</span>count<span class="token punctuation">}</span></span> <span class="token punctuation">/&gt;</span></span><span class="token plain-text">
-            </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">Button</span></span> <span class="token attr-name">setCount</span><span class="token script language-javascript"><span class="token script-punctuation punctuation">=</span><span class="token punctuation">{</span>setCount<span class="token punctuation">}</span></span> <span class="token punctuation">/&gt;</span></span><span class="token plain-text">
-        </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span></span><span class="token punctuation">&gt;</span></span>
-    <span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
+const errors = reactive({
+    name: '',
+    email: '',
+});
+
+function validate() {
+    errors.name = '';
+    errors.email = '';
+
+    if (!form.name) {
+        errors.name = 'A név megadása kötelező.';
+    }
+
+    if (!form.email) {
+        errors.email = 'Az e-mail-cím megadása kötelező.';
+    }
+
+    return !errors.name &amp;&amp; !errors.email;
+}
+
+function submitForm() {
+    if (!validate()) {
+        return;
+    }
+
+    console.log('Űrlap elküldve:', form);
+}
+&lt;/script&gt;
+
+&lt;template&gt;
+    &lt;form @submit.prevent="submitForm"&gt;
+        &lt;input
+            v-model="form.name"
+            type="text"
+            placeholder="Név"
+        /&gt;
+
+        &lt;p v-if="errors.name"&gt;
+            {{ errors.name }}
+        &lt;/p&gt;
+
+        &lt;input
+            v-model="form.email"
+            type="email"
+            placeholder="E-mail"
+        /&gt;
+
+        &lt;p v-if="errors.email"&gt;
+            {{ errors.email }}
+        &lt;/p&gt;
+
+        &lt;button type="submit"&gt;Küldés&lt;/button&gt;
+    &lt;/form&gt;
+&lt;/template&gt;
 </code></pre></div>
-<p>A <code>Display</code> csak megjeleníti az értéket:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">function</span> <span class="token function"><span class="token maybe-class-name">Display</span></span><span class="token punctuation">(</span><span class="token parameter"><span class="token punctuation">{</span> count <span class="token punctuation">}</span></span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword control-flow">return</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">Érték: </span><span class="token punctuation">{</span>count<span class="token punctuation">}</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
-</code></pre></div>
-<p>A <code>Button</code> pedig módosítja:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">function</span> <span class="token function"><span class="token maybe-class-name">Button</span></span><span class="token punctuation">(</span><span class="token parameter"><span class="token punctuation">{</span> setCount <span class="token punctuation">}</span></span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword control-flow">return</span> <span class="token punctuation">(</span>
-        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>button</span> <span class="token attr-name">onClick</span><span class="token script language-javascript"><span class="token script-punctuation punctuation">=</span><span class="token punctuation">{</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token function">setCount</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token parameter">prev</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> prev <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">}</span></span><span class="token punctuation">&gt;</span></span><span class="token plain-text">Növelés</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>button</span><span class="token punctuation">&gt;</span></span>
-    <span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
-</code></pre></div>
-<p>Az adatfolyam:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">                  App
-            ┌──────┴──────┐
-            │             │
-          count        setCount
-            │             │
-            ▼             ▼
-        Display         Button
-            │             │
-            ▼             │
-          megjelenít      │
-                          │
-                       módosít
-                          │
-                          └──────► App state
-</code></pre></div>
+<p>Itt az <code>errors</code> objektum tartalmazza az egyes mezőkhöz tartozó hibaüzeneteket.</p>
 <hr>
-<h1 id="4-mi-történik-kattintáskor">4. Mi történik kattintáskor?</h1>
-<p>Kezdetben:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">count = 0
+<h1 id="2-hogyan-jelenítjük-meg-a-hibát">2. Hogyan jelenítjük meg a hibát?</h1>
+<p>A Vue egyik legfontosabb eszköze erre a:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">v-if
 </code></pre></div>
-<p>A <code>Display</code> ezt kapja:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">Display</span></span> <span class="token attr-name">count</span><span class="token script language-javascript"><span class="token script-punctuation punctuation">=</span><span class="token punctuation">{</span>count<span class="token punctuation">}</span></span> <span class="token punctuation">/&gt;</span></span>
-</code></pre></div>
-<p>és megjeleníti:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Érték: 0
-</code></pre></div>
-<p>A felhasználó megnyomja a gombot:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token function">setCount</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token parameter">prev</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> prev <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-</code></pre></div>
-<p>Az <code>App</code> state-je:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">0 → 1
-</code></pre></div>
-<p>Ezután az <code>App</code> újrarenderelődik, és az új értéket továbbadja:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">Display</span></span> <span class="token attr-name">count</span><span class="token script language-javascript"><span class="token script-punctuation punctuation">=</span><span class="token punctuation">{</span>count<span class="token punctuation">}</span></span> <span class="token punctuation">/&gt;</span></span>
-</code></pre></div>
-<p>A képernyőn:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Érték: 1
-</code></pre></div>
-<p>jelenik meg.</p>
-<hr>
-<h1 id="5-miért-az-állapotot-emeljük-fel">5. Miért az állapotot emeljük fel?</h1>
-<p>Mert a közös szülő lesz az <strong>állapot egyetlen forrása</strong>.</p>
-<p>Ezt gyakran úgy fogalmazzuk meg:</p>
-<blockquote>
-<p><strong>Single source of truth</strong> – az adatnak egyetlen központi forrása van az adott komponensfán belül.</p>
-</blockquote>
 <p>Például:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">             App
-              │
-          count = 5
-              │
-       ┌──────┴──────┐
-       ▼             ▼
-    Display        Button
-       │             │
-   megjelenít      módosít
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;p v-if="errors.name"&gt;
+    {{ errors.name }}
+&lt;/p&gt;
 </code></pre></div>
-<p>Nem lesz külön <code>count</code> a <code>Display</code> és a <code>Button</code> komponensben.</p>
+<p>Ez azt jelenti:</p>
+<blockquote>
+<p>Ha van hiba a <code>name</code> mezőhöz, jelenítsd meg a hibaüzenetet.</p>
+</blockquote>
+<p>Ha:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript">errors<span class="token punctuation">.</span><span class="token property-access">name</span> <span class="token operator">=</span> <span class="token string">''</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>akkor a <code>&lt;p&gt;</code> nem jelenik meg.</p>
+<p>Ha:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript">errors<span class="token punctuation">.</span><span class="token property-access">name</span> <span class="token operator">=</span> <span class="token string">'A név megadása kötelező.'</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>akkor megjelenik.</p>
 <hr>
-<h1 id="6-mi-történne-state-lifting-nélkül">6. Mi történne state lifting nélkül?</h1>
-<p>Ha mindkét komponens saját state-et használna:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">        App
-       /   \
-      ▼     ▼
- Display   Button
-  count     count
-</code></pre></div>
-<p>akkor két különálló állapotunk lenne:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Display count = 0
-Button  count = 0
-</code></pre></div>
-<p>Ha a <code>Button</code> megváltoztatná:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Button count = 1
-</code></pre></div>
-<p>a <code>Display</code> saját state-je továbbra is:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Display count = 0
-</code></pre></div>
-<p>maradna.</p>
-<p>Ez nem megfelelő, ha ugyanazt az adatot szeretnénk megosztani.</p>
-<hr>
-<h1 id="7-state-lifting-és-props">7. State lifting és props</h1>
-<p>A minta tulajdonképpen a React két alapvető mechanizmusát kapcsolja össze:</p>
-<p><strong>1. State a szülőben</strong></p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">const</span> <span class="token punctuation">[</span>count<span class="token punctuation">,</span> setCount<span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token function">useState</span><span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-</code></pre></div>
-<p><strong>2. Adat továbbadása propsként</strong></p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">Display</span></span> <span class="token attr-name">count</span><span class="token script language-javascript"><span class="token script-punctuation punctuation">=</span><span class="token punctuation">{</span>count<span class="token punctuation">}</span></span> <span class="token punctuation">/&gt;</span></span>
-</code></pre></div>
-<p><strong>3. Setter továbbadása propsként</strong></p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">Button</span></span> <span class="token attr-name">setCount</span><span class="token script language-javascript"><span class="token script-punctuation punctuation">=</span><span class="token punctuation">{</span>setCount<span class="token punctuation">}</span></span> <span class="token punctuation">/&gt;</span></span>
-</code></pre></div>
-<p>Így az adatáramlás egyirányú marad:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">State
-  │
-  │ props
-  ▼
-Gyermek
-</code></pre></div>
-<p>A gyermek a szülőtől kapott setter segítségével jelezheti, hogy szeretné megváltoztatni az állapotot.</p>
-<hr>
-<h1 id="8-egy-gyakori-példa-keresőmező">8. Egy gyakori példa: keresőmező</h1>
-<p>Tegyük fel, hogy van:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">          App
-        /     \
-       ▼       ▼
-   SearchBox  BookList
-</code></pre></div>
-<p>A <code>SearchBox</code>-ban beírt keresési szöveget a <code>BookList</code>-nek is ismernie kell.</p>
-<p>Ezért a state-et az <code>App</code>-ba emeljük:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">function</span> <span class="token function"><span class="token maybe-class-name">App</span></span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword">const</span> <span class="token punctuation">[</span>search<span class="token punctuation">,</span> setSearch<span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token function">useState</span><span class="token punctuation">(</span><span class="token string">''</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-
-    <span class="token keyword control-flow">return</span> <span class="token punctuation">(</span>
-        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span></span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-            </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">SearchBox</span></span>
-                <span class="token attr-name">search</span><span class="token script language-javascript"><span class="token script-punctuation punctuation">=</span><span class="token punctuation">{</span>search<span class="token punctuation">}</span></span>
-                <span class="token attr-name">setSearch</span><span class="token script language-javascript"><span class="token script-punctuation punctuation">=</span><span class="token punctuation">{</span>setSearch<span class="token punctuation">}</span></span>
-            <span class="token punctuation">/&gt;</span></span><span class="token plain-text">
-
-            </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">BookList</span></span> <span class="token attr-name">search</span><span class="token script language-javascript"><span class="token script-punctuation punctuation">=</span><span class="token punctuation">{</span>search<span class="token punctuation">}</span></span> <span class="token punctuation">/&gt;</span></span><span class="token plain-text">
-        </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span></span><span class="token punctuation">&gt;</span></span>
-    <span class="token punctuation">)</span><span class="token punctuation">;</span>
+<h1 id="3-kötelező-mező-ellenőrzése">3. Kötelező mező ellenőrzése</h1>
+<p>A legegyszerűbb validáció:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token keyword control-flow">if</span> <span class="token punctuation">(</span><span class="token operator">!</span>form<span class="token punctuation">.</span><span class="token property-access">name</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    errors<span class="token punctuation">.</span><span class="token property-access">name</span> <span class="token operator">=</span> <span class="token string">'A név megadása kötelező.'</span><span class="token punctuation">;</span>
 <span class="token punctuation">}</span>
 </code></pre></div>
-<p>Így:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">                    App
-                     │
-                 search state
-                /           \
-               ▼             ▼
-          SearchBox       BookList
-               │
-          módosítja
-               │
-               └──────► App
+<p>Ez ellenőrzi, hogy a név mező kapott-e értéket.</p>
+<p>Template-ben:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;input v-model="form.name" /&gt;
 </code></pre></div>
-<p>A <code>BookList</code> pedig az aktuális <code>search</code> alapján szűrheti a könyveket.</p>
 <hr>
-<h1 id="9-mikor-használjuk">9. Mikor használjuk?</h1>
-<p>Érdemes state liftinget használni, amikor:</p>
+<h1 id="4-minimális-hossz-ellenőrzése">4. Minimális hossz ellenőrzése</h1>
+<p>Megadhatjuk például, hogy a név legalább 3 karakterből álljon:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token keyword control-flow">if</span> <span class="token punctuation">(</span>form<span class="token punctuation">.</span><span class="token property-access">name</span><span class="token punctuation">.</span><span class="token property-access">length</span> <span class="token operator">&lt;</span> <span class="token number">3</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    errors<span class="token punctuation">.</span><span class="token property-access">name</span> <span class="token operator">=</span> <span class="token string">'A név legalább 3 karakter legyen.'</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<hr>
+<h1 id="5-maximális-hossz-ellenőrzése">5. Maximális hossz ellenőrzése</h1>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token keyword control-flow">if</span> <span class="token punctuation">(</span>form<span class="token punctuation">.</span><span class="token property-access">name</span><span class="token punctuation">.</span><span class="token property-access">length</span> <span class="token operator">&gt;</span> <span class="token number">50</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    errors<span class="token punctuation">.</span><span class="token property-access">name</span> <span class="token operator">=</span> <span class="token string">'A név legfeljebb 50 karakter lehet.'</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<hr>
+<h1 id="6-e-mail-cím-ellenőrzése">6. E-mail-cím ellenőrzése</h1>
+<p>Egyszerű reguláris kifejezést is használhatunk:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token keyword">const</span> emailPattern <span class="token operator">=</span> <span class="token regex"><span class="token regex-delimiter">/</span><span class="token regex-source language-regex">^[^\s@]+@[^\s@]+\.[^\s@]+$</span><span class="token regex-delimiter">/</span></span><span class="token punctuation">;</span>
+
+<span class="token keyword control-flow">if</span> <span class="token punctuation">(</span><span class="token operator">!</span>emailPattern<span class="token punctuation">.</span><span class="token method function property-access">test</span><span class="token punctuation">(</span>form<span class="token punctuation">.</span><span class="token property-access">email</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    errors<span class="token punctuation">.</span><span class="token property-access">email</span> <span class="token operator">=</span> <span class="token string">'Érvénytelen e-mail-cím.'</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>Így ellenőrizhetjük, hogy az e-mail-cím alapvető formátuma megfelelő-e.</p>
+<hr>
+<h1 id="7-jelszó-validálása">7. Jelszó validálása</h1>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token keyword control-flow">if</span> <span class="token punctuation">(</span>form<span class="token punctuation">.</span><span class="token property-access">password</span><span class="token punctuation">.</span><span class="token property-access">length</span> <span class="token operator">&lt;</span> <span class="token number">8</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    errors<span class="token punctuation">.</span><span class="token property-access">password</span> <span class="token operator">=</span> <span class="token string">'A jelszónak legalább 8 karakter hosszúnak kell lennie.'</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>Ellenőrizhetjük azt is, hogy tartalmaz-e számot:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token keyword control-flow">if</span> <span class="token punctuation">(</span><span class="token operator">!</span><span class="token regex"><span class="token regex-delimiter">/</span><span class="token regex-source language-regex">\d</span><span class="token regex-delimiter">/</span></span><span class="token punctuation">.</span><span class="token method function property-access">test</span><span class="token punctuation">(</span>form<span class="token punctuation">.</span><span class="token property-access">password</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    errors<span class="token punctuation">.</span><span class="token property-access">password</span> <span class="token operator">=</span> <span class="token string">'A jelszónak legalább egy számot kell tartalmaznia.'</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<hr>
+<h1 id="8-több-szabály-egy-mezőhöz">8. Több szabály egy mezőhöz</h1>
+<p>Egy mezőhöz több validációs szabályt is meghatározhatunk:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token keyword control-flow">if</span> <span class="token punctuation">(</span><span class="token operator">!</span>form<span class="token punctuation">.</span><span class="token property-access">password</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    errors<span class="token punctuation">.</span><span class="token property-access">password</span> <span class="token operator">=</span> <span class="token string">'A jelszó kötelező.'</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span> <span class="token keyword control-flow">else</span> <span class="token keyword control-flow">if</span> <span class="token punctuation">(</span>form<span class="token punctuation">.</span><span class="token property-access">password</span><span class="token punctuation">.</span><span class="token property-access">length</span> <span class="token operator">&lt;</span> <span class="token number">8</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    errors<span class="token punctuation">.</span><span class="token property-access">password</span> <span class="token operator">=</span> <span class="token string">'A jelszó legalább 8 karakter legyen.'</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span> <span class="token keyword control-flow">else</span> <span class="token keyword control-flow">if</span> <span class="token punctuation">(</span><span class="token operator">!</span><span class="token regex"><span class="token regex-delimiter">/</span><span class="token regex-source language-regex">\d</span><span class="token regex-delimiter">/</span></span><span class="token punctuation">.</span><span class="token method function property-access">test</span><span class="token punctuation">(</span>form<span class="token punctuation">.</span><span class="token property-access">password</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    errors<span class="token punctuation">.</span><span class="token property-access">password</span> <span class="token operator">=</span> <span class="token string">'A jelszó tartalmazzon legalább egy számot.'</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>A szabályokat általában fontossági sorrendben ellenőrizzük.</p>
+<hr>
+<h1 id="9-hibás-mező-vizuális-jelölése">9. Hibás mező vizuális jelölése</h1>
+<p>A hibaüzenet mellett magát a mezőt is megjelölhetjük.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;input v-model="form.name" :class="{ error: errors.name }" /&gt;
+</code></pre></div>
+<p>Ha van hiba:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">errors.name
+</code></pre></div>
+<p>értéke nem üres, ezért az <code>error</code> CSS-osztály bekerül az inputra.</p>
+<hr>
+<h1 id="10-css-használata">10. CSS használata</h1>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;style scoped&gt;
+.error {
+    border: 2px solid red;
+}
+
+.error-message {
+    color: red;
+}
+&lt;/style&gt;
+</code></pre></div>
+<p>A template:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;input v-model="form.name" :class="{ error: errors.name }" /&gt;
+</code></pre></div>
+<p>Így a hibás mező vizuálisan is könnyen felismerhető.</p>
+<hr>
+<h1 id="11-validáció-elküldéskor">11. Validáció elküldéskor</h1>
+<p>Gyakori megoldás, hogy a teljes űrlapot a <code>submit</code> eseménynél ellenőrizzük:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;form @submit.prevent="submitForm"&gt;
+</code></pre></div>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token keyword">function</span> <span class="token function">submitForm</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword control-flow">if</span> <span class="token punctuation">(</span><span class="token operator">!</span><span class="token function">validate</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword control-flow">return</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token comment">// Csak akkor jutunk ide,</span>
+    <span class="token comment">// ha minden mező helyes.</span>
+    <span class="token console class-name">console</span><span class="token punctuation">.</span><span class="token method function property-access">log</span><span class="token punctuation">(</span><span class="token string">'Űrlap elküldése'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>A logika:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">submit
+  ↓
+validate()
+  ↓
+ ┌───────────────┐
+ │               │
+hibás           helyes
+ │               │
+ ↓               ↓
+return        feldolgozás
+</code></pre></div>
+<hr>
+<h1 id="12-validate-visszatérési-értéke">12. <code>validate()</code> visszatérési értéke</h1>
+<p>A validációs függvény visszaadhatja, hogy sikeres volt-e az ellenőrzés:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token keyword">function</span> <span class="token function">validate</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    errors<span class="token punctuation">.</span><span class="token property-access">name</span> <span class="token operator">=</span> <span class="token string">''</span><span class="token punctuation">;</span>
+    errors<span class="token punctuation">.</span><span class="token property-access">email</span> <span class="token operator">=</span> <span class="token string">''</span><span class="token punctuation">;</span>
+
+    <span class="token keyword control-flow">if</span> <span class="token punctuation">(</span><span class="token operator">!</span>form<span class="token punctuation">.</span><span class="token property-access">name</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        errors<span class="token punctuation">.</span><span class="token property-access">name</span> <span class="token operator">=</span> <span class="token string">'A név kötelező.'</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token keyword control-flow">if</span> <span class="token punctuation">(</span><span class="token operator">!</span>form<span class="token punctuation">.</span><span class="token property-access">email</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        errors<span class="token punctuation">.</span><span class="token property-access">email</span> <span class="token operator">=</span> <span class="token string">'Az e-mail kötelező.'</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token keyword control-flow">return</span> <span class="token operator">!</span>errors<span class="token punctuation">.</span><span class="token property-access">name</span> <span class="token operator">&amp;&amp;</span> <span class="token operator">!</span>errors<span class="token punctuation">.</span><span class="token property-access">email</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>Ha nincs hiba:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">true
+</code></pre></div>
+<p>ha van hiba:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">false
+</code></pre></div>
+<hr>
+<h1 id="13-validáció-gépelés-közben">13. Validáció gépelés közben</h1>
+<p>Nem feltétlenül kell megvárnunk a <code>submit</code> eseményt.</p>
+<p>Egy mezőt már gépelés közben is ellenőrizhetünk:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;input v-model="form.name" @input="validateName" /&gt;
+</code></pre></div>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token keyword">function</span> <span class="token function">validateName</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword control-flow">if</span> <span class="token punctuation">(</span><span class="token operator">!</span>form<span class="token punctuation">.</span><span class="token property-access">name</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        errors<span class="token punctuation">.</span><span class="token property-access">name</span> <span class="token operator">=</span> <span class="token string">'A név kötelező.'</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span> <span class="token keyword control-flow">else</span> <span class="token keyword control-flow">if</span> <span class="token punctuation">(</span>form<span class="token punctuation">.</span><span class="token property-access">name</span><span class="token punctuation">.</span><span class="token property-access">length</span> <span class="token operator">&lt;</span> <span class="token number">3</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        errors<span class="token punctuation">.</span><span class="token property-access">name</span> <span class="token operator">=</span> <span class="token string">'Legalább 3 karakter szükséges.'</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span> <span class="token keyword control-flow">else</span> <span class="token punctuation">{</span>
+        errors<span class="token punctuation">.</span><span class="token property-access">name</span> <span class="token operator">=</span> <span class="token string">''</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>Így a hiba azonnal megjelenhet vagy eltűnhet.</p>
+<hr>
+<h1 id="14-validáció-blur-eseménynél">14. Validáció <code>blur</code> eseménynél</h1>
+<p>Sok esetben kellemesebb felhasználói élményt ad, ha a mezőt akkor ellenőrizzük, amikor a felhasználó elhagyja.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;input v-model="form.name" @blur="validateName" /&gt;
+</code></pre></div>
+<p>A folyamat:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">felhasználó beírja az adatot
+          ↓
+       elhagyja a mezőt
+          ↓
+       @blur
+          ↓
+     validateName()
+          ↓
+     hiba megjelenítése
+</code></pre></div>
+<hr>
+<h1 id="15-required-minlength-maxlength">15. <code>required</code>, <code>minlength</code>, <code>maxlength</code></h1>
+<p>A HTML saját validációs lehetőségeit is használhatjuk:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;input v-model="form.name" required minlength="3" maxlength="50" /&gt;
+</code></pre></div>
+<p>E-mailnél:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;input v-model="form.email" type="email" required /&gt;
+</code></pre></div>
+<p>Ez azért hasznos, mert a böngésző bizonyos alapvető ellenőrzéseket automatikusan elvégez.</p>
+<hr>
+<h1 id="16-html-validáció-és-vue-validáció">16. HTML-validáció és Vue-validáció</h1>
+<p>A két megoldást kombinálhatjuk.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;form @submit.prevent="submitForm"&gt;
+
+    &lt;input
+        v-model="form.email"
+        type="email"
+        required
+    &gt;
+
+&lt;/form&gt;
+</code></pre></div>
+<p>A HTML attribútumok:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">required
+minlength
+maxlength
+type="email"
+min
+max
+pattern
+</code></pre></div>
+<p>alapvető kliensoldali ellenőrzést biztosítanak.</p>
+<p>A Vue saját validációjával viszont teljesen egyedi szabályokat is létrehozhatunk.</p>
+<hr>
+<h1 id="17-több-mező-validálása">17. Több mező validálása</h1>
+<p>Egy összetettebb űrlap:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token keyword">const</span> form <span class="token operator">=</span> <span class="token function">reactive</span><span class="token punctuation">(</span><span class="token punctuation">{</span>
+    <span class="token literal-property property">name</span><span class="token operator">:</span> <span class="token string">''</span><span class="token punctuation">,</span>
+    <span class="token literal-property property">email</span><span class="token operator">:</span> <span class="token string">''</span><span class="token punctuation">,</span>
+    <span class="token literal-property property">age</span><span class="token operator">:</span> <span class="token string">''</span><span class="token punctuation">,</span>
+    <span class="token literal-property property">password</span><span class="token operator">:</span> <span class="token string">''</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token keyword">const</span> errors <span class="token operator">=</span> <span class="token function">reactive</span><span class="token punctuation">(</span><span class="token punctuation">{</span>
+    <span class="token literal-property property">name</span><span class="token operator">:</span> <span class="token string">''</span><span class="token punctuation">,</span>
+    <span class="token literal-property property">email</span><span class="token operator">:</span> <span class="token string">''</span><span class="token punctuation">,</span>
+    <span class="token literal-property property">age</span><span class="token operator">:</span> <span class="token string">''</span><span class="token punctuation">,</span>
+    <span class="token literal-property property">password</span><span class="token operator">:</span> <span class="token string">''</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>A validáció:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token keyword">function</span> <span class="token function">validate</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    errors<span class="token punctuation">.</span><span class="token property-access">name</span> <span class="token operator">=</span> <span class="token string">''</span><span class="token punctuation">;</span>
+    errors<span class="token punctuation">.</span><span class="token property-access">email</span> <span class="token operator">=</span> <span class="token string">''</span><span class="token punctuation">;</span>
+    errors<span class="token punctuation">.</span><span class="token property-access">age</span> <span class="token operator">=</span> <span class="token string">''</span><span class="token punctuation">;</span>
+    errors<span class="token punctuation">.</span><span class="token property-access">password</span> <span class="token operator">=</span> <span class="token string">''</span><span class="token punctuation">;</span>
+
+    <span class="token keyword control-flow">if</span> <span class="token punctuation">(</span><span class="token operator">!</span>form<span class="token punctuation">.</span><span class="token property-access">name</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        errors<span class="token punctuation">.</span><span class="token property-access">name</span> <span class="token operator">=</span> <span class="token string">'A név kötelező.'</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token keyword control-flow">if</span> <span class="token punctuation">(</span><span class="token operator">!</span>form<span class="token punctuation">.</span><span class="token property-access">email</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        errors<span class="token punctuation">.</span><span class="token property-access">email</span> <span class="token operator">=</span> <span class="token string">'Az e-mail kötelező.'</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token keyword control-flow">if</span> <span class="token punctuation">(</span>form<span class="token punctuation">.</span><span class="token property-access">age</span> <span class="token operator">&lt;</span> <span class="token number">18</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        errors<span class="token punctuation">.</span><span class="token property-access">age</span> <span class="token operator">=</span> <span class="token string">'Legalább 18 évesnek kell lennie.'</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token keyword control-flow">if</span> <span class="token punctuation">(</span>form<span class="token punctuation">.</span><span class="token property-access">password</span><span class="token punctuation">.</span><span class="token property-access">length</span> <span class="token operator">&lt;</span> <span class="token number">8</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        errors<span class="token punctuation">.</span><span class="token property-access">password</span> <span class="token operator">=</span> <span class="token string">'A jelszó legalább 8 karakter legyen.'</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token keyword control-flow">return</span> <span class="token operator">!</span>errors<span class="token punctuation">.</span><span class="token property-access">name</span> <span class="token operator">&amp;&amp;</span> <span class="token operator">!</span>errors<span class="token punctuation">.</span><span class="token property-access">email</span> <span class="token operator">&amp;&amp;</span> <span class="token operator">!</span>errors<span class="token punctuation">.</span><span class="token property-access">age</span> <span class="token operator">&amp;&amp;</span> <span class="token operator">!</span>errors<span class="token punctuation">.</span><span class="token property-access">password</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<hr>
+<h1 id="18-az-első-hiba-megjelenítése">18. Az első hiba megjelenítése</h1>
+<p>Néha nem szeretnénk minden hibát egyszerre megjeleníteni.</p>
+<p>Tárolhatunk például egy általános hibaüzenetet:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token keyword">const</span> generalError <span class="token operator">=</span> <span class="token function">ref</span><span class="token punctuation">(</span><span class="token string">''</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Majd:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token keyword">function</span> <span class="token function">submitForm</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword control-flow">if</span> <span class="token punctuation">(</span><span class="token operator">!</span><span class="token function">validate</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        generalError<span class="token punctuation">.</span><span class="token property-access">value</span> <span class="token operator">=</span> <span class="token string">'Kérjük, javítsd ki a hibás mezőket!'</span><span class="token punctuation">;</span>
+        <span class="token keyword control-flow">return</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    generalError<span class="token punctuation">.</span><span class="token property-access">value</span> <span class="token operator">=</span> <span class="token string">''</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>A template-ben:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;p v-if="generalError"&gt;
+    {{ generalError }}
+&lt;/p&gt;
+</code></pre></div>
+<hr>
+<h1 id="19-validációs-könyvtárak">19. Validációs könyvtárak</h1>
+<p>Nagyobb Vue alkalmazásokban nem feltétlenül érdemes minden validációt saját magunknak megírni.</p>
+<p>Erre használhatunk külön validációs könyvtárakat, például:</p>
 <ul>
-<li>két testvérkomponensnek ugyanarra az adatra van szüksége,</li>
-<li>több komponensnek kell ugyanazt az állapotot látnia,</li>
-<li>egy komponens módosítja az állapotot, egy másik pedig megjeleníti,</li>
-<li>szeretnénk elkerülni ugyanazon állapot több példányban való tárolását.</li>
+<li><strong>VeeValidate</strong></li>
+<li><strong>Vuelidate</strong></li>
 </ul>
+<p>Ezek segítségével összetettebb validációs szabályokat, hibakezelést és mezőállapotokat kezelhetünk.</p>
+<p>Egyszerű alkalmazásoknál azonban a saját:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">ref()
+reactive()
+v-model
+v-if
+@submit
+</code></pre></div>
+<p>eszköztár gyakran teljesen elegendő.</p>
 <hr>
-<h2 id="összefoglalás">Összefoglalás</h2>
-<p>A <strong>Lifting State Up</strong> lényege:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Különálló state-ek
-      ↓
-Közös szülőbe emelés
-      ↓
-Egyetlen state
-      ↓
-Props segítségével továbbadás
-</code></pre></div>
-<p>Például:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">function</span> <span class="token function"><span class="token maybe-class-name">App</span></span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword">const</span> <span class="token punctuation">[</span>count<span class="token punctuation">,</span> setCount<span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token function">useState</span><span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<h1 id="20-egy-komplett-példa">20. Egy komplett példa</h1>
+<p>Nézzünk egy egyszerű regisztrációs űrlapot:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;script setup&gt;
+import { reactive } from 'vue';
 
-    <span class="token keyword control-flow">return</span> <span class="token punctuation">(</span>
-        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span></span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-            </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">Display</span></span> <span class="token attr-name">count</span><span class="token script language-javascript"><span class="token script-punctuation punctuation">=</span><span class="token punctuation">{</span>count<span class="token punctuation">}</span></span> <span class="token punctuation">/&gt;</span></span><span class="token plain-text">
-            </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">Button</span></span> <span class="token attr-name">setCount</span><span class="token script language-javascript"><span class="token script-punctuation punctuation">=</span><span class="token punctuation">{</span>setCount<span class="token punctuation">}</span></span> <span class="token punctuation">/&gt;</span></span><span class="token plain-text">
-        </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span></span><span class="token punctuation">&gt;</span></span>
-    <span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
+const form = reactive({
+    name: '',
+    email: '',
+    password: '',
+});
+
+const errors = reactive({
+    name: '',
+    email: '',
+    password: '',
+});
+
+function validate() {
+    errors.name = '';
+    errors.email = '';
+    errors.password = '';
+
+    if (!form.name) {
+        errors.name = 'A név megadása kötelező.';
+    } else if (form.name.length &lt; 3) {
+        errors.name = 'A név legalább 3 karakter legyen.';
+    }
+
+    if (!form.email) {
+        errors.email = 'Az e-mail-cím megadása kötelező.';
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
+        errors.email = 'Érvénytelen e-mail-cím.';
+    }
+
+    if (!form.password) {
+        errors.password = 'A jelszó megadása kötelező.';
+    } else if (form.password.length &lt; 8) {
+        errors.password = 'A jelszó legalább 8 karakter legyen.';
+    }
+
+    return !errors.name &amp;&amp; !errors.email &amp;&amp; !errors.password;
+}
+
+function submitForm() {
+    if (!validate()) {
+        return;
+    }
+
+    console.log('Sikeres validáció:', form);
+}
+&lt;/script&gt;
+
+&lt;template&gt;
+    &lt;form @submit.prevent="submitForm"&gt;
+        &lt;div&gt;
+            &lt;label&gt;Név:&lt;/label&gt;
+
+            &lt;input
+                v-model="form.name"
+                type="text"
+            /&gt;
+
+            &lt;p v-if="errors.name"&gt;
+                {{ errors.name }}
+            &lt;/p&gt;
+        &lt;/div&gt;
+
+        &lt;div&gt;
+            &lt;label&gt;E-mail:&lt;/label&gt;
+
+            &lt;input
+                v-model="form.email"
+                type="email"
+            /&gt;
+
+            &lt;p v-if="errors.email"&gt;
+                {{ errors.email }}
+            &lt;/p&gt;
+        &lt;/div&gt;
+
+        &lt;div&gt;
+            &lt;label&gt;Jelszó:&lt;/label&gt;
+
+            &lt;input
+                v-model="form.password"
+                type="password"
+            /&gt;
+
+            &lt;p v-if="errors.password"&gt;
+                {{ errors.password }}
+            &lt;/p&gt;
+        &lt;/div&gt;
+
+        &lt;button type="submit"&gt;Regisztráció&lt;/button&gt;
+    &lt;/form&gt;
+&lt;/template&gt;
 </code></pre></div>
-<blockquote>
-<p><strong>A state lifting tehát azt jelenti, hogy egy közös állapotot a használó komponensek legközelebbi közös szülőjébe helyezünk, majd az állapotot és szükség esetén a módosításához szükséges függvényt propsokon keresztül továbbadjuk a gyermekkomponenseknek.</strong></p>
-</blockquote>
+<p>Ebben a példában a teljes folyamat látható:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">                 v-model
+                    ↓
+             ┌─────────────┐
+             │    form     │
+             │ name        │
+             │ email       │
+             │ password    │
+             └──────┬──────┘
+                    ↓
+              validate()
+                    ↓
+             ┌──────┴──────┐
+             ↓             ↓
+          hibás          helyes
+             ↓             ↓
+          errors        feldolgozás
+             ↓
+           v-if
+             ↓
+       hibaüzenet
+</code></pre></div>
+<hr>
+<h1 id="összefoglalás">Összefoglalás</h1>
+<p>Vue.js-ben az űrlapvalidáció legfontosabb elemei:</p>
+<table>
+<thead>
+<tr>
+<th>Eszköz</th>
+<th>Feladat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ref()</code></td>
+<td>Egyszerű űrlapadatok tárolása</td>
+</tr>
+<tr>
+<td><code>reactive()</code></td>
+<td>Összetettebb űrlapadatok tárolása</td>
+</tr>
+<tr>
+<td><code>v-model</code></td>
+<td>Input és állapot összekapcsolása</td>
+</tr>
+<tr>
+<td><code>@submit</code></td>
+<td>Űrlap elküldésének kezelése</td>
+</tr>
+<tr>
+<td><code>.prevent</code></td>
+<td>Alapértelmezett elküldés megakadályozása</td>
+</tr>
+<tr>
+<td><code>v-if</code></td>
+<td>Hibaüzenet feltételes megjelenítése</td>
+</tr>
+<tr>
+<td><code>:class</code></td>
+<td>Hibás mező vizuális megjelölése</td>
+</tr>
+<tr>
+<td><code>@blur</code></td>
+<td>Mező validálása elhagyáskor</td>
+</tr>
+<tr>
+<td><code>@input</code></td>
+<td>Mező validálása értékváltozáskor</td>
+</tr>
+<tr>
+<td>HTML attribútumok</td>
+<td>Alapvető böngészőoldali validáció</td>
+</tr>
+<tr>
+<td>VeeValidate / Vuelidate</td>
+<td>Összetettebb validáció</td>
+</tr>
+</tbody>
+</table>
+<p>A legfontosabb minta:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">v-model
+   ↓
+reaktív adatok
+   ↓
+validációs függvény
+   ↓
+errors objektum
+   ↓
+v-if / :class
+   ↓
+hiba megjelenítése
+</code></pre></div>
+<p><strong>Lényegében tehát:</strong> a Vue nem egyetlen beépített <code>validate()</code> függvényt ad, hanem a reaktivitás, a <code>v-model</code>, az eseménykezelés és a feltételes renderelés segítségével lehetővé teszi, hogy <strong>mi alakítsuk ki az űrlap validációs logikáját</strong>.</p>
 </div></article>
 </body>
 </html>
