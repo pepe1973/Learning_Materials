@@ -36,213 +36,572 @@ html,body{margin:0;background-color:var(--mdv-color-bg)}html{--mdv-toc-width: 0;
 </style>
 </head>
 <body>
-<article class="mdv-root"><div class="mdv-content"><h1 id="mit-értünk-funkcionális-komponens-alatt">Mit értünk <code>funkcionális komponens</code> alatt?</h1>
-<p>A <strong>funkcionális komponens</strong> egy olyan React komponens, amelyet <strong>JavaScript-függvényként</strong> definiálunk, és amely a felhasználói felületet leíró <strong>JSX-et ad vissza</strong>.</p>
-<p>A legegyszerűbb példa:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">function</span> <span class="token function"><span class="token maybe-class-name">Welcome</span></span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword control-flow">return</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h1</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">Üdvözöllek!</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h1</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
-</code></pre></div>
-<p>A <code>Welcome</code> tehát egy funkcionális komponens.</p>
+<article class="mdv-root"><div class="mdv-content"><h1 id="mire-használjuk-a-reactive-függvényt-vuejs-esetén">Mire használjuk a <code>reactive()</code> függvényt <code>Vue.js</code> esetén?</h1>
+<p>A Vue.js-ben a <strong><code>reactive()</code></strong> a Composition API egyik fontos függvénye. Segítségével egy <strong>objektumot vagy tömböt reaktívvá</strong> tehetünk.</p>
+<p>A Vue ezután figyeli az objektum vagy tömb tulajdonságainak változását, és ha egy megjelenített adat megváltozik, <strong>automatikusan frissíti a felületet</strong>.</p>
+<p>A <code>reactive()</code> elsősorban akkor hasznos, amikor <strong>több, egymással összetartozó állapotot szeretnénk egyetlen objektumban kezelni</strong>.</p>
 <hr>
-<h2 id="1-miért-funkcionális">1. Miért „funkcionális”?</h2>
-<p>Azért nevezzük funkcionális komponensnek, mert a komponens egy <strong>függvény</strong>:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">function</span> <span class="token function"><span class="token maybe-class-name">Welcome</span></span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword control-flow">return</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h1</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">Üdvözöllek!</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h1</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
+<h1 id="1-egyszerű-példa">1. Egyszerű példa</h1>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1" class="language-vue" tabindex="0"><code class="language-vue">&lt;script setup&gt;
+import { reactive } from 'vue';
+
+const user = reactive({
+    name: 'Péter',
+    age: 25,
+});
+&lt;/script&gt;
+
+&lt;template&gt;
+    &lt;p&gt;Név: {{ user.name }}&lt;/p&gt;
+    &lt;p&gt;Életkor: {{ user.age }}&lt;/p&gt;
+&lt;/template&gt;
 </code></pre></div>
-<p>A függvény:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">bemenet → feldolgozás → JSX
+<p>A:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript" class="language-javascript" tabindex="0"><code class="language-javascript"><span class="token keyword">const</span> user <span class="token operator">=</span> <span class="token function">reactive</span><span class="token punctuation">(</span><span class="token punctuation">{</span>
+    <span class="token literal-property property">name</span><span class="token operator">:</span> <span class="token string">'Péter'</span><span class="token punctuation">,</span>
+    <span class="token literal-property property">age</span><span class="token operator">:</span> <span class="token number">25</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
 </code></pre></div>
+<p>egy <strong>reaktív objektumot</strong> hoz létre.</p>
+<p>Ha az objektum valamelyik tulajdonságát megváltoztatjuk:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript" class="language-javascript" tabindex="0"><code class="language-javascript">user<span class="token punctuation">.</span><span class="token property-access">name</span> <span class="token operator">=</span> <span class="token string">'János'</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>akkor a Vue érzékeli a változást, és frissíti a megfelelő template-elemet.</p>
+<hr>
+<h1 id="2-miért-reaktív">2. Miért reaktív?</h1>
+<p>Egy hagyományos JavaScript-objektum:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript" class="language-javascript" tabindex="0"><code class="language-javascript"><span class="token keyword">const</span> user <span class="token operator">=</span> <span class="token punctuation">{</span>
+    <span class="token literal-property property">name</span><span class="token operator">:</span> <span class="token string">'Péter'</span><span class="token punctuation">,</span>
+    <span class="token literal-property property">age</span><span class="token operator">:</span> <span class="token number">25</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>nem Vue-féle reaktív állapot.</p>
+<p>A:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript" class="language-javascript" tabindex="0"><code class="language-javascript">user<span class="token punctuation">.</span><span class="token property-access">name</span> <span class="token operator">=</span> <span class="token string">'János'</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>módosításról a Vue nem kap automatikusan reaktivitási értesítést.</p>
+<p>A <code>reactive()</code> viszont:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript" class="language-javascript" tabindex="0"><code class="language-javascript"><span class="token keyword">const</span> user <span class="token operator">=</span> <span class="token function">reactive</span><span class="token punctuation">(</span><span class="token punctuation">{</span>
+    <span class="token literal-property property">name</span><span class="token operator">:</span> <span class="token string">'Péter'</span><span class="token punctuation">,</span>
+    <span class="token literal-property property">age</span><span class="token operator">:</span> <span class="token number">25</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>egy olyan objektumot hoz létre, amelynek változásait a Vue képes követni.</p>
+<hr>
+<h1 id="3-tulajdonság-módosítása">3. Tulajdonság módosítása</h1>
+<p>A <code>reactive()</code> egyik fontos sajátossága, hogy <strong>nincs szükség <code>.value</code> használatára</strong>.</p>
 <p>Például:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">function</span> <span class="token function"><span class="token maybe-class-name">Welcome</span></span><span class="token punctuation">(</span><span class="token parameter"><span class="token punctuation">{</span> name <span class="token punctuation">}</span></span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword control-flow">return</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h1</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">Hello, </span><span class="token punctuation">{</span>name<span class="token punctuation">}</span><span class="token plain-text">!</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h1</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript" class="language-javascript" tabindex="0"><code class="language-javascript"><span class="token keyword">const</span> user <span class="token operator">=</span> <span class="token function">reactive</span><span class="token punctuation">(</span><span class="token punctuation">{</span>
+    <span class="token literal-property property">name</span><span class="token operator">:</span> <span class="token string">'Péter'</span><span class="token punctuation">,</span>
+    <span class="token literal-property property">age</span><span class="token operator">:</span> <span class="token number">25</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
 </code></pre></div>
-<p>Használata:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">Welcome</span></span> <span class="token attr-name">name</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Péter<span class="token punctuation">"</span></span> <span class="token punctuation">/&gt;</span></span>
+<p>A név módosítása:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript" class="language-javascript" tabindex="0"><code class="language-javascript">user<span class="token punctuation">.</span><span class="token property-access">name</span> <span class="token operator">=</span> <span class="token string">'János'</span><span class="token punctuation">;</span>
 </code></pre></div>
-<p>A <code>name</code> az úgynevezett <strong>prop</strong>, amelyet a komponens bemenetként kap.</p>
+<p>Az életkor módosítása:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript" class="language-javascript" tabindex="0"><code class="language-javascript">user<span class="token punctuation">.</span><span class="token property-access">age</span> <span class="token operator">=</span> <span class="token number">26</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Tehát nem:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript" class="language-javascript" tabindex="0"><code class="language-javascript">user<span class="token punctuation">.</span><span class="token property-access">value</span><span class="token punctuation">.</span><span class="token property-access">name</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>hanem:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript" class="language-javascript" tabindex="0"><code class="language-javascript">user<span class="token punctuation">.</span><span class="token property-access">name</span><span class="token punctuation">;</span>
+</code></pre></div>
 <hr>
-<h1 id="2-a-funkcionális-komponens-alapfelépítése">2. A funkcionális komponens alapfelépítése</h1>
-<p>Általános formája:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">function</span> <span class="token function"><span class="token maybe-class-name">ComponentName</span></span><span class="token punctuation">(</span><span class="token parameter">props</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token comment">// JavaScript kód</span>
-
-    <span class="token keyword control-flow">return</span> <span class="token punctuation">(</span>
-        <span class="token comment">// JSX</span>
-    <span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
+<h1 id="4-reactive-használata-template-ben">4. <code>reactive()</code> használata template-ben</h1>
+<p>A template-ben ugyanúgy a tulajdonságokat érjük el:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1" class="language-vue" tabindex="0"><code class="language-vue">&lt;template&gt;
+    &lt;p&gt;{{ user.name }}&lt;/p&gt;
+    &lt;p&gt;{{ user.age }}&lt;/p&gt;
+&lt;/template&gt;
 </code></pre></div>
+<p>Nincs szükség semmilyen speciális Vue-szintaxisra.</p>
+<hr>
+<h1 id="5-reactive-és-eseménykezelés">5. <code>reactive()</code> és eseménykezelés</h1>
+<p>Például készíthetünk egy számlálót:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1" class="language-vue" tabindex="0"><code class="language-vue">&lt;script setup&gt;
+import { reactive } from 'vue';
+
+const state = reactive({
+    count: 0,
+});
+&lt;/script&gt;
+
+&lt;template&gt;
+    &lt;p&gt;Érték: {{ state.count }}&lt;/p&gt;
+
+    &lt;button @click="state.count++"&gt;Növelés&lt;/button&gt;
+&lt;/template&gt;
+</code></pre></div>
+<p>A gomb minden megnyomásakor:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript" class="language-javascript" tabindex="0"><code class="language-javascript">state<span class="token punctuation">.</span><span class="token property-access">count</span><span class="token operator">++</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>növeli az értéket.</p>
+<p>A Vue automatikusan frissíti a megjelenített értéket.</p>
+<hr>
+<h1 id="6-több-állapot-egy-objektumban">6. Több állapot egy objektumban</h1>
+<p>A <code>reactive()</code> különösen hasznos, ha több összetartozó adatot szeretnénk együtt kezelni.</p>
+<p>Például egy felhasználó:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript" class="language-javascript" tabindex="0"><code class="language-javascript"><span class="token keyword">const</span> user <span class="token operator">=</span> <span class="token function">reactive</span><span class="token punctuation">(</span><span class="token punctuation">{</span>
+    <span class="token literal-property property">name</span><span class="token operator">:</span> <span class="token string">'Péter'</span><span class="token punctuation">,</span>
+    <span class="token literal-property property">age</span><span class="token operator">:</span> <span class="token number">25</span><span class="token punctuation">,</span>
+    <span class="token literal-property property">city</span><span class="token operator">:</span> <span class="token string">'Szeged'</span><span class="token punctuation">,</span>
+    <span class="token literal-property property">email</span><span class="token operator">:</span> <span class="token string">'peter@example.com'</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Ehelyett négy külön <code>ref()</code> is használható lenne:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript" class="language-javascript" tabindex="0"><code class="language-javascript"><span class="token keyword">const</span> name <span class="token operator">=</span> <span class="token function">ref</span><span class="token punctuation">(</span><span class="token string">'Péter'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">const</span> age <span class="token operator">=</span> <span class="token function">ref</span><span class="token punctuation">(</span><span class="token number">25</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">const</span> city <span class="token operator">=</span> <span class="token function">ref</span><span class="token punctuation">(</span><span class="token string">'Szeged'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">const</span> email <span class="token operator">=</span> <span class="token function">ref</span><span class="token punctuation">(</span><span class="token string">'peter@example.com'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>A <code>reactive()</code> segítségével azonban egyetlen objektumban kezelhetjük őket:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript" class="language-javascript" tabindex="0"><code class="language-javascript">user<span class="token punctuation">.</span><span class="token property-access">name</span><span class="token punctuation">;</span>
+user<span class="token punctuation">.</span><span class="token property-access">age</span><span class="token punctuation">;</span>
+user<span class="token punctuation">.</span><span class="token property-access">city</span><span class="token punctuation">;</span>
+user<span class="token punctuation">.</span><span class="token property-access">email</span><span class="token punctuation">;</span>
+</code></pre></div>
+<hr>
+<h1 id="7-reactive-objektummal">7. <code>reactive()</code> objektummal</h1>
+<p>A leggyakoribb használati mód:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript" class="language-javascript" tabindex="0"><code class="language-javascript"><span class="token keyword">const</span> book <span class="token operator">=</span> <span class="token function">reactive</span><span class="token punctuation">(</span><span class="token punctuation">{</span>
+    <span class="token literal-property property">title</span><span class="token operator">:</span> <span class="token string">'Egri csillagok'</span><span class="token punctuation">,</span>
+    <span class="token literal-property property">author</span><span class="token operator">:</span> <span class="token string">'Gárdonyi Géza'</span><span class="token punctuation">,</span>
+    <span class="token literal-property property">price</span><span class="token operator">:</span> <span class="token number">3500</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>A template-ben:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1" class="language-vue" tabindex="0"><code class="language-vue">&lt;template&gt;
+    &lt;h2&gt;{{ book.title }}&lt;/h2&gt;
+    &lt;p&gt;Szerző: {{ book.author }}&lt;/p&gt;
+    &lt;p&gt;Ár: {{ book.price }} Ft&lt;/p&gt;
+&lt;/template&gt;
+</code></pre></div>
+<p>A könyv árát például így módosíthatjuk:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript" class="language-javascript" tabindex="0"><code class="language-javascript">book<span class="token punctuation">.</span><span class="token property-access">price</span> <span class="token operator">=</span> <span class="token number">4000</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>A Vue automatikusan frissíti a megjelenített árat.</p>
+<hr>
+<h1 id="8-reactive-tömbbel">8. <code>reactive()</code> tömbbel</h1>
+<p>A <code>reactive()</code> tömbökkel is használható:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript" class="language-javascript" tabindex="0"><code class="language-javascript"><span class="token keyword">const</span> books <span class="token operator">=</span> <span class="token function">reactive</span><span class="token punctuation">(</span><span class="token punctuation">[</span><span class="token string">'Egri csillagok'</span><span class="token punctuation">,</span> <span class="token string">'Tüskevár'</span><span class="token punctuation">,</span> <span class="token string">'A Pál utcai fiúk'</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Új elemet adhatunk hozzá:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript" class="language-javascript" tabindex="0"><code class="language-javascript">books<span class="token punctuation">.</span><span class="token method function property-access">push</span><span class="token punctuation">(</span><span class="token string">'Légy jó mindhalálig'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Elemet törölhetünk:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript" class="language-javascript" tabindex="0"><code class="language-javascript">books<span class="token punctuation">.</span><span class="token method function property-access">pop</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>A Vue ezeket a változásokat is képes követni.</p>
+<hr>
+<h1 id="9-összetett-objektum">9. Összetett objektum</h1>
+<p>A <code>reactive()</code> különösen hasznos összetett állapotok esetén.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript" class="language-javascript" tabindex="0"><code class="language-javascript"><span class="token keyword">const</span> state <span class="token operator">=</span> <span class="token function">reactive</span><span class="token punctuation">(</span><span class="token punctuation">{</span>
+    <span class="token literal-property property">user</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+        <span class="token literal-property property">name</span><span class="token operator">:</span> <span class="token string">'Péter'</span><span class="token punctuation">,</span>
+        <span class="token literal-property property">age</span><span class="token operator">:</span> <span class="token number">25</span><span class="token punctuation">,</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+
+    <span class="token literal-property property">settings</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+        <span class="token literal-property property">darkMode</span><span class="token operator">:</span> <span class="token boolean">false</span><span class="token punctuation">,</span>
+        <span class="token literal-property property">language</span><span class="token operator">:</span> <span class="token string">'hu'</span><span class="token punctuation">,</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>A belső tulajdonságokat közvetlenül módosíthatjuk:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript" class="language-javascript" tabindex="0"><code class="language-javascript">state<span class="token punctuation">.</span><span class="token property-access">user</span><span class="token punctuation">.</span><span class="token property-access">name</span> <span class="token operator">=</span> <span class="token string">'János'</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>vagy:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript" class="language-javascript" tabindex="0"><code class="language-javascript">state<span class="token punctuation">.</span><span class="token property-access">settings</span><span class="token punctuation">.</span><span class="token property-access">darkMode</span> <span class="token operator">=</span> <span class="token boolean">true</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>A Vue a mélyebben található tulajdonságok változását is reaktívan kezeli.</p>
+<hr>
+<h1 id="10-reactive-és-formok">10. <code>reactive()</code> és formok</h1>
+<p>A <code>reactive()</code> nagyon gyakran használható űrlapok adatainak kezelésére.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1" class="language-vue" tabindex="0"><code class="language-vue">&lt;script setup&gt;
+import { reactive } from 'vue';
+
+const form = reactive({
+    name: '',
+    email: '',
+    password: '',
+});
+&lt;/script&gt;
+
+&lt;template&gt;
+    &lt;input v-model="form.name" /&gt;
+    &lt;input v-model="form.email" /&gt;
+    &lt;input v-model="form.password" /&gt;
+&lt;/template&gt;
+</code></pre></div>
+<p>Így az egész űrlap állapota egyetlen objektumban található:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1" class="language-text" tabindex="0"><code class="language-text">form
+ ├── name
+ ├── email
+ └── password
+</code></pre></div>
+<hr>
+<h1 id="11-v-model-és-reactive">11. <code>v-model</code> és <code>reactive()</code></h1>
+<p>Az előző példában a <code>v-model</code> automatikusan módosítja a reaktív objektum tulajdonságait.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1" class="language-vue" tabindex="0"><code class="language-vue">&lt;input v-model="form.name" /&gt;
+</code></pre></div>
+<p>Ha a felhasználó beírja:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1" class="language-text" tabindex="0"><code class="language-text">Péter
+</code></pre></div>
+<p>akkor:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript" class="language-javascript" tabindex="0"><code class="language-javascript">form<span class="token punctuation">.</span><span class="token property-access">name</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>értéke automatikusan:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1" class="language-text" tabindex="0"><code class="language-text">Péter
+</code></pre></div>
+<p>lesz.</p>
+<p>Ezért a <code>reactive()</code> nagyon kényelmes formok készítésénél.</p>
+<hr>
+<h1 id="12-reactive-és-ref-összehasonlítása">12. <code>reactive()</code> és <code>ref()</code> összehasonlítása</h1>
+<p>Mindkettővel reaktív állapotot hozhatunk létre, de másképpen használjuk őket.</p>
+<h3 id="ref"><code>ref()</code></h3>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript" class="language-javascript" tabindex="0"><code class="language-javascript"><span class="token keyword">const</span> count <span class="token operator">=</span> <span class="token function">ref</span><span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+count<span class="token punctuation">.</span><span class="token property-access">value</span><span class="token operator">++</span><span class="token punctuation">;</span>
+</code></pre></div>
+<h3 id="reactive"><code>reactive()</code></h3>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript" class="language-javascript" tabindex="0"><code class="language-javascript"><span class="token keyword">const</span> state <span class="token operator">=</span> <span class="token function">reactive</span><span class="token punctuation">(</span><span class="token punctuation">{</span>
+    <span class="token literal-property property">count</span><span class="token operator">:</span> <span class="token number">0</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+state<span class="token punctuation">.</span><span class="token property-access">count</span><span class="token operator">++</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>A legfontosabb különbség:</p>
+<table>
+<thead>
+<tr>
+<th><code>ref()</code></th>
+<th><code>reactive()</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bármilyen értékkel használható</td>
+<td>Objektumokhoz és tömbökhöz használható</td>
+</tr>
+<tr>
+<td><code>.value</code> szükséges JavaScriptben</td>
+<td>Nincs <code>.value</code></td>
+</tr>
+<tr>
+<td><code>ref(0)</code></td>
+<td><code>reactive({ count: 0 })</code></td>
+</tr>
+<tr>
+<td>Egyszerű értékekhez kényelmes</td>
+<td>Összetett állapothoz kényelmes</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h1 id="13-mikor-használjunk-ref-et">13. Mikor használjunk <code>ref()</code>-et?</h1>
 <p>Például:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">function</span> <span class="token function"><span class="token maybe-class-name">BookCard</span></span><span class="token punctuation">(</span><span class="token parameter"><span class="token punctuation">{</span> title<span class="token punctuation">,</span> price <span class="token punctuation">}</span></span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword control-flow">return</span> <span class="token punctuation">(</span>
-        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>article</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-            </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h2</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">{</span>title<span class="token punctuation">}</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h2</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-            </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">{</span>price<span class="token punctuation">}</span><span class="token plain-text"> Ft</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-        </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>article</span><span class="token punctuation">&gt;</span></span>
-    <span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript" class="language-javascript" tabindex="0"><code class="language-javascript"><span class="token keyword">const</span> count <span class="token operator">=</span> <span class="token function">ref</span><span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">const</span> name <span class="token operator">=</span> <span class="token function">ref</span><span class="token punctuation">(</span><span class="token string">''</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">const</span> isVisible <span class="token operator">=</span> <span class="token function">ref</span><span class="token punctuation">(</span><span class="token boolean">false</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
 </code></pre></div>
+<p>Ha egyetlen értéket szeretnénk reaktívvá tenni, a <code>ref()</code> általában természetes választás.</p>
 <hr>
-<h1 id="3-props-fogadása">3. Props fogadása</h1>
-<p>A komponens adatokat kaphat a szülőkomponenstől:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">function</span> <span class="token function"><span class="token maybe-class-name">BookCard</span></span><span class="token punctuation">(</span><span class="token parameter"><span class="token punctuation">{</span> title<span class="token punctuation">,</span> price <span class="token punctuation">}</span></span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword control-flow">return</span> <span class="token punctuation">(</span>
-        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>article</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-            </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h2</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">{</span>title<span class="token punctuation">}</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h2</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-            </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">{</span>price<span class="token punctuation">}</span><span class="token plain-text"> Ft</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-        </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>article</span><span class="token punctuation">&gt;</span></span>
-    <span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
-</code></pre></div>
-<p>Használata:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">BookCard</span></span>
-    <span class="token attr-name">title</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>JavaScript<span class="token punctuation">"</span></span>
-    <span class="token attr-name">price</span><span class="token script language-javascript"><span class="token script-punctuation punctuation">=</span><span class="token punctuation">{</span><span class="token number">5990</span><span class="token punctuation">}</span></span>
-<span class="token punctuation">/&gt;</span></span>
-</code></pre></div>
-<p>A React a propsokat átadja a <code>BookCard</code> függvénynek.</p>
-<p>Egyszerűsítve:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">&lt;BookCard title="JavaScript" price={5990} /&gt;
-              │
-              ▼
-       BookCard(props)
-              │
-              ▼
-       JSX előállítása
-</code></pre></div>
-<hr>
-<h1 id="4-állapot-kezelése">4. Állapot kezelése</h1>
-<p>A funkcionális komponensek <strong>state-et is kezelhetnek</strong> React Hookok segítségével.</p>
+<h1 id="14-mikor-használjunk-reactive-t">14. Mikor használjunk <code>reactive()</code>-t?</h1>
 <p>Például:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword module">import</span> <span class="token imports"><span class="token punctuation">{</span> useState <span class="token punctuation">}</span></span> <span class="token keyword module">from</span> <span class="token string">'react'</span><span class="token punctuation">;</span>
-
-<span class="token keyword">function</span> <span class="token function"><span class="token maybe-class-name">Counter</span></span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword">const</span> <span class="token punctuation">[</span>count<span class="token punctuation">,</span> setCount<span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token function">useState</span><span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-
-    <span class="token keyword control-flow">return</span> <span class="token punctuation">(</span>
-        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-            </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">Számláló: </span><span class="token punctuation">{</span>count<span class="token punctuation">}</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-
-            </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>button</span> <span class="token attr-name">onClick</span><span class="token script language-javascript"><span class="token script-punctuation punctuation">=</span><span class="token punctuation">{</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token function">setCount</span><span class="token punctuation">(</span>count <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">}</span></span><span class="token punctuation">&gt;</span></span><span class="token plain-text">Növelés</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>button</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-        </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
-    <span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript" class="language-javascript" tabindex="0"><code class="language-javascript"><span class="token keyword">const</span> user <span class="token operator">=</span> <span class="token function">reactive</span><span class="token punctuation">(</span><span class="token punctuation">{</span>
+    <span class="token literal-property property">name</span><span class="token operator">:</span> <span class="token string">''</span><span class="token punctuation">,</span>
+    <span class="token literal-property property">email</span><span class="token operator">:</span> <span class="token string">''</span><span class="token punctuation">,</span>
+    <span class="token literal-property property">age</span><span class="token operator">:</span> <span class="token number">0</span><span class="token punctuation">,</span>
+    <span class="token literal-property property">city</span><span class="token operator">:</span> <span class="token string">''</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
 </code></pre></div>
-<p>A <code>useState()</code> segítségével a komponens saját állapotot kap.</p>
-<hr>
-<h1 id="5-mellékhatások-kezelése">5. Mellékhatások kezelése</h1>
-<p>A funkcionális komponensekben a <code>useEffect</code> Hookkal mellékhatásokat is kezelhetünk.</p>
-<p>Például:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword module">import</span> <span class="token imports"><span class="token punctuation">{</span> useEffect <span class="token punctuation">}</span></span> <span class="token keyword module">from</span> <span class="token string">'react'</span><span class="token punctuation">;</span>
-
-<span class="token keyword">function</span> <span class="token function"><span class="token maybe-class-name">App</span></span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token function">useEffect</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token punctuation">{</span>
-        <span class="token console class-name">console</span><span class="token punctuation">.</span><span class="token method function property-access">log</span><span class="token punctuation">(</span><span class="token string">'A komponens betöltődött.'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-    <span class="token punctuation">}</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-
-    <span class="token keyword control-flow">return</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h1</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">Hello React!</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h1</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
-</code></pre></div>
-<p>A <code>useEffect</code> használható például:</p>
+<p>Itt több összetartozó állapotot kezelünk egy objektumban.</p>
+<p>Ezért a <code>reactive()</code> különösen kényelmes:</p>
 <ul>
-<li>API-kérésekhez,</li>
-<li>eseményfigyelők létrehozásához,</li>
-<li>időzítőkhöz,</li>
-<li>külső erőforrások kezeléséhez.</li>
+<li>formoknál,</li>
+<li>felhasználói adatoknál,</li>
+<li>beállításoknál,</li>
+<li>összetett komponensállapotoknál,</li>
+<li>objektumok és azok tulajdonságainak kezelésénél.</li>
 </ul>
 <hr>
-<h1 id="6-a-komponens-újrarenderelése">6. A komponens újrarenderelése</h1>
-<p>Ha a komponens állapota megváltozik:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token function">setCount</span><span class="token punctuation">(</span>count <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<h1 id="15-fontos-korlátozás-primitív-értékek">15. Fontos korlátozás: primitív értékek</h1>
+<p>A <code>reactive()</code> elsősorban <strong>objektumok és tömbök</strong> reaktívvá tételére szolgál.</p>
+<p>Nem célszerű például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript" class="language-javascript" tabindex="0"><code class="language-javascript"><span class="token keyword">const</span> count <span class="token operator">=</span> <span class="token function">reactive</span><span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
 </code></pre></div>
-<p>akkor a React újra lefuttatja a komponens függvényét:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">state változik
-     │
-     ▼
-React újrarenderelés
-     │
-     ▼
-Counter() újra lefut
-     │
-     ▼
-új JSX
-     │
-     ▼
-React frissíti a DOM-ot
+<p>használata.</p>
+<p>Egyszerű primitív értékekhez inkább:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript" class="language-javascript" tabindex="0"><code class="language-javascript"><span class="token keyword">const</span> count <span class="token operator">=</span> <span class="token function">ref</span><span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
 </code></pre></div>
-<p>Fontos tehát, hogy a funkcionális komponens <strong>nem egyszer fut le az alkalmazás teljes élettartama alatt</strong>. A React szükség esetén újra meghívja.</p>
+<p>használjunk.</p>
 <hr>
-<h1 id="7-funkcionális-és-osztálykomponens">7. Funkcionális és osztálykomponens</h1>
-<p>A React régebbi verzióiban kétféle komponens volt jellemző:</p>
-<h3 id="funkcionális-komponens">Funkcionális komponens</h3>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">function</span> <span class="token function"><span class="token maybe-class-name">Welcome</span></span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword control-flow">return</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h1</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">Hello!</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h1</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
-</code></pre></div>
-<h3 id="osztálykomponens">Osztálykomponens</h3>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">class</span> <span class="token class-name">Welcome</span> <span class="token keyword">extends</span> <span class="token class-name">React<span class="token punctuation">.</span>Component</span> <span class="token punctuation">{</span>
-    <span class="token function">render</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-        <span class="token keyword control-flow">return</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h1</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">Hello!</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h1</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">;</span>
-    <span class="token punctuation">}</span>
-<span class="token punctuation">}</span>
-</code></pre></div>
-<p>A modern React fejlesztésben a <strong>funkcionális komponensek az ajánlott és általánosan használt megoldás</strong>, a Hookok pedig lehetővé teszik számukra az állapot és más React-funkciók használatát.</p>
-<hr>
-<h1 id="8-funkcionális-komponensek-egymásba-építése">8. Funkcionális komponensek egymásba építése</h1>
+<h1 id="16-a-reaktív-objektum-lecserélésének-problémája">16. A reaktív objektum lecserélésének problémája</h1>
+<p>A <code>reactive()</code> használatakor fontos, hogy magát a reaktív objektumot ne cseréljük le egy másik objektumra.</p>
 <p>Például:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">function</span> <span class="token function"><span class="token maybe-class-name">Header</span></span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword control-flow">return</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>header</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">Webáruház</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>header</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
-
-<span class="token keyword">function</span> <span class="token function"><span class="token maybe-class-name">Footer</span></span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword control-flow">return</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>footer</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">© 2026</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>footer</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
-
-<span class="token keyword">function</span> <span class="token function"><span class="token maybe-class-name">App</span></span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword control-flow">return</span> <span class="token punctuation">(</span>
-        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span></span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-            </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">Header</span></span> <span class="token punctuation">/&gt;</span></span><span class="token plain-text">
-
-            </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>main</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-                </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h1</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">Könyvek</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h1</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-            </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>main</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-
-            </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">Footer</span></span> <span class="token punctuation">/&gt;</span></span><span class="token plain-text">
-        </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span></span><span class="token punctuation">&gt;</span></span>
-    <span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript" class="language-javascript" tabindex="0"><code class="language-javascript"><span class="token keyword">const</span> user <span class="token operator">=</span> <span class="token function">reactive</span><span class="token punctuation">(</span><span class="token punctuation">{</span>
+    <span class="token literal-property property">name</span><span class="token operator">:</span> <span class="token string">'Péter'</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
 </code></pre></div>
-<p>Itt három funkcionális komponensünk van:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">App
-├── Header
-└── Footer
+<p>helyett ne próbáljuk:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript" class="language-javascript" tabindex="0"><code class="language-javascript">user <span class="token operator">=</span> <span class="token punctuation">{</span>
+    <span class="token literal-property property">name</span><span class="token operator">:</span> <span class="token string">'János'</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>módon lecserélni.</p>
+<p>Ez azért problémás, mert a <code>user</code> maga a reaktív objektumhoz kötött referencia.</p>
+<p>A tulajdonságait viszont nyugodtan módosíthatjuk:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript" class="language-javascript" tabindex="0"><code class="language-javascript">user<span class="token punctuation">.</span><span class="token property-access">name</span> <span class="token operator">=</span> <span class="token string">'János'</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Ha gyakran magát a teljes értéket szeretnénk lecserélni, a <code>ref()</code> sokszor megfelelőbb választás:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript" class="language-javascript" tabindex="0"><code class="language-javascript"><span class="token keyword">const</span> user <span class="token operator">=</span> <span class="token function">ref</span><span class="token punctuation">(</span><span class="token punctuation">{</span>
+    <span class="token literal-property property">name</span><span class="token operator">:</span> <span class="token string">'Péter'</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+user<span class="token punctuation">.</span><span class="token property-access">value</span> <span class="token operator">=</span> <span class="token punctuation">{</span>
+    <span class="token literal-property property">name</span><span class="token operator">:</span> <span class="token string">'János'</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
 </code></pre></div>
 <hr>
-<h2 id="funkcionális-komponens-lényege">Funkcionális komponens lényege</h2>
-<p>A funkcionális komponens tehát:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">        Props
-          │
-          ▼
-┌─────────────────┐
-│   Komponens     │
-│   (függvény)    │
-│                 │
-│  JavaScript     │
-│  + Hooks        │
-└────────┬────────┘
-         │
-         ▼
-        JSX
-         │
-         ▼
-    React UI
+<h1 id="17-teljes-példa">17. Teljes példa</h1>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1" class="language-vue" tabindex="0"><code class="language-vue">&lt;script setup&gt;
+import { reactive } from 'vue';
+
+const user = reactive({
+    name: 'Péter',
+    age: 25,
+    city: 'Szeged',
+});
+
+function increaseAge() {
+    user.age++;
+}
+
+function changeName() {
+    user.name = 'János';
+}
+&lt;/script&gt;
+
+&lt;template&gt;
+    &lt;h2&gt;Felhasználó&lt;/h2&gt;
+
+    &lt;p&gt;Név: {{ user.name }}&lt;/p&gt;
+    &lt;p&gt;Életkor: {{ user.age }}&lt;/p&gt;
+    &lt;p&gt;Város: {{ user.city }}&lt;/p&gt;
+
+    &lt;button @click="increaseAge"&gt;Életkor növelése&lt;/button&gt;
+
+    &lt;button @click="changeName"&gt;Név módosítása&lt;/button&gt;
+&lt;/template&gt;
 </code></pre></div>
+<p>Ebben a példában:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript" class="language-javascript" tabindex="0"><code class="language-javascript"><span class="token keyword">const</span> user <span class="token operator">=</span> <span class="token function">reactive</span><span class="token punctuation">(</span><span class="token punctuation">{</span>
+    <span class="token literal-property property">name</span><span class="token operator">:</span> <span class="token string">'Péter'</span><span class="token punctuation">,</span>
+    <span class="token literal-property property">age</span><span class="token operator">:</span> <span class="token number">25</span><span class="token punctuation">,</span>
+    <span class="token literal-property property">city</span><span class="token operator">:</span> <span class="token string">'Szeged'</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>egy reaktív objektumot hozunk létre.</p>
+<p>A:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript" class="language-javascript" tabindex="0"><code class="language-javascript">user<span class="token punctuation">.</span><span class="token property-access">age</span><span class="token operator">++</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>és:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript" class="language-javascript" tabindex="0"><code class="language-javascript">user<span class="token punctuation">.</span><span class="token property-access">name</span> <span class="token operator">=</span> <span class="token string">'János'</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>módosításokat a Vue érzékeli, és a template automatikusan frissül.</p>
+<hr>
+<h1 id="18-a-reactive-működésének-lényege">18. A <code>reactive()</code> működésének lényege</h1>
+<p>Egyszerűsítve:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1" class="language-text" tabindex="0"><code class="language-text">reactive()
+    ↓
+reaktív objektum
+    ↓
+tulajdonság megváltozik
+    ↓
+Vue érzékeli a változást
+    ↓
+komponens frissül
+    ↓
+DOM frissül
+</code></pre></div>
+<p>Ez a Vue <strong>reaktivitási rendszerének</strong> egyik alapvető mechanizmusa.</p>
+<hr>
+<h1 id="összefoglalás">Összefoglalás</h1>
+<p>A <strong><code>reactive()</code></strong> segítségével objektumokat és tömböket tehetünk reaktívvá:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript" class="language-javascript" tabindex="0"><code class="language-javascript"><span class="token keyword module">import</span> <span class="token imports"><span class="token punctuation">{</span> reactive <span class="token punctuation">}</span></span> <span class="token keyword module">from</span> <span class="token string">'vue'</span><span class="token punctuation">;</span>
+
+<span class="token keyword">const</span> user <span class="token operator">=</span> <span class="token function">reactive</span><span class="token punctuation">(</span><span class="token punctuation">{</span>
+    <span class="token literal-property property">name</span><span class="token operator">:</span> <span class="token string">'Péter'</span><span class="token punctuation">,</span>
+    <span class="token literal-property property">age</span><span class="token operator">:</span> <span class="token number">25</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>A tulajdonságokat közvetlenül módosíthatjuk:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript" class="language-javascript" tabindex="0"><code class="language-javascript">user<span class="token punctuation">.</span><span class="token property-access">name</span> <span class="token operator">=</span> <span class="token string">'János'</span><span class="token punctuation">;</span>
+user<span class="token punctuation">.</span><span class="token property-access">age</span><span class="token operator">++</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Nincs szükség <code>.value</code> használatára.</p>
+<p>A template-ben:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1" class="language-vue" tabindex="0"><code class="language-vue">&lt;p&gt;{{ user.name }}&lt;/p&gt;
+&lt;p&gt;{{ user.age }}&lt;/p&gt;
+</code></pre></div>
+<p>A Vue automatikusan frissíti a felületet, amikor a reaktív objektum megfelelő tulajdonságai megváltoznak.</p>
+<p><strong>A legfontosabb szabály:</strong></p>
 <blockquote>
-<p><strong>A funkcionális komponens egy JavaScript-függvényként megvalósított React komponens, amely JSX-et ad vissza, és Hookok segítségével állapotot, mellékhatásokat és egyéb React-funkciókat is kezelhet.</strong></p>
+<p><strong><code>reactive()</code> → objektum vagy tömb reaktívvá tétele.</strong><br>
+<strong>Tulajdonság elérése → közvetlenül, <code>.value</code> nélkül.</strong><br>
+<strong>Egyszerű primitív értékhez → általában <code>ref()</code> használata célszerű.</strong></p>
 </blockquote>
-<p>A modern React alkalmazásokban <strong>szinte minden komponenssel funkcionális komponensként fogunk találkozni</strong>.</p>
+<hr>
+<h1 id="gyakorló-feladatok">Gyakorló feladatok</h1>
+<p>Az alábbi <strong>20 feladatot megoldás nélkül</strong> kell elkészíteni.</p>
+<h3 id="1-feladat-egyszerű-reaktív-objektum">1. feladat – Egyszerű reaktív objektum</h3>
+<p>Hozz létre egy <code>user</code> nevű reaktív objektumot az alábbi tulajdonságokkal:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1" class="language-text" tabindex="0"><code class="language-text">name
+age
+city
+</code></pre></div>
+<p>Jelenítsd meg mindhárom értéket a template-ben.</p>
+<hr>
+<h3 id="2-feladat-tulajdonság-módosítása">2. feladat – Tulajdonság módosítása</h3>
+<p>Az előző feladat <code>user</code> objektumát egészítsd ki egy gombbal.</p>
+<p>A gomb megnyomásakor változzon meg a felhasználó neve.</p>
+<hr>
+<h3 id="3-feladat-életkor-növelése">3. feladat – Életkor növelése</h3>
+<p>Hozz létre egy <code>user</code> objektumot <code>reactive()</code> segítségével.</p>
+<p>Legyen benne egy <code>age</code> tulajdonság.</p>
+<p>Készíts egy gombot, amely minden kattintáskor eggyel növeli az életkort.</p>
+<hr>
+<h3 id="4-feladat-számláló-objektumban">4. feladat – Számláló objektumban</h3>
+<p>Hozz létre egy:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1" class="language-text" tabindex="0"><code class="language-text">state
+</code></pre></div>
+<p>nevű reaktív objektumot, amelynek legyen egy <code>count</code> tulajdonsága <code>0</code> értékkel.</p>
+<p>Készíts növelő és csökkentő gombot.</p>
+<hr>
+<h3 id="5-feladat-több-állapot-egy-objektumban">5. feladat – Több állapot egy objektumban</h3>
+<p>Hozz létre egy <code>state</code> objektumot:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1" class="language-text" tabindex="0"><code class="language-text">name
+age
+isActive
+</code></pre></div>
+<p>tulajdonságokkal.</p>
+<p>Jelenítsd meg az összes értéket.</p>
+<hr>
+<h3 id="6-feladat-boolean-tulajdonság">6. feladat – Boolean tulajdonság</h3>
+<p>Hozz létre egy <code>state</code> objektumot <code>isVisible</code> tulajdonsággal.</p>
+<p>Készíts egy gombot, amely <code>true</code> és <code>false</code> között váltogatja az értékét.</p>
+<p>Egy <code>&lt;p&gt;</code> elem csak akkor legyen látható, amikor az érték <code>true</code>.</p>
+<hr>
+<h3 id="7-feladat-könyv-objektum">7. feladat – Könyv objektum</h3>
+<p>Hozz létre egy <code>book</code> nevű reaktív objektumot:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1" class="language-text" tabindex="0"><code class="language-text">title
+author
+price
+</code></pre></div>
+<p>tulajdonságokkal.</p>
+<p>Jelenítsd meg a könyv adatait.</p>
+<hr>
+<h3 id="8-feladat-könyv-árának-módosítása">8. feladat – Könyv árának módosítása</h3>
+<p>Az előző feladat könyvobjektumát egészítsd ki két gombbal.</p>
+<p>Az egyik 500 Ft-tal növelje, a másik 500 Ft-tal csökkentse a könyv árát.</p>
+<hr>
+<h3 id="9-feladat-termék-objektum">9. feladat – Termék objektum</h3>
+<p>Hozz létre egy <code>product</code> reaktív objektumot:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1" class="language-text" tabindex="0"><code class="language-text">name
+price
+quantity
+</code></pre></div>
+<p>tulajdonságokkal.</p>
+<p>Jelenítsd meg az adatokat és a termék teljes árát.</p>
+<hr>
+<h3 id="10-feladat-űrlap-kezelése">10. feladat – Űrlap kezelése</h3>
+<p>Hozz létre egy <code>form</code> nevű reaktív objektumot:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1" class="language-text" tabindex="0"><code class="language-text">name
+email
+phone
+</code></pre></div>
+<p>tulajdonságokkal.</p>
+<p>Készíts hozzá három <code>&lt;input&gt;</code> mezőt <code>v-model</code> használatával.</p>
+<hr>
+<h3 id="11-feladat-űrlap-megjelenítése">11. feladat – Űrlap megjelenítése</h3>
+<p>Az előző feladatban létrehozott űrlap adatait jelenítsd meg az input mezők alatt.</p>
+<p>Az adatoknak azonnal változniuk kell, amikor a felhasználó módosítja az inputokat.</p>
+<hr>
+<h3 id="12-feladat-beállítások">12. feladat – Beállítások</h3>
+<p>Hozz létre egy <code>settings</code> reaktív objektumot:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1" class="language-text" tabindex="0"><code class="language-text">darkMode
+language
+notifications
+</code></pre></div>
+<p>tulajdonságokkal.</p>
+<p>Készíts lehetőséget az értékek módosítására.</p>
+<hr>
+<h3 id="13-feladat-reaktív-tömb">13. feladat – Reaktív tömb</h3>
+<p>Hozz létre egy <code>books</code> nevű reaktív tömböt legalább három könyvcímmel.</p>
+<p>Jelenítsd meg a könyveket a template-ben.</p>
+<hr>
+<h3 id="14-feladat-elem-hozzáadása">14. feladat – Elem hozzáadása</h3>
+<p>Az előző feladat <code>books</code> tömbjéhez készíts egy gombot.</p>
+<p>A gomb megnyomásakor kerüljön egy új könyv a tömb végére.</p>
+<hr>
+<h3 id="15-feladat-elem-törlése">15. feladat – Elem törlése</h3>
+<p>Az előző feladatot egészítsd ki úgy, hogy egy gomb segítségével törölni lehessen a tömb utolsó elemét.</p>
+<hr>
+<h3 id="16-feladat-beágyazott-objektum">16. feladat – Beágyazott objektum</h3>
+<p>Hozz létre egy <code>user</code> reaktív objektumot, amelyen belül legyen egy <code>address</code> objektum:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1" class="language-text" tabindex="0"><code class="language-text">user
+ ├── name
+ └── address
+      ├── city
+      └── street
+</code></pre></div>
+<p>Jelenítsd meg az összes adatot.</p>
+<hr>
+<h3 id="17-feladat-beágyazott-objektum-módosítása">17. feladat – Beágyazott objektum módosítása</h3>
+<p>Az előző feladatban szereplő <code>address.city</code> értékét egy gomb segítségével módosítsd.</p>
+<p>Ellenőrizd, hogy a template automatikusan frissül-e.</p>
+<hr>
+<h3 id="18-feladat-bevásárlókosár">18. feladat – Bevásárlókosár</h3>
+<p>Hozz létre egy <code>cart</code> reaktív objektumot, amely tartalmazzon:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1" class="language-text" tabindex="0"><code class="language-text">items
+total
+</code></pre></div>
+<p>tulajdonságokat.</p>
+<p>Az <code>items</code> legyen termékeket tartalmazó tömb.</p>
+<p>Jelenítsd meg a kosár termékeit és a végösszeget.</p>
+<hr>
+<h3 id="19-feladat-felhasználói-profil">19. feladat – Felhasználói profil</h3>
+<p>Készíts egy <code>profile</code> nevű reaktív objektumot:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1" class="language-text" tabindex="0"><code class="language-text">name
+email
+age
+city
+</code></pre></div>
+<p>tulajdonságokkal.</p>
+<p>Készíts hozzá egy űrlapot, amelyben minden adat módosítható.</p>
+<p>A módosított adatokat jelenítsd meg az űrlap alatt.</p>
+<hr>
+<h3 id="20-feladat-összetett-reactive-feladat">20. feladat – Összetett <code>reactive()</code> feladat</h3>
+<p>Készíts egy egyszerű könyvkezelő komponenst <code>reactive()</code> használatával.</p>
+<p>Legyen egy <code>state</code> objektumod, amely tartalmazza:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1" class="language-text" tabindex="0"><code class="language-text">books
+selectedBook
+newBook
+isFormVisible
+</code></pre></div>
+<p>A komponens tudja:</p>
+<ol>
+<li>megjeleníteni a könyvek listáját,</li>
+<li>kiválasztani egy könyvet,</li>
+<li>megjeleníteni a kiválasztott könyv adatait,</li>
+<li>megjeleníteni és elrejteni egy új könyv űrlapot,</li>
+<li>új könyvet hozzáadni a listához,</li>
+<li>megjeleníteni a könyvek aktuális darabszámát,</li>
+<li>módosítani egy kiválasztott könyv árát.</li>
+</ol>
+<p><strong>A feladat során az állapot kezeléséhez <code>reactive()</code>-t használj, és ne <code>ref()</code>-et.</strong></p>
 </div></article>
 </body>
 </html>

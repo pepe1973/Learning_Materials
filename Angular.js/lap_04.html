@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="hu">
+    <head>
+        <meta charset="UTF-8" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1.0"
+        />
+        <link
+            rel="shortcut icon"
+            href="./programming.png"
+            type="image/x-icon"
+        />
+        <link
+            rel="stylesheet"
+            href="./stilus.css"
+        />
+        <title>Állapotok és események</title>
+    </head>
+    <body>
+        <div id="tarto">
+            <div id="bal-tarto">
+                <div id="korok-tarto">
+                    <div>
+                        <a
+                            class="kor-tarto"
+                            href="./index.html"
+                            title="React.js alapfogalmak"
+                            >1</a
+                        >
+                    </div>
+                    <div>
+                        <a
+                            class="kor-tarto"
+                            href="./lap_02.html"
+                            title="React.js projekt"
+                            >2</a
+                        >
+                    </div>
+                    <div>
+                        <a
+                            class="kor-tarto"
+                            href="./lap_03.html"
+                            title="JSX, komponensek és props"
+                            >3</a
+                        >
+                    </div>
+                    <div>
+                        <a
+                            class="kor-tarto active"
+                            href="./lap_04.html"
+                            title="Állapotok és események"
+                            >4</a
+                        >
+                    </div>
+                    <div>
+                        <a
+                            class="kor-tarto"
+                            href="./lap_05.html"
+                            title="Feltételes renderelés és listák, tömbök kezelése"
+                            >5</a
+                        >
+                    </div>
+                    <div>
+                        <a
+                            class="kor-tarto"
+                            href="./lap_06.html"
+                            title="Hook-ok"
+                            >6</a
+                        >
+                    </div>
+                </div>
+                <div id="nyilak-tarto">
+                    <span
+                        ><a href="../index.html"
+                            >Állapotok és események
+                        </a></span
+                    >
+                </div>
+                <div id="feladat-tarto">
+                    <ol>
+                        <li>
+                            Mit értünk
+                            <span class="kiemel">állapot</span> (<span
+                                class="kiemel"
+                                >state</span
+                            >) alatt?
+                            <span class="nyil">&#129094;</span>
+                            <a
+                                href="./lap_04/kerdes_01_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Mit értünk
+                            <span class="kiemel">lokális állapot</span> (<span
+                                class="kiemel"
+                                >state</span
+                            >) alatt?<span class="nyil">&#129094;</span>
+                            <a
+                                href="./lap_04/kerdes_02_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Mi a
+                            <span class="kiemel">useState()</span> Hook?
+                            <span class="nyil">&#129094;</span>
+                            <a
+                                href="./lap_04/kerdes_03_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Hogyan tudjuk az
+                            <span class="kiemel">állapotot</span>
+                            frissíteni? Mi a
+                            <span class="kiemel">previous state</span>
+                            szerepe?<span class="nyil">&#129094;</span>
+                            <a
+                                href="./lap_04/kerdes_04_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Mi a
+                            <span class="kiemel">state</span> és a
+                            <span class="kiemel">renderelés</span>
+                            kapcsolata?<span class="nyil">&#129094;</span>
+                            <a
+                                href="./lap_04/kerdes_05_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Mit jelent a
+                            <span class="kiemel">lifting state up</span>?
+                            <span class="nyil">&#129094;</span>
+                            <a
+                                href="./lap_04/kerdes_06_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Mit értünk
+                            <span class="kiemel">esemény</span> (<span
+                                class="kiemel"
+                                >event</span
+                            >) alatt
+                            <span class="kiemel">React.js</span> esetén?<span
+                                class="nyil"
+                                >&#129094;</span
+                            >
+                            <a
+                                href="./lap_04/kerdes_07_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Milyen
+                            <span class="kiemel">eseménykezelő</span> (<span
+                                class="kiemel"
+                                >event handler</span
+                            >) függvények léteznek
+                            <span class="kiemel">React.js</span> esetén?<span
+                                class="nyil"
+                                >&#129094;</span
+                            >
+                            <a
+                                href="./lap_04/kerdes_08_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Mit értünk
+                            <span class="kiemel">eseményobjektum</span> (<span
+                                class="kiemel"
+                                >event object</span
+                            >) alatt
+                            <span class="kiemel">React.js</span> esetén?<span
+                                class="nyil"
+                                >&#129094;</span
+                            >
+                            <a
+                                href="./lap_04/kerdes_09_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Hogyan történik az
+                            <span class="kiemel">űrlapok</span> és az
+                            <span class="kiemel">input mezők </span> kezelése
+                            <span class="kiemel">React.js</span> esetén?<span
+                                class="nyil"
+                                >&#129094;</span
+                            >
+                            <a
+                                href="./lap_04/kerdes_10_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Hogyan tudjuk kezelni a
+                            <span class="kiemel">radio button</span> és a
+                            <span class="kiemel">textarea</span> input mezőket
+                            <span class="kiemel">React.js</span> esetén?<span
+                                class="nyil"
+                                >&#129094;</span
+                            >
+                            <a
+                                href="./lap_04/kerdes_11_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Hogyan tudjuk kezelni a több értékes
+                            <span class="kiemel">checkbox</span> input mezőket
+                            <span class="kiemel">React.js</span> esetén?<span
+                                class="nyil"
+                                >&#129094;</span
+                            >
+                            <a
+                                href="./lap_04/kerdes_12_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Hogyan tudunk űrlapokat
+                            <span class="kiemel">validálni</span> és
+                            <span class="kiemel">hibákat megjeleníteni</span>
+                            <span class="kiemel">React.js</span> esetén?<span
+                                class="nyil"
+                                >&#129094;</span
+                            >
+                            <a
+                                href="./lap_04/kerdes_13_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                    </ol>
+                </div>
+            </div>
+            <div id="jobb-tarto">
+                <iframe
+                    name="betolt"
+                    src="./lap_04/kerdes_01_valasz.md.html"
+                ></iframe>
+            </div>
+        </div>
+    </body>
+</html>

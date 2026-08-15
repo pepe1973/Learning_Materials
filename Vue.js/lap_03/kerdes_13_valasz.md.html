@@ -36,269 +36,337 @@ html,body{margin:0;background-color:var(--mdv-color-bg)}html{--mdv-toc-width: 0;
 </style>
 </head>
 <body>
-<article class="mdv-root"><div class="mdv-content"><h1 id="mik-azok-a-props-ok">Mik azok a <code>props</code>-ok?</h1>
-<p>A <strong>props</strong> a Reactben a <strong>properties</strong> (tulajdonságok) rövidítése.</p>
-<p>A propsok segítségével egy <strong>szülőkomponens adatokat és értékeket adhat át egy gyermekkomponensnek</strong>.</p>
-<p>Egyszerűen:</p>
-<blockquote>
-<p><strong>A props a komponens bemeneti adata.</strong></p>
-</blockquote>
+<article class="mdv-root"><div class="mdv-content"><h1 id="mi-a-kapcsolat-a-szülő-és-gyermekkomponensek-között-vuejs-esetén">Mi a kapcsolat a <code>szülő</code>- és <code>gyermekkomponensek</code> között <code>Vue.js</code> esetén?</h1>
+<p>A Vue.js-ben a <strong>szülőkomponens</strong> az a komponens, amely a template-jében egy másik komponenst használ. A beágyazott komponens a <strong>gyermekkomponens</strong>.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">App.vue
+   │
+   └── BookList.vue
+          │
+          └── BookCard.vue
+</code></pre></div>
+<p>Ebben:</p>
+<ul>
+<li><code>App.vue</code> → szülője a <code>BookList.vue</code>-nak,</li>
+<li><code>BookList.vue</code> → gyermeke az <code>App.vue</code>-nak,</li>
+<li><code>BookList.vue</code> → szülője a <code>BookCard.vue</code>-nak,</li>
+<li><code>BookCard.vue</code> → gyermeke a <code>BookList.vue</code>-nak.</li>
+</ul>
+<p>A kapcsolat legfontosabb része az, hogy a komponensek <strong>adatokat és eseményeket tudnak egymással kommunikálni</strong>.</p>
 <hr>
-<h2 id="1-egyszerű-példa">1. Egyszerű példa</h2>
-<p>Van egy <code>BookCard</code> komponensünk:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">function</span> <span class="token function"><span class="token maybe-class-name">BookCard</span></span><span class="token punctuation">(</span><span class="token parameter"><span class="token punctuation">{</span> title <span class="token punctuation">}</span></span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword control-flow">return</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h2</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">{</span>title<span class="token punctuation">}</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h2</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
+<h1 id="1-szülő-gyermek-props">1. Szülő → gyermek: props</h1>
+<p>A szülőkomponens általában <strong>props segítségével ad adatot a gyermekkomponensnek</strong>.</p>
+<p>Például a szülő:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;template&gt;
+    &lt;BookCard
+        title="Egri csillagok"
+        author="Gárdonyi Géza"
+    /&gt;
+&lt;/template&gt;
 </code></pre></div>
-<p>A szülőkomponensben:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">function</span> <span class="token function"><span class="token maybe-class-name">App</span></span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword control-flow">return</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">BookCard</span></span> <span class="token attr-name">title</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>JavaScript<span class="token punctuation">"</span></span> <span class="token punctuation">/&gt;</span></span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
+<p>A <code>BookCard</code> gyermekkomponens pedig fogadja az adatokat:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;script setup&gt;
+defineProps({
+    title: String,
+    author: String,
+});
+&lt;/script&gt;
+
+&lt;template&gt;
+    &lt;h2&gt;{{ title }}&lt;/h2&gt;
+    &lt;p&gt;{{ author }}&lt;/p&gt;
+&lt;/template&gt;
 </code></pre></div>
-<p>Itt:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">BookCard</span></span> <span class="token attr-name">title</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>JavaScript<span class="token punctuation">"</span></span> <span class="token punctuation">/&gt;</span></span>
-</code></pre></div>
-<p>a <code>title</code> egy <strong>prop</strong>.</p>
-<p>Az adatfolyam:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">App
- │
- │ title="JavaScript"
- │
- ▼
-BookCard
- │
- ▼
-&lt;h2&gt;JavaScript&lt;/h2&gt;
-</code></pre></div>
-<hr>
-<h1 id="2-több-prop-átadása">2. Több prop átadása</h1>
-<p>Egyszerre több adatot is átadhatunk:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">function</span> <span class="token function"><span class="token maybe-class-name">BookCard</span></span><span class="token punctuation">(</span><span class="token parameter"><span class="token punctuation">{</span> title<span class="token punctuation">,</span> author<span class="token punctuation">,</span> price <span class="token punctuation">}</span></span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword control-flow">return</span> <span class="token punctuation">(</span>
-        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>article</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-            </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h2</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">{</span>title<span class="token punctuation">}</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h2</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-            </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">Szerző: </span><span class="token punctuation">{</span>author<span class="token punctuation">}</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-            </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">Ár: </span><span class="token punctuation">{</span>price<span class="token punctuation">}</span><span class="token plain-text"> Ft</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-        </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>article</span><span class="token punctuation">&gt;</span></span>
-    <span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
-</code></pre></div>
-<p>Használata:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">BookCard</span></span>
-    <span class="token attr-name">title</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>JavaScript<span class="token punctuation">"</span></span>
-    <span class="token attr-name">author</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>John Doe<span class="token punctuation">"</span></span>
-    <span class="token attr-name">price</span><span class="token script language-javascript"><span class="token script-punctuation punctuation">=</span><span class="token punctuation">{</span><span class="token number">5990</span><span class="token punctuation">}</span></span>
-<span class="token punctuation">/&gt;</span></span>
-</code></pre></div>
-<p>Ebben az esetben három propunk van:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">title
-author
-price
-</code></pre></div>
-<hr>
-<h1 id="3-a-props-valójában-egy-objektum">3. A props valójában egy objektum</h1>
-<p>A React a propsokat egy objektumként adja át a komponensnek.</p>
-<p>Ez:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">BookCard</span></span>
-    <span class="token attr-name">title</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>JavaScript<span class="token punctuation">"</span></span>
-    <span class="token attr-name">price</span><span class="token script language-javascript"><span class="token script-punctuation punctuation">=</span><span class="token punctuation">{</span><span class="token number">5990</span><span class="token punctuation">}</span></span>
-<span class="token punctuation">/&gt;</span></span>
-</code></pre></div>
-<p>egyszerűsítve úgy képzelhető el, mintha:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token punctuation">{</span>
-    <span class="token literal-property property">title</span><span class="token operator">:</span> <span class="token string">"JavaScript"</span><span class="token punctuation">,</span>
-    <span class="token literal-property property">price</span><span class="token operator">:</span> <span class="token number">5990</span>
-<span class="token punctuation">}</span>
-</code></pre></div>
-<p>objektum érkezne a komponenshez.</p>
-<p>Ezért írhatjuk:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">function</span> <span class="token function"><span class="token maybe-class-name">BookCard</span></span><span class="token punctuation">(</span><span class="token parameter">props</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword control-flow">return</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h2</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">{</span>props<span class="token punctuation">.</span><span class="token property-access">title</span><span class="token punctuation">}</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h2</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
-</code></pre></div>
-<hr>
-<h1 id="4-destrukturálás">4. Destrukturálás</h1>
-<p>A gyakorlatban gyakran használunk <strong>destrukturálást</strong>:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">function</span> <span class="token function"><span class="token maybe-class-name">BookCard</span></span><span class="token punctuation">(</span><span class="token parameter"><span class="token punctuation">{</span> title<span class="token punctuation">,</span> price <span class="token punctuation">}</span></span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword control-flow">return</span> <span class="token punctuation">(</span>
-        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-            </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h2</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">{</span>title<span class="token punctuation">}</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h2</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-            </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">{</span>price<span class="token punctuation">}</span><span class="token plain-text"> Ft</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-        </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
-    <span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
-</code></pre></div>
-<p>Ez rövidebb, mint:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">function</span> <span class="token function"><span class="token maybe-class-name">BookCard</span></span><span class="token punctuation">(</span><span class="token parameter">props</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword control-flow">return</span> <span class="token punctuation">(</span>
-        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-            </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h2</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">{</span>props<span class="token punctuation">.</span><span class="token property-access">title</span><span class="token punctuation">}</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h2</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-            </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">{</span>props<span class="token punctuation">.</span><span class="token property-access">price</span><span class="token punctuation">}</span><span class="token plain-text"> Ft</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-        </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
-    <span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
-</code></pre></div>
-<hr>
-<h1 id="5-nem-csak-szöveget-adhatunk-át">5. Nem csak szöveget adhatunk át</h1>
-<p>A prop értéke lehet például:</p>
-<h3 id="szám">Szám</h3>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">BookCard</span></span> <span class="token attr-name">price</span><span class="token script language-javascript"><span class="token script-punctuation punctuation">=</span><span class="token punctuation">{</span><span class="token number">5990</span><span class="token punctuation">}</span></span> <span class="token punctuation">/&gt;</span></span>
-</code></pre></div>
-<h3 id="boolean">Boolean</h3>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">BookCard</span></span> <span class="token attr-name">available</span><span class="token script language-javascript"><span class="token script-punctuation punctuation">=</span><span class="token punctuation">{</span><span class="token boolean">true</span><span class="token punctuation">}</span></span> <span class="token punctuation">/&gt;</span></span>
-</code></pre></div>
-<h3 id="tömb">Tömb</h3>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">BookList</span></span> <span class="token attr-name">books</span><span class="token script language-javascript"><span class="token script-punctuation punctuation">=</span><span class="token punctuation">{</span><span class="token punctuation">[</span><span class="token string">'JavaScript'</span><span class="token punctuation">,</span> <span class="token string">'React'</span><span class="token punctuation">,</span> <span class="token string">'Node.js'</span><span class="token punctuation">]</span><span class="token punctuation">}</span></span> <span class="token punctuation">/&gt;</span></span>
-</code></pre></div>
-<h3 id="objektum">Objektum</h3>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">BookCard</span></span>
-    <span class="token attr-name">book</span><span class="token script language-javascript"><span class="token script-punctuation punctuation">=</span><span class="token punctuation">{</span><span class="token punctuation">{</span>
-        <span class="token literal-property property">title</span><span class="token operator">:</span> <span class="token string">'JavaScript'</span><span class="token punctuation">,</span>
-        <span class="token literal-property property">price</span><span class="token operator">:</span> <span class="token number">5990</span><span class="token punctuation">,</span>
-    <span class="token punctuation">}</span><span class="token punctuation">}</span></span>
-<span class="token punctuation">/&gt;</span></span>
-</code></pre></div>
-<h3 id="függvény">Függvény</h3>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">Button</span></span> <span class="token attr-name">onClick</span><span class="token script language-javascript"><span class="token script-punctuation punctuation">=</span><span class="token punctuation">{</span>handleClick<span class="token punctuation">}</span></span> <span class="token punctuation">/&gt;</span></span>
-</code></pre></div>
-<p>Tehát a props értéke gyakorlatilag bármilyen megfelelő JavaScript-érték lehet.</p>
-<hr>
-<h1 id="6-a-children-is-prop">6. A <code>children</code> is prop</h1>
-<p>Ha így használunk egy komponenst:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">Card</span></span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-    </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h2</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">JavaScript</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h2</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-    </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">Programozási nyelv.</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span><span class="token class-name">Card</span></span><span class="token punctuation">&gt;</span></span>
-</code></pre></div>
-<p>akkor a <code>Card</code> komponens ezt a tartalmat a <code>children</code> propban kapja meg:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">function</span> <span class="token function"><span class="token maybe-class-name">Card</span></span><span class="token punctuation">(</span><span class="token parameter"><span class="token punctuation">{</span> children <span class="token punctuation">}</span></span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword control-flow">return</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">className</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>card<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span><span class="token punctuation">{</span>children<span class="token punctuation">}</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
-</code></pre></div>
-<p>A <code>children</code> tehát egy speciális, beépített jelentésű prop.</p>
-<hr>
-<h1 id="7-props-és-state-nem-ugyanaz">7. Props és state nem ugyanaz</h1>
-<p>Ez nagyon fontos különbség.</p>
-<h3 id="props">Props</h3>
-<p>A szülő adja a gyermeknek:</p>
+<p>A kommunikáció iránya:</p>
 <div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Szülő
   │
   │ props
-  ▼
+  ↓
 Gyermek
 </code></pre></div>
-<h3 id="state">State</h3>
-<p>A komponens saját, változtatható állapota:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">const</span> <span class="token punctuation">[</span>count<span class="token punctuation">,</span> setCount<span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token function">useState</span><span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<hr>
+<h1 id="2-miért-hasznosak-a-props-ok">2. Miért hasznosak a props-ok?</h1>
+<p>A gyermekkomponens így <strong>újrafelhasználhatóvá</strong> válik.</p>
+<p>Ugyanazt a <code>BookCard</code> komponenst több könyvhöz használhatjuk:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;BookCard title="Egri csillagok" author="Gárdonyi Géza" /&gt;
+
+&lt;BookCard title="Tüskevár" author="Fekete István" /&gt;
+
+&lt;BookCard title="A Pál utcai fiúk" author="Molnár Ferenc" /&gt;
 </code></pre></div>
-<p>Egyszerűen:</p>
+<p>A komponens ugyanaz, csak a kapott adatok különböznek.</p>
+<hr>
+<h1 id="3-a-gyermek-nem-módosíthatja-közvetlenül-a-propot">3. A gyermek nem módosíthatja közvetlenül a propot</h1>
+<p>A Vue egyik fontos alapelve, hogy a <strong>props alapvetően csak olvasható a gyermek számára</strong>.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token keyword">const</span> props <span class="token operator">=</span> <span class="token function">defineProps</span><span class="token punctuation">(</span><span class="token punctuation">{</span>
+    <span class="token literal-property property">name</span><span class="token operator">:</span> <span class="token known-class-name class-name">String</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>A gyermek használhatja:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;p&gt;{{ props.name }}&lt;/p&gt;
+</code></pre></div>
+<p>de nem célszerű közvetlenül módosítania:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript">props<span class="token punctuation">.</span><span class="token property-access">name</span> <span class="token operator">=</span> <span class="token string">'János'</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>A szülő birtokolja az adatot, és ő felelős annak módosításáért.</p>
+<p>Ez az adatáramlást kiszámíthatóbbá teszi.</p>
+<hr>
+<h1 id="4-gyermek-szülő-események">4. Gyermek → szülő: események</h1>
+<p>A másik irányban a gyermek <strong>eseményt küldhet a szülőnek</strong>.</p>
+<p>Erre használható az <code>emit</code>.</p>
+<p>Például a gyermek:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;script setup&gt;
+const emit = defineEmits(['delete']);
+&lt;/script&gt;
+
+&lt;template&gt;
+    &lt;button @click="emit('delete')"&gt;Törlés&lt;/button&gt;
+&lt;/template&gt;
+</code></pre></div>
+<p>A szülő pedig figyelheti az eseményt:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;template&gt;
+    &lt;BookCard @delete="deleteBook" /&gt;
+&lt;/template&gt;
+
+&lt;script setup&gt;
+function deleteBook() {
+    console.log('Könyv törlése');
+}
+&lt;/script&gt;
+</code></pre></div>
+<p>A kommunikáció:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Szülő
+  ↑
+  │ event / emit
+  │
+Gyermek
+</code></pre></div>
+<hr>
+<h1 id="5-a-kétirányú-kapcsolat">5. A kétirányú kapcsolat</h1>
+<p>A szülő–gyermek kommunikációt így lehet összefoglalni:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">             SZÜLŐ
+               │
+               │ props
+               ↓
+          GYERMEK
+               │
+               │ emit
+               ↑
+             SZÜLŐ
+</code></pre></div>
+<p>Tehát:</p>
+<ul>
+<li><strong>szülő → gyermek:</strong> <code>props</code></li>
+<li><strong>gyermek → szülő:</strong> <code>emit</code> / esemény</li>
+</ul>
+<p>Ez a Vue komponensek közötti kommunikáció egyik legfontosabb alapelve.</p>
+<hr>
+<h1 id="6-példa-számláló-komponens">6. Példa: számláló komponens</h1>
+<p>Legyen egy gyermekkomponens:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;!-- Counter.vue --&gt;
+
+&lt;script setup&gt;
+const props = defineProps({
+    count: Number,
+});
+
+const emit = defineEmits(['increase']);
+&lt;/script&gt;
+
+&lt;template&gt;
+    &lt;p&gt;Érték: {{ props.count }}&lt;/p&gt;
+
+    &lt;button @click="emit('increase')"&gt;Növelés&lt;/button&gt;
+&lt;/template&gt;
+</code></pre></div>
+<p>A szülő:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;script setup&gt;
+import { ref } from 'vue';
+import Counter from './components/Counter.vue';
+
+const count = ref(0);
+
+function increase() {
+    count.value++;
+}
+&lt;/script&gt;
+
+&lt;template&gt;
+    &lt;Counter
+        :count="count"
+        @increase="increase"
+    /&gt;
+&lt;/template&gt;
+</code></pre></div>
+<p>Itt a folyamat:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Szülő:
+count = 0
+   │
+   │ :count
+   ↓
+Gyermek:
+megjeleníti a 0-t
+   │
+   │ @increase
+   ↓
+Szülő:
+count++
+   │
+   ↓
+count = 1
+   │
+   │ :count
+   ↓
+Gyermek:
+megjeleníti az 1-et
+</code></pre></div>
+<hr>
+<h1 id="7-a-szülő-birtokolja-az-állapotot">7. A szülő birtokolja az állapotot</h1>
+<p>A fenti példában az állapot:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token keyword">const</span> count <span class="token operator">=</span> <span class="token function">ref</span><span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>a szülőkomponensben található.</p>
+<p>A gyermek csak megkapja:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">:count="count"
+</code></pre></div>
+<p>és jelzi:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">@click="emit('increase')"
+</code></pre></div>
+<p>hogy valamilyen művelet történt.</p>
+<p>Ezt az elvet gyakran úgy fogalmazzuk meg, hogy:</p>
+<blockquote>
+<p><strong>Az állapotot általában az a komponens birtokolja, amelynek szüksége van rá, illetve amely képes megfelelően kezelni annak változását.</strong></p>
+</blockquote>
+<hr>
+<h1 id="8-v-model-és-szülőgyermek-kapcsolat">8. <code>v-model</code> és szülő–gyermek kapcsolat</h1>
+<p>A Vue-ban a kétirányú adatkezeléshez a <code>v-model</code> is használható komponensek között.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;CustomInput v-model="name" /&gt;
+</code></pre></div>
+<p>Ez egy kényelmesebb mechanizmus arra, hogy a szülő és gyermek egy érték változását összehangolja.</p>
+<p>A háttérben továbbra is a szülő → gyermek adatátadás és a gyermek → szülő esemény jellegű kommunikáció működik.</p>
+<hr>
+<h1 id="9-a-gyermek-saját-állapota">9. A gyermek saját állapota</h1>
+<p>A gyermekkomponensnek természetesen lehet <strong>saját state-je</strong> is.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;script setup&gt;
+import { ref } from 'vue';
+
+const isOpen = ref(false);
+&lt;/script&gt;
+</code></pre></div>
+<p>Ez a state alapvetően a gyermekhez tartozik.</p>
+<p>Például egy <code>Modal.vue</code> saját maga kezelheti, hogy nyitva vagy zárva van-e.</p>
+<p>Fontos különbség:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Props
+→ kívülről kapott adat
+
+State
+→ a komponens saját állapota
+</code></pre></div>
+<hr>
+<h1 id="10-többszintű-komponensfa">10. Többszintű komponensfa</h1>
+<p>Egy nagyobb alkalmazásban a kapcsolat több szinten is kialakulhat:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">App
+ │
+ ├── Header
+ │
+ └── Main
+      │
+      └── BookList
+           │
+           ├── BookCard
+           ├── BookCard
+           └── BookCard
+</code></pre></div>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">App
+ │
+ │ props
+ ↓
+Main
+ │
+ │ props
+ ↓
+BookList
+ │
+ │ props
+ ↓
+BookCard
+</code></pre></div>
+<p>A gyermekkomponens eseményei pedig visszafelé haladhatnak:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">App
+ ↑
+Main
+ ↑
+BookList
+ ↑
+BookCard
+</code></pre></div>
+<p>Ezért fontos az alkalmazás komponensstruktúrájának megfelelő megtervezése.</p>
+<hr>
+<h1 id="11-miért-fontos-az-egyirányú-adatáramlás">11. Miért fontos az egyirányú adatáramlás?</h1>
+<p>A Vue alapvetően <strong>egyirányú adatáramlást</strong> követ.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Szülő
+  │
+  │ adat
+  ↓
+Gyermek
+</code></pre></div>
+<p>A gyermek nem módosítja közvetlenül a szülő adatát, hanem eseményt küld:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Gyermek
+  │
+  │ esemény
+  ↓
+Szülő
+</code></pre></div>
+<p>Ez azért előnyös, mert könnyebb követni:</p>
+<ul>
+<li>honnan származik egy adat,</li>
+<li>melyik komponens módosítja,</li>
+<li>mi okozta az állapotváltozást.</li>
+</ul>
+<hr>
+<h1 id="összefoglalás">Összefoglalás</h1>
+<p>A <strong>szülő- és gyermekkomponens</strong> között hierarchikus kapcsolat van.</p>
+<p>A szülő a template-jében használja a gyermeket:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;BookCard /&gt;
+</code></pre></div>
+<p>A két komponens legfontosabb kommunikációs mechanizmusai:</p>
 <table>
 <thead>
 <tr>
-<th>Props</th>
-<th>State</th>
+<th>Irány</th>
+<th>Mechanizmus</th>
+<th>Feladat</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Kívülről érkezik</td>
-<td>A komponens kezeli</td>
-</tr>
-<tr>
 <td>Szülő → gyermek</td>
-<td>A komponens saját állapota</td>
+<td><code>props</code></td>
+<td>Adat átadása</td>
 </tr>
 <tr>
-<td>A gyermek nem módosítja közvetlenül</td>
-<td>Setterrel módosítható</td>
+<td>Gyermek → szülő</td>
+<td><code>emit</code> / esemény</td>
+<td>Értesítés egy eseményről</td>
 </tr>
 <tr>
-<td>Bemeneti adat</td>
-<td>Belső állapot</td>
+<td>Szülő ↔ gyermek</td>
+<td><code>v-model</code></td>
+<td>Kétirányú adatkezelés</td>
 </tr>
 </tbody>
 </table>
-<hr>
-<h1 id="8-a-props-értékét-nem-módosítjuk-közvetlenül">8. A props értékét nem módosítjuk közvetlenül</h1>
-<p>Ez <strong>nem helyes</strong>:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">function</span> <span class="token function"><span class="token maybe-class-name">Book</span></span><span class="token punctuation">(</span><span class="token parameter"><span class="token punctuation">{</span> title <span class="token punctuation">}</span></span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    title <span class="token operator">=</span> <span class="token string">'React'</span><span class="token punctuation">;</span> <span class="token comment">// ❌</span>
-<span class="token punctuation">}</span>
+<p>A legfontosabb modell:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">              SZÜLŐ
+             /     \
+        props       ↑
+          ↓         │ emit
+       GYERMEK ─────┘
 </code></pre></div>
-<p>A gyermekkomponens a propot csak felhasználja.</p>
-<p>Ha valamilyen értéket módosítani szeretnénk, általában <strong>state-et</strong> használunk:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">const</span> <span class="token punctuation">[</span>title<span class="token punctuation">,</span> setTitle<span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token function">useState</span><span class="token punctuation">(</span><span class="token string">'JavaScript'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-</code></pre></div>
-<hr>
-<h1 id="9-props-segítségével-újrafelhasználható-komponenseket-készíthetünk">9. Props segítségével újrafelhasználható komponenseket készíthetünk</h1>
-<p>Például egyetlen <code>BookCard</code> komponenssel több könyvet is megjeleníthetünk:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">function</span> <span class="token function"><span class="token maybe-class-name">BookCard</span></span><span class="token punctuation">(</span><span class="token parameter"><span class="token punctuation">{</span> title<span class="token punctuation">,</span> author<span class="token punctuation">,</span> price <span class="token punctuation">}</span></span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword control-flow">return</span> <span class="token punctuation">(</span>
-        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>article</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-            </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h2</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">{</span>title<span class="token punctuation">}</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h2</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-            </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">{</span>author<span class="token punctuation">}</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-            </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">{</span>price<span class="token punctuation">}</span><span class="token plain-text"> Ft</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-        </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>article</span><span class="token punctuation">&gt;</span></span>
-    <span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
-</code></pre></div>
-<p>Majd:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">BookCard</span></span>
-    <span class="token attr-name">title</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>JavaScript<span class="token punctuation">"</span></span>
-    <span class="token attr-name">author</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>John Doe<span class="token punctuation">"</span></span>
-    <span class="token attr-name">price</span><span class="token script language-javascript"><span class="token script-punctuation punctuation">=</span><span class="token punctuation">{</span><span class="token number">5990</span><span class="token punctuation">}</span></span>
-<span class="token punctuation">/&gt;</span></span>
-
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">BookCard</span></span>
-    <span class="token attr-name">title</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>React<span class="token punctuation">"</span></span>
-    <span class="token attr-name">author</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Jane Doe<span class="token punctuation">"</span></span>
-    <span class="token attr-name">price</span><span class="token script language-javascript"><span class="token script-punctuation punctuation">=</span><span class="token punctuation">{</span><span class="token number">6990</span><span class="token punctuation">}</span></span>
-<span class="token punctuation">/&gt;</span></span>
-
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">BookCard</span></span>
-    <span class="token attr-name">title</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Node.js<span class="token punctuation">"</span></span>
-    <span class="token attr-name">author</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>John Smith<span class="token punctuation">"</span></span>
-    <span class="token attr-name">price</span><span class="token script language-javascript"><span class="token script-punctuation punctuation">=</span><span class="token punctuation">{</span><span class="token number">6490</span><span class="token punctuation">}</span></span>
-<span class="token punctuation">/&gt;</span></span>
-</code></pre></div>
-<p>Ugyanazt a komponenst használjuk, csak <strong>más propsokat adunk neki</strong>.</p>
-<hr>
-<h1 id="10-a-propsok-szerepe-az-adatfolyamban">10. A propsok szerepe az adatfolyamban</h1>
-<p>A React egyik alapelve az <strong>egyirányú adatfolyam</strong>:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">             props
-Szülő ──────────────────► Gyermek
-</code></pre></div>
-<p>Például:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">function</span> <span class="token function"><span class="token maybe-class-name">App</span></span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword">const</span> name <span class="token operator">=</span> <span class="token string">'Péter'</span><span class="token punctuation">;</span>
-
-    <span class="token keyword control-flow">return</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">Welcome</span></span> <span class="token attr-name">name</span><span class="token script language-javascript"><span class="token script-punctuation punctuation">=</span><span class="token punctuation">{</span>name<span class="token punctuation">}</span></span> <span class="token punctuation">/&gt;</span></span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
-</code></pre></div>
-<p>A gyermek:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">function</span> <span class="token function"><span class="token maybe-class-name">Welcome</span></span><span class="token punctuation">(</span><span class="token parameter"><span class="token punctuation">{</span> name <span class="token punctuation">}</span></span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword control-flow">return</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h1</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">Hello, </span><span class="token punctuation">{</span>name<span class="token punctuation">}</span><span class="token plain-text">!</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h1</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
-</code></pre></div>
-<p>Az adat útja:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">App
- │
- │ name
- ▼
-Welcome
- │
- ▼
-Hello, Péter!
-</code></pre></div>
-<h3 id="lényeg">Lényeg</h3>
-<blockquote>
-<p><strong>A propsok olyan adatok, amelyeket a szülőkomponens ad át a gyermekkomponensnek. A propsok teszik lehetővé, hogy a komponensek újrafelhasználhatók és dinamikusak legyenek.</strong></p>
-</blockquote>
-<p>A React komponensek megértésénél érdemes ezt a három fogalmat együtt látni:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Props → kívülről kapott adat
-State → belső, változtatható állapot
-JSX → a megjelenítendő felület leírása
-</code></pre></div>
+<p><strong>Lényegében tehát a szülő adatot ad a gyermeknek, a gyermek pedig eseményeken keresztül jelez vissza a szülőnek.</strong> Ez a Vue komponenskommunikációjának egyik legfontosabb alapelve.</p>
 </div></article>
 </body>
 </html>

@@ -36,179 +36,273 @@ html,body{margin:0;background-color:var(--mdv-color-bg)}html{--mdv-toc-width: 0;
 </style>
 </head>
 <body>
-<article class="mdv-root"><div class="mdv-content"><h1 id="mit-értünk-a-komponens-újrafelhasználása-alatt">Mit értünk a <code>komponens újrafelhasználása</code> alatt?</h1>
-<p>A <strong>komponens újrafelhasználása</strong> azt jelenti, hogy egy már elkészített React komponenst <strong>több helyen is felhasználunk anélkül, hogy újra meg kellene írnunk a kódját</strong>.</p>
-<p>Ez a komponensalapú fejlesztés egyik legfontosabb előnye.</p>
+<article class="mdv-root"><div class="mdv-content"><h1 id="hogyan-tudunk-komponenseket-egymásba-ágyazni-vuejs-esetén">Hogyan tudunk <code>komponenseket egymásba ágyazni</code> <code>Vue.js</code> esetén?</h1>
+<p>A Vue.js-ben a komponenseket úgy tudjuk <strong>egymásba ágyazni</strong>, hogy egy komponens template-jében egy másik komponenst használunk.</p>
+<p>Ez teszi lehetővé a <strong>komponensfa</strong> kialakítását, ahol egy komponens lehet egy másik komponens <strong>szülője</strong>, a beágyazott komponens pedig a <strong>gyermeke</strong>.</p>
+<p>Egyszerűen:</p>
+<blockquote>
+<p><strong>Egy komponenst importálunk a szülőkomponensbe, majd a template-ben saját HTML elemként használjuk.</strong></p>
+</blockquote>
 <hr>
 <h2 id="1-egyszerű-példa">1. Egyszerű példa</h2>
-<p>Készítünk egy <code>Button</code> komponenst:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">function</span> <span class="token function"><span class="token maybe-class-name">Button</span></span><span class="token punctuation">(</span><span class="token parameter"><span class="token punctuation">{</span> text <span class="token punctuation">}</span></span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword control-flow">return</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>button</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">{</span>text<span class="token punctuation">}</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>button</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
+<p>Legyen egy <code>Header.vue</code> komponensünk:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;template&gt;
+    &lt;header&gt;
+        &lt;h1&gt;Könyvesbolt&lt;/h1&gt;
+    &lt;/header&gt;
+&lt;/template&gt;
 </code></pre></div>
-<p>Ezután ugyanazt a komponenst több helyen használhatjuk:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">function</span> <span class="token function"><span class="token maybe-class-name">App</span></span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword control-flow">return</span> <span class="token punctuation">(</span>
-        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-            </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">Button</span></span> <span class="token attr-name">text</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Mentés<span class="token punctuation">"</span></span> <span class="token punctuation">/&gt;</span></span><span class="token plain-text">
-            </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">Button</span></span> <span class="token attr-name">text</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Törlés<span class="token punctuation">"</span></span> <span class="token punctuation">/&gt;</span></span><span class="token plain-text">
-            </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">Button</span></span> <span class="token attr-name">text</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Mégse<span class="token punctuation">"</span></span> <span class="token punctuation">/&gt;</span></span><span class="token plain-text">
-        </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
-    <span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
+<p>És legyen egy <code>App.vue</code>:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;script setup&gt;
+import Header from './components/Header.vue';
+&lt;/script&gt;
+
+&lt;template&gt;
+    &lt;Header /&gt;
+&lt;/template&gt;
 </code></pre></div>
-<p>A <code>Button</code> kódját csak <strong>egyszer</strong> kellett megírnunk.</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Button komponens
-       │
-       ├──► Mentés
-       ├──► Törlés
-       └──► Mégse
+<p>Itt a:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;Header /&gt;
 </code></pre></div>
+<p>a <code>Header</code> komponens használata.</p>
+<p>A szerkezet:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">App.vue
+   │
+   └── Header.vue
+</code></pre></div>
+<p>Az <code>App.vue</code> a <strong>szülőkomponens</strong>, a <code>Header.vue</code> pedig a <strong>gyermekkomponens</strong>.</p>
 <hr>
-<h1 id="2-a-props-teszi-igazán-újrafelhasználhatóvá">2. A props teszi igazán újrafelhasználhatóvá</h1>
-<p>Egy komponens akkor igazán jól újrafelhasználható, ha <strong>propsokon keresztül különböző adatokat tudunk neki átadni</strong>.</p>
+<h1 id="2-a-komponens-beágyazásának-lépései">2. A komponens beágyazásának lépései</h1>
+<p>Általában három lépésre van szükség.</p>
+<h3 id="1-a-gyermekkomponens-létrehozása">1. A gyermekkomponens létrehozása</h3>
 <p>Például:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">function</span> <span class="token function"><span class="token maybe-class-name">BookCard</span></span><span class="token punctuation">(</span><span class="token parameter"><span class="token punctuation">{</span> title<span class="token punctuation">,</span> author<span class="token punctuation">,</span> price <span class="token punctuation">}</span></span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword control-flow">return</span> <span class="token punctuation">(</span>
-        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>article</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-            </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h2</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">{</span>title<span class="token punctuation">}</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h2</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-            </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">{</span>author<span class="token punctuation">}</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-            </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">{</span>price<span class="token punctuation">}</span><span class="token plain-text"> Ft</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-        </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>article</span><span class="token punctuation">&gt;</span></span>
-    <span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">src/
+└── components/
+    └── BookCard.vue
 </code></pre></div>
-<p>Ugyanazt a komponenst használhatjuk különböző könyvekkel:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">BookCard</span></span>
-    <span class="token attr-name">title</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>JavaScript<span class="token punctuation">"</span></span>
-    <span class="token attr-name">author</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>John Doe<span class="token punctuation">"</span></span>
-    <span class="token attr-name">price</span><span class="token script language-javascript"><span class="token script-punctuation punctuation">=</span><span class="token punctuation">{</span><span class="token number">5990</span><span class="token punctuation">}</span></span>
-<span class="token punctuation">/&gt;</span></span>
-
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">BookCard</span></span>
-    <span class="token attr-name">title</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>React<span class="token punctuation">"</span></span>
-    <span class="token attr-name">author</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Jane Doe<span class="token punctuation">"</span></span>
-    <span class="token attr-name">price</span><span class="token script language-javascript"><span class="token script-punctuation punctuation">=</span><span class="token punctuation">{</span><span class="token number">6990</span><span class="token punctuation">}</span></span>
-<span class="token punctuation">/&gt;</span></span>
-
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">BookCard</span></span>
-    <span class="token attr-name">title</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Node.js<span class="token punctuation">"</span></span>
-    <span class="token attr-name">author</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>John Smith<span class="token punctuation">"</span></span>
-    <span class="token attr-name">price</span><span class="token script language-javascript"><span class="token script-punctuation punctuation">=</span><span class="token punctuation">{</span><span class="token number">6490</span><span class="token punctuation">}</span></span>
-<span class="token punctuation">/&gt;</span></span>
+<h3 id="2-importálás-a-szülőkomponensbe">2. Importálás a szülőkomponensbe</h3>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;script setup&gt;
+import BookCard from './components/BookCard.vue';
+&lt;/script&gt;
 </code></pre></div>
-<p>A komponens szerkezete ugyanaz, csak az adatok különböznek.</p>
+<h3 id="3-használat-a-template-ben">3. Használat a template-ben</h3>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;template&gt;
+    &lt;BookCard /&gt;
+&lt;/template&gt;
+</code></pre></div>
 <hr>
-<h1 id="3-miért-hasznos-az-újrafelhasználás">3. Miért hasznos az újrafelhasználás?</h1>
-<h3 id="kódismétlés-csökkentése">Kódismétlés csökkentése</h3>
-<p>Nem kell ugyanazt a HTML/JSX szerkezetet többször megírni.</p>
-<h3 id="könnyebb-karbantartás">Könnyebb karbantartás</h3>
-<p>Ha módosítjuk a komponenst:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">function</span> <span class="token function"><span class="token maybe-class-name">BookCard</span></span><span class="token punctuation">(</span><span class="token parameter"><span class="token punctuation">{</span> title<span class="token punctuation">,</span> price <span class="token punctuation">}</span></span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword control-flow">return</span> <span class="token punctuation">(</span>
-        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>article</span> <span class="token attr-name">className</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>book-card<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-            </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h2</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">{</span>title<span class="token punctuation">}</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h2</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-            </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">{</span>price<span class="token punctuation">}</span><span class="token plain-text"> Ft</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-        </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>article</span><span class="token punctuation">&gt;</span></span>
-    <span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
+<h1 id="3-több-gyermekkomponens">3. Több gyermekkomponens</h1>
+<p>Egy komponensben akár több másik komponenst is használhatunk.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">App.vue
+│
+├── Header.vue
+├── Navigation.vue
+├── Main.vue
+└── Footer.vue
 </code></pre></div>
-<p>akkor a módosítás <strong>minden használati helyen érvényesül</strong>.</p>
-<h3 id="egységes-megjelenés">Egységes megjelenés</h3>
-<p>Ha minden könyvet <code>BookCard</code> jelenít meg, akkor azok szerkezete és működése egységes marad.</p>
+<p>Az <code>App.vue</code>:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;script setup&gt;
+import Header from './components/Header.vue';
+import Navigation from './components/Navigation.vue';
+import Main from './components/Main.vue';
+import Footer from './components/Footer.vue';
+&lt;/script&gt;
+
+&lt;template&gt;
+    &lt;Header /&gt;
+    &lt;Navigation /&gt;
+    &lt;Main /&gt;
+    &lt;Footer /&gt;
+&lt;/template&gt;
+</code></pre></div>
+<p>Így az <code>App.vue</code> négy gyermekkomponenst tartalmaz.</p>
 <hr>
-<h1 id="4-komponensek-hierarchiája">4. Komponensek hierarchiája</h1>
-<p>Az újrafelhasználás miatt egy alkalmazás sok kisebb komponensből épülhet fel:</p>
+<h1 id="4-többszintű-komponensbeágyazás">4. Többszintű komponensbeágyazás</h1>
+<p>A komponensek nemcsak egy szinten ágyazhatók egymásba.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">App.vue
+│
+└── Main.vue
+     │
+     └── BookList.vue
+          │
+          ├── BookCard.vue
+          ├── BookCard.vue
+          └── BookCard.vue
+</code></pre></div>
+<p>Az <code>App.vue</code> tartalmazza a <code>Main.vue</code> komponenst:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;Main /&gt;
+</code></pre></div>
+<p>A <code>Main.vue</code> tartalmazza a <code>BookList.vue</code> komponenst:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;BookList /&gt;
+</code></pre></div>
+<p>A <code>BookList.vue</code> pedig több <code>BookCard.vue</code> komponenst:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;BookCard /&gt;
+&lt;BookCard /&gt;
+&lt;BookCard /&gt;
+</code></pre></div>
+<p>Ez egy <strong>komponensfa</strong>.</p>
+<hr>
+<h1 id="5-példa-könyves-alkalmazással">5. Példa könyves alkalmazással</h1>
+<h3 id="bookcardvue"><code>BookCard.vue</code></h3>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;template&gt;
+    &lt;article&gt;
+        &lt;h2&gt;Egri csillagok&lt;/h2&gt;
+        &lt;p&gt;Gárdonyi Géza&lt;/p&gt;
+        &lt;p&gt;3500 Ft&lt;/p&gt;
+    &lt;/article&gt;
+&lt;/template&gt;
+</code></pre></div>
+<h3 id="booklistvue"><code>BookList.vue</code></h3>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;script setup&gt;
+import BookCard from './BookCard.vue';
+&lt;/script&gt;
+
+&lt;template&gt;
+    &lt;section&gt;
+        &lt;h1&gt;Könyvek&lt;/h1&gt;
+
+        &lt;BookCard /&gt;
+        &lt;BookCard /&gt;
+        &lt;BookCard /&gt;
+    &lt;/section&gt;
+&lt;/template&gt;
+</code></pre></div>
+<h3 id="appvue"><code>App.vue</code></h3>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;script setup&gt;
+import BookList from './components/BookList.vue';
+&lt;/script&gt;
+
+&lt;template&gt;
+    &lt;BookList /&gt;
+&lt;/template&gt;
+</code></pre></div>
+<p>A komponensek kapcsolata:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">App.vue
+   │
+   └── BookList.vue
+          │
+          ├── BookCard.vue
+          ├── BookCard.vue
+          └── BookCard.vue
+</code></pre></div>
+<hr>
+<h1 id="6-a-komponensek-közötti-adatátadás">6. A komponensek közötti adatátadás</h1>
+<p>Az egymásba ágyazott komponensek között adatokat is átadhatunk.</p>
+<p>Erre használjuk többek között a <strong>props</strong>-okat.</p>
+<p>Például a szülő:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;BookCard title="Egri csillagok" author="Gárdonyi Géza" /&gt;
+</code></pre></div>
+<p>A <code>BookCard.vue</code> pedig fogadhatja ezeket:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;script setup&gt;
+defineProps({
+    title: String,
+    author: String,
+});
+&lt;/script&gt;
+
+&lt;template&gt;
+    &lt;h2&gt;{{ title }}&lt;/h2&gt;
+    &lt;p&gt;{{ author }}&lt;/p&gt;
+&lt;/template&gt;
+</code></pre></div>
+<p>Így ugyanaz a komponens többféle adattal használható.</p>
+<hr>
+<h1 id="7-több-komponenspéldány">7. Több komponenspéldány</h1>
+<p>Fontos, hogy amikor egy komponenst többször használunk:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;BookCard /&gt;
+&lt;BookCard /&gt;
+&lt;BookCard /&gt;
+</code></pre></div>
+<p>akkor három <strong>külön komponenspéldány</strong> jön létre.</p>
+<p>Ha a <code>BookCard</code> saját állapottal rendelkezik:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token keyword">const</span> selected <span class="token operator">=</span> <span class="token function">ref</span><span class="token punctuation">(</span><span class="token boolean">false</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>akkor az egyes <code>BookCard</code> példányok saját <code>selected</code> állapottal rendelkeznek.</p>
+<hr>
+<h1 id="8-beágyazás-v-for-használatával">8. Beágyazás <code>v-for</code> használatával</h1>
+<p>A gyakorlatban gyakran nem kézzel írjuk ki:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;BookCard /&gt;
+&lt;BookCard /&gt;
+&lt;BookCard /&gt;
+</code></pre></div>
+<p>hanem egy tömb alapján hozzuk létre őket:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;BookCard v-for="book in books" :key="book.id" /&gt;
+</code></pre></div>
+<p>Ilyenkor minden tömbelemhez létrejön egy <code>BookCard</code> komponenspéldány.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token keyword">const</span> books <span class="token operator">=</span> <span class="token punctuation">[</span>
+    <span class="token punctuation">{</span> <span class="token literal-property property">id</span><span class="token operator">:</span> <span class="token number">1</span><span class="token punctuation">,</span> <span class="token literal-property property">title</span><span class="token operator">:</span> <span class="token string">'Egri csillagok'</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token punctuation">{</span> <span class="token literal-property property">id</span><span class="token operator">:</span> <span class="token number">2</span><span class="token punctuation">,</span> <span class="token literal-property property">title</span><span class="token operator">:</span> <span class="token string">'Tüskevár'</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token punctuation">{</span> <span class="token literal-property property">id</span><span class="token operator">:</span> <span class="token number">3</span><span class="token punctuation">,</span> <span class="token literal-property property">title</span><span class="token operator">:</span> <span class="token string">'A Pál utcai fiúk'</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+<span class="token punctuation">]</span><span class="token punctuation">;</span>
+</code></pre></div>
+<hr>
+<h1 id="9-a-komponensek-hierarchiája">9. A komponensek hierarchiája</h1>
+<p>A komponensek egymásba ágyazásával hierarchikus szerkezetet alakítunk ki:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">                 App
+                  │
+        ┌─────────┼─────────┐
+        ↓         ↓         ↓
+     Header     Main      Footer
+                  │
+             ┌────┴────┐
+             ↓         ↓
+         BookList     Cart
+             │
+       ┌─────┼─────┐
+       ↓     ↓     ↓
+     Book   Book   Book
+</code></pre></div>
+<p>Ez a Vue-alkalmazás egyik alapvető szervezési módja.</p>
+<hr>
+<h1 id="10-miért-hasznos-a-komponensek-egymásba-ágyazása">10. Miért hasznos a komponensek egymásba ágyazása?</h1>
+<p>Az alkalmazást kisebb, jól kezelhető részekre bonthatjuk.</p>
+<p>Például egy nagy:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">App.vue
+</code></pre></div>
+<p>helyett:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">App.vue
+├── Header.vue
+├── Navigation.vue
+├── BookList.vue
+│   └── BookCard.vue
+├── ShoppingCart.vue
+└── Footer.vue
+</code></pre></div>
+<p>Így:</p>
+<ul>
+<li>könnyebb a kódot megérteni,</li>
+<li>könnyebb hibát keresni,</li>
+<li>a komponensek újrafelhasználhatók,</li>
+<li>külön fejleszthetők,</li>
+<li>az alkalmazás szerkezete áttekinthetőbb lesz.</li>
+</ul>
+<hr>
+<h1 id="összefoglalás">Összefoglalás</h1>
+<p>A Vue.js-ben egy komponenst úgy ágyazunk egy másik komponensbe, hogy:</p>
+<p><strong>1. létrehozzuk a gyermekkomponenst:</strong></p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">BookCard.vue
+</code></pre></div>
+<p><strong>2. importáljuk a szülőbe:</strong></p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token keyword module">import</span> <span class="token imports"><span class="token maybe-class-name">BookCard</span></span> <span class="token keyword module">from</span> <span class="token string">'./components/BookCard.vue'</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p><strong>3. használjuk a template-ben:</strong></p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-vue">&lt;BookCard /&gt;
+</code></pre></div>
+<p>A komponensek így hierarchikus <strong>komponensfát</strong> alkotnak:</p>
 <div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">App
-│
-├── Header
-│
-├── Navigation
-│
-├── BookList
-│   ├── BookCard
-│   ├── BookCard
-│   └── BookCard
-│
-└── Footer
+ └── Main
+      └── BookList
+           ├── BookCard
+           ├── BookCard
+           └── BookCard
 </code></pre></div>
-<p>A <code>BookCard</code> ugyanaz a komponens, de három különböző példányban jelenik meg.</p>
-<hr>
-<h1 id="5-komponens-újrafelhasználása-különböző-oldalakon">5. Komponens újrafelhasználása különböző oldalakon</h1>
-<p>Egy <code>Header</code> komponenst például több oldalon is használhatunk:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">function</span> <span class="token function"><span class="token maybe-class-name">HomePage</span></span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword control-flow">return</span> <span class="token punctuation">(</span>
-        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span></span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-            </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">Header</span></span> <span class="token punctuation">/&gt;</span></span><span class="token plain-text">
-            </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h1</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">Kezdőlap</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h1</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-        </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span></span><span class="token punctuation">&gt;</span></span>
-    <span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
-</code></pre></div>
-<p>és:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">function</span> <span class="token function"><span class="token maybe-class-name">BooksPage</span></span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword control-flow">return</span> <span class="token punctuation">(</span>
-        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span></span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-            </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">Header</span></span> <span class="token punctuation">/&gt;</span></span><span class="token plain-text">
-            </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h1</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">Könyvek</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h1</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-        </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span></span><span class="token punctuation">&gt;</span></span>
-    <span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
-</code></pre></div>
-<p>Itt a <code>Header</code> ugyanaz a komponens:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Header
-  │
-  ├──► HomePage
-  │
-  └──► BooksPage
-</code></pre></div>
-<hr>
-<h1 id="6-általános-célú-komponens">6. Általános célú komponens</h1>
-<p>Jó példa erre egy <code>Card</code> komponens:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token keyword">function</span> <span class="token function"><span class="token maybe-class-name">Card</span></span><span class="token punctuation">(</span><span class="token parameter"><span class="token punctuation">{</span> children <span class="token punctuation">}</span></span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword control-flow">return</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">className</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>card<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span><span class="token punctuation">{</span>children<span class="token punctuation">}</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
-</code></pre></div>
-<p>Felhasználhatjuk könyvhöz:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">Card</span></span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-    </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h2</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">JavaScript</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h2</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-    </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">5990 Ft</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span><span class="token class-name">Card</span></span><span class="token punctuation">&gt;</span></span>
-</code></pre></div>
-<p>de akár felhasználóhoz is:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">Card</span></span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-    </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h2</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">Péter</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h2</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-    </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">Adminisztrátor</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
-</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span><span class="token class-name">Card</span></span><span class="token punctuation">&gt;</span></span>
-</code></pre></div>
-<p>Tehát a komponens nem feltétlenül egy konkrét tartalomhoz kötődik.</p>
-<hr>
-<h1 id="7-újrafelhasználás-és-absztrakció">7. Újrafelhasználás és absztrakció</h1>
-<p>A komponens létrehozásával egy gyakran használt felületi vagy működési részt <strong>önálló egységbe szervezünk</strong>.</p>
-<p>Például:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Ismétlődő kód
-     │
-     ▼
-Komponens létrehozása
-     │
-     ▼
-Props segítségével paraméterezés
-     │
-     ▼
-Többszöri felhasználás
-</code></pre></div>
-<hr>
-<h2 id="röviden">Röviden</h2>
+<p>A komponensek közötti adatátadásra pedig elsősorban a <strong>props</strong> és az <strong>események</strong> szolgálnak.</p>
 <blockquote>
-<p><strong>A komponens újrafelhasználása azt jelenti, hogy egy egyszer megírt React komponenst több helyen, akár különböző adatokkal is felhasználunk.</strong></p>
+<p><strong>Lényeg:</strong> a komponensbeágyazás azt jelenti, hogy egy komponens template-jében egy vagy több másik komponenst használunk, így nagyobb felületeket kisebb, újrafelhasználható komponensekből építünk fel.</p>
 </blockquote>
-<p>Például:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React JSX"><pre data-mdv-highlighted="1" data-lang="React JSX"><code class="language-jsx"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">BookCard</span></span> <span class="token attr-name">title</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>JavaScript<span class="token punctuation">"</span></span> <span class="token attr-name">price</span><span class="token script language-javascript"><span class="token script-punctuation punctuation">=</span><span class="token punctuation">{</span><span class="token number">5990</span><span class="token punctuation">}</span></span> <span class="token punctuation">/&gt;</span></span>
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">BookCard</span></span> <span class="token attr-name">title</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>React<span class="token punctuation">"</span></span> <span class="token attr-name">price</span><span class="token script language-javascript"><span class="token script-punctuation punctuation">=</span><span class="token punctuation">{</span><span class="token number">6990</span><span class="token punctuation">}</span></span> <span class="token punctuation">/&gt;</span></span>
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">BookCard</span></span> <span class="token attr-name">title</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Node.js<span class="token punctuation">"</span></span> <span class="token attr-name">price</span><span class="token script language-javascript"><span class="token script-punctuation punctuation">=</span><span class="token punctuation">{</span><span class="token number">6490</span><span class="token punctuation">}</span></span> <span class="token punctuation">/&gt;</span></span>
-</code></pre></div>
-<p>Mindhárom esetben <strong>ugyanazt a <code>BookCard</code> komponenst</strong> használjuk, csak más propsokkal.</p>
-<p>Ezáltal a React alkalmazás <strong>modulárisabb, karbantarthatóbb és kevesebb ismétlődő kódot tartalmaz</strong>.</p>
 </div></article>
 </body>
 </html>
