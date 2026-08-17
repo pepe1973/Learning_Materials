@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-style="technical" data-wrap-code="on" style="--mdv-content-max: 1750px;">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>kerdes_13_valasz.md</title>
+<style>
+:root{--mdv-space-1: 4px;--mdv-space-2: 8px;--mdv-space-3: 12px;--mdv-space-4: 16px;--mdv-space-5: 20px;--mdv-space-6: 24px;--mdv-space-8: 32px;--mdv-font-sans: system-ui, -apple-system, blinkmacsystemfont, "Segoe UI", "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK JP", "Noto Sans CJK KR", "PingFang SC", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";--mdv-font-serif: "Iowan Old Style", "Palatino Linotype", palatino, "URW Palladio L", georgia, cambria, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK SC", "Noto Serif CJK JP";--mdv-font-mono: ui-monospace, sfmono-regular, "SF Mono", menlo, consolas, "Liberation Mono", "Courier New", monospace, "Noto Sans Mono CJK SC", fangsong, stfangsong;--mdv-font-body: var(--mdv-font-sans);--mdv-font-heading: var(--mdv-font-sans);--mdv-font-code: var(--mdv-font-mono);--mdv-radius-sm: 4px;--mdv-radius-md: 6px;--mdv-radius-lg: 12px;--mdv-radius-pill: 999px;--mdv-duration-fast: .12s}:root,:root[data-theme=light]{--mdv-color-bg: #fff;--mdv-color-text: #1f2937;--mdv-color-text-muted: #4b5563;--mdv-color-surface: #f3f4f6;--mdv-color-surface-hover: #e5e7eb;--mdv-color-border: #e5e7eb;--mdv-color-code-inline-bg: #e4e7eb;--mdv-color-table-stripe: #f8f9fa;--mdv-color-menu-bg: #f3f4f6;--mdv-color-icon: #dadee3;--mdv-color-icon-active: #bcc2cb;--mdv-color-icon-bg: #f4f5f6;--mdv-color-icon-bg-active: color-mix(in srgb, #f4f5f6 78%, transparent);--mdv-color-toc-bg: #f3f4f6;--mdv-color-accent: #3949ab;--mdv-color-accent-hover: #303f9f;--mdv-color-accent-contrast: #fff;--mdv-color-accent-soft: #e8eaf6;--mdv-color-danger: #dc2626;--mdv-color-danger-contrast: #fff;--mdv-color-focus-ring: #3949ab;--mdv-color-mark-bg: rgb(255 240 138 / .7);--mdv-color-warning-bg: #fff7ed;--mdv-color-warning-border: #f59e0b;--mdv-color-info-bg: #e8eaf6;--mdv-color-info-border: #3949ab;--mdv-color-tip-bg: #ecfdf5;--mdv-color-tip-border: #10b981;--mdv-color-danger-bg: #fef2f2;--mdv-color-note-bg: #f3f4f6}@media screen{:root[data-theme=dark]{--mdv-color-bg: #101013;--mdv-color-toc-bg: #06080a;--mdv-color-text: #e5e7eb;--mdv-color-text-muted: #9ca3af;--mdv-color-surface: #262626;--mdv-color-surface-hover: #3f3f46;--mdv-color-border: #3f3f46;--mdv-color-code-inline-bg: #3a3a42;--mdv-color-table-stripe: #262626;--mdv-color-menu-bg: #1e1e1e;--mdv-color-icon: #4b5563;--mdv-color-icon-active: #6b7280;--mdv-color-icon-bg: #2a2a30;--mdv-color-icon-bg-active: color-mix(in srgb, #2a2a30 78%, transparent);--mdv-color-accent: #7986cb;--mdv-color-accent-hover: #9fa8da;--mdv-color-accent-contrast: #1e1e1e;--mdv-color-accent-soft: #2c2f4a;--mdv-color-danger: #ef4444;--mdv-color-danger-contrast: #000;--mdv-color-focus-ring: #9fa8da;--mdv-color-mark-bg: rgb(250 204 21 / .35);--mdv-color-warning-bg: #3a2e15;--mdv-color-warning-border: #d97706;--mdv-color-info-bg: #252b48;--mdv-color-info-border: #7986cb;--mdv-color-tip-bg: #15331f;--mdv-color-tip-border: #34d399;--mdv-color-danger-bg: #4a1c1c;--mdv-color-note-bg: #26262e}}
+:root,:root[data-theme=light]{--mdv-syntax-comment: slategray;--mdv-syntax-punctuation: #999;--mdv-syntax-keyword: #07a;--mdv-syntax-string: #690;--mdv-syntax-number: #905;--mdv-syntax-function: #dd4a68;--mdv-syntax-class-name: #dd4a68;--mdv-syntax-tag: #905;--mdv-syntax-attr-name: #690;--mdv-syntax-attr-value: #07a;--mdv-syntax-operator: #9a6e3a;--mdv-syntax-variable: #e90;--mdv-syntax-property: #905;--mdv-syntax-builtin: #690;--mdv-syntax-regex: #e90;--mdv-syntax-deleted: #905;--mdv-syntax-inserted: #690}@media screen{:root[data-theme=dark]{--mdv-syntax-comment: hsl(30deg 20% 50%);--mdv-syntax-punctuation: inherit;--mdv-syntax-keyword: hsl(350deg 40% 70%);--mdv-syntax-string: hsl(75deg 70% 60%);--mdv-syntax-number: hsl(350deg 40% 70%);--mdv-syntax-function: inherit;--mdv-syntax-class-name: inherit;--mdv-syntax-tag: hsl(350deg 40% 70%);--mdv-syntax-attr-name: hsl(75deg 70% 60%);--mdv-syntax-attr-value: hsl(350deg 40% 70%);--mdv-syntax-operator: hsl(40deg 90% 60%);--mdv-syntax-variable: hsl(40deg 90% 60%);--mdv-syntax-property: hsl(350deg 40% 70%);--mdv-syntax-builtin: hsl(75deg 70% 60%);--mdv-syntax-regex: #e90;--mdv-syntax-deleted: red;--mdv-syntax-inserted: hsl(75deg 70% 60%)}}.mdv-root .token.comment,.mdv-root .token.prolog,.mdv-root .token.doctype,.mdv-root .token.cdata{font-style:italic;color:var(--mdv-syntax-comment)}.mdv-root .token.punctuation{color:var(--mdv-syntax-punctuation)}.mdv-root .token.namespace{opacity:.7}.mdv-root .token.property,.mdv-root .token.symbol{color:var(--mdv-syntax-property)}.mdv-root .token.boolean,.mdv-root .token.number,.mdv-root .token.constant{color:var(--mdv-syntax-number)}.mdv-root .token.selector,.mdv-root .token.string,.mdv-root .token.char,.mdv-root .token.attr-value{color:var(--mdv-syntax-string)}.mdv-root .token.atrule,.mdv-root .token.keyword,.mdv-root .token.important{color:var(--mdv-syntax-keyword)}.mdv-root .token.operator,.mdv-root .token.entity{color:var(--mdv-syntax-operator)}.mdv-root .token.url{color:var(--mdv-syntax-string)}.mdv-root .token.builtin{color:var(--mdv-syntax-builtin)}.mdv-root .token.function{color:var(--mdv-syntax-function)}.mdv-root .token.class-name{color:var(--mdv-syntax-class-name)}.mdv-root .token.regex{color:var(--mdv-syntax-regex)}.mdv-root .token.tag{color:var(--mdv-syntax-tag)}.mdv-root .token.attr-name{color:var(--mdv-syntax-attr-name)}.mdv-root .token.variable{color:var(--mdv-syntax-variable)}.mdv-root .token.deleted{color:var(--mdv-syntax-deleted)}.mdv-root .token.inserted{color:var(--mdv-syntax-inserted)}.mdv-root .token.important,.mdv-root .token.bold{font-weight:700}.mdv-root .token.italic{font-style:italic}
+:root[data-style=business]{--mdv-font-body: "Aptos", "Calibri", "Helvetica Neue", helvetica, arial, system-ui, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";--mdv-font-heading: "Aptos Display", "Aptos", "Calibri", "Helvetica Neue", helvetica, arial, system-ui, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC", sans-serif;--mdv-font-code: var(--mdv-font-mono)}:root[data-style=technical]{--mdv-font-body: var(--mdv-font-sans);--mdv-font-heading: var(--mdv-font-sans);--mdv-font-code: var(--mdv-font-mono)}:root[data-style=academic]{--mdv-font-body: "Charter", "Bitstream Charter", "Sitka Text", cambria, "Liberation Serif", georgia, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Noto Serif CJK SC";--mdv-font-heading: "Charter", "Bitstream Charter", "Sitka Text", cambria, "Liberation Serif", georgia, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Noto Serif CJK SC";--mdv-font-code: var(--mdv-font-mono)}:root[data-style=palatino]{--mdv-font-body: "Palatino", "Palatino Linotype", "Book Antiqua", "URW Palladio L", georgia, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Noto Serif CJK SC";--mdv-font-heading: "Palatino", "Palatino Linotype", "Book Antiqua", "URW Palladio L", georgia, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Noto Serif CJK SC";--mdv-font-code: var(--mdv-font-mono)}:root[data-style=heiti]{--mdv-font-body: "Heiti SC", "黑体", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", sans-serif, system-ui, "Apple Color Emoji", "Segoe UI Emoji";--mdv-font-heading: "Heiti SC", "黑体", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", sans-serif, system-ui;--mdv-font-code: var(--mdv-font-mono)}:root[data-style=mixed]{--mdv-font-body: -apple-system, blinkmacsystemfont, "Segoe UI", helvetica, arial, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", "Noto Sans CJK SC", "PingFang SC", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";--mdv-font-heading: -apple-system, blinkmacsystemfont, "Segoe UI", helvetica, arial, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", "Noto Sans CJK SC", "PingFang SC", sans-serif;--mdv-font-code: var(--mdv-font-mono)}:root[data-style=typewriter]{--mdv-font-body: "Courier Prime", "American Typewriter", "Courier New", courier, var(--mdv-font-mono), "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC";--mdv-font-heading: "Courier Prime", "American Typewriter", "Courier New", courier, var(--mdv-font-mono), "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC";--mdv-font-code: var(--mdv-font-mono)}:root[data-style=handwritten]{--mdv-font-body: "Caveat", "Bradley Hand", "Segoe Script", "Ink Free", "Marker Felt", "Comic Sans MS", cursive, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC";--mdv-font-heading: "Caveat", "Bradley Hand", "Segoe Script", "Ink Free", "Marker Felt", "Comic Sans MS", cursive, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC";--mdv-font-code: var(--mdv-font-mono)}
+html,body{margin:0;background-color:var(--mdv-color-bg)}html{--mdv-toc-width: 0;--mdv-gutter-left-offset: 0;--mdv-content-max: 800px}.mdv-root{box-sizing:border-box;margin-block:0;font-family:var(--mdv-font-body);font-size:calc(16px * var(--mdv-zoom, 1));line-height:1.6;color:var(--mdv-color-text);background-color:var(--mdv-color-bg)}.mdv-root .mdv-content{inline-size:min(100%,var(--mdv-content-max, 800px));margin-inline:auto;padding-block:2rem;padding-inline:1.5rem}.mdv-root *:not(:where(pre.mermaid *)),.mdv-root *:not(:where(pre.mermaid *)):before,.mdv-root *:not(:where(pre.mermaid *)):after{box-sizing:inherit}.mdv-root h1:not(:where(pre.mermaid *)),.mdv-root h2:not(:where(pre.mermaid *)),.mdv-root h3:not(:where(pre.mermaid *)),.mdv-root h4:not(:where(pre.mermaid *)),.mdv-root h5:not(:where(pre.mermaid *)),.mdv-root h6:not(:where(pre.mermaid *)){position:relative;margin-block:1.5em .5em;font-family:var(--mdv-font-heading);font-weight:600;line-height:1.25}.mdv-root h1:not(:where(pre.mermaid *)){font-size:2em}.mdv-root h2:not(:where(pre.mermaid *)){padding-block-end:.3em;font-size:1.5em;border-block-end:1px solid var(--mdv-color-border)}.mdv-root h3:not(:where(pre.mermaid *)){font-size:1.25em}.mdv-root h4:not(:where(pre.mermaid *)){font-size:1em}.mdv-root h5:not(:where(pre.mermaid *)){font-size:.875em}.mdv-root h6:not(:where(pre.mermaid *)){font-size:.85em;color:var(--mdv-color-text-muted)}.mdv-root p:not(:where(pre.mermaid *)),.mdv-root ul:not(:where(pre.mermaid *)),.mdv-root ol:not(:where(pre.mermaid *)),.mdv-root blockquote:not(:where(pre.mermaid *)){margin-block:0 1em}.mdv-root ul:not(:where(pre.mermaid *)),.mdv-root ol:not(:where(pre.mermaid *)){padding-inline-start:2em}.mdv-root li:not(:where(pre.mermaid *))+li:not(:where(pre.mermaid *)){margin-block-start:.25em}.mdv-root ol:not(:where(pre.mermaid *)) ol:not(:where(pre.mermaid *)){list-style-type:lower-roman}.mdv-root ol:not(:where(pre.mermaid *)) ol:not(:where(pre.mermaid *)) ol:not(:where(pre.mermaid *)){list-style-type:lower-alpha}.mdv-root blockquote:not(:where(pre.mermaid *)){margin-inline-start:0;padding-inline-start:1em;color:var(--mdv-color-text-muted);border-inline-start:.25em solid var(--mdv-color-border)}.mdv-root a:not(:where(pre.mermaid *)){color:var(--mdv-color-accent);text-decoration:none}.mdv-root a:not(:where(pre.mermaid *)):hover{text-decoration:underline}.mdv-root code:not(:where(pre.mermaid *)){padding-block:.2em;padding-inline:.4em;font-family:var(--mdv-font-code);font-size:85%;background-color:var(--mdv-color-code-inline-bg);border-radius:var(--mdv-radius-md)}.mdv-root pre:not(:where(pre.mermaid *)){position:relative;overflow:auto;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-code);font-size:85%;line-height:1.45;background-color:var(--mdv-color-surface);border-radius:var(--mdv-radius-md)}.mdv-root .mdv-code-block>pre:not(:where(pre.mermaid *)){padding-block-start:2em}.mdv-root pre:not(:where(pre.mermaid *)) code:not(:where(pre.mermaid *)){padding:0;font-size:100%;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;background-color:transparent;border-radius:0}.mdv-root .mdv-code-block{position:relative;display:block}.mdv-root ol+.mdv-code-block:has(+ol),.mdv-root ol+.mdv-code-block:has(+ul),.mdv-root ul+.mdv-code-block:has(+ol),.mdv-root ul+.mdv-code-block:has(+ul),.mdv-root ol+pre:not(.mermaid):has(+ol),.mdv-root ol+pre:not(.mermaid):has(+ul),.mdv-root ul+pre:not(.mermaid):has(+ol),.mdv-root ul+pre:not(.mermaid):has(+ul){margin-inline-start:2em}.mdv-root .mdv-code-block[data-lang]:before{position:absolute;z-index:1;inset-block-start:.5em;inset-inline-end:.5em;content:attr(data-lang);pointer-events:none;font-family:var(--mdv-font-sans);font-size:11px;font-weight:500;line-height:1;color:var(--mdv-color-text-muted);letter-spacing:.02em;text-transform:none}.mdv-root .mdv-code-block>.mdv-code-copy{position:absolute;inset-block-end:.5em;inset-inline-end:.5em;display:inline-flex;align-items:center;justify-content:center;inline-size:28px;block-size:28px;padding:0;color:var(--mdv-color-text-muted);cursor:pointer;background-color:var(--mdv-color-bg);border:1px solid var(--mdv-color-border);border-radius:var(--mdv-radius-md);opacity:0;transition:opacity var(--mdv-duration-fast) ease,color var(--mdv-duration-fast) ease,background-color var(--mdv-duration-fast) ease}.mdv-root .mdv-code-block:hover>.mdv-code-copy,.mdv-root .mdv-code-block>.mdv-code-copy:focus-visible{opacity:1}.mdv-root .mdv-code-block>.mdv-code-copy:hover{color:var(--mdv-color-text);background-color:var(--mdv-color-surface-hover)}.mdv-root .mdv-code-block>.mdv-code-copy:focus-visible{outline:2px solid var(--mdv-color-focus-ring);outline-offset:2px}.mdv-root .mdv-code-block>.mdv-code-copy.is-copied{color:var(--mdv-color-accent);border-color:var(--mdv-color-accent)}.mdv-root .mdv-code-block>.mdv-code-copy.is-failed{color:var(--mdv-color-danger);border-color:var(--mdv-color-danger)}.mdv-root .mdv-code-block>.mdv-code-copy svg{display:block}@media (hover: none){.mdv-root .mdv-code-block>.mdv-code-copy{opacity:1}}[data-wrap-code=off] .mdv-root pre:not(:where(pre.mermaid *)) code:not(:where(pre.mermaid *)){white-space:pre;overflow-wrap:normal;word-break:normal}.mdv-root table:not(:where(pre.mermaid *)){display:block;overflow:auto;margin-block-end:1em;border-collapse:collapse;border-spacing:0}.mdv-root table:not(:where(pre.mermaid *)) th:not(:where(pre.mermaid *)),.mdv-root table:not(:where(pre.mermaid *)) td:not(:where(pre.mermaid *)){padding-block:.4em;padding-inline:.75em;border:1px solid var(--mdv-color-border)}.mdv-root table:not(:where(pre.mermaid *)) th:not(:where(pre.mermaid *)){font-weight:600}.mdv-root tbody:not(:where(pre.mermaid *)) tr:not(:where(pre.mermaid *)):nth-child(2n){background-color:var(--mdv-color-table-stripe)}.mdv-root hr:not(:where(pre.mermaid *)){block-size:1px;margin-block:1.5em;background-color:var(--mdv-color-border);border:0}.mdv-root img:not(:where(pre.mermaid *)){max-inline-size:100%;block-size:auto}.mdv-root svg.mdv-inline-svg{max-inline-size:100%;block-size:auto}.mdv-root .mdv-broken-image{display:inline-flex;flex-direction:column;gap:var(--mdv-space-1);align-items:center;max-inline-size:100%;padding-block:var(--mdv-space-3);padding-inline:var(--mdv-space-4);font-family:var(--mdv-font-sans);color:var(--mdv-color-text-muted);text-align:center;vertical-align:middle;background-color:var(--mdv-color-surface);border:1px dashed var(--mdv-color-border);border-radius:var(--mdv-radius-md)}.mdv-root .mdv-broken-image__icon{display:inline-flex;color:var(--mdv-color-text-muted)}.mdv-root .mdv-broken-image__label{font-size:.85em;font-weight:600}.mdv-root .mdv-broken-image__alt{font-size:.85em;font-style:italic}.mdv-root .mdv-broken-image__url{max-inline-size:100%;overflow-wrap:anywhere;font-family:var(--mdv-font-code, monospace);font-size:.75em;opacity:.85}.mdv-root .mdv-heading-anchor{position:absolute;inset-inline-end:100%;display:inline-block;padding-inline-end:.25em;font-family:inherit;font-size:inherit;font-style:inherit;font-weight:inherit;line-height:inherit;color:#e5e7eb;text-decoration:none;vertical-align:baseline;background:transparent;opacity:0;transition:opacity var(--mdv-duration-fast) ease}.mdv-root .mdv-heading-anchor:hover{opacity:1}.mdv-root .mdv-heading-anchor:hover,.mdv-root .mdv-heading-anchor:focus,.mdv-root .mdv-heading-anchor:active,.mdv-root .mdv-heading-anchor:visited{color:#e5e7eb;text-decoration:none;background:transparent;outline:none}.mdv-root .mdv-heading-anchor:focus-visible{outline:2px solid var(--mdv-color-focus-ring);outline-offset:2px}[data-theme=dark] .mdv-root .mdv-heading-anchor{color:#3f3f46}.mdv-root h1:hover .mdv-heading-anchor,.mdv-root h2:hover .mdv-heading-anchor,.mdv-root h3:hover .mdv-heading-anchor,.mdv-root h4:hover .mdv-heading-anchor,.mdv-root h5:hover .mdv-heading-anchor,.mdv-root h6:hover .mdv-heading-anchor{opacity:1}[data-theme=dark] .mdv-root .mdv-heading-anchor:hover,[data-theme=dark] .mdv-root .mdv-heading-anchor:focus,[data-theme=dark] .mdv-root .mdv-heading-anchor:active,[data-theme=dark] .mdv-root .mdv-heading-anchor:visited{color:#3f3f46}.mdv-root .md-task-list-item{list-style:none;padding-inline-start:0;margin-inline-start:-1.25em}.mdv-root .md-task-marker{display:inline-block;inline-size:14px;block-size:14px;margin-inline-end:.5em;vertical-align:-2px;background-color:transparent;border:1px solid var(--mdv-color-border);border-radius:3px}.mdv-root .md-task-marker--checked{position:relative;background-color:var(--mdv-color-accent);border-color:var(--mdv-color-accent)}.mdv-root .md-task-marker--checked:after{position:absolute;inset-block-start:1px;inset-inline-start:4px;inline-size:4px;block-size:8px;content:"";border-block-end:2px solid var(--mdv-color-accent-contrast);border-inline-end:2px solid var(--mdv-color-accent-contrast);transform:rotate(45deg)}.mdv-root mark:not(:where(pre.mermaid *)){padding-inline:.15em;color:inherit;background-color:var(--mdv-color-mark-bg);border-radius:2px}.mdv-root ins:not(:where(pre.mermaid *)){text-decoration:underline;text-decoration-color:currentcolor}.mdv-root kbd:not(:where(pre.mermaid *)){padding-block:.1em;padding-inline:.4em;font-family:var(--mdv-font-code);font-size:.85em;background-color:var(--mdv-color-surface);border:1px solid var(--mdv-color-border);border-radius:3px}.mdv-root sub:not(:where(pre.mermaid *)),.mdv-root sup:not(:where(pre.mermaid *)){font-size:.75em;line-height:0}.mdv-root sub:not(:where(pre.mermaid *)){vertical-align:sub}.mdv-root sup:not(:where(pre.mermaid *)){vertical-align:super}.mdv-root abbr:not(:where(pre.mermaid *))[title]{cursor:help;text-decoration:underline dotted}.mdv-root dl:not(:where(pre.mermaid *)){margin-block:0 1em}.mdv-root dt:not(:where(pre.mermaid *)){margin-block-start:.5em;font-weight:600}.mdv-root dd:not(:where(pre.mermaid *)){margin-block-start:.25em;margin-inline-start:1.5em}.mdv-root details:not(:where(pre.mermaid *)){margin-block:1em}.mdv-root summary:not(:where(pre.mermaid *)){font-weight:600;cursor:pointer}.mdv-root .footnotes{padding-block-start:1em;margin-block-start:2em;font-size:.9em;color:var(--mdv-color-text-muted);border-block-start:1px solid var(--mdv-color-border)}.mdv-root .footnotes-sep{display:none}.mdv-root .footnotes-list{padding-inline-start:0;margin-block:0;list-style:none}.mdv-root .footnote-item{padding-inline-start:0}.mdv-root .footnote-item>p:not(:where(pre.mermaid *)){margin-block:0 .5em}.mdv-root .footnote-backref{color:var(--mdv-color-accent);text-decoration:none}.mdv-root .footnote-backref:hover{text-decoration:none}.mdv-root .md-container{padding-block:.5em;padding-inline:1.25em;margin-block:1em;border-inline-start:4px solid var(--mdv-color-border);border-radius:var(--mdv-radius-md)}.mdv-root .md-container>:first-child{margin-block-start:0}.mdv-root .md-container>:last-child{margin-block-end:0}.mdv-root .md-container:before{display:inline-flex;margin-inline-end:.4em;font-weight:600}.mdv-root .md-container__title{display:inline-block;margin:0 0 .5em;font-weight:600}.mdv-root .md-container:not(:has(.md-container__title))>:first-child{margin-block-start:.5em}.mdv-root .md-container--warning{background-color:var(--mdv-color-warning-bg);border-inline-start-color:var(--mdv-color-warning-border)}.mdv-root .md-container--warning:before{content:"⚠️"}.mdv-root .md-container--info{background-color:var(--mdv-color-info-bg);border-inline-start-color:var(--mdv-color-info-border)}.mdv-root .md-container--info:before{content:"ℹ️"}.mdv-root .md-container--tip{background-color:var(--mdv-color-tip-bg);border-inline-start-color:var(--mdv-color-tip-border)}.mdv-root .md-container--tip:before{content:"💡"}.mdv-root .md-container--danger{background-color:var(--mdv-color-danger-bg);border-inline-start-color:var(--mdv-color-danger)}.mdv-root .md-container--danger:before{content:"🚨"}.mdv-root .md-container--note{background-color:var(--mdv-color-note-bg);border-inline-start-color:var(--mdv-color-text-muted)}.mdv-root .md-container--note:before{content:"📝"}.mdv-root .mdv-frontmatter>summary:not(:where(pre.mermaid *)){font-weight:400}.mdv-root .mdv-footnote-highlight{padding-block:4px;padding-inline:8px;margin-block:-4px;margin-inline:-8px;border-radius:var(--mdv-radius-md);box-shadow:0 0 0 2px var(--mdv-color-accent);transition:box-shadow var(--mdv-duration-fast) ease}
+.mdv-root *:not(pre.mermaid *){box-sizing:border-box}.mdv-root pre.mermaid[data-processed=true]{margin-block:1.5rem;padding:0;font-family:initial;line-height:initial;letter-spacing:initial;text-align:center;background:none;cursor:zoom-in}.mdv-root pre.mermaid[data-processed=true] svg{display:block;max-inline-size:100%;block-size:auto;margin-inline:auto}.mdv-root .mdv-mermaid-error{margin-block:.5em 0;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-body);text-align:start;background-color:var(--mdv-color-danger-bg, rgb(255 103 103 / .08));border:1px solid var(--mdv-color-danger, #ff6767);border-radius:var(--mdv-radius-md, 6px);cursor:default}.mdv-root .mdv-mermaid-error pre{margin-block:.5em 0;padding:0;font-family:var(--mdv-font-code, monospace);font-size:.85em;white-space:pre-wrap;background:none}
+.mdv-root pre.mdv-graphviz[data-processed=true]{margin-block:1.5rem;padding:0;font-family:initial;line-height:initial;letter-spacing:initial;text-align:center;background:none;cursor:zoom-in}.mdv-root pre.mdv-graphviz[data-processed=true] svg{display:block;max-inline-size:100%;block-size:auto;margin-inline:auto}.mdv-root .mdv-graphviz-error{margin-block:.5em 0;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-body);text-align:start;background-color:var(--mdv-color-danger-bg, rgb(255 103 103 / .08));border:1px solid var(--mdv-color-danger, #ff6767);border-radius:var(--mdv-radius-md, 6px);cursor:default}.mdv-root .mdv-graphviz-error pre{margin-block:.5em 0;padding:0;font-family:var(--mdv-font-code, monospace);font-size:.85em;white-space:pre-wrap;background:none}
+.mdv-root pre.mdv-vega[data-processed=true],.mdv-root pre.mdv-vega-lite[data-processed=true]{margin-block:1.5rem;padding:0;font-family:initial;line-height:initial;letter-spacing:initial;text-align:center;background:none;cursor:zoom-in}.mdv-root pre.mdv-vega[data-processed=true] svg,.mdv-root pre.mdv-vega-lite[data-processed=true] svg{display:block;max-inline-size:100%;block-size:auto;margin-inline:auto}.mdv-root .mdv-vega-error,.mdv-root .mdv-vega-lite-error{margin-block:.5em 0;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-body);text-align:start;background-color:var(--mdv-color-danger-bg, rgb(255 103 103 / .08));border:1px solid var(--mdv-color-danger, #ff6767);border-radius:var(--mdv-radius-md, 6px);cursor:default}.mdv-root .mdv-vega-error pre,.mdv-root .mdv-vega-lite-error pre{margin-block:.5em 0;padding:0;font-family:var(--mdv-font-code, monospace);font-size:.85em;white-space:pre-wrap;background:none}
+.mdv-root span.mdv-math-inline{display:inline-block;overflow:visible;color:var(--mdv-color-text);padding-inline-end:.3em;font-family:var(--mdv-font-code, monospace)}.mdv-root span.mdv-math-inline[data-processed=true]{font-family:inherit}.mdv-root pre.mdv-math-block{display:block;margin-block:1.5rem;padding:0;padding-inline-end:.5em;overflow:visible;font-family:var(--mdv-font-code, monospace);font-size:1.1em;line-height:1.4;color:var(--mdv-color-text);text-align:center;background:none}.mdv-root pre.mdv-math-block[data-processed=true]{font-family:inherit;cursor:zoom-in}.mdv-root div.mdv-math-mathml{display:block;margin-block:1.5rem;overflow:visible;font-size:1.1em;color:var(--mdv-color-text);text-align:center}.mdv-root div.mdv-math-mathml[data-processed=true]{cursor:zoom-in}.mdv-root span.mdv-math-inline svg{display:inline-block;max-inline-size:100%;block-size:auto;overflow:visible}.mdv-root pre.mdv-math-block svg,.mdv-root div.mdv-math-mathml svg{display:block;max-inline-size:100%;block-size:auto;margin-inline:auto}.mdv-root mjx-container{overflow:visible;font-family:inherit;color:inherit}.mdv-root mjx-container[display=true]{display:block;margin-inline:auto}.mdv-root span.mdv-math-inline:empty,.mdv-root pre.mdv-math-block:empty,.mdv-root div.mdv-math-mathml:empty{display:none}.mdv-root .mdv-math-error{margin-block:.5em 0;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-body);text-align:start;background-color:var(--mdv-color-danger-bg, rgb(255 103 103 / .08));border:1px solid var(--mdv-color-danger, #ff6767);border-radius:var(--mdv-radius-md, 6px);cursor:default}.mdv-root .mdv-math-error pre{margin-block:.5em 0;padding:0;font-family:var(--mdv-font-code, monospace);font-size:.85em;white-space:pre-wrap;background:none}
+@media print{@page{size:a4 portrait}.viewer,.viewer.has-sidebar{display:block;padding-inline:0!important;padding-block:0!important;min-block-size:0;--mdv-toc-width: 0 !important;--mdv-gutter-left-offset: 0 !important}.viewer>*:not(#mdv-root){display:none!important}.gutter,.toolbar,.menu,.submenu,.overlay,.toc,nav.toc,.resize-handle,.anchor{display:none!important}.mdv-heading-anchor,.mdv-code-copy{display:none!important}.mdv-root,#mdv-root{inline-size:auto}.mdv-content{--mdv-content-max: none;inline-size:100%!important;max-inline-size:none!important;margin-inline:0!important}}
+
+/* I-25 export-only: click-to-zoom неработоспособен в самодостаточном файле
+   (нет SW/JS), поэтому возвращаем диаграммам/формулам обычный курсор. */
+.mdv-root .mdv-mermaid[data-processed='true'],
+.mdv-root pre.mermaid[data-processed='true'],
+.mdv-root pre.mdv-graphviz[data-processed='true'],
+.mdv-root pre.mdv-vega[data-processed='true'],
+.mdv-root pre.mdv-vega-lite[data-processed='true'],
+.mdv-root pre.mdv-math-block[data-processed='true'],
+.mdv-root div.mdv-math-mathml[data-processed='true'],
+.mdv-root .mdv-mermaid[data-processed='true'] svg,
+.mdv-root pre.mermaid[data-processed='true'] svg,
+.mdv-root pre.mdv-graphviz[data-processed='true'] svg,
+.mdv-root pre.mdv-vega[data-processed='true'] svg,
+.mdv-root pre.mdv-vega-lite[data-processed='true'] svg,
+.mdv-root pre.mdv-math-block[data-processed='true'] svg,
+.mdv-root div.mdv-math-mathml[data-processed='true'] svg {
+  cursor: default !important;
+}
+</style>
+</head>
+<body>
+<article class="mdv-root"><div class="mdv-content"><h1 id="hogyan-használható-a-for-szerkezet-dtl-esetén-végén-feladatokkal">Hogyan használható a <code>for</code> szerkezet <code>DTL</code> esetén? (Végén feladatokkal!)</h1>
+<p>A <strong>Django Template Language (DTL)</strong> <code>for</code> szerkezetét arra használjuk, hogy egy <strong>lista, QuerySet, szótár vagy más bejárható adatszerkezet elemein végigmenjünk</strong>, és az egyes elemekből HTML-t állítsunk elő.</p>
+<p>A <code>for</code> alapvető szintaxisa:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Django/Jinja2"><pre data-mdv-highlighted="1" data-lang="Django/Jinja2"><code class="language-django"><span class="token django language-django"><span class="token delimiter punctuation">{%</span> <span class="token tag keyword">for</span> <span class="token variable">elem</span> <span class="token keyword">in</span> <span class="token variable">elemek</span> <span class="token delimiter punctuation">%}</span></span>
+    <span class="token django language-django"><span class="token delimiter punctuation">{{</span> <span class="token variable">elem</span> <span class="token delimiter punctuation">}}</span></span>
+<span class="token django language-django"><span class="token delimiter punctuation">{%</span> <span class="token tag keyword">endfor</span> <span class="token delimiter punctuation">%}</span></span>
+</code></pre></div>
+<p>A <code>for</code> ciklus tehát hasonló szerepet tölt be, mint a Python <code>for</code> ciklusa, de itt <strong>DTL-szintaxist</strong> használunk.</p>
+<hr>
+<h2 id="1-egyszerű-for-ciklus">1. Egyszerű <code>for</code> ciklus</h2>
+<p>A view átadhat egy listát a template-nek:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Python"><pre data-mdv-highlighted="1" data-lang="Python"><code class="language-python"><span class="token keyword">def</span> <span class="token function">books</span><span class="token punctuation">(</span>request<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    books <span class="token operator">=</span> <span class="token punctuation">[</span>
+        <span class="token string">"Django alapok"</span><span class="token punctuation">,</span>
+        <span class="token string">"Python kezdőknek"</span><span class="token punctuation">,</span>
+        <span class="token string">"Webfejlesztés"</span>
+    <span class="token punctuation">]</span>
+
+    <span class="token keyword">return</span> render<span class="token punctuation">(</span>
+        request<span class="token punctuation">,</span>
+        <span class="token string">"books.html"</span><span class="token punctuation">,</span>
+        <span class="token punctuation">{</span><span class="token string">"books"</span><span class="token punctuation">:</span> books<span class="token punctuation">}</span>
+    <span class="token punctuation">)</span>
+</code></pre></div>
+<p>A template-ben:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Django/Jinja2"><pre data-mdv-highlighted="1" data-lang="Django/Jinja2"><code class="language-django"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>ul</span><span class="token punctuation">&gt;</span></span>
+    <span class="token django language-django"><span class="token delimiter punctuation">{%</span> <span class="token tag keyword">for</span> <span class="token variable">book</span> <span class="token keyword">in</span> <span class="token variable">books</span> <span class="token delimiter punctuation">%}</span></span>
+        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>li</span><span class="token punctuation">&gt;</span></span><span class="token django language-django"><span class="token delimiter punctuation">{{</span> <span class="token variable">book</span> <span class="token delimiter punctuation">}}</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>li</span><span class="token punctuation">&gt;</span></span>
+    <span class="token django language-django"><span class="token delimiter punctuation">{%</span> <span class="token tag keyword">endfor</span> <span class="token delimiter punctuation">%}</span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>ul</span><span class="token punctuation">&gt;</span></span>
+</code></pre></div>
+<p>A Django minden egyes elemen végigmegy, és létrehozza a megfelelő <code>&lt;li&gt;</code> elemet.</p>
+<hr>
+<h1 id="2-hogyan-működik">2. Hogyan működik?</h1>
+<p>A következő:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Django/Jinja2"><pre data-mdv-highlighted="1" data-lang="Django/Jinja2"><code class="language-django"><span class="token django language-django"><span class="token delimiter punctuation">{%</span> <span class="token tag keyword">for</span> <span class="token variable">book</span> <span class="token keyword">in</span> <span class="token variable">books</span> <span class="token delimiter punctuation">%}</span></span>
+</code></pre></div>
+<p>azt jelenti:</p>
+<blockquote>
+<p>Menj végig a <code>books</code> adatszerkezet elemein, és az aktuális elemet minden ciklusban tedd elérhetővé <code>book</code> néven.</p>
+</blockquote>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">books
+  │
+  ├── Django alapok
+  ├── Python kezdőknek
+  └── Webfejlesztés
+</code></pre></div>
+<p>A ciklus során:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">1. ciklus → book = "Django alapok"
+2. ciklus → book = "Python kezdőknek"
+3. ciklus → book = "Webfejlesztés"
+</code></pre></div>
+<hr>
+<h1 id="3-a-for-ciklus-lezárása">3. A <code>for</code> ciklus lezárása</h1>
+<p>A DTL-ben a <code>for</code> ciklust mindig le kell zárni:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Django/Jinja2"><pre data-mdv-highlighted="1" data-lang="Django/Jinja2"><code class="language-django"><span class="token django language-django"><span class="token delimiter punctuation">{%</span> <span class="token tag keyword">for</span> <span class="token variable">book</span> <span class="token keyword">in</span> <span class="token variable">books</span> <span class="token delimiter punctuation">%}</span></span>
+    <span class="token django language-django"><span class="token delimiter punctuation">{{</span> <span class="token variable">book</span> <span class="token delimiter punctuation">}}</span></span>
+<span class="token django language-django"><span class="token delimiter punctuation">{%</span> <span class="token tag keyword">endfor</span> <span class="token delimiter punctuation">%}</span></span>
+</code></pre></div>
+<p>Az:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Django/Jinja2"><pre data-mdv-highlighted="1" data-lang="Django/Jinja2"><code class="language-django"><span class="token django language-django"><span class="token delimiter punctuation">{%</span> <span class="token tag keyword">endfor</span> <span class="token delimiter punctuation">%}</span></span>
+</code></pre></div>
+<p>jelzi a Django számára a ciklus végét.</p>
+<hr>
+<h1 id="4-objektumok-listájának-feldolgozása">4. Objektumok listájának feldolgozása</h1>
+<p>A gyakorlatban gyakran nem egyszerű szövegek, hanem <strong>objektumok</strong> vagy Django modellek kerülnek egy listába.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Python"><pre data-mdv-highlighted="1" data-lang="Python"><code class="language-python"><span class="token keyword">def</span> <span class="token function">books</span><span class="token punctuation">(</span>request<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    books <span class="token operator">=</span> Book<span class="token punctuation">.</span>objects<span class="token punctuation">.</span><span class="token builtin">all</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+
+    <span class="token keyword">return</span> render<span class="token punctuation">(</span>
+        request<span class="token punctuation">,</span>
+        <span class="token string">"books.html"</span><span class="token punctuation">,</span>
+        <span class="token punctuation">{</span><span class="token string">"books"</span><span class="token punctuation">:</span> books<span class="token punctuation">}</span>
+    <span class="token punctuation">)</span>
+</code></pre></div>
+<p>A template:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Django/Jinja2"><pre data-mdv-highlighted="1" data-lang="Django/Jinja2"><code class="language-django"><span class="token django language-django"><span class="token delimiter punctuation">{%</span> <span class="token tag keyword">for</span> <span class="token variable">book</span> <span class="token keyword">in</span> <span class="token variable">books</span> <span class="token delimiter punctuation">%}</span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h2</span><span class="token punctuation">&gt;</span></span><span class="token django language-django"><span class="token delimiter punctuation">{{</span> <span class="token variable">book</span><span class="token punctuation">.</span><span class="token variable">title</span> <span class="token delimiter punctuation">}}</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h2</span><span class="token punctuation">&gt;</span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span>Szerző: <span class="token django language-django"><span class="token delimiter punctuation">{{</span> <span class="token variable">book</span><span class="token punctuation">.</span><span class="token variable">author</span> <span class="token delimiter punctuation">}}</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span>Ár: <span class="token django language-django"><span class="token delimiter punctuation">{{</span> <span class="token variable">book</span><span class="token punctuation">.</span><span class="token variable">price</span> <span class="token delimiter punctuation">}}</span></span> Ft<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span>
+<span class="token django language-django"><span class="token delimiter punctuation">{%</span> <span class="token tag keyword">endfor</span> <span class="token delimiter punctuation">%}</span></span>
+</code></pre></div>
+<p>Itt a <code>book</code> az aktuális <code>Book</code> objektum.</p>
+<hr>
+<h1 id="5-szótárak-listájának-feldolgozása">5. Szótárak listájának feldolgozása</h1>
+<p>A view átadhat például ilyen adatokat:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Python"><pre data-mdv-highlighted="1" data-lang="Python"><code class="language-python">books <span class="token operator">=</span> <span class="token punctuation">[</span>
+    <span class="token punctuation">{</span>
+        <span class="token string">"title"</span><span class="token punctuation">:</span> <span class="token string">"Django alapok"</span><span class="token punctuation">,</span>
+        <span class="token string">"author"</span><span class="token punctuation">:</span> <span class="token string">"Nagy Péter"</span><span class="token punctuation">,</span>
+        <span class="token string">"price"</span><span class="token punctuation">:</span> <span class="token number">5990</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token punctuation">{</span>
+        <span class="token string">"title"</span><span class="token punctuation">:</span> <span class="token string">"Python kezdőknek"</span><span class="token punctuation">,</span>
+        <span class="token string">"author"</span><span class="token punctuation">:</span> <span class="token string">"Kiss Anna"</span><span class="token punctuation">,</span>
+        <span class="token string">"price"</span><span class="token punctuation">:</span> <span class="token number">4990</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">]</span>
+</code></pre></div>
+<p>A template:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Django/Jinja2"><pre data-mdv-highlighted="1" data-lang="Django/Jinja2"><code class="language-django"><span class="token django language-django"><span class="token delimiter punctuation">{%</span> <span class="token tag keyword">for</span> <span class="token variable">book</span> <span class="token keyword">in</span> <span class="token variable">books</span> <span class="token delimiter punctuation">%}</span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h2</span><span class="token punctuation">&gt;</span></span><span class="token django language-django"><span class="token delimiter punctuation">{{</span> <span class="token variable">book</span><span class="token punctuation">.</span><span class="token variable">title</span> <span class="token delimiter punctuation">}}</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h2</span><span class="token punctuation">&gt;</span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span><span class="token django language-django"><span class="token delimiter punctuation">{{</span> <span class="token variable">book</span><span class="token punctuation">.</span><span class="token variable">author</span> <span class="token delimiter punctuation">}}</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span><span class="token django language-django"><span class="token delimiter punctuation">{{</span> <span class="token variable">book</span><span class="token punctuation">.</span><span class="token variable">price</span> <span class="token delimiter punctuation">}}</span></span> Ft<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span>
+<span class="token django language-django"><span class="token delimiter punctuation">{%</span> <span class="token tag keyword">endfor</span> <span class="token delimiter punctuation">%}</span></span>
+</code></pre></div>
+<p>A DTL-ben a <code>book.title</code>, <code>book.author</code> és <code>book.price</code> segítségével érjük el az aktuális elem adatait.</p>
+<hr>
+<h1 id="6-for-és-if-együtt">6. <code>for</code> és <code>if</code> együtt</h1>
+<p>A <code>for</code> cikluson belül <code>if</code> szerkezetet is használhatunk.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Django/Jinja2"><pre data-mdv-highlighted="1" data-lang="Django/Jinja2"><code class="language-django"><span class="token django language-django"><span class="token delimiter punctuation">{%</span> <span class="token tag keyword">for</span> <span class="token variable">book</span> <span class="token keyword">in</span> <span class="token variable">books</span> <span class="token delimiter punctuation">%}</span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h2</span><span class="token punctuation">&gt;</span></span><span class="token django language-django"><span class="token delimiter punctuation">{{</span> <span class="token variable">book</span><span class="token punctuation">.</span><span class="token variable">title</span> <span class="token delimiter punctuation">}}</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h2</span><span class="token punctuation">&gt;</span></span>
+
+    <span class="token django language-django"><span class="token delimiter punctuation">{%</span> <span class="token tag keyword">if</span> <span class="token variable">book</span><span class="token punctuation">.</span><span class="token variable">available</span> <span class="token delimiter punctuation">%}</span></span>
+        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span>Raktáron.<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span>
+    <span class="token django language-django"><span class="token delimiter punctuation">{%</span> <span class="token tag keyword">else</span> <span class="token delimiter punctuation">%}</span></span>
+        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span>Nincs raktáron.<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span>
+    <span class="token django language-django"><span class="token delimiter punctuation">{%</span> <span class="token tag keyword">endif</span> <span class="token delimiter punctuation">%}</span></span>
+
+<span class="token django language-django"><span class="token delimiter punctuation">{%</span> <span class="token tag keyword">endfor</span> <span class="token delimiter punctuation">%}</span></span>
+</code></pre></div>
+<p>Ez azt jelenti, hogy minden könyvnél külön megvizsgáljuk az <code>available</code> értékét.</p>
+<hr>
+<h1 id="7-üres-lista-kezelése-empty">7. Üres lista kezelése – <code>{% empty %}</code></h1>
+<p>A DTL <code>for</code> ciklusának van egy nagyon hasznos része: az <code>{% empty %}</code>.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Django/Jinja2"><pre data-mdv-highlighted="1" data-lang="Django/Jinja2"><code class="language-django"><span class="token django language-django"><span class="token delimiter punctuation">{%</span> <span class="token tag keyword">for</span> <span class="token variable">book</span> <span class="token keyword">in</span> <span class="token variable">books</span> <span class="token delimiter punctuation">%}</span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span><span class="token django language-django"><span class="token delimiter punctuation">{{</span> <span class="token variable">book</span><span class="token punctuation">.</span><span class="token variable">title</span> <span class="token delimiter punctuation">}}</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span>
+<span class="token django language-django"><span class="token delimiter punctuation">{%</span> <span class="token tag keyword">empty</span> <span class="token delimiter punctuation">%}</span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span>Nincs egyetlen könyv sem.<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span>
+<span class="token django language-django"><span class="token delimiter punctuation">{%</span> <span class="token tag keyword">endfor</span> <span class="token delimiter punctuation">%}</span></span>
+</code></pre></div>
+<p>Ha a <code>books</code> lista tartalmaz elemeket, a <code>for</code> rész hajtódik végre.</p>
+<p>Ha üres, akkor az <code>empty</code> rész.</p>
+<p>Ez sok esetben egyszerűbb, mint:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Django/Jinja2"><pre data-mdv-highlighted="1" data-lang="Django/Jinja2"><code class="language-django"><span class="token django language-django"><span class="token delimiter punctuation">{%</span> <span class="token tag keyword">if</span> <span class="token variable">books</span> <span class="token delimiter punctuation">%}</span></span>
+    ...
+<span class="token django language-django"><span class="token delimiter punctuation">{%</span> <span class="token tag keyword">else</span> <span class="token delimiter punctuation">%}</span></span>
+    ...
+<span class="token django language-django"><span class="token delimiter punctuation">{%</span> <span class="token tag keyword">endif</span> <span class="token delimiter punctuation">%}</span></span>
+</code></pre></div>
+<hr>
+<h1 id="8-a-forloop-objektum">8. A <code>forloop</code> objektum</h1>
+<p>A DTL a ciklus során automatikusan biztosít egy speciális <code>forloop</code> változót.</p>
+<p>Ennek segítségével információkat kaphatunk az aktuális ciklusról.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Django/Jinja2"><pre data-mdv-highlighted="1" data-lang="Django/Jinja2"><code class="language-django"><span class="token django language-django"><span class="token delimiter punctuation">{%</span> <span class="token tag keyword">for</span> <span class="token variable">book</span> <span class="token keyword">in</span> <span class="token variable">books</span> <span class="token delimiter punctuation">%}</span></span>
+    <span class="token django language-django"><span class="token delimiter punctuation">{{</span> <span class="token variable">forloop</span><span class="token punctuation">.</span><span class="token variable">counter</span> <span class="token delimiter punctuation">}}</span></span>. <span class="token django language-django"><span class="token delimiter punctuation">{{</span> <span class="token variable">book</span><span class="token punctuation">.</span><span class="token variable">title</span> <span class="token delimiter punctuation">}}</span></span>
+<span class="token django language-django"><span class="token delimiter punctuation">{%</span> <span class="token tag keyword">endfor</span> <span class="token delimiter punctuation">%}</span></span>
+</code></pre></div>
+<p>A <code>forloop.counter</code> az aktuális ciklus sorszámát adja meg, <strong>1-től kezdve</strong>.</p>
+<p>Eredmény:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">1. Django alapok
+2. Python kezdőknek
+3. Webfejlesztés
+</code></pre></div>
+<hr>
+<h1 id="9-forloopcounter">9. <code>forloop.counter</code></h1>
+<p>A:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Django/Jinja2"><pre data-mdv-highlighted="1" data-lang="Django/Jinja2"><code class="language-django"><span class="token django language-django"><span class="token delimiter punctuation">{{</span> <span class="token variable">forloop</span><span class="token punctuation">.</span><span class="token variable">counter</span> <span class="token delimiter punctuation">}}</span></span>
+</code></pre></div>
+<p>értéke:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">1
+2
+3
+4
+...
+</code></pre></div>
+<p>Tehát az első elemnél <code>1</code>.</p>
+<hr>
+<h1 id="10-forloopcounter0">10. <code>forloop.counter0</code></h1>
+<p>A:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Django/Jinja2"><pre data-mdv-highlighted="1" data-lang="Django/Jinja2"><code class="language-django"><span class="token django language-django"><span class="token delimiter punctuation">{{</span> <span class="token variable">forloop</span><span class="token punctuation">.</span><span class="token variable">counter0</span> <span class="token delimiter punctuation">}}</span></span>
+</code></pre></div>
+<p><strong>0-tól</strong> kezdi a számozást:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">0
+1
+2
+3
+...
+</code></pre></div>
+<p>Ez hasonló a Python indexeléséhez.</p>
+<hr>
+<h1 id="11-forlooprevcounter">11. <code>forloop.revcounter</code></h1>
+<p>A:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Django/Jinja2"><pre data-mdv-highlighted="1" data-lang="Django/Jinja2"><code class="language-django"><span class="token django language-django"><span class="token delimiter punctuation">{{</span> <span class="token variable">forloop</span><span class="token punctuation">.</span><span class="token variable">revcounter</span> <span class="token delimiter punctuation">}}</span></span>
+</code></pre></div>
+<p>az aktuális elem hátralévő sorszámát adja meg <strong>1-től számolva</strong>.</p>
+<p>Például három elem esetén:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">1. elem → 3
+2. elem → 2
+3. elem → 1
+</code></pre></div>
+<hr>
+<h1 id="12-forlooprevcounter0">12. <code>forloop.revcounter0</code></h1>
+<p>A:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Django/Jinja2"><pre data-mdv-highlighted="1" data-lang="Django/Jinja2"><code class="language-django"><span class="token django language-django"><span class="token delimiter punctuation">{{</span> <span class="token variable">forloop</span><span class="token punctuation">.</span><span class="token variable">revcounter0</span> <span class="token delimiter punctuation">}}</span></span>
+</code></pre></div>
+<p>a hátralévő elemek számozását <strong>0-tól</strong> adja meg.</p>
+<p>Három elem esetén:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">1. elem → 2
+2. elem → 1
+3. elem → 0
+</code></pre></div>
+<hr>
+<h1 id="13-forloopfirst">13. <code>forloop.first</code></h1>
+<p>A:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Django/Jinja2"><pre data-mdv-highlighted="1" data-lang="Django/Jinja2"><code class="language-django"><span class="token django language-django"><span class="token delimiter punctuation">{{</span> <span class="token variable">forloop</span><span class="token punctuation">.</span><span class="token variable">first</span> <span class="token delimiter punctuation">}}</span></span>
+</code></pre></div>
+<p><code>True</code>, ha az aktuális elem a lista <strong>első eleme</strong>.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Django/Jinja2"><pre data-mdv-highlighted="1" data-lang="Django/Jinja2"><code class="language-django"><span class="token django language-django"><span class="token delimiter punctuation">{%</span> <span class="token tag keyword">for</span> <span class="token variable">book</span> <span class="token keyword">in</span> <span class="token variable">books</span> <span class="token delimiter punctuation">%}</span></span>
+    <span class="token django language-django"><span class="token delimiter punctuation">{%</span> <span class="token tag keyword">if</span> <span class="token variable">forloop</span><span class="token punctuation">.</span><span class="token variable">first</span> <span class="token delimiter punctuation">%}</span></span>
+        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span>Ez az első könyv:<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span>
+    <span class="token django language-django"><span class="token delimiter punctuation">{%</span> <span class="token tag keyword">endif</span> <span class="token delimiter punctuation">%}</span></span>
+
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span><span class="token django language-django"><span class="token delimiter punctuation">{{</span> <span class="token variable">book</span><span class="token punctuation">.</span><span class="token variable">title</span> <span class="token delimiter punctuation">}}</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span>
+<span class="token django language-django"><span class="token delimiter punctuation">{%</span> <span class="token tag keyword">endfor</span> <span class="token delimiter punctuation">%}</span></span>
+</code></pre></div>
+<hr>
+<h1 id="14-forlooplast">14. <code>forloop.last</code></h1>
+<p>A:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Django/Jinja2"><pre data-mdv-highlighted="1" data-lang="Django/Jinja2"><code class="language-django"><span class="token django language-django"><span class="token delimiter punctuation">{{</span> <span class="token variable">forloop</span><span class="token punctuation">.</span><span class="token variable">last</span> <span class="token delimiter punctuation">}}</span></span>
+</code></pre></div>
+<p><code>True</code>, ha az aktuális elem a lista <strong>utolsó eleme</strong>.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Django/Jinja2"><pre data-mdv-highlighted="1" data-lang="Django/Jinja2"><code class="language-django"><span class="token django language-django"><span class="token delimiter punctuation">{%</span> <span class="token tag keyword">for</span> <span class="token variable">book</span> <span class="token keyword">in</span> <span class="token variable">books</span> <span class="token delimiter punctuation">%}</span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span><span class="token django language-django"><span class="token delimiter punctuation">{{</span> <span class="token variable">book</span><span class="token punctuation">.</span><span class="token variable">title</span> <span class="token delimiter punctuation">}}</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span>
+
+    <span class="token django language-django"><span class="token delimiter punctuation">{%</span> <span class="token tag keyword">if</span> <span class="token variable">forloop</span><span class="token punctuation">.</span><span class="token variable">last</span> <span class="token delimiter punctuation">%}</span></span>
+        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span>Ez volt az utolsó könyv.<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span>
+    <span class="token django language-django"><span class="token delimiter punctuation">{%</span> <span class="token tag keyword">endif</span> <span class="token delimiter punctuation">%}</span></span>
+<span class="token django language-django"><span class="token delimiter punctuation">{%</span> <span class="token tag keyword">endfor</span> <span class="token delimiter punctuation">%}</span></span>
+</code></pre></div>
+<hr>
+<h1 id="15-forloopparentloop">15. <code>forloop.parentloop</code></h1>
+<p>Beágyazott <code>for</code> ciklusok esetén használható.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Django/Jinja2"><pre data-mdv-highlighted="1" data-lang="Django/Jinja2"><code class="language-django"><span class="token django language-django"><span class="token delimiter punctuation">{%</span> <span class="token tag keyword">for</span> <span class="token variable">category</span> <span class="token keyword">in</span> <span class="token variable">categories</span> <span class="token delimiter punctuation">%}</span></span>
+
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h2</span><span class="token punctuation">&gt;</span></span><span class="token django language-django"><span class="token delimiter punctuation">{{</span> <span class="token variable">category</span><span class="token punctuation">.</span><span class="token variable">name</span> <span class="token delimiter punctuation">}}</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h2</span><span class="token punctuation">&gt;</span></span>
+
+    <span class="token django language-django"><span class="token delimiter punctuation">{%</span> <span class="token tag keyword">for</span> <span class="token variable">book</span> <span class="token keyword">in</span> <span class="token variable">category</span><span class="token punctuation">.</span><span class="token variable">books</span> <span class="token delimiter punctuation">%}</span></span>
+        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span>
+            <span class="token django language-django"><span class="token delimiter punctuation">{{</span> <span class="token variable">forloop</span><span class="token punctuation">.</span><span class="token variable">parentloop</span><span class="token punctuation">.</span><span class="token variable">counter</span> <span class="token delimiter punctuation">}}</span></span>.
+            <span class="token django language-django"><span class="token delimiter punctuation">{{</span> <span class="token variable">book</span><span class="token punctuation">.</span><span class="token variable">title</span> <span class="token delimiter punctuation">}}</span></span>
+        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span>
+    <span class="token django language-django"><span class="token delimiter punctuation">{%</span> <span class="token tag keyword">endfor</span> <span class="token delimiter punctuation">%}</span></span>
+
+<span class="token django language-django"><span class="token delimiter punctuation">{%</span> <span class="token tag keyword">endfor</span> <span class="token delimiter punctuation">%}</span></span>
+</code></pre></div>
+<p>A <code>forloop.parentloop</code> segítségével a <strong>külső ciklus <code>forloop</code> objektumát</strong> érhetjük el.</p>
+<hr>
+<h1 id="16-beágyazott-for-ciklusok">16. Beágyazott <code>for</code> ciklusok</h1>
+<p><code>for</code> ciklusokat egymásba is ágyazhatunk.</p>
+<p>Például kategóriák és könyvek esetén:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Django/Jinja2"><pre data-mdv-highlighted="1" data-lang="Django/Jinja2"><code class="language-django"><span class="token django language-django"><span class="token delimiter punctuation">{%</span> <span class="token tag keyword">for</span> <span class="token variable">category</span> <span class="token keyword">in</span> <span class="token variable">categories</span> <span class="token delimiter punctuation">%}</span></span>
+
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h2</span><span class="token punctuation">&gt;</span></span><span class="token django language-django"><span class="token delimiter punctuation">{{</span> <span class="token variable">category</span><span class="token punctuation">.</span><span class="token variable">name</span> <span class="token delimiter punctuation">}}</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h2</span><span class="token punctuation">&gt;</span></span>
+
+    <span class="token django language-django"><span class="token delimiter punctuation">{%</span> <span class="token tag keyword">for</span> <span class="token variable">book</span> <span class="token keyword">in</span> <span class="token variable">category</span><span class="token punctuation">.</span><span class="token variable">books</span> <span class="token delimiter punctuation">%}</span></span>
+        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span><span class="token django language-django"><span class="token delimiter punctuation">{{</span> <span class="token variable">book</span><span class="token punctuation">.</span><span class="token variable">title</span> <span class="token delimiter punctuation">}}</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span>
+    <span class="token django language-django"><span class="token delimiter punctuation">{%</span> <span class="token tag keyword">endfor</span> <span class="token delimiter punctuation">%}</span></span>
+
+<span class="token django language-django"><span class="token delimiter punctuation">{%</span> <span class="token tag keyword">endfor</span> <span class="token delimiter punctuation">%}</span></span>
+</code></pre></div>
+<p>A külső ciklus a kategóriákon, a belső pedig az adott kategória könyvein megy végig.</p>
+<hr>
+<h1 id="17-for-ciklus-szövegek-listájával">17. <code>for</code> ciklus szövegek listájával</h1>
+<p>Egyszerű listával:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Python"><pre data-mdv-highlighted="1" data-lang="Python"><code class="language-python">languages <span class="token operator">=</span> <span class="token punctuation">[</span>
+    <span class="token string">"Python"</span><span class="token punctuation">,</span>
+    <span class="token string">"JavaScript"</span><span class="token punctuation">,</span>
+    <span class="token string">"C#"</span><span class="token punctuation">,</span>
+    <span class="token string">"Java"</span>
+<span class="token punctuation">]</span>
+</code></pre></div>
+<p>Template:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Django/Jinja2"><pre data-mdv-highlighted="1" data-lang="Django/Jinja2"><code class="language-django"><span class="token django language-django"><span class="token delimiter punctuation">{%</span> <span class="token tag keyword">for</span> <span class="token variable">language</span> <span class="token keyword">in</span> <span class="token variable">languages</span> <span class="token delimiter punctuation">%}</span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span><span class="token django language-django"><span class="token delimiter punctuation">{{</span> <span class="token variable">language</span> <span class="token delimiter punctuation">}}</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span>
+<span class="token django language-django"><span class="token delimiter punctuation">{%</span> <span class="token tag keyword">endfor</span> <span class="token delimiter punctuation">%}</span></span>
+</code></pre></div>
+<hr>
+<h1 id="18-for-ciklus-számokkal">18. <code>for</code> ciklus számokkal</h1>
+<p>A view-ban például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Python"><pre data-mdv-highlighted="1" data-lang="Python"><code class="language-python">numbers <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token number">10</span><span class="token punctuation">,</span> <span class="token number">20</span><span class="token punctuation">,</span> <span class="token number">30</span><span class="token punctuation">,</span> <span class="token number">40</span><span class="token punctuation">,</span> <span class="token number">50</span><span class="token punctuation">]</span>
+</code></pre></div>
+<p>A template:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Django/Jinja2"><pre data-mdv-highlighted="1" data-lang="Django/Jinja2"><code class="language-django"><span class="token django language-django"><span class="token delimiter punctuation">{%</span> <span class="token tag keyword">for</span> <span class="token variable">number</span> <span class="token keyword">in</span> <span class="token variable">numbers</span> <span class="token delimiter punctuation">%}</span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span><span class="token django language-django"><span class="token delimiter punctuation">{{</span> <span class="token variable">number</span> <span class="token delimiter punctuation">}}</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span>
+<span class="token django language-django"><span class="token delimiter punctuation">{%</span> <span class="token tag keyword">endfor</span> <span class="token delimiter punctuation">%}</span></span>
+</code></pre></div>
+<hr>
+<h1 id="19-for-ciklus-és-filterek">19. <code>for</code> ciklus és filterek</h1>
+<p>A ciklusban az aktuális elemen filtereket is használhatunk:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Django/Jinja2"><pre data-mdv-highlighted="1" data-lang="Django/Jinja2"><code class="language-django"><span class="token django language-django"><span class="token delimiter punctuation">{%</span> <span class="token tag keyword">for</span> <span class="token variable">name</span> <span class="token keyword">in</span> <span class="token variable">names</span> <span class="token delimiter punctuation">%}</span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span><span class="token django language-django"><span class="token delimiter punctuation">{{</span> <span class="token variable">name</span><span class="token operator">|</span><span class="token filter function">upper</span> <span class="token delimiter punctuation">}}</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span>
+<span class="token django language-django"><span class="token delimiter punctuation">{%</span> <span class="token tag keyword">endfor</span> <span class="token delimiter punctuation">%}</span></span>
+</code></pre></div>
+<p>Így minden név nagybetűsen jelenik meg.</p>
+<hr>
+<h1 id="20-for-és-url-ek">20. <code>for</code> és URL-ek</h1>
+<p>A ciklusban létrehozott objektum adatait URL-generáláshoz is felhasználhatjuk:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Django/Jinja2"><pre data-mdv-highlighted="1" data-lang="Django/Jinja2"><code class="language-django"><span class="token django language-django"><span class="token delimiter punctuation">{%</span> <span class="token tag keyword">for</span> <span class="token variable">book</span> <span class="token keyword">in</span> <span class="token variable">books</span> <span class="token delimiter punctuation">%}</span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>a</span> <span class="token attr-name">href</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span><span class="token django language-django"><span class="token delimiter punctuation">{%</span> <span class="token tag keyword">url</span> <span class="token string">'book-detail'</span> <span class="token variable">book</span><span class="token punctuation">.</span><span class="token variable">id</span> <span class="token delimiter punctuation">%}</span></span><span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>
+        <span class="token django language-django"><span class="token delimiter punctuation">{{</span> <span class="token variable">book</span><span class="token punctuation">.</span><span class="token variable">title</span> <span class="token delimiter punctuation">}}</span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>a</span><span class="token punctuation">&gt;</span></span>
+<span class="token django language-django"><span class="token delimiter punctuation">{%</span> <span class="token tag keyword">endfor</span> <span class="token delimiter punctuation">%}</span></span>
+</code></pre></div>
+<p>Így minden könyvhöz külön hivatkozás készül.</p>
+<hr>
+<h1 id="21-fontos-különbség-a-python-for-ciklushoz-képest">21. Fontos különbség a Python <code>for</code> ciklushoz képest</h1>
+<p>Pythonban például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Python"><pre data-mdv-highlighted="1" data-lang="Python"><code class="language-python"><span class="token keyword">for</span> book <span class="token keyword">in</span> books<span class="token punctuation">:</span>
+    <span class="token keyword">print</span><span class="token punctuation">(</span>book<span class="token punctuation">)</span>
+</code></pre></div>
+<p>DTL-ben:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Django/Jinja2"><pre data-mdv-highlighted="1" data-lang="Django/Jinja2"><code class="language-django"><span class="token django language-django"><span class="token delimiter punctuation">{%</span> <span class="token tag keyword">for</span> <span class="token variable">book</span> <span class="token keyword">in</span> <span class="token variable">books</span> <span class="token delimiter punctuation">%}</span></span>
+    <span class="token django language-django"><span class="token delimiter punctuation">{{</span> <span class="token variable">book</span> <span class="token delimiter punctuation">}}</span></span>
+<span class="token django language-django"><span class="token delimiter punctuation">{%</span> <span class="token tag keyword">endfor</span> <span class="token delimiter punctuation">%}</span></span>
+</code></pre></div>
+<p>A működés hasonló, de a DTL <code>for</code> szerkezete <strong>nem általános célú programozási ciklus</strong>.</p>
+<p>A célja elsősorban az, hogy egy adatszerkezet elemeiből <strong>HTML-t állítsunk elő</strong>.</p>
+<hr>
+<h1 id="összefoglalás">Összefoglalás</h1>
+<p>A DTL <code>for</code> szerkezetének alapformája:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Django/Jinja2"><pre data-mdv-highlighted="1" data-lang="Django/Jinja2"><code class="language-django"><span class="token django language-django"><span class="token delimiter punctuation">{%</span> <span class="token tag keyword">for</span> <span class="token variable">elem</span> <span class="token keyword">in</span> <span class="token variable">elemek</span> <span class="token delimiter punctuation">%}</span></span>
+    ...
+<span class="token django language-django"><span class="token delimiter punctuation">{%</span> <span class="token tag keyword">endfor</span> <span class="token delimiter punctuation">%}</span></span>
+</code></pre></div>
+<p>Üres lista kezelése:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Django/Jinja2"><pre data-mdv-highlighted="1" data-lang="Django/Jinja2"><code class="language-django"><span class="token django language-django"><span class="token delimiter punctuation">{%</span> <span class="token tag keyword">for</span> <span class="token variable">elem</span> <span class="token keyword">in</span> <span class="token variable">elemek</span> <span class="token delimiter punctuation">%}</span></span>
+    ...
+<span class="token django language-django"><span class="token delimiter punctuation">{%</span> <span class="token tag keyword">empty</span> <span class="token delimiter punctuation">%}</span></span>
+    ...
+<span class="token django language-django"><span class="token delimiter punctuation">{%</span> <span class="token tag keyword">endfor</span> <span class="token delimiter punctuation">%}</span></span>
+</code></pre></div>
+<p>A ciklusban használható fontosabb <code>forloop</code> változók:</p>
+<table>
+<thead>
+<tr>
+<th>Változó</th>
+<th>Jelentése</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>forloop.counter</code></td>
+<td>Sorszám 1-től</td>
+</tr>
+<tr>
+<td><code>forloop.counter0</code></td>
+<td>Sorszám 0-tól</td>
+</tr>
+<tr>
+<td><code>forloop.revcounter</code></td>
+<td>Hátralévő sorszám 1-től</td>
+</tr>
+<tr>
+<td><code>forloop.revcounter0</code></td>
+<td>Hátralévő sorszám 0-tól</td>
+</tr>
+<tr>
+<td><code>forloop.first</code></td>
+<td>Első elem-e</td>
+</tr>
+<tr>
+<td><code>forloop.last</code></td>
+<td>Utolsó elem-e</td>
+</tr>
+<tr>
+<td><code>forloop.parentloop</code></td>
+<td>Külső ciklus <code>forloop</code> objektuma</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Röviden: a DTL <code>for</code> szerkezetével listák, QuerySet-ek, objektumok és más bejárható adatok elemein mehetünk végig, és minden elemhez dinamikusan HTML-t generálhatunk.</strong></p>
+<hr>
+<h1 id="20-feladat-megoldás-nélkül">20 feladat – megoldás nélkül</h1>
+<h3 id="1-feladat">1. feladat</h3>
+<p>Hozz létre a view-ban egy <code>books</code> nevű listát öt könyvcímmel.</p>
+<p>A template-ben <code>for</code> ciklussal jelenítsd meg az összes könyv címét egy-egy <code>&lt;li&gt;</code> elemben.</p>
+<hr>
+<h3 id="2-feladat">2. feladat</h3>
+<p>Hozz létre egy <code>students</code> listát öt hallgató nevével.</p>
+<p>Jelenítsd meg a neveket egy rendezett <code>&lt;ol&gt;</code> listában.</p>
+<hr>
+<h3 id="3-feladat">3. feladat</h3>
+<p>Hozz létre egy <code>colors</code> listát több színnel.</p>
+<p>A template-ben jelenítsd meg az összes színt, és minden szín előtt jelenjen meg a ciklus sorszáma is.</p>
+<hr>
+<h3 id="4-feladat">4. feladat</h3>
+<p>Használd a <code>forloop.counter</code> változót arra, hogy egy könyvlista minden elemét a következő formában jelenítsd meg:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">1. Django alapok
+2. Python kezdőknek
+3. Webfejlesztés
+</code></pre></div>
+<hr>
+<h3 id="5-feladat">5. feladat</h3>
+<p>Használd a <code>forloop.counter0</code> változót egy lista elemeinek számozására úgy, hogy az első elem sorszáma <code>0</code> legyen.</p>
+<hr>
+<h3 id="6-feladat">6. feladat</h3>
+<p>Készíts egy <code>books</code> listát.</p>
+<p>A <code>forloop.first</code> segítségével az első könyv előtt jelenítsd meg:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Az első könyv:
+</code></pre></div>
+<hr>
+<h3 id="7-feladat">7. feladat</h3>
+<p>Készíts egy <code>books</code> listát.</p>
+<p>A <code>forloop.last</code> segítségével az utolsó könyv után jelenítsd meg:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Ez volt az utolsó könyv.
+</code></pre></div>
+<hr>
+<h3 id="8-feladat">8. feladat</h3>
+<p>Készíts egy <code>books</code> listát.</p>
+<p>Használd az <code>{% empty %}</code> szerkezetet úgy, hogy ha nincs egyetlen könyv sem, akkor jelenjen meg:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Nincs könyv az adatbázisban.
+</code></pre></div>
+<hr>
+<h3 id="9-feladat">9. feladat</h3>
+<p>Készíts egy <code>books</code> listát, amely szótárakat tartalmaz.</p>
+<p>Minden könyv rendelkezzen:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">title
+author
+price
+</code></pre></div>
+<p>kulccsal.</p>
+<p>A <code>for</code> ciklus jelenítse meg mindhárom adatot.</p>
+<hr>
+<h3 id="10-feladat">10. feladat</h3>
+<p>Készíts egy <code>products</code> listát.</p>
+<p>Minden termék rendelkezzen:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">name
+price
+available
+</code></pre></div>
+<p>adatokkal.</p>
+<p>A template jelenítse meg az összes terméket, és <code>if</code> segítségével jelezze, hogy elérhető-e.</p>
+<hr>
+<h3 id="11-feladat">11. feladat</h3>
+<p>Készíts egy <code>names</code> listát több névvel.</p>
+<p><code>for</code> ciklus segítségével jelenítsd meg az összes nevet nagybetűsen az <code>upper</code> filter használatával.</p>
+<hr>
+<h3 id="12-feladat">12. feladat</h3>
+<p>Készíts egy <code>numbers</code> listát öt számmal.</p>
+<p>A <code>forloop.counter</code> segítségével jelenítsd meg minden szám sorszámát és értékét.</p>
+<hr>
+<h3 id="13-feladat">13. feladat</h3>
+<p>Készíts egy <code>books</code> listát legalább öt könyvvel.</p>
+<p>A <code>forloop.revcounter</code> segítségével minden könyv mellett jelenítsd meg, hogy hányadik helyen van a lista végétől számítva.</p>
+<hr>
+<h3 id="14-feladat">14. feladat</h3>
+<p>Készíts egy kategóriákat tartalmazó listát, ahol minden kategóriához több könyv tartozik.</p>
+<p>Használj <strong>egymásba ágyazott <code>for</code> ciklusokat</strong>, hogy:</p>
+<ul>
+<li>először a kategória neve;</li>
+<li>alatta pedig a kategóriához tartozó könyvek</li>
+</ul>
+<p>jelenjenek meg.</p>
+<hr>
+<h3 id="15-feladat">15. feladat</h3>
+<p>Az előző feladathoz hasonlóan készíts beágyazott <code>for</code> ciklusokat.</p>
+<p>A belső ciklusban használd a:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Django/Jinja2"><pre data-mdv-highlighted="1" data-lang="Django/Jinja2"><code class="language-django">forloop.parentloop.counter
+</code></pre></div>
+<p>kifejezést a külső ciklus sorszámának megjelenítésére.</p>
+<hr>
+<h3 id="16-feladat">16. feladat</h3>
+<p>Készíts egy <code>books</code> listát Django <code>Book</code> objektumokkal.</p>
+<p>A template-ben jelenítsd meg minden könyv:</p>
+<ul>
+<li>címét;</li>
+<li>szerzőjét;</li>
+<li>árát.</li>
+</ul>
+<hr>
+<h3 id="17-feladat">17. feladat</h3>
+<p>Készíts egy <code>books</code> listát.</p>
+<p>A <code>for</code> ciklusban:</p>
+<ul>
+<li>jelenítsd meg a könyv címét;</li>
+<li>ha a könyv ára 10 000 Ft felett van, jelenítsd meg, hogy <strong>Drága könyv</strong>;</li>
+<li>egyébként jelenítsd meg, hogy <strong>Megfizethető könyv</strong>.</li>
+</ul>
+<hr>
+<h3 id="18-feladat">18. feladat</h3>
+<p>Készíts egy <code>books</code> listát.</p>
+<p>Minden könyvhöz készíts egy Django URL-re mutató hivatkozást a:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Django/Jinja2"><pre data-mdv-highlighted="1" data-lang="Django/Jinja2"><code class="language-django"><span class="token django language-django"><span class="token delimiter punctuation">{%</span> <span class="token tag keyword">url</span> <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span> <span class="token delimiter punctuation">%}</span></span>
+</code></pre></div>
+<p>template tag segítségével.</p>
+<p>A hivatkozás szövege legyen a könyv címe.</p>
+<hr>
+<h3 id="19-feladat">19. feladat</h3>
+<p>Készíts egy könyvlistát, ahol minden könyv rendelkezik:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">title
+author
+price
+available
+</code></pre></div>
+<p>adatokkal.</p>
+<p>A template:</p>
+<ul>
+<li><code>for</code> ciklussal jelenítse meg a könyveket;</li>
+<li><code>forloop.counter</code> segítségével számozza őket;</li>
+<li><code>if</code> segítségével jelezze a készletállapotot;</li>
+<li><code>forloop.first</code> segítségével emelje ki az első könyvet;</li>
+<li><code>forloop.last</code> segítségével jelezze az utolsó könyvet.</li>
+</ul>
+<hr>
+<h3 id="20-feladat">20. feladat</h3>
+<p>Készíts egy összetettebb Django template-et egy könyvesbolt számára.</p>
+<p>A view adjon át egy <code>categories</code> listát, amelyben minden kategória több könyvet tartalmaz.</p>
+<p>A template:</p>
+<ul>
+<li>külső <code>for</code> ciklussal járja be a kategóriákat;</li>
+<li>belső <code>for</code> ciklussal járja be a könyveket;</li>
+<li>jelenítse meg a kategória nevét;</li>
+<li>jelenítse meg minden könyv címét, szerzőjét és árát;</li>
+<li><code>if</code> segítségével jelezze, hogy a könyv raktáron van-e;</li>
+<li><code>forloop.counter</code> segítségével számozza a könyveket;</li>
+<li><code>forloop.first</code> segítségével emelje ki az első könyvet;</li>
+<li><code>forloop.last</code> segítségével jelezze az utolsó könyvet;</li>
+<li><code>{% empty %}</code> segítségével kezelje az üres kategóriát;</li>
+<li><code>forloop.parentloop</code> segítségével jelenítse meg a külső ciklus sorszámát.</li>
+</ul>
+</div></article>
+</body>
+</html>
