@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-style="technical" data-wrap-code="on" style="--mdv-content-max: 1750px;">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>kerdes_12_valasz.md</title>
+<style>
+:root{--mdv-space-1: 4px;--mdv-space-2: 8px;--mdv-space-3: 12px;--mdv-space-4: 16px;--mdv-space-5: 20px;--mdv-space-6: 24px;--mdv-space-8: 32px;--mdv-font-sans: system-ui, -apple-system, blinkmacsystemfont, "Segoe UI", "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK JP", "Noto Sans CJK KR", "PingFang SC", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";--mdv-font-serif: "Iowan Old Style", "Palatino Linotype", palatino, "URW Palladio L", georgia, cambria, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK SC", "Noto Serif CJK JP";--mdv-font-mono: ui-monospace, sfmono-regular, "SF Mono", menlo, consolas, "Liberation Mono", "Courier New", monospace, "Noto Sans Mono CJK SC", fangsong, stfangsong;--mdv-font-body: var(--mdv-font-sans);--mdv-font-heading: var(--mdv-font-sans);--mdv-font-code: var(--mdv-font-mono);--mdv-radius-sm: 4px;--mdv-radius-md: 6px;--mdv-radius-lg: 12px;--mdv-radius-pill: 999px;--mdv-duration-fast: .12s}:root,:root[data-theme=light]{--mdv-color-bg: #fff;--mdv-color-text: #1f2937;--mdv-color-text-muted: #4b5563;--mdv-color-surface: #f3f4f6;--mdv-color-surface-hover: #e5e7eb;--mdv-color-border: #e5e7eb;--mdv-color-code-inline-bg: #e4e7eb;--mdv-color-table-stripe: #f8f9fa;--mdv-color-menu-bg: #f3f4f6;--mdv-color-icon: #dadee3;--mdv-color-icon-active: #bcc2cb;--mdv-color-icon-bg: #f4f5f6;--mdv-color-icon-bg-active: color-mix(in srgb, #f4f5f6 78%, transparent);--mdv-color-toc-bg: #f3f4f6;--mdv-color-accent: #3949ab;--mdv-color-accent-hover: #303f9f;--mdv-color-accent-contrast: #fff;--mdv-color-accent-soft: #e8eaf6;--mdv-color-danger: #dc2626;--mdv-color-danger-contrast: #fff;--mdv-color-focus-ring: #3949ab;--mdv-color-mark-bg: rgb(255 240 138 / .7);--mdv-color-warning-bg: #fff7ed;--mdv-color-warning-border: #f59e0b;--mdv-color-info-bg: #e8eaf6;--mdv-color-info-border: #3949ab;--mdv-color-tip-bg: #ecfdf5;--mdv-color-tip-border: #10b981;--mdv-color-danger-bg: #fef2f2;--mdv-color-note-bg: #f3f4f6}@media screen{:root[data-theme=dark]{--mdv-color-bg: #101013;--mdv-color-toc-bg: #06080a;--mdv-color-text: #e5e7eb;--mdv-color-text-muted: #9ca3af;--mdv-color-surface: #262626;--mdv-color-surface-hover: #3f3f46;--mdv-color-border: #3f3f46;--mdv-color-code-inline-bg: #3a3a42;--mdv-color-table-stripe: #262626;--mdv-color-menu-bg: #1e1e1e;--mdv-color-icon: #4b5563;--mdv-color-icon-active: #6b7280;--mdv-color-icon-bg: #2a2a30;--mdv-color-icon-bg-active: color-mix(in srgb, #2a2a30 78%, transparent);--mdv-color-accent: #7986cb;--mdv-color-accent-hover: #9fa8da;--mdv-color-accent-contrast: #1e1e1e;--mdv-color-accent-soft: #2c2f4a;--mdv-color-danger: #ef4444;--mdv-color-danger-contrast: #000;--mdv-color-focus-ring: #9fa8da;--mdv-color-mark-bg: rgb(250 204 21 / .35);--mdv-color-warning-bg: #3a2e15;--mdv-color-warning-border: #d97706;--mdv-color-info-bg: #252b48;--mdv-color-info-border: #7986cb;--mdv-color-tip-bg: #15331f;--mdv-color-tip-border: #34d399;--mdv-color-danger-bg: #4a1c1c;--mdv-color-note-bg: #26262e}}
+:root,:root[data-theme=light]{--mdv-syntax-comment: slategray;--mdv-syntax-punctuation: #999;--mdv-syntax-keyword: #07a;--mdv-syntax-string: #690;--mdv-syntax-number: #905;--mdv-syntax-function: #dd4a68;--mdv-syntax-class-name: #dd4a68;--mdv-syntax-tag: #905;--mdv-syntax-attr-name: #690;--mdv-syntax-attr-value: #07a;--mdv-syntax-operator: #9a6e3a;--mdv-syntax-variable: #e90;--mdv-syntax-property: #905;--mdv-syntax-builtin: #690;--mdv-syntax-regex: #e90;--mdv-syntax-deleted: #905;--mdv-syntax-inserted: #690}@media screen{:root[data-theme=dark]{--mdv-syntax-comment: hsl(30deg 20% 50%);--mdv-syntax-punctuation: inherit;--mdv-syntax-keyword: hsl(350deg 40% 70%);--mdv-syntax-string: hsl(75deg 70% 60%);--mdv-syntax-number: hsl(350deg 40% 70%);--mdv-syntax-function: inherit;--mdv-syntax-class-name: inherit;--mdv-syntax-tag: hsl(350deg 40% 70%);--mdv-syntax-attr-name: hsl(75deg 70% 60%);--mdv-syntax-attr-value: hsl(350deg 40% 70%);--mdv-syntax-operator: hsl(40deg 90% 60%);--mdv-syntax-variable: hsl(40deg 90% 60%);--mdv-syntax-property: hsl(350deg 40% 70%);--mdv-syntax-builtin: hsl(75deg 70% 60%);--mdv-syntax-regex: #e90;--mdv-syntax-deleted: red;--mdv-syntax-inserted: hsl(75deg 70% 60%)}}.mdv-root .token.comment,.mdv-root .token.prolog,.mdv-root .token.doctype,.mdv-root .token.cdata{font-style:italic;color:var(--mdv-syntax-comment)}.mdv-root .token.punctuation{color:var(--mdv-syntax-punctuation)}.mdv-root .token.namespace{opacity:.7}.mdv-root .token.property,.mdv-root .token.symbol{color:var(--mdv-syntax-property)}.mdv-root .token.boolean,.mdv-root .token.number,.mdv-root .token.constant{color:var(--mdv-syntax-number)}.mdv-root .token.selector,.mdv-root .token.string,.mdv-root .token.char,.mdv-root .token.attr-value{color:var(--mdv-syntax-string)}.mdv-root .token.atrule,.mdv-root .token.keyword,.mdv-root .token.important{color:var(--mdv-syntax-keyword)}.mdv-root .token.operator,.mdv-root .token.entity{color:var(--mdv-syntax-operator)}.mdv-root .token.url{color:var(--mdv-syntax-string)}.mdv-root .token.builtin{color:var(--mdv-syntax-builtin)}.mdv-root .token.function{color:var(--mdv-syntax-function)}.mdv-root .token.class-name{color:var(--mdv-syntax-class-name)}.mdv-root .token.regex{color:var(--mdv-syntax-regex)}.mdv-root .token.tag{color:var(--mdv-syntax-tag)}.mdv-root .token.attr-name{color:var(--mdv-syntax-attr-name)}.mdv-root .token.variable{color:var(--mdv-syntax-variable)}.mdv-root .token.deleted{color:var(--mdv-syntax-deleted)}.mdv-root .token.inserted{color:var(--mdv-syntax-inserted)}.mdv-root .token.important,.mdv-root .token.bold{font-weight:700}.mdv-root .token.italic{font-style:italic}
+:root[data-style=business]{--mdv-font-body: "Aptos", "Calibri", "Helvetica Neue", helvetica, arial, system-ui, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";--mdv-font-heading: "Aptos Display", "Aptos", "Calibri", "Helvetica Neue", helvetica, arial, system-ui, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC", sans-serif;--mdv-font-code: var(--mdv-font-mono)}:root[data-style=technical]{--mdv-font-body: var(--mdv-font-sans);--mdv-font-heading: var(--mdv-font-sans);--mdv-font-code: var(--mdv-font-mono)}:root[data-style=academic]{--mdv-font-body: "Charter", "Bitstream Charter", "Sitka Text", cambria, "Liberation Serif", georgia, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Noto Serif CJK SC";--mdv-font-heading: "Charter", "Bitstream Charter", "Sitka Text", cambria, "Liberation Serif", georgia, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Noto Serif CJK SC";--mdv-font-code: var(--mdv-font-mono)}:root[data-style=palatino]{--mdv-font-body: "Palatino", "Palatino Linotype", "Book Antiqua", "URW Palladio L", georgia, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Noto Serif CJK SC";--mdv-font-heading: "Palatino", "Palatino Linotype", "Book Antiqua", "URW Palladio L", georgia, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Noto Serif CJK SC";--mdv-font-code: var(--mdv-font-mono)}:root[data-style=heiti]{--mdv-font-body: "Heiti SC", "黑体", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", sans-serif, system-ui, "Apple Color Emoji", "Segoe UI Emoji";--mdv-font-heading: "Heiti SC", "黑体", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", sans-serif, system-ui;--mdv-font-code: var(--mdv-font-mono)}:root[data-style=mixed]{--mdv-font-body: -apple-system, blinkmacsystemfont, "Segoe UI", helvetica, arial, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", "Noto Sans CJK SC", "PingFang SC", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";--mdv-font-heading: -apple-system, blinkmacsystemfont, "Segoe UI", helvetica, arial, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", "Noto Sans CJK SC", "PingFang SC", sans-serif;--mdv-font-code: var(--mdv-font-mono)}:root[data-style=typewriter]{--mdv-font-body: "Courier Prime", "American Typewriter", "Courier New", courier, var(--mdv-font-mono), "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC";--mdv-font-heading: "Courier Prime", "American Typewriter", "Courier New", courier, var(--mdv-font-mono), "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC";--mdv-font-code: var(--mdv-font-mono)}:root[data-style=handwritten]{--mdv-font-body: "Caveat", "Bradley Hand", "Segoe Script", "Ink Free", "Marker Felt", "Comic Sans MS", cursive, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC";--mdv-font-heading: "Caveat", "Bradley Hand", "Segoe Script", "Ink Free", "Marker Felt", "Comic Sans MS", cursive, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC";--mdv-font-code: var(--mdv-font-mono)}
+html,body{margin:0;background-color:var(--mdv-color-bg)}html{--mdv-toc-width: 0;--mdv-gutter-left-offset: 0;--mdv-content-max: 800px}.mdv-root{box-sizing:border-box;margin-block:0;font-family:var(--mdv-font-body);font-size:calc(16px * var(--mdv-zoom, 1));line-height:1.6;color:var(--mdv-color-text);background-color:var(--mdv-color-bg)}.mdv-root .mdv-content{inline-size:min(100%,var(--mdv-content-max, 800px));margin-inline:auto;padding-block:2rem;padding-inline:1.5rem}.mdv-root *:not(:where(pre.mermaid *)),.mdv-root *:not(:where(pre.mermaid *)):before,.mdv-root *:not(:where(pre.mermaid *)):after{box-sizing:inherit}.mdv-root h1:not(:where(pre.mermaid *)),.mdv-root h2:not(:where(pre.mermaid *)),.mdv-root h3:not(:where(pre.mermaid *)),.mdv-root h4:not(:where(pre.mermaid *)),.mdv-root h5:not(:where(pre.mermaid *)),.mdv-root h6:not(:where(pre.mermaid *)){position:relative;margin-block:1.5em .5em;font-family:var(--mdv-font-heading);font-weight:600;line-height:1.25}.mdv-root h1:not(:where(pre.mermaid *)){font-size:2em}.mdv-root h2:not(:where(pre.mermaid *)){padding-block-end:.3em;font-size:1.5em;border-block-end:1px solid var(--mdv-color-border)}.mdv-root h3:not(:where(pre.mermaid *)){font-size:1.25em}.mdv-root h4:not(:where(pre.mermaid *)){font-size:1em}.mdv-root h5:not(:where(pre.mermaid *)){font-size:.875em}.mdv-root h6:not(:where(pre.mermaid *)){font-size:.85em;color:var(--mdv-color-text-muted)}.mdv-root p:not(:where(pre.mermaid *)),.mdv-root ul:not(:where(pre.mermaid *)),.mdv-root ol:not(:where(pre.mermaid *)),.mdv-root blockquote:not(:where(pre.mermaid *)){margin-block:0 1em}.mdv-root ul:not(:where(pre.mermaid *)),.mdv-root ol:not(:where(pre.mermaid *)){padding-inline-start:2em}.mdv-root li:not(:where(pre.mermaid *))+li:not(:where(pre.mermaid *)){margin-block-start:.25em}.mdv-root ol:not(:where(pre.mermaid *)) ol:not(:where(pre.mermaid *)){list-style-type:lower-roman}.mdv-root ol:not(:where(pre.mermaid *)) ol:not(:where(pre.mermaid *)) ol:not(:where(pre.mermaid *)){list-style-type:lower-alpha}.mdv-root blockquote:not(:where(pre.mermaid *)){margin-inline-start:0;padding-inline-start:1em;color:var(--mdv-color-text-muted);border-inline-start:.25em solid var(--mdv-color-border)}.mdv-root a:not(:where(pre.mermaid *)){color:var(--mdv-color-accent);text-decoration:none}.mdv-root a:not(:where(pre.mermaid *)):hover{text-decoration:underline}.mdv-root code:not(:where(pre.mermaid *)){padding-block:.2em;padding-inline:.4em;font-family:var(--mdv-font-code);font-size:85%;background-color:var(--mdv-color-code-inline-bg);border-radius:var(--mdv-radius-md)}.mdv-root pre:not(:where(pre.mermaid *)){position:relative;overflow:auto;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-code);font-size:85%;line-height:1.45;background-color:var(--mdv-color-surface);border-radius:var(--mdv-radius-md)}.mdv-root .mdv-code-block>pre:not(:where(pre.mermaid *)){padding-block-start:2em}.mdv-root pre:not(:where(pre.mermaid *)) code:not(:where(pre.mermaid *)){padding:0;font-size:100%;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;background-color:transparent;border-radius:0}.mdv-root .mdv-code-block{position:relative;display:block}.mdv-root ol+.mdv-code-block:has(+ol),.mdv-root ol+.mdv-code-block:has(+ul),.mdv-root ul+.mdv-code-block:has(+ol),.mdv-root ul+.mdv-code-block:has(+ul),.mdv-root ol+pre:not(.mermaid):has(+ol),.mdv-root ol+pre:not(.mermaid):has(+ul),.mdv-root ul+pre:not(.mermaid):has(+ol),.mdv-root ul+pre:not(.mermaid):has(+ul){margin-inline-start:2em}.mdv-root .mdv-code-block[data-lang]:before{position:absolute;z-index:1;inset-block-start:.5em;inset-inline-end:.5em;content:attr(data-lang);pointer-events:none;font-family:var(--mdv-font-sans);font-size:11px;font-weight:500;line-height:1;color:var(--mdv-color-text-muted);letter-spacing:.02em;text-transform:none}.mdv-root .mdv-code-block>.mdv-code-copy{position:absolute;inset-block-end:.5em;inset-inline-end:.5em;display:inline-flex;align-items:center;justify-content:center;inline-size:28px;block-size:28px;padding:0;color:var(--mdv-color-text-muted);cursor:pointer;background-color:var(--mdv-color-bg);border:1px solid var(--mdv-color-border);border-radius:var(--mdv-radius-md);opacity:0;transition:opacity var(--mdv-duration-fast) ease,color var(--mdv-duration-fast) ease,background-color var(--mdv-duration-fast) ease}.mdv-root .mdv-code-block:hover>.mdv-code-copy,.mdv-root .mdv-code-block>.mdv-code-copy:focus-visible{opacity:1}.mdv-root .mdv-code-block>.mdv-code-copy:hover{color:var(--mdv-color-text);background-color:var(--mdv-color-surface-hover)}.mdv-root .mdv-code-block>.mdv-code-copy:focus-visible{outline:2px solid var(--mdv-color-focus-ring);outline-offset:2px}.mdv-root .mdv-code-block>.mdv-code-copy.is-copied{color:var(--mdv-color-accent);border-color:var(--mdv-color-accent)}.mdv-root .mdv-code-block>.mdv-code-copy.is-failed{color:var(--mdv-color-danger);border-color:var(--mdv-color-danger)}.mdv-root .mdv-code-block>.mdv-code-copy svg{display:block}@media (hover: none){.mdv-root .mdv-code-block>.mdv-code-copy{opacity:1}}[data-wrap-code=off] .mdv-root pre:not(:where(pre.mermaid *)) code:not(:where(pre.mermaid *)){white-space:pre;overflow-wrap:normal;word-break:normal}.mdv-root table:not(:where(pre.mermaid *)){display:block;overflow:auto;margin-block-end:1em;border-collapse:collapse;border-spacing:0}.mdv-root table:not(:where(pre.mermaid *)) th:not(:where(pre.mermaid *)),.mdv-root table:not(:where(pre.mermaid *)) td:not(:where(pre.mermaid *)){padding-block:.4em;padding-inline:.75em;border:1px solid var(--mdv-color-border)}.mdv-root table:not(:where(pre.mermaid *)) th:not(:where(pre.mermaid *)){font-weight:600}.mdv-root tbody:not(:where(pre.mermaid *)) tr:not(:where(pre.mermaid *)):nth-child(2n){background-color:var(--mdv-color-table-stripe)}.mdv-root hr:not(:where(pre.mermaid *)){block-size:1px;margin-block:1.5em;background-color:var(--mdv-color-border);border:0}.mdv-root img:not(:where(pre.mermaid *)){max-inline-size:100%;block-size:auto}.mdv-root svg.mdv-inline-svg{max-inline-size:100%;block-size:auto}.mdv-root .mdv-broken-image{display:inline-flex;flex-direction:column;gap:var(--mdv-space-1);align-items:center;max-inline-size:100%;padding-block:var(--mdv-space-3);padding-inline:var(--mdv-space-4);font-family:var(--mdv-font-sans);color:var(--mdv-color-text-muted);text-align:center;vertical-align:middle;background-color:var(--mdv-color-surface);border:1px dashed var(--mdv-color-border);border-radius:var(--mdv-radius-md)}.mdv-root .mdv-broken-image__icon{display:inline-flex;color:var(--mdv-color-text-muted)}.mdv-root .mdv-broken-image__label{font-size:.85em;font-weight:600}.mdv-root .mdv-broken-image__alt{font-size:.85em;font-style:italic}.mdv-root .mdv-broken-image__url{max-inline-size:100%;overflow-wrap:anywhere;font-family:var(--mdv-font-code, monospace);font-size:.75em;opacity:.85}.mdv-root .mdv-heading-anchor{position:absolute;inset-inline-end:100%;display:inline-block;padding-inline-end:.25em;font-family:inherit;font-size:inherit;font-style:inherit;font-weight:inherit;line-height:inherit;color:#e5e7eb;text-decoration:none;vertical-align:baseline;background:transparent;opacity:0;transition:opacity var(--mdv-duration-fast) ease}.mdv-root .mdv-heading-anchor:hover{opacity:1}.mdv-root .mdv-heading-anchor:hover,.mdv-root .mdv-heading-anchor:focus,.mdv-root .mdv-heading-anchor:active,.mdv-root .mdv-heading-anchor:visited{color:#e5e7eb;text-decoration:none;background:transparent;outline:none}.mdv-root .mdv-heading-anchor:focus-visible{outline:2px solid var(--mdv-color-focus-ring);outline-offset:2px}[data-theme=dark] .mdv-root .mdv-heading-anchor{color:#3f3f46}.mdv-root h1:hover .mdv-heading-anchor,.mdv-root h2:hover .mdv-heading-anchor,.mdv-root h3:hover .mdv-heading-anchor,.mdv-root h4:hover .mdv-heading-anchor,.mdv-root h5:hover .mdv-heading-anchor,.mdv-root h6:hover .mdv-heading-anchor{opacity:1}[data-theme=dark] .mdv-root .mdv-heading-anchor:hover,[data-theme=dark] .mdv-root .mdv-heading-anchor:focus,[data-theme=dark] .mdv-root .mdv-heading-anchor:active,[data-theme=dark] .mdv-root .mdv-heading-anchor:visited{color:#3f3f46}.mdv-root .md-task-list-item{list-style:none;padding-inline-start:0;margin-inline-start:-1.25em}.mdv-root .md-task-marker{display:inline-block;inline-size:14px;block-size:14px;margin-inline-end:.5em;vertical-align:-2px;background-color:transparent;border:1px solid var(--mdv-color-border);border-radius:3px}.mdv-root .md-task-marker--checked{position:relative;background-color:var(--mdv-color-accent);border-color:var(--mdv-color-accent)}.mdv-root .md-task-marker--checked:after{position:absolute;inset-block-start:1px;inset-inline-start:4px;inline-size:4px;block-size:8px;content:"";border-block-end:2px solid var(--mdv-color-accent-contrast);border-inline-end:2px solid var(--mdv-color-accent-contrast);transform:rotate(45deg)}.mdv-root mark:not(:where(pre.mermaid *)){padding-inline:.15em;color:inherit;background-color:var(--mdv-color-mark-bg);border-radius:2px}.mdv-root ins:not(:where(pre.mermaid *)){text-decoration:underline;text-decoration-color:currentcolor}.mdv-root kbd:not(:where(pre.mermaid *)){padding-block:.1em;padding-inline:.4em;font-family:var(--mdv-font-code);font-size:.85em;background-color:var(--mdv-color-surface);border:1px solid var(--mdv-color-border);border-radius:3px}.mdv-root sub:not(:where(pre.mermaid *)),.mdv-root sup:not(:where(pre.mermaid *)){font-size:.75em;line-height:0}.mdv-root sub:not(:where(pre.mermaid *)){vertical-align:sub}.mdv-root sup:not(:where(pre.mermaid *)){vertical-align:super}.mdv-root abbr:not(:where(pre.mermaid *))[title]{cursor:help;text-decoration:underline dotted}.mdv-root dl:not(:where(pre.mermaid *)){margin-block:0 1em}.mdv-root dt:not(:where(pre.mermaid *)){margin-block-start:.5em;font-weight:600}.mdv-root dd:not(:where(pre.mermaid *)){margin-block-start:.25em;margin-inline-start:1.5em}.mdv-root details:not(:where(pre.mermaid *)){margin-block:1em}.mdv-root summary:not(:where(pre.mermaid *)){font-weight:600;cursor:pointer}.mdv-root .footnotes{padding-block-start:1em;margin-block-start:2em;font-size:.9em;color:var(--mdv-color-text-muted);border-block-start:1px solid var(--mdv-color-border)}.mdv-root .footnotes-sep{display:none}.mdv-root .footnotes-list{padding-inline-start:0;margin-block:0;list-style:none}.mdv-root .footnote-item{padding-inline-start:0}.mdv-root .footnote-item>p:not(:where(pre.mermaid *)){margin-block:0 .5em}.mdv-root .footnote-backref{color:var(--mdv-color-accent);text-decoration:none}.mdv-root .footnote-backref:hover{text-decoration:none}.mdv-root .md-container{padding-block:.5em;padding-inline:1.25em;margin-block:1em;border-inline-start:4px solid var(--mdv-color-border);border-radius:var(--mdv-radius-md)}.mdv-root .md-container>:first-child{margin-block-start:0}.mdv-root .md-container>:last-child{margin-block-end:0}.mdv-root .md-container:before{display:inline-flex;margin-inline-end:.4em;font-weight:600}.mdv-root .md-container__title{display:inline-block;margin:0 0 .5em;font-weight:600}.mdv-root .md-container:not(:has(.md-container__title))>:first-child{margin-block-start:.5em}.mdv-root .md-container--warning{background-color:var(--mdv-color-warning-bg);border-inline-start-color:var(--mdv-color-warning-border)}.mdv-root .md-container--warning:before{content:"⚠️"}.mdv-root .md-container--info{background-color:var(--mdv-color-info-bg);border-inline-start-color:var(--mdv-color-info-border)}.mdv-root .md-container--info:before{content:"ℹ️"}.mdv-root .md-container--tip{background-color:var(--mdv-color-tip-bg);border-inline-start-color:var(--mdv-color-tip-border)}.mdv-root .md-container--tip:before{content:"💡"}.mdv-root .md-container--danger{background-color:var(--mdv-color-danger-bg);border-inline-start-color:var(--mdv-color-danger)}.mdv-root .md-container--danger:before{content:"🚨"}.mdv-root .md-container--note{background-color:var(--mdv-color-note-bg);border-inline-start-color:var(--mdv-color-text-muted)}.mdv-root .md-container--note:before{content:"📝"}.mdv-root .mdv-frontmatter>summary:not(:where(pre.mermaid *)){font-weight:400}.mdv-root .mdv-footnote-highlight{padding-block:4px;padding-inline:8px;margin-block:-4px;margin-inline:-8px;border-radius:var(--mdv-radius-md);box-shadow:0 0 0 2px var(--mdv-color-accent);transition:box-shadow var(--mdv-duration-fast) ease}
+.mdv-root *:not(pre.mermaid *){box-sizing:border-box}.mdv-root pre.mermaid[data-processed=true]{margin-block:1.5rem;padding:0;font-family:initial;line-height:initial;letter-spacing:initial;text-align:center;background:none;cursor:zoom-in}.mdv-root pre.mermaid[data-processed=true] svg{display:block;max-inline-size:100%;block-size:auto;margin-inline:auto}.mdv-root .mdv-mermaid-error{margin-block:.5em 0;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-body);text-align:start;background-color:var(--mdv-color-danger-bg, rgb(255 103 103 / .08));border:1px solid var(--mdv-color-danger, #ff6767);border-radius:var(--mdv-radius-md, 6px);cursor:default}.mdv-root .mdv-mermaid-error pre{margin-block:.5em 0;padding:0;font-family:var(--mdv-font-code, monospace);font-size:.85em;white-space:pre-wrap;background:none}
+.mdv-root pre.mdv-graphviz[data-processed=true]{margin-block:1.5rem;padding:0;font-family:initial;line-height:initial;letter-spacing:initial;text-align:center;background:none;cursor:zoom-in}.mdv-root pre.mdv-graphviz[data-processed=true] svg{display:block;max-inline-size:100%;block-size:auto;margin-inline:auto}.mdv-root .mdv-graphviz-error{margin-block:.5em 0;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-body);text-align:start;background-color:var(--mdv-color-danger-bg, rgb(255 103 103 / .08));border:1px solid var(--mdv-color-danger, #ff6767);border-radius:var(--mdv-radius-md, 6px);cursor:default}.mdv-root .mdv-graphviz-error pre{margin-block:.5em 0;padding:0;font-family:var(--mdv-font-code, monospace);font-size:.85em;white-space:pre-wrap;background:none}
+.mdv-root pre.mdv-vega[data-processed=true],.mdv-root pre.mdv-vega-lite[data-processed=true]{margin-block:1.5rem;padding:0;font-family:initial;line-height:initial;letter-spacing:initial;text-align:center;background:none;cursor:zoom-in}.mdv-root pre.mdv-vega[data-processed=true] svg,.mdv-root pre.mdv-vega-lite[data-processed=true] svg{display:block;max-inline-size:100%;block-size:auto;margin-inline:auto}.mdv-root .mdv-vega-error,.mdv-root .mdv-vega-lite-error{margin-block:.5em 0;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-body);text-align:start;background-color:var(--mdv-color-danger-bg, rgb(255 103 103 / .08));border:1px solid var(--mdv-color-danger, #ff6767);border-radius:var(--mdv-radius-md, 6px);cursor:default}.mdv-root .mdv-vega-error pre,.mdv-root .mdv-vega-lite-error pre{margin-block:.5em 0;padding:0;font-family:var(--mdv-font-code, monospace);font-size:.85em;white-space:pre-wrap;background:none}
+.mdv-root span.mdv-math-inline{display:inline-block;overflow:visible;color:var(--mdv-color-text);padding-inline-end:.3em;font-family:var(--mdv-font-code, monospace)}.mdv-root span.mdv-math-inline[data-processed=true]{font-family:inherit}.mdv-root pre.mdv-math-block{display:block;margin-block:1.5rem;padding:0;padding-inline-end:.5em;overflow:visible;font-family:var(--mdv-font-code, monospace);font-size:1.1em;line-height:1.4;color:var(--mdv-color-text);text-align:center;background:none}.mdv-root pre.mdv-math-block[data-processed=true]{font-family:inherit;cursor:zoom-in}.mdv-root div.mdv-math-mathml{display:block;margin-block:1.5rem;overflow:visible;font-size:1.1em;color:var(--mdv-color-text);text-align:center}.mdv-root div.mdv-math-mathml[data-processed=true]{cursor:zoom-in}.mdv-root span.mdv-math-inline svg{display:inline-block;max-inline-size:100%;block-size:auto;overflow:visible}.mdv-root pre.mdv-math-block svg,.mdv-root div.mdv-math-mathml svg{display:block;max-inline-size:100%;block-size:auto;margin-inline:auto}.mdv-root mjx-container{overflow:visible;font-family:inherit;color:inherit}.mdv-root mjx-container[display=true]{display:block;margin-inline:auto}.mdv-root span.mdv-math-inline:empty,.mdv-root pre.mdv-math-block:empty,.mdv-root div.mdv-math-mathml:empty{display:none}.mdv-root .mdv-math-error{margin-block:.5em 0;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-body);text-align:start;background-color:var(--mdv-color-danger-bg, rgb(255 103 103 / .08));border:1px solid var(--mdv-color-danger, #ff6767);border-radius:var(--mdv-radius-md, 6px);cursor:default}.mdv-root .mdv-math-error pre{margin-block:.5em 0;padding:0;font-family:var(--mdv-font-code, monospace);font-size:.85em;white-space:pre-wrap;background:none}
+@media print{@page{size:a4 portrait}.viewer,.viewer.has-sidebar{display:block;padding-inline:0!important;padding-block:0!important;min-block-size:0;--mdv-toc-width: 0 !important;--mdv-gutter-left-offset: 0 !important}.viewer>*:not(#mdv-root){display:none!important}.gutter,.toolbar,.menu,.submenu,.overlay,.toc,nav.toc,.resize-handle,.anchor{display:none!important}.mdv-heading-anchor,.mdv-code-copy{display:none!important}.mdv-root,#mdv-root{inline-size:auto}.mdv-content{--mdv-content-max: none;inline-size:100%!important;max-inline-size:none!important;margin-inline:0!important}}
+
+/* I-25 export-only: click-to-zoom неработоспособен в самодостаточном файле
+   (нет SW/JS), поэтому возвращаем диаграммам/формулам обычный курсор. */
+.mdv-root .mdv-mermaid[data-processed='true'],
+.mdv-root pre.mermaid[data-processed='true'],
+.mdv-root pre.mdv-graphviz[data-processed='true'],
+.mdv-root pre.mdv-vega[data-processed='true'],
+.mdv-root pre.mdv-vega-lite[data-processed='true'],
+.mdv-root pre.mdv-math-block[data-processed='true'],
+.mdv-root div.mdv-math-mathml[data-processed='true'],
+.mdv-root .mdv-mermaid[data-processed='true'] svg,
+.mdv-root pre.mermaid[data-processed='true'] svg,
+.mdv-root pre.mdv-graphviz[data-processed='true'] svg,
+.mdv-root pre.mdv-vega[data-processed='true'] svg,
+.mdv-root pre.mdv-vega-lite[data-processed='true'] svg,
+.mdv-root pre.mdv-math-block[data-processed='true'] svg,
+.mdv-root div.mdv-math-mathml[data-processed='true'] svg {
+  cursor: default !important;
+}
+</style>
+</head>
+<body>
+<article class="mdv-root"><div class="mdv-content"><h1 id="mit-lehet-tudni-a-pytest-tesztelési-keretrendszerről">Mit lehet tudni a <code>pytest</code> tesztelési keretrendszerről?</h1>
+<p>A <strong>pytest</strong> egy nyílt forráskódú Python tesztelési keretrendszer, amellyel egyszerűen írhatunk automatizált teszteket.</p>
+<p>Leggyakoribb felhasználási területei:</p>
+<ul>
+<li>Unit tesztek</li>
+<li>Integrációs tesztek</li>
+<li>API tesztek</li>
+<li>Adatbázis tesztek</li>
+<li>Django és Flask alkalmazások tesztelése</li>
+</ul>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Python kód
+
+↓
+
+pytest
+
+↓
+
+Tesztek futása
+
+↓
+
+Pass vagy Fail
+</code></pre></div>
+<p>A pytest egyik legnagyobb előnye, hogy kevés előkészítést igényel, és természetes Python szintaxist használ.</p>
+<hr>
+<h1 id="rövid-történet">Rövid történet</h1>
+<ul>
+<li>2004 körül jelent meg.</li>
+<li>A Python közösség fejlesztette.</li>
+<li>Ma a Python ökoszisztéma egyik legismertebb tesztkeretrendszere.</li>
+</ul>
+<p>Gyakran a beépített <code>unittest</code> modernebb alternatívájaként használják.</p>
+<hr>
+<h1 id="telepítés">Telepítés</h1>
+<p>Telepítés <code>pip</code> segítségével.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Bash"><pre data-mdv-highlighted="1" data-lang="Bash"><code class="language-bash">pip <span class="token function">install</span> pytest
+</code></pre></div>
+<p>Ellenőrzés.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Bash"><pre data-mdv-highlighted="1" data-lang="Bash"><code class="language-bash">pytest <span class="token parameter variable">--version</span>
+</code></pre></div>
+<hr>
+<h1 id="projektstruktúra">Projektstruktúra</h1>
+<p>Tipikus felépítés.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">projekt/
+
+├── app/
+
+│   └── math.py
+
+├── tests/
+
+│   └── test_math.py
+
+└── pyproject.toml
+</code></pre></div>
+<p>A <code>tests</code> mappában helyezzük el a teszteket.</p>
+<hr>
+<h1 id="első-függvény">Első függvény</h1>
+<p><code>math.py</code></p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Python"><pre data-mdv-highlighted="1" data-lang="Python"><code class="language-python"><span class="token keyword">def</span> <span class="token function">osszead</span><span class="token punctuation">(</span>a<span class="token punctuation">,</span>b<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token keyword">return</span> a<span class="token operator">+</span>b
+</code></pre></div>
+<hr>
+<h1 id="első-pytest-teszt">Első pytest teszt</h1>
+<p><code>test_math.py</code></p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Python"><pre data-mdv-highlighted="1" data-lang="Python"><code class="language-python"><span class="token keyword">from</span> app<span class="token punctuation">.</span>math <span class="token keyword">import</span> osszead
+
+<span class="token keyword">def</span> <span class="token function">test_osszead</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+
+    <span class="token keyword">assert</span> osszead<span class="token punctuation">(</span><span class="token number">2</span><span class="token punctuation">,</span><span class="token number">3</span><span class="token punctuation">)</span><span class="token operator">==</span><span class="token number">5</span>
+</code></pre></div>
+<p>Futtatás.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Bash"><pre data-mdv-highlighted="1" data-lang="Bash"><code class="language-bash">pytest
+</code></pre></div>
+<p>A pytest automatikusan felismeri a <code>test_</code> előtagú fájlokat és függvényeket.</p>
+<hr>
+<h1 id="hogyan-működik-az-assert">Hogyan működik az <code>assert</code>?</h1>
+<p>A pytest a Python beépített <code>assert</code> utasítását használja.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Python"><pre data-mdv-highlighted="1" data-lang="Python"><code class="language-python"><span class="token keyword">assert</span> <span class="token number">2</span><span class="token operator">+</span><span class="token number">3</span><span class="token operator">==</span><span class="token number">5</span>
+</code></pre></div>
+<p>Sikertelen esetben részletes hibát ír ki.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Eredmény: 4
+
+Várt: 5
+</code></pre></div>
+<p>Ez sokkal olvashatóbbá teszi a hibakeresést.</p>
+<hr>
+<h1 id="több-teszt">Több teszt</h1>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Python"><pre data-mdv-highlighted="1" data-lang="Python"><code class="language-python"><span class="token keyword">def</span> <span class="token function">test_osszead</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token keyword">assert</span> <span class="token number">2</span><span class="token operator">+</span><span class="token number">3</span><span class="token operator">==</span><span class="token number">5</span>
+
+<span class="token keyword">def</span> <span class="token function">test_kivon</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token keyword">assert</span> <span class="token number">5</span><span class="token operator">-</span><span class="token number">2</span><span class="token operator">==</span><span class="token number">3</span>
+</code></pre></div>
+<p>A pytest külön futtatja őket.</p>
+<hr>
+<h1 id="tesztosztályok">Tesztosztályok</h1>
+<p>Nem kötelező osztályt használni, de lehet.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Python"><pre data-mdv-highlighted="1" data-lang="Python"><code class="language-python"><span class="token keyword">class</span> <span class="token class-name">TestMath</span><span class="token punctuation">:</span>
+
+    <span class="token keyword">def</span> <span class="token function">test_osszead</span><span class="token punctuation">(</span>self<span class="token punctuation">)</span><span class="token punctuation">:</span>
+        <span class="token keyword">assert</span> <span class="token number">2</span><span class="token operator">+</span><span class="token number">2</span><span class="token operator">==</span><span class="token number">4</span>
+</code></pre></div>
+<p>Ez csoportosításra hasznos.</p>
+<hr>
+<h1 id="határérték-tesztelése">Határérték tesztelése</h1>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Python"><pre data-mdv-highlighted="1" data-lang="Python"><code class="language-python"><span class="token keyword">def</span> <span class="token function">test_nulla</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token keyword">assert</span> <span class="token number">0</span><span class="token operator">+</span><span class="token number">0</span><span class="token operator">==</span><span class="token number">0</span>
+</code></pre></div>
+<p>Negatív szám.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Python"><pre data-mdv-highlighted="1" data-lang="Python"><code class="language-python"><span class="token keyword">def</span> <span class="token function">test_negativ</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token keyword">assert</span> <span class="token operator">-</span><span class="token number">1</span><span class="token operator">+</span><span class="token number">1</span><span class="token operator">==</span><span class="token number">0</span>
+</code></pre></div>
+<p>Ez jól kapcsolódik a korábban tanult <strong>Határérték-elemzéshez</strong>.</p>
+<hr>
+<h1 id="kivételek-tesztelése">Kivételek tesztelése</h1>
+<p>Függvény.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Python"><pre data-mdv-highlighted="1" data-lang="Python"><code class="language-python"><span class="token keyword">def</span> <span class="token function">oszt</span><span class="token punctuation">(</span>a<span class="token punctuation">,</span>b<span class="token punctuation">)</span><span class="token punctuation">:</span>
+
+    <span class="token keyword">if</span> b<span class="token operator">==</span><span class="token number">0</span><span class="token punctuation">:</span>
+        <span class="token keyword">raise</span> ValueError<span class="token punctuation">(</span><span class="token punctuation">)</span>
+
+    <span class="token keyword">return</span> a<span class="token operator">/</span>b
+</code></pre></div>
+<p>Teszt.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Python"><pre data-mdv-highlighted="1" data-lang="Python"><code class="language-python"><span class="token keyword">import</span> pytest
+
+<span class="token keyword">def</span> <span class="token function">test_nullaval_osztas</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+
+    <span class="token keyword">with</span> pytest<span class="token punctuation">.</span>raises<span class="token punctuation">(</span>ValueError<span class="token punctuation">)</span><span class="token punctuation">:</span>
+
+        oszt<span class="token punctuation">(</span><span class="token number">5</span><span class="token punctuation">,</span><span class="token number">0</span><span class="token punctuation">)</span>
+</code></pre></div>
+<p>Ez a pytest egyik leggyakrabban használt funkciója.</p>
+<hr>
+<h1 id="fixture-fogalma">Fixture fogalma</h1>
+<p>A <strong>Fixture</strong> előkészíti a tesztkörnyezetet.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Fixture
+
+↓
+
+Teszt
+
+↓
+
+Takarítás
+</code></pre></div>
+<p>Ez megfelel az AAA minta <strong>Arrange</strong> részének.</p>
+<hr>
+<h1 id="egyszerű-fixture">Egyszerű Fixture</h1>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Python"><pre data-mdv-highlighted="1" data-lang="Python"><code class="language-python"><span class="token keyword">import</span> pytest
+
+<span class="token decorator annotation punctuation">@pytest<span class="token punctuation">.</span>fixture</span>
+<span class="token keyword">def</span> <span class="token function">user</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+
+    <span class="token keyword">return</span> <span class="token string">"Péter"</span>
+</code></pre></div>
+<p>Használat.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Python"><pre data-mdv-highlighted="1" data-lang="Python"><code class="language-python"><span class="token keyword">def</span> <span class="token function">test_user</span><span class="token punctuation">(</span>user<span class="token punctuation">)</span><span class="token punctuation">:</span>
+
+    <span class="token keyword">assert</span> user<span class="token operator">==</span><span class="token string">"Péter"</span>
+</code></pre></div>
+<p>A pytest automatikusan átadja a Fixture értékét.</p>
+<hr>
+<h1 id="több-fixture">Több Fixture</h1>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Python"><pre data-mdv-highlighted="1" data-lang="Python"><code class="language-python"><span class="token decorator annotation punctuation">@pytest<span class="token punctuation">.</span>fixture</span>
+<span class="token keyword">def</span> <span class="token function">db</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token keyword">return</span> <span class="token punctuation">{</span><span class="token punctuation">}</span>
+</code></pre></div>
+<p>Majd.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Python"><pre data-mdv-highlighted="1" data-lang="Python"><code class="language-python"><span class="token keyword">def</span> <span class="token function">test_db</span><span class="token punctuation">(</span>db<span class="token punctuation">)</span><span class="token punctuation">:</span>
+
+    <span class="token keyword">assert</span> db<span class="token operator">==</span><span class="token punctuation">{</span><span class="token punctuation">}</span>
+</code></pre></div>
+<p>Ez adatbázis-tesztek alapja lehet.</p>
+<hr>
+<h1 id="fixture-élettartama">Fixture élettartama</h1>
+<p>A <code>scope</code> szabályozza, milyen gyakran jön létre.</p>
+<table>
+<thead>
+<tr>
+<th>Scope</th>
+<th>Jelentés</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>function</td>
+<td>Minden tesztnél</td>
+</tr>
+<tr>
+<td>class</td>
+<td>Osztályonként</td>
+</tr>
+<tr>
+<td>module</td>
+<td>Modulonként</td>
+</tr>
+<tr>
+<td>session</td>
+<td>Egyszer</td>
+</tr>
+</tbody>
+</table>
+<p>Példa.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Python"><pre data-mdv-highlighted="1" data-lang="Python"><code class="language-python"><span class="token decorator annotation punctuation">@pytest<span class="token punctuation">.</span>fixture</span><span class="token punctuation">(</span>scope<span class="token operator">=</span><span class="token string">"module"</span><span class="token punctuation">)</span>
+<span class="token keyword">def</span> <span class="token function">db</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token keyword">return</span> <span class="token punctuation">{</span><span class="token punctuation">}</span>
+</code></pre></div>
+<hr>
+<h1 id="paraméterezett-tesztek">Paraméterezett tesztek</h1>
+<p>Nem kell ugyanazt többször leírni.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Python"><pre data-mdv-highlighted="1" data-lang="Python"><code class="language-python"><span class="token keyword">import</span> pytest
+
+<span class="token decorator annotation punctuation">@pytest<span class="token punctuation">.</span>mark<span class="token punctuation">.</span>parametrize</span><span class="token punctuation">(</span>
+
+    <span class="token string">"a,b,varhato"</span><span class="token punctuation">,</span>
+
+    <span class="token punctuation">[</span>
+
+        <span class="token punctuation">(</span><span class="token number">2</span><span class="token punctuation">,</span><span class="token number">3</span><span class="token punctuation">,</span><span class="token number">5</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+        <span class="token punctuation">(</span><span class="token number">5</span><span class="token punctuation">,</span><span class="token number">5</span><span class="token punctuation">,</span><span class="token number">10</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+        <span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">,</span><span class="token number">0</span><span class="token punctuation">,</span><span class="token number">0</span><span class="token punctuation">)</span>
+
+    <span class="token punctuation">]</span>
+
+<span class="token punctuation">)</span>
+<span class="token keyword">def</span> <span class="token function">test_osszead</span><span class="token punctuation">(</span>a<span class="token punctuation">,</span>b<span class="token punctuation">,</span>varhato<span class="token punctuation">)</span><span class="token punctuation">:</span>
+
+    <span class="token keyword">assert</span> a<span class="token operator">+</span>b<span class="token operator">==</span>varhato
+</code></pre></div>
+<p>Ez rendkívül hasznos ismétlődő teszteknél.</p>
+<hr>
+<h1 id="mock-használata">Mock használata</h1>
+<p>A <code>unittest.mock</code> együtt használható a pytesttel.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Python"><pre data-mdv-highlighted="1" data-lang="Python"><code class="language-python"><span class="token keyword">from</span> unittest<span class="token punctuation">.</span>mock <span class="token keyword">import</span> Mock
+</code></pre></div>
+<p>Példa.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Python"><pre data-mdv-highlighted="1" data-lang="Python"><code class="language-python">service<span class="token operator">=</span>Mock<span class="token punctuation">(</span><span class="token punctuation">)</span>
+
+service<span class="token punctuation">.</span>send<span class="token punctuation">(</span><span class="token punctuation">)</span>
+</code></pre></div>
+<p>Ellenőrzés.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Python"><pre data-mdv-highlighted="1" data-lang="Python"><code class="language-python">service<span class="token punctuation">.</span>send<span class="token punctuation">.</span>assert_called_once<span class="token punctuation">(</span><span class="token punctuation">)</span>
+</code></pre></div>
+<p>Ez kapcsolódik a korábban tanult Mock fogalmához.</p>
+<hr>
+<h1 id="api-tesztelés">API tesztelés</h1>
+<p><code>requests</code>.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Python"><pre data-mdv-highlighted="1" data-lang="Python"><code class="language-python"><span class="token keyword">import</span> requests
+
+response<span class="token operator">=</span>requests<span class="token punctuation">.</span>get<span class="token punctuation">(</span>url<span class="token punctuation">)</span>
+
+<span class="token keyword">assert</span> response<span class="token punctuation">.</span>status_code<span class="token operator">==</span><span class="token number">200</span>
+</code></pre></div>
+<p>Ez egyszerű integrációs teszt.</p>
+<hr>
+<h1 id="django-tesztelés">Django tesztelés</h1>
+<p>Django Test Client.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Python"><pre data-mdv-highlighted="1" data-lang="Python"><code class="language-python">response<span class="token operator">=</span>client<span class="token punctuation">.</span>get<span class="token punctuation">(</span><span class="token string">"/books/"</span><span class="token punctuation">)</span>
+
+<span class="token keyword">assert</span> response<span class="token punctuation">.</span>status_code<span class="token operator">==</span><span class="token number">200</span>
+</code></pre></div>
+<p>A pytest kiválóan együttműködik a Django-val (<code>pytest-django</code>).</p>
+<hr>
+<h1 id="adatbázis-tesztelés">Adatbázis tesztelés</h1>
+<p>SQLite példa.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Python"><pre data-mdv-highlighted="1" data-lang="Python"><code class="language-python">cur<span class="token punctuation">.</span>execute<span class="token punctuation">(</span>
+
+    <span class="token string">"SELECT * FROM books"</span>
+
+<span class="token punctuation">)</span>
+
+rows<span class="token operator">=</span>cur<span class="token punctuation">.</span>fetchall<span class="token punctuation">(</span><span class="token punctuation">)</span>
+
+<span class="token keyword">assert</span> <span class="token builtin">len</span><span class="token punctuation">(</span>rows<span class="token punctuation">)</span><span class="token operator">&gt;</span><span class="token number">0</span>
+</code></pre></div>
+<p>Ez tipikus integrációs teszt.</p>
+<hr>
+<h1 id="marker-ek">Marker-ek</h1>
+<p>A Marker címkézi a teszteket.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Python"><pre data-mdv-highlighted="1" data-lang="Python"><code class="language-python"><span class="token decorator annotation punctuation">@pytest<span class="token punctuation">.</span>mark<span class="token punctuation">.</span>slow</span>
+<span class="token keyword">def</span> <span class="token function">test_nagy</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token keyword">pass</span>
+</code></pre></div>
+<p>Futtatás.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Bash"><pre data-mdv-highlighted="1" data-lang="Bash"><code class="language-bash">pytest <span class="token parameter variable">-m</span> slow
+</code></pre></div>
+<p>Ez nagy projekteknél különösen hasznos.</p>
+<hr>
+<h1 id="kihagyott-teszt">Kihagyott teszt</h1>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Python"><pre data-mdv-highlighted="1" data-lang="Python"><code class="language-python"><span class="token decorator annotation punctuation">@pytest<span class="token punctuation">.</span>mark<span class="token punctuation">.</span>skip</span>
+<span class="token keyword">def</span> <span class="token function">test_kesobb</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token keyword">pass</span>
+</code></pre></div>
+<p>Ideiglenesen kihagyható.</p>
+<hr>
+<h1 id="feltételes-kihagyás">Feltételes kihagyás</h1>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Python"><pre data-mdv-highlighted="1" data-lang="Python"><code class="language-python"><span class="token keyword">import</span> sys
+
+<span class="token decorator annotation punctuation">@pytest<span class="token punctuation">.</span>mark<span class="token punctuation">.</span>skipif</span><span class="token punctuation">(</span>
+
+    sys<span class="token punctuation">.</span>platform<span class="token operator">==</span><span class="token string">"win32"</span><span class="token punctuation">,</span>
+
+    reason<span class="token operator">=</span><span class="token string">"Windows"</span>
+
+<span class="token punctuation">)</span>
+<span class="token keyword">def</span> <span class="token function">test_linux</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token keyword">pass</span>
+</code></pre></div>
+<p>Ez platformfüggő teszteknél hasznos.</p>
+<hr>
+<h1 id="coverage-jelentés">Coverage jelentés</h1>
+<p>Telepítés.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Bash"><pre data-mdv-highlighted="1" data-lang="Bash"><code class="language-bash">pip <span class="token function">install</span> pytest-cov
+</code></pre></div>
+<p>Futtatás.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Bash"><pre data-mdv-highlighted="1" data-lang="Bash"><code class="language-bash">pytest <span class="token parameter variable">--cov</span><span class="token operator">=</span>app
+</code></pre></div>
+<p>Példa.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Coverage
+
+95%
+</code></pre></div>
+<p>Ez megmutatja, mennyi kód futott le.</p>
+<hr>
+<h1 id="kimenet">Kimenet</h1>
+<p>Rövid.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Bash"><pre data-mdv-highlighted="1" data-lang="Bash"><code class="language-bash">pytest <span class="token parameter variable">-q</span>
+</code></pre></div>
+<p>Részletes.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Bash"><pre data-mdv-highlighted="1" data-lang="Bash"><code class="language-bash">pytest <span class="token parameter variable">-v</span>
+</code></pre></div>
+<p>Ez segíti a hibakeresést.</p>
+<hr>
+<h1 id="cicd-használata">CI/CD használata</h1>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Commit
+
+↓
+
+pytest
+
+↓
+
+Coverage
+
+↓
+
+Deploy
+</code></pre></div>
+<p>A pytest könnyen futtatható GitHub Actions-ben vagy GitLab CI-ben.</p>
+<hr>
+<h1 id="pytest-és-unittest-különbsége">pytest és unittest különbsége</h1>
+<table>
+<thead>
+<tr>
+<th>Tulajdonság</th>
+<th>unittest</th>
+<th>pytest</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>assert</td>
+<td>Speciális</td>
+<td>Beépített</td>
+</tr>
+<tr>
+<td>Fixture</td>
+<td>Korlátozott</td>
+<td>Erős</td>
+</tr>
+<tr>
+<td>Paraméterezés</td>
+<td>Nehézkes</td>
+<td>Egyszerű</td>
+</tr>
+<tr>
+<td>Pluginok</td>
+<td>Kevés</td>
+<td>Sok</td>
+</tr>
+<tr>
+<td>Szintaxis</td>
+<td>Bőbeszédű</td>
+<td>Egyszerű</td>
+</tr>
+</tbody>
+</table>
+<p>A pytest általában kevesebb kódot igényel.</p>
+<hr>
+<h1 id="népszerű-pluginok">Népszerű pluginok</h1>
+<table>
+<thead>
+<tr>
+<th>Plugin</th>
+<th>Feladat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pytest-cov</td>
+<td>Lefedettség</td>
+</tr>
+<tr>
+<td>pytest-django</td>
+<td>Django</td>
+</tr>
+<tr>
+<td>pytest-mock</td>
+<td>Mock</td>
+</tr>
+<tr>
+<td>pytest-xdist</td>
+<td>Párhuzamos futás</td>
+</tr>
+<tr>
+<td>pytest-html</td>
+<td>HTML riport</td>
+</tr>
+</tbody>
+</table>
+<p>Ezek jelentősen bővítik a lehetőségeket.</p>
+<hr>
+<h1 id="gyakori-hibák">Gyakori hibák</h1>
+<ul>
+<li>Fixture rossz scope-ja,</li>
+<li>túl sok logika egy tesztben,</li>
+<li><code>assert</code> helytelen használata,</li>
+<li>Mock visszaállításának elmulasztása,</li>
+<li>közös tesztadatok használata.</li>
+</ul>
+<hr>
+<h1 id="bevált-gyakorlatok-best-practices">Bevált gyakorlatok (Best Practices)</h1>
+<ul>
+<li>Egy teszt egy dolgot ellenőrizzen.</li>
+<li>Használj Fixture-öket ismétlődő előkészítéshez.</li>
+<li>Paraméterezd az ismétlődő teszteket.</li>
+<li>Írj pozitív és negatív teszteket.</li>
+<li>Futtass Coverage jelentést.</li>
+<li>Automatizáld CI/CD-ben.</li>
+</ul>
+<hr>
+<h1 id="összefoglaló">Összefoglaló</h1>
+<table>
+<thead>
+<tr>
+<th>Terület</th>
+<th>pytest megoldás</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unit teszt</td>
+<td><code>assert</code></td>
+</tr>
+<tr>
+<td>Fixture</td>
+<td><code>@pytest.fixture</code></td>
+</tr>
+<tr>
+<td>Kivétel</td>
+<td><code>pytest.raises()</code></td>
+</tr>
+<tr>
+<td>Paraméterezés</td>
+<td><code>@pytest.mark.parametrize</code></td>
+</tr>
+<tr>
+<td>Coverage</td>
+<td><code>pytest-cov</code></td>
+</tr>
+<tr>
+<td>Mock</td>
+<td><code>unittest.mock</code></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h1 id="a-pytest-teszt-futásának-folyamata">A pytest teszt futásának folyamata</h1>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Python kód
+
+↓
+
+pytest
+
+↓
+
+Fixture
+
+↓
+
+Teszt
+
+↓
+
+Assert
+
+↓
+
+Pass vagy Fail
+</code></pre></div>
+<p>Ez mutatja a pytest tipikus működését: előkészíti a környezetet, lefuttatja a tesztet, majd az <code>assert</code> segítségével eldönti, hogy sikeres volt-e.</p>
+<hr>
+<h1 id="istqb-vizsgatipp">ISTQB vizsgatipp</h1>
+<p>Az ISTQB nem a pytest konkrét szintaxisát kéri számon, hanem azokat a fogalmakat, amelyeket a pytest jól megvalósít.</p>
+<p>Érdemes megjegyezni a következő megfeleltetéseket:</p>
+<table>
+<thead>
+<tr>
+<th>ISTQB fogalom</th>
+<th>pytest eszköz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arrange</td>
+<td>Fixture</td>
+</tr>
+<tr>
+<td>Act</td>
+<td>Tesztkód</td>
+</tr>
+<tr>
+<td>Assert</td>
+<td><code>assert</code></td>
+</tr>
+<tr>
+<td>Tesztduplum</td>
+<td>Mock</td>
+</tr>
+<tr>
+<td>Tesztautomatizálás</td>
+<td><code>pytest</code></td>
+</tr>
+</tbody>
+</table>
+<p>A gyakorlatban a pytest egyik legnagyobb előnye a <strong>Fixture rendszer</strong>, amellyel egyszerűen újrahasznosítható tesztkörnyezetet készíthetünk, valamint a <strong>paraméterezett tesztek</strong>, amelyekkel ugyanazt a logikát több bemenetre is lefuttathatjuk.</p>
+<hr>
+<h1 id="20-gyakorlófeladat-megoldás-nélkül">20 gyakorlófeladat (megoldás nélkül)</h1>
+<h2 id="elméleti-kérdések">Elméleti kérdések</h2>
+<ol>
+<li>Mi a pytest fő feladata?</li>
+<li>Miért használ beépített <code>assert</code> utasítást?</li>
+<li>Mi a Fixture szerepe?</li>
+<li>Mit jelent a <code>scope="module"</code>?</li>
+<li>Mire való a <code>pytest.raises()</code>?</li>
+<li>Miért hasznos a <code>parametrize</code>?</li>
+<li>Mi a Marker szerepe?</li>
+<li>Mire való a <code>pytest-cov</code>?</li>
+<li>Mi a különbség a <code>pytest -q</code> és <code>pytest -v</code> között?</li>
+<li>Miért előnyös a pytest a <code>unittest</code>-tel szemben?</li>
+</ol>
+<h2 id="programozási-feladatok">Programozási feladatok</h2>
+<ol start="11">
+<li>Írj pytest Unit tesztet egy <code>szoroz()</code> függvényhez.</li>
+<li>Készíts Fixture-t egy felhasználó objektumhoz.</li>
+<li>Írj <code>pytest.raises()</code> tesztet nullával osztásra.</li>
+<li>Készíts három paraméterezett összeadás tesztet.</li>
+<li>Írj SQLite integrációs tesztet.</li>
+<li>Tesztelj Django <code>GET /books</code> végpontot.</li>
+<li>Készíts Mock példát <code>unittest.mock</code> használatával.</li>
+<li>Futtass Coverage jelentést.</li>
+<li>Készíts <code>skipif</code> példát Windowsra.</li>
+<li>Válassz egy saját Python projektet, és írj hozzá legalább tíz pytest tesztet.</li>
+</ol>
+</div></article>
+</body>
+</html>
