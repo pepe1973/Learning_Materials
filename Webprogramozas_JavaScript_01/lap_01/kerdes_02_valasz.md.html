@@ -36,257 +36,508 @@ html,body{margin:0;background-color:var(--mdv-color-bg)}html{--mdv-toc-width: 0;
 </style>
 </head>
 <body>
-<article class="mdv-root"><div class="mdv-content"><h1 id="mit-értünk-algoritmus-alatt">Mit értünk <code>algoritmus</code> alatt?</h1>
-<p>Az <strong>algoritmus</strong> egy <strong>egyértelmű, véges számú, meghatározott sorrendben végrehajtandó lépésekből álló utasítássorozat</strong>, amely egy adott probléma megoldására szolgál.</p>
-<p>Egyszerűbben megfogalmazva:</p>
-<blockquote>
-<p><strong>Az algoritmus egy pontos recept arra, hogyan kell egy feladatot lépésről lépésre végrehajtani.</strong></p>
-</blockquote>
-<p>Az algoritmus <strong>független a programozási nyelvtől</strong>. Ugyanaz az algoritmus megvalósítható C#, Java, Python, JavaScript vagy bármely más programozási nyelven.</p>
+<article class="mdv-root"><div class="mdv-content"><h1 id="milyen-javascript-futtatási-környezetek-léteznek-mi-az-a-javascript-engine">Milyen <code>JavaScript futtatási környezetek</code> léteznek? Mi az a <code>JavaScript engine</code>?</h1>
+<p>A JavaScript önmagában csak egy <strong>programozási nyelv</strong>. Ahhoz, hogy a kód ténylegesen fusson, szükség van egy <strong>futtatási környezetre (Runtime Environment)</strong>, amely biztosítja a JavaScript engine-t és a szükséges API-kat.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">JavaScript kód
+
+↓
+
+JavaScript Engine
+
+↓
+
+Futtatási környezet
+
+↓
+
+Operációs rendszer
+</code></pre></div>
 <hr>
-<h1 id="miért-fontos-az-algoritmus">Miért fontos az algoritmus?</h1>
-<p>A számítógép nem tud önállóan “kitalálni” egy megoldást. Pontosan meg kell mondanunk neki:</p>
+<h1 id="mi-a-javascript-futtatási-környezet">Mi a JavaScript futtatási környezet?</h1>
+<p>A <strong>JavaScript futtatási környezet (Runtime Environment)</strong> olyan környezet, amely lehetővé teszi a JavaScript programok végrehajtását.</p>
+<p>Egy futtatási környezet általában három fő részből áll:</p>
 <ul>
-<li>mit kell csinálnia;</li>
-<li>milyen sorrendben;</li>
-<li>milyen feltételek mellett;</li>
-<li>mikor kell befejeznie a végrehajtást.</li>
+<li>JavaScript Engine</li>
+<li>beépített API-k</li>
+<li>eseménykezelő rendszer (Event Loop)</li>
 </ul>
-<p>Ezt írja le az algoritmus.</p>
+<p>Például a böngésző és a Node.js is futtatási környezet.</p>
 <hr>
-<h1 id="mindennapi-példa">Mindennapi példa</h1>
-<p>Egy recept is algoritmusnak tekinthető.</p>
-<h3 id="feladat">Feladat</h3>
-<p>Készítsünk egy csésze teát.</p>
-<h3 id="algoritmus">Algoritmus</h3>
-<ol>
-<li>Forralj vizet.</li>
-<li>Tedd a teafiltert a bögrébe.</li>
-<li>Öntsd rá a forró vizet.</li>
-<li>Várj 3 percet.</li>
-<li>Vedd ki a filtert.</li>
-<li>Ízlés szerint adj hozzá cukrot vagy citromot.</li>
-</ol>
-<p>Ha valaki ezeket a lépéseket ugyanebben a sorrendben végrehajtja, mindig ugyanazt az eredményt kapja.</p>
-<hr>
-<h1 id="programozási-példa">Programozási példa</h1>
-<h3 id="feladat-1">Feladat</h3>
-<p>Két szám összeadása.</p>
-<h3 id="algoritmus-1">Algoritmus</h3>
-<ol>
-<li>Olvasd be az első számot.</li>
-<li>Olvasd be a második számot.</li>
-<li>Add össze őket.</li>
-<li>Írd ki az eredményt.</li>
-</ol>
-<p>Pszeudokód:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">BE a
-BE b
+<h1 id="mi-a-javascript-engine">Mi a JavaScript Engine?</h1>
+<p>A <strong>JavaScript Engine</strong> az a szoftverkomponens, amely a JavaScript kódot végrehajtja.</p>
+<p>Feladatai:</p>
+<ul>
+<li>a kód értelmezése,</li>
+<li>optimalizálása,</li>
+<li>gépi kóddá alakítása (JIT fordítás),</li>
+<li>végrehajtása.</li>
+</ul>
+<p>Egyszerűsített működés:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">JavaScript
 
-összeg = a + b
+↓
 
-KI összeg
+Parser
+
+↓
+
+AST
+
+↓
+
+Interpreter
+
+↓
+
+JIT Compiler
+
+↓
+
+Gépi kód
 </code></pre></div>
-<p>Ez az algoritmus bármely programozási nyelven megvalósítható.</p>
 <hr>
-<h1 id="az-algoritmus-tulajdonságai">Az algoritmus tulajdonságai</h1>
-<h2 id="1-egyértelmű">1. Egyértelmű</h2>
-<p>Minden lépés pontosan meghatározott.</p>
-<p>Például:</p>
-<p>❌ Rossz:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Számold ki valahogy.
-</code></pre></div>
-<p>✔ Jó:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Összeg = első szám + második szám
-</code></pre></div>
-<hr>
-<h2 id="2-véges">2. Véges</h2>
-<p>Az algoritmusnak egyszer be kell fejeződnie.</p>
+<h1 id="a-javascript-engine-fő-lépései">A JavaScript Engine fő lépései</h1>
+<h2 id="1-parser">1. Parser</h2>
+<p>A parser ellenőrzi a szintaxist.</p>
 <p>Példa:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">1.
-2.
-3.
-Vége.
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token keyword">let</span> x <span class="token operator">=</span> <span class="token number">5</span><span class="token punctuation">;</span>
 </code></pre></div>
-<p>Nem lehet végtelen ciklus, hacsak nem ez a program célja (például egy webszerver folyamatos működése).</p>
+<p>Ha hibás a szintaxis, itt megáll a folyamat.</p>
 <hr>
-<h2 id="3-meghatározott-sorrend">3. Meghatározott sorrend</h2>
-<p>A lépések sorrendje fontos.</p>
+<h2 id="2-ast-abstract-syntax-tree">2. AST (Abstract Syntax Tree)</h2>
+<p>A parser egy belső reprezentációt készít.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">let x = 5
+</code></pre></div>
+<p>Egyszerűsítve:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Assignment
+
+├── Identifier(x)
+
+└── Literal(5)
+</code></pre></div>
+<p>Ezt használja a további feldolgozás.</p>
+<hr>
+<h2 id="3-interpreter">3. Interpreter</h2>
+<p>Az interpreter elkezdi végrehajtani a programot.</p>
+<p>Ez gyors indulást biztosít.</p>
+<hr>
+<h2 id="4-jit-compiler">4. JIT Compiler</h2>
+<p>A <strong>Just-In-Time Compiler</strong> futás közben optimalizálja a gyakran használt kódrészeket.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Sokszor futó függvény
+
+↓
+
+Optimalizált gépi kód
+</code></pre></div>
+<p>Ez jelentősen növeli a teljesítményt.</p>
+<hr>
+<h1 id="a-legismertebb-javascript-engine-ek">A legismertebb JavaScript Engine-ek</h1>
+<table>
+<thead>
+<tr>
+<th>Engine</th>
+<th>Fejlesztő</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V8</td>
+<td>Google</td>
+</tr>
+<tr>
+<td>SpiderMonkey</td>
+<td>Mozilla</td>
+</tr>
+<tr>
+<td>JavaScriptCore</td>
+<td>Apple</td>
+</tr>
+<tr>
+<td>Chakra</td>
+<td>Microsoft (régebbi)</td>
+</tr>
+</tbody>
+</table>
+<p>Ezek ugyanazt az ECMAScript szabványt valósítják meg.</p>
+<hr>
+<h1 id="v8">V8</h1>
+
+<p>A legismertebb JavaScript Engine.</p>
+<p>Használja:</p>
+<ul>
+<li>Google Chrome</li>
+<li>Node.js</li>
+<li>Deno</li>
+</ul>
+<p>Jellemzői:</p>
+<ul>
+<li>JIT fordítás</li>
+<li>nagy teljesítmény</li>
+<li>gyors memória-kezelés</li>
+</ul>
+<hr>
+<h1 id="spidermonkey">SpiderMonkey</h1>
+
+<p>A Mozilla fejlesztése.</p>
+<p>Használja:</p>
+<ul>
+<li>Firefox</li>
+</ul>
+<p>Ez volt az első JavaScript Engine.</p>
+<hr>
+<h1 id="javascriptcore">JavaScriptCore</h1>
+
+<p>Az Apple motorja.</p>
+<p>Használja:</p>
+<ul>
+<li>Safari</li>
+<li>WebKit alapú alkalmazások</li>
+</ul>
+<hr>
+<h1 id="chakra">Chakra</h1>
+
+<p>Régebben az Internet Explorer és az Edge Legacy használta.</p>
+<p>Ma már kevésbé elterjedt.</p>
+<hr>
+<h1 id="böngészős-futtatási-környezet">Böngészős futtatási környezet</h1>
+
+<p>A böngésző nemcsak Engine-t tartalmaz.</p>
+<p>Beépített API-kat is biztosít.</p>
+<p>Például:</p>
+<ul>
+<li>DOM</li>
+<li><code>fetch()</code></li>
+<li><code>localStorage</code></li>
+<li><code>setTimeout()</code></li>
+</ul>
+<p>Egyszerűsített felépítés:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Chrome
+
+├── V8
+
+├── DOM
+
+├── Fetch API
+
+└── Event Loop
+</code></pre></div>
+<hr>
+<h1 id="nodejs-futtatási-környezet">Node.js futtatási környezet</h1>
+
+<p>A Node.js böngésző nélkül futtat JavaScriptet.</p>
+<p>Fő részei:</p>
+<ul>
+<li>V8</li>
+<li>libuv</li>
+<li>Node API-k</li>
+</ul>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Node.js
+
+├── V8
+
+├── libuv
+
+├── fs
+
+├── http
+
+└── path
+</code></pre></div>
+<hr>
+<h1 id="mi-a-libuv">Mi a libuv?</h1>
+<p>A <strong>libuv</strong> egy C könyvtár, amely a Node.js aszinkron működését biztosítja.</p>
+<p>Feladatai:</p>
+<ul>
+<li>fájlkezelés,</li>
+<li>hálózati műveletek,</li>
+<li>időzítők,</li>
+<li>Event Loop.</li>
+</ul>
+<p>Ez különbözteti meg a Node.js-t egy egyszerű V8 futtatótól.</p>
+<hr>
+<h1 id="deno">Deno</h1>
+
+<p>Modern JavaScript futtatási környezet.</p>
+<p>Jellemzői:</p>
+<ul>
+<li>V8 Engine</li>
+<li>TypeScript támogatás</li>
+<li>biztonsági engedélyek</li>
+<li>modern API-k</li>
+</ul>
 <p>Példa:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">1. Nyisd ki az ajtót.
-2. Menj be.
-</code></pre></div>
-<p>Nem célszerű fordított sorrendben végrehajtani.</p>
-<hr>
-<h2 id="4-bemenet">4. Bemenet</h2>
-<p>Az algoritmus gyakran adatokat kap.</p>
-<p>Például:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">5
-7
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Bash"><pre data-mdv-highlighted="1" data-lang="Bash"><code class="language-bash">deno run app.js
 </code></pre></div>
 <hr>
-<h2 id="5-kimenet">5. Kimenet</h2>
-<p>Az algoritmus eredményt ad.</p>
-<p>Például:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">12
-</code></pre></div>
-<hr>
-<h1 id="az-algoritmus-felépítése">Az algoritmus felépítése</h1>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Bemenet
+<h1 id="bun">Bun</h1>
 
-     │
-
-     ▼
-
-Algoritmus
-
-     │
-
-     ▼
-
-Kimenet
-</code></pre></div>
-<hr>
-<h1 id="algoritmus-és-program-kapcsolata">Algoritmus és program kapcsolata</h1>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Probléma
-
-     │
-
-     ▼
-
-Algoritmus
-
-     │
-
-     ▼
-
-Programozási nyelv
-
-     │
-
-     ▼
-
-Program
-</code></pre></div>
-<p>Az algoritmus a <strong>megoldás logikája</strong>, míg a program ennek konkrét megvalósítása.</p>
-<hr>
-<h1 id="algoritmus-leírásának-módjai">Algoritmus leírásának módjai</h1>
-<h2 id="1-szöveges-leírás">1. Szöveges leírás</h2>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Olvasd be a számot.
-
-Ha pozitív,
-
-írd ki.
-
-Ellenkező esetben
-
-írj ki hibát.
-</code></pre></div>
-<hr>
-<h2 id="2-pszeudokód">2. Pszeudokód</h2>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">BE szám
-
-HA szám &gt; 0
-
-    KI szám
-
-KÜLÖNBEN
-
-    KI "Hiba"
-
-VÉGE
-</code></pre></div>
-<hr>
-<h2 id="3-folyamatábra">3. Folyamatábra</h2>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Kezdés
-
-   │
-
-Beolvasás
-
-   │
-
-Szám &gt; 0 ?
-
- /      \
-
-Igen    Nem
-
- │        │
-
-Kiírás  Hiba
-
- │        │
-
- └──┬─────┘
-
-    │
-
-   Vége
-</code></pre></div>
-<hr>
-<h1 id="alapvető-algoritmikus-szerkezetek">Alapvető algoritmikus szerkezetek</h1>
-<p>Minden algoritmus három alapvető vezérlési szerkezetből épül fel.</p>
-<h2 id="1-szekvencia">1. Szekvencia</h2>
-<p>A lépések egymás után hajtódnak végre.</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Olvasd be
-
-Számolj
-
-Írd ki
-</code></pre></div>
-<hr>
-<h2 id="2-elágazás">2. Elágazás</h2>
-<p>Feltételtől függően más-más útvonal következik.</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Ha esik az eső
-
-    vigyél esernyőt
-
-különben
-
-    ne vigyél
-</code></pre></div>
-<hr>
-<h2 id="3-ismétlés">3. Ismétlés</h2>
-<p>Ugyanazokat a lépéseket többször hajtjuk végre.</p>
-<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Amíg van feladat
-
-    dolgozz
-</code></pre></div>
-<hr>
-<h1 id="jó-algoritmus-jellemzői">Jó algoritmus jellemzői</h1>
+<p>Új generációs futtatási környezet.</p>
+<p>Jellemzői:</p>
 <ul>
-<li>Egyértelmű.</li>
-<li>Átlátható.</li>
-<li>Véges.</li>
-<li>Hatékony.</li>
-<li>Könnyen megérthető.</li>
-<li>Kevés erőforrást használ.</li>
-<li>Könnyen módosítható.</li>
+<li>rendkívül gyors</li>
+<li>JavaScriptCore alapú</li>
+<li>beépített csomagkezelő</li>
+<li>tesztelő eszköz</li>
+</ul>
+<p>Példa:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Bash"><pre data-mdv-highlighted="1" data-lang="Bash"><code class="language-bash">bun run app.js
+</code></pre></div>
+<hr>
+<h1 id="electron">Electron</h1>
+
+<p>Asztali alkalmazások készítésére szolgál.</p>
+<p>Felépítés:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Electron
+
+├── Chromium
+
+├── V8
+
+└── Node.js
+</code></pre></div>
+<p>Ismert alkalmazások:</p>
+<ul>
+<li>VS Code</li>
+<li>Discord</li>
+<li>Slack</li>
 </ul>
 <hr>
-<h1 id="algoritmus-és-hatékonyság">Algoritmus és hatékonyság</h1>
-<p>Két algoritmus ugyanazt az eredményt adhatja, de nem azonos sebességgel.</p>
-<p>Például:</p>
-<ul>
-<li>az egyik 1 másodperc alatt végez;</li>
-<li>a másik 10 perc alatt.</li>
-</ul>
-<p>Ezért fontos az algoritmusok hatékonyságának vizsgálata (például idő- és memóriaigény szempontjából).</p>
+<h1 id="react-native">React Native</h1>
+
+<p>Mobilalkalmazások készítésére használható.</p>
+<p>A JavaScript külön futtatási környezetben kommunikál a natív komponensekkel.</p>
 <hr>
-<h1 id="hétköznapi-példák-algoritmusokra">Hétköznapi példák algoritmusokra</h1>
+<h1 id="cloud-futtatási-környezetek">Cloud futtatási környezetek</h1>
+<p>JavaScript futtatható szerver nélkül is.</p>
+<p>Példák:</p>
 <ul>
-<li>recept elkészítése;</li>
-<li>LEGO összeszerelési útmutató;</li>
-<li>GPS útvonaltervezés;</li>
-<li>lift vezérlése;</li>
-<li>ATM működése;</li>
-<li>keresés egy telefon névjegyzékében;</li>
-<li>banki átutalás feldolgozása.</li>
+<li>Cloudflare Workers</li>
+<li>Vercel Edge Functions</li>
+<li>AWS Lambda</li>
+</ul>
+<p>Ezek rövid életű futási környezetek.</p>
+<hr>
+<h1 id="böngésző-és-nodejs-összehasonlítása">Böngésző és Node.js összehasonlítása</h1>
+<table>
+<thead>
+<tr>
+<th>Tulajdonság</th>
+<th>Böngésző</th>
+<th>Node.js</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DOM</td>
+<td>✓</td>
+<td>✗</td>
+</tr>
+<tr>
+<td><code>fetch()</code></td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td><code>document</code></td>
+<td>✓</td>
+<td>✗</td>
+</tr>
+<tr>
+<td><code>fs</code></td>
+<td>✗</td>
+<td>✓</td>
+</tr>
+<tr>
+<td><code>http</code></td>
+<td>✗</td>
+<td>✓</td>
+</tr>
+<tr>
+<td><code>localStorage</code></td>
+<td>✓</td>
+<td>✗</td>
+</tr>
+</tbody>
+</table>
+<p>Ugyanaz a nyelv, de más API-k érhetők el.</p>
+<hr>
+<h1 id="példa">Példa</h1>
+<p>Ez böngészőben működik.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token dom variable">document</span><span class="token punctuation">.</span><span class="token property-access">title</span> <span class="token operator">=</span> <span class="token string">'Helló'</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Node.js-ben hibát okoz.</p>
+<p>Viszont ez Node.js-ben működik.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript"><span class="token keyword module">import</span> <span class="token imports">fs</span> <span class="token keyword module">from</span> <span class="token string">'node:fs'</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Böngészőben nem.</p>
+<hr>
+<h1 id="hogyan-választunk-futtatási-környezetet">Hogyan választunk futtatási környezetet?</h1>
+<table>
+<thead>
+<tr>
+<th>Cél</th>
+<th>Környezet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Weboldal</td>
+<td>Böngésző</td>
+</tr>
+<tr>
+<td>Backend</td>
+<td>Node.js</td>
+</tr>
+<tr>
+<td>Modern backend</td>
+<td>Deno</td>
+</tr>
+<tr>
+<td>Gyors eszközök</td>
+<td>Bun</td>
+</tr>
+<tr>
+<td>Asztali alkalmazás</td>
+<td>Electron</td>
+</tr>
+<tr>
+<td>Mobil</td>
+<td>React Native</td>
+</tr>
+<tr>
+<td>Edge funkció</td>
+<td>Cloudflare Workers</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h1 id="gyakori-tévhitek">Gyakori tévhitek</h1>
+<ul>
+<li>A JavaScript Engine nem ugyanaz, mint a böngésző.</li>
+<li>A Node.js nem maga a JavaScript.</li>
+<li>A V8 önmagában nem biztosít fájlkezelést.</li>
+<li>A DOM nem része a JavaScript nyelvnek.</li>
 </ul>
 <hr>
-<h1 id="összefoglalás">Összefoglalás</h1>
-<p>Az <strong>algoritmus</strong> egy pontosan meghatározott, véges lépéssorozat, amely egy adott probléma megoldását írja le. Meghatározza, hogy milyen bemenetből milyen műveletek végrehajtásával milyen kimenetet kapunk. Az algoritmus független a programozási nyelvtől, ezért ugyanaz a megoldási elv számos különböző nyelven megvalósítható. A programozás alapja nem maga a kódírás, hanem a jó algoritmus megtervezése: ha az algoritmus helyes és jól felépített, annak megvalósítása különböző programozási nyelveken már elsősorban szintaktikai feladat.</p>
+<h1 id="bevált-gyakorlatok-best-practices">Bevált gyakorlatok (Best Practices)</h1>
+<ul>
+<li>Ismerd meg a futtatási környezet API-it.</li>
+<li>Ne keverd a böngészős és Node.js-es objektumokat.</li>
+<li>Használj modern ECMAScript funkciókat.</li>
+<li>Tartsd szem előtt a környezet kompatibilitását.</li>
+<li>Teszteld a kódot a célkörnyezetben.</li>
+</ul>
+<hr>
+<h1 id="összefoglaló">Összefoglaló</h1>
+<table>
+<thead>
+<tr>
+<th>Fogalom</th>
+<th>Jelentése</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>JavaScript</td>
+<td>Programozási nyelv</td>
+</tr>
+<tr>
+<td>Engine</td>
+<td>A kód végrehajtója</td>
+</tr>
+<tr>
+<td>Runtime</td>
+<td>Engine + API-k</td>
+</tr>
+<tr>
+<td>V8</td>
+<td>Google motorja</td>
+</tr>
+<tr>
+<td>Node.js</td>
+<td>Szerveroldali futtatási környezet</td>
+</tr>
+<tr>
+<td>Deno</td>
+<td>Modern runtime</td>
+</tr>
+<tr>
+<td>Bun</td>
+<td>Nagy teljesítményű runtime</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h1 id="a-javascript-futtatásának-teljes-folyamata">A JavaScript futtatásának teljes folyamata</h1>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">JavaScript kód
+
+↓
+
+Parser
+
+↓
+
+AST
+
+↓
+
+Interpreter
+
+↓
+
+JIT Compiler
+
+↓
+
+Engine
+
+↓
+
+Runtime API-k
+
+↓
+
+Operációs rendszer
+</code></pre></div>
+<p>Ez mutatja, hogy a JavaScript Engine végzi a kód végrehajtását, míg a futtatási környezet biztosítja azokat a szolgáltatásokat (DOM, fájlkezelés, hálózat stb.), amelyekre a program futása során szükség van.</p>
+<hr>
+<h1 id="istqbinterjútipp">ISTQB/Interjútipp</h1>
+<p>Fejlesztői interjúkon gyakran kérdezik a következő különbségeket.</p>
+<table>
+<thead>
+<tr>
+<th>Fogalom</th>
+<th>Rövid válasz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>JavaScript</td>
+<td>Programozási nyelv</td>
+</tr>
+<tr>
+<td>ECMAScript</td>
+<td>A nyelv szabványa</td>
+</tr>
+<tr>
+<td>Engine</td>
+<td>A kódot végrehajtó motor</td>
+</tr>
+<tr>
+<td>Runtime</td>
+<td>Engine + környezeti API-k</td>
+</tr>
+<tr>
+<td>V8</td>
+<td>Chrome és Node.js motorja</td>
+</tr>
+<tr>
+<td>libuv</td>
+<td>A Node.js aszinkron működésének alapja</td>
+</tr>
+</tbody>
+</table>
+<p>Különösen fontos megjegyezni, hogy a <strong>DOM</strong>, a <strong><code>document</code></strong>, a <strong><code>window</code></strong> és a <strong><code>localStorage</code></strong> nem a JavaScript nyelv részei, hanem a böngésző futtatási környezetének szolgáltatásai.</p>
 </div></article>
 </body>
 </html>
