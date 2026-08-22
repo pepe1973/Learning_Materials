@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="hu">
+    <head>
+        <meta charset="UTF-8" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1.0"
+        />
+        <link
+            rel="shortcut icon"
+            href="./js.png"
+            type="image/x-icon"
+        />
+        <link
+            rel="stylesheet"
+            href="./stilus.css"
+        />
+        <title>Objektumok és prototípusok</title>
+    </head>
+    <body>
+        <div id="tarto">
+            <div id="bal-tarto">
+                <div id="korok-tarto">
+                    <div>
+                        <a
+                            class="kor-tarto"
+                            href="./index.html"
+                            title="JavaScript alapfogalmak"
+                            >1</a
+                        >
+                    </div>
+                    <div>
+                        <a
+                            class="kor-tarto"
+                            href="./lap_02.html"
+                            title="JavaScript szintaxis"
+                            >2</a
+                        >
+                    </div>
+                    <div>
+                        <a
+                            class="kor-tarto"
+                            href="./lap_03.html"
+                            title="Vezérlési szerkezetek, ciklusok és függvények"
+                            >3</a
+                        >
+                    </div>
+                    <div>
+                        <a
+                            class="kor-tarto"
+                            href="./lap_04.html"
+                            title="String-ek, tömbök, set-ek és map-ek"
+                            >4</a
+                        >
+                    </div>
+                    <div>
+                        <a
+                            class="kor-tarto active"
+                            href="./lap_05.html"
+                            title="Objektumok és prototípusok"
+                            >5</a
+                        >
+                    </div>
+                    <div>
+                        <a
+                            class="kor-tarto"
+                            href="./lap_06.html"
+                            title="RegExp valamint dátum és idő"
+                            >6</a
+                        >
+                    </div>
+                </div>
+                <div id="nyilak-tarto">
+                    <span
+                        ><a href="../index.html"
+                            >Objektumok és prototípusok</a
+                        ></span
+                    >
+                </div>
+                <div id="feladat-tarto">
+                    <ol>
+                        <li>
+                            Mit értünk
+                            <span class="kiemel">objektum</span> alatt és hogyan
+                            tudjuk létrehozni
+                            <span class="kiemel">JavaScript</span> esetén?<span
+                                class="nyil"
+                                >&#129094;</span
+                            >
+                            <a
+                                href="./lap_05/kerdes_01_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Mik azok a
+                            <span class="kiemel">property</span>-k? Hogyan
+                            tudjuk őket elérni, módosítani és törölni?<span
+                                class="nyil"
+                                >&#129094;</span
+                            >
+                            <a
+                                href="./lap_05/kerdes_02_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Mik azok a
+                            <span class="kiemel">method</span>-ok? Mire lehet
+                            őket használni?<span class="nyil">&#129094;</span>
+                            <a
+                                href="./lap_05/kerdes_03_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Mit jelentenek
+                            <span class="kiemel">shorthand property</span>,
+                            <span class="kiemel">computed property</span> és
+                            <span class="kiemel">method shorthand</span>
+                            fogalmak?<span class="nyil">&#129094;</span>
+                            <a
+                                href="./lap_05/kerdes_04_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Melyek az
+                            <span class="kiemel">Object</span> metódusai
+                            <span class="kiemel">JavaScript</span> esetén?<span
+                                class="nyil"
+                                >&#129094;</span
+                            >
+                            <a
+                                href="./lap_05/kerdes_05_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Hogyan tudunk
+                            <span class="kiemel">objektumot</span> másolni
+                            <span class="kiemel">JavaScript</span> esetén?<span
+                                class="nyil"
+                                >&#129094;</span
+                            >
+                            <a
+                                href="./lap_05/kerdes_06_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Mit értünk
+                            <span class="kiemel">objektum destructuring</span>
+                            alatt
+                            <span class="kiemel">JavaScript</span> esetén?<span
+                                class="nyil"
+                                >&#129094;</span
+                            >
+                            <a
+                                href="./lap_05/kerdes_07_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Mi a
+                            <span class="kiemel">this</span> szerepe
+                            <span class="kiemel">JavaScript</span> esetén?<span
+                                class="nyil"
+                                >&#129094;</span
+                            >
+                            <a
+                                href="./lap_05/kerdes_08_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Hogyan használjuk a
+                            <span class="kiemel">this</span>-t egy
+                            <span class="kiemel">objektum metódusában</span>
+                            vagy egy
+                            <span class="kiemel">osztály konstruktorában</span
+                            >?<span class="nyil">&#129094;</span>
+                            <a
+                                href="./lap_05/kerdes_09_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Mire jó a
+                            <span class="kiemel">call()</span>,
+                            <span class="kiemel">apply()</span> és
+                            <span class="kiemel">bind()</span> függvények
+                            <span class="kiemel">JavaScript</span> esetén?<span
+                                class="nyil"
+                                >&#129094;</span
+                            >
+                            <a
+                                href="./lap_05/kerdes_10_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Hogyan viselkedik a
+                            <span class="kiemel">this</span>
+                            <span class="kiemel">Arrow Function</span>
+                            esetén?<span class="nyil">&#129094;</span>
+                            <a
+                                href="./lap_05/kerdes_11_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Mik azok a
+                            <span class="kiemel">prototípusok</span> (<span
+                                class="kiemel"
+                                >prototype</span
+                            >)
+                            <span class="kiemel">JavaScript</span> esetén?<span
+                                class="nyil"
+                                >&#129094;</span
+                            >
+                            <a
+                                href="./lap_05/kerdes_12_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Mire jó a
+                            <span class="kiemel">prototype property</span> és a
+                            <span class="kiemel">prototype chain</span>
+                            <span class="kiemel">JavaScript</span> esetén?<span
+                                class="nyil"
+                                >&#129094;</span
+                            >
+                            <a
+                                href="./lap_05/kerdes_13_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Mi a különbség az
+                            <span class="kiemel">Object.create()</span> és a
+                            <span class="kiemel">constructor function</span>
+                            között?<span class="nyil">&#129094;</span>
+                            <a
+                                href="./lap_05/kerdes_14_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                    </ol>
+                </div>
+            </div>
+            <div id="jobb-tarto">
+                <iframe
+                    name="betolt"
+                    src="./lap_05/kerdes_01_valasz.md.html"
+                ></iframe>
+            </div>
+        </div>
+    </body>
+</html>
