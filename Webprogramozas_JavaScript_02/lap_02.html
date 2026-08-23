@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="hu">
+    <head>
+        <meta charset="UTF-8" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1.0"
+        />
+        <link
+            rel="shortcut icon"
+            href="./js.png"
+            type="image/x-icon"
+        />
+        <link
+            rel="stylesheet"
+            href="./stilus.css"
+        />
+        <title>Aszinkronitás</title>
+    </head>
+    <body>
+        <div id="tarto">
+            <div id="bal-tarto">
+                <div id="korok-tarto">
+                    <div>
+                        <a
+                            class="kor-tarto"
+                            href="./index.html"
+                            title="JavaScript osztályok, hibakezelés és modulok"
+                            >1</a
+                        >
+                    </div>
+                    <div>
+                        <a
+                            class="kor-tarto active"
+                            href="./lap_02.html"
+                            title="Aszinkronitás"
+                            >2</a
+                        >
+                    </div>
+                    <div>
+                        <a
+                            class="kor-tarto"
+                            href="./lap_03.html"
+                            title="Fetch API, JSON és a böngésző biztonsága"
+                            >3</a
+                        >
+                    </div>
+                    <div>
+                        <a
+                            class="kor-tarto"
+                            href="./lap_04.html"
+                            title="Closure, higher order function és functional programming"
+                            >4</a
+                        >
+                    </div>
+                    <div>
+                        <a
+                            class="kor-tarto"
+                            href="./lap_05.html"
+                            title="Iterátorok és generátorok"
+                            >5</a
+                        >
+                    </div>
+                    <div>
+                        <a
+                            class="kor-tarto"
+                            href="./lap_06.html"
+                            title="Memory management"
+                            >6</a
+                        >
+                    </div>
+                </div>
+                <div id="nyilak-tarto">
+                    <span><a href="../index.html">Aszinkronitás</a></span>
+                </div>
+                <div id="feladat-tarto">
+                    <ol>
+                        <li>
+                            Mit a különbség a
+                            <span class="kiemel">szinkron</span> és az
+                            <span class="kiemel">aszinkron működés</span> között
+                            <span class="kiemel">JavaScript</span> esetén?<span
+                                class="nyil"
+                                >&#129094;</span
+                            >
+                            <a
+                                href="./lap_02/kerdes_01_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Mit a különbség a
+                            <span class="kiemel">blocking</span> és az
+                            <span class="kiemel">non-blocking műveletek</span>
+                            között
+                            <span class="kiemel">JavaScript</span> esetén?<span
+                                class="nyil"
+                                >&#129094;</span
+                            >
+                            <a
+                                href="./lap_02/kerdes_02_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Mik azok a
+                            <span class="kiemel">callback függvények</span> és a
+                            <span class="kiemel">callback hell</span>
+                            <span class="kiemel">JavaScript</span> esetén?<span
+                                class="nyil"
+                                >&#129094;</span
+                            >
+                            <a
+                                href="./lap_02/kerdes_03_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Mi az
+                            <span class="kiemel">Event Loop</span>
+                            <span class="kiemel">JavaScript</span> esetén?<span
+                                class="nyil"
+                                >&#129094;</span
+                            >
+                            <a
+                                href="./lap_02/kerdes_04_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Mi a kapcsolat a
+                            <span class="kiemel">Call Stack</span> a
+                            <span class="kiemel">Task Queue</span> és a
+                            <span class="kiemel">Microtask Queue</span> között
+                            <span class="kiemel">JavaScript</span> esetén?<span
+                                class="nyil"
+                                >&#129094;</span
+                            >
+                            <a
+                                href="./lap_02/kerdes_05_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Mi a
+                            <span class="kiemel">Promise</span>
+                            <span class="kiemel">JavaScript</span> esetén?<span
+                                class="nyil"
+                                >&#129094;</span
+                            >
+                            <a
+                                href="./lap_02/kerdes_06_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Milyen
+                            <span class="kiemel">állapotban</span> lehet egy
+                            <span class="kiemel">Promise</span>
+                            <span class="kiemel">JavaScript</span> esetén?<span
+                                class="nyil"
+                                >&#129094;</span
+                            >
+                            <a
+                                href="./lap_02/kerdes_07_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Mire jó a
+                            <span class="kiemel">then()</span>
+                            metódus
+                            <span class="kiemel">JavaScript</span> esetén?<span
+                                class="nyil"
+                                >&#129094;</span
+                            >
+                            <a
+                                href="./lap_02/kerdes_08_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Mire jó a
+                            <span class="kiemel">catch()</span> és
+                            <span class="kiemel">finally()</span>
+                            metódus
+                            <span class="kiemel">JavaScript</span> esetén?<span
+                                class="nyil"
+                                >&#129094;</span
+                            >
+                            <a
+                                href="./lap_02/kerdes_09_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Mit értünk
+                            <span class="kiemel">Promise láncolás</span>
+                            alatt
+                            <span class="kiemel">JavaScript</span> esetén?<span
+                                class="nyil"
+                                >&#129094;</span
+                            >
+                            <a
+                                href="./lap_02/kerdes_10_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Mit értünk
+                            <span class="kiemel">async/await</span>
+                            alatt
+                            <span class="kiemel">JavaScript</span> esetén?<span
+                                class="nyil"
+                                >&#129094;</span
+                            >
+                            <a
+                                href="./lap_02/kerdes_11_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Milyen az
+                            <span class="kiemel">async/await</span> és a
+                            <span class="kiemel">try...catch</span> kapcsolata
+                            <span class="kiemel">JavaScript</span> esetén?<span
+                                class="nyil"
+                                >&#129094;</span
+                            >
+                            <a
+                                href="./lap_02/kerdes_12_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                        <li>
+                            Mi a kapcsolat az
+                            <span class="kiemel">aszinkron műveletek</span> és a
+                            <span class="kiemel">párhuzamos műveletek</span>
+                            között
+                            <span class="kiemel">JavaScript</span> esetén?<span
+                                class="nyil"
+                                >&#129094;</span
+                            >
+                            <a
+                                href="./lap_02/kerdes_13_valasz.md.html"
+                                target="betolt"
+                                >Katt ide</a
+                            >
+                        </li>
+                    </ol>
+                </div>
+            </div>
+            <div id="jobb-tarto">
+                <iframe
+                    name="betolt"
+                    src="./lap_02/kerdes_01_valasz.md.html"
+                ></iframe>
+            </div>
+        </div>
+    </body>
+</html>
