@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-style="technical" data-wrap-code="on" style="--mdv-content-max: 1750px;">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>kerdes_05_valasz.md</title>
+<style>
+:root{--mdv-space-1: 4px;--mdv-space-2: 8px;--mdv-space-3: 12px;--mdv-space-4: 16px;--mdv-space-5: 20px;--mdv-space-6: 24px;--mdv-space-8: 32px;--mdv-font-sans: system-ui, -apple-system, blinkmacsystemfont, "Segoe UI", "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK JP", "Noto Sans CJK KR", "PingFang SC", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";--mdv-font-serif: "Iowan Old Style", "Palatino Linotype", palatino, "URW Palladio L", georgia, cambria, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK SC", "Noto Serif CJK JP";--mdv-font-mono: ui-monospace, sfmono-regular, "SF Mono", menlo, consolas, "Liberation Mono", "Courier New", monospace, "Noto Sans Mono CJK SC", fangsong, stfangsong;--mdv-font-body: var(--mdv-font-sans);--mdv-font-heading: var(--mdv-font-sans);--mdv-font-code: var(--mdv-font-mono);--mdv-radius-sm: 4px;--mdv-radius-md: 6px;--mdv-radius-lg: 12px;--mdv-radius-pill: 999px;--mdv-duration-fast: .12s}:root,:root[data-theme=light]{--mdv-color-bg: #fff;--mdv-color-text: #1f2937;--mdv-color-text-muted: #4b5563;--mdv-color-surface: #f3f4f6;--mdv-color-surface-hover: #e5e7eb;--mdv-color-border: #e5e7eb;--mdv-color-code-inline-bg: #e4e7eb;--mdv-color-table-stripe: #f8f9fa;--mdv-color-menu-bg: #f3f4f6;--mdv-color-icon: #dadee3;--mdv-color-icon-active: #bcc2cb;--mdv-color-icon-bg: #f4f5f6;--mdv-color-icon-bg-active: color-mix(in srgb, #f4f5f6 78%, transparent);--mdv-color-toc-bg: #f3f4f6;--mdv-color-accent: #3949ab;--mdv-color-accent-hover: #303f9f;--mdv-color-accent-contrast: #fff;--mdv-color-accent-soft: #e8eaf6;--mdv-color-danger: #dc2626;--mdv-color-danger-contrast: #fff;--mdv-color-focus-ring: #3949ab;--mdv-color-mark-bg: rgb(255 240 138 / .7);--mdv-color-warning-bg: #fff7ed;--mdv-color-warning-border: #f59e0b;--mdv-color-info-bg: #e8eaf6;--mdv-color-info-border: #3949ab;--mdv-color-tip-bg: #ecfdf5;--mdv-color-tip-border: #10b981;--mdv-color-danger-bg: #fef2f2;--mdv-color-note-bg: #f3f4f6}@media screen{:root[data-theme=dark]{--mdv-color-bg: #101013;--mdv-color-toc-bg: #06080a;--mdv-color-text: #e5e7eb;--mdv-color-text-muted: #9ca3af;--mdv-color-surface: #262626;--mdv-color-surface-hover: #3f3f46;--mdv-color-border: #3f3f46;--mdv-color-code-inline-bg: #3a3a42;--mdv-color-table-stripe: #262626;--mdv-color-menu-bg: #1e1e1e;--mdv-color-icon: #4b5563;--mdv-color-icon-active: #6b7280;--mdv-color-icon-bg: #2a2a30;--mdv-color-icon-bg-active: color-mix(in srgb, #2a2a30 78%, transparent);--mdv-color-accent: #7986cb;--mdv-color-accent-hover: #9fa8da;--mdv-color-accent-contrast: #1e1e1e;--mdv-color-accent-soft: #2c2f4a;--mdv-color-danger: #ef4444;--mdv-color-danger-contrast: #000;--mdv-color-focus-ring: #9fa8da;--mdv-color-mark-bg: rgb(250 204 21 / .35);--mdv-color-warning-bg: #3a2e15;--mdv-color-warning-border: #d97706;--mdv-color-info-bg: #252b48;--mdv-color-info-border: #7986cb;--mdv-color-tip-bg: #15331f;--mdv-color-tip-border: #34d399;--mdv-color-danger-bg: #4a1c1c;--mdv-color-note-bg: #26262e}}
+:root,:root[data-theme=light]{--mdv-syntax-comment: slategray;--mdv-syntax-punctuation: #999;--mdv-syntax-keyword: #07a;--mdv-syntax-string: #690;--mdv-syntax-number: #905;--mdv-syntax-function: #dd4a68;--mdv-syntax-class-name: #dd4a68;--mdv-syntax-tag: #905;--mdv-syntax-attr-name: #690;--mdv-syntax-attr-value: #07a;--mdv-syntax-operator: #9a6e3a;--mdv-syntax-variable: #e90;--mdv-syntax-property: #905;--mdv-syntax-builtin: #690;--mdv-syntax-regex: #e90;--mdv-syntax-deleted: #905;--mdv-syntax-inserted: #690}@media screen{:root[data-theme=dark]{--mdv-syntax-comment: hsl(30deg 20% 50%);--mdv-syntax-punctuation: inherit;--mdv-syntax-keyword: hsl(350deg 40% 70%);--mdv-syntax-string: hsl(75deg 70% 60%);--mdv-syntax-number: hsl(350deg 40% 70%);--mdv-syntax-function: inherit;--mdv-syntax-class-name: inherit;--mdv-syntax-tag: hsl(350deg 40% 70%);--mdv-syntax-attr-name: hsl(75deg 70% 60%);--mdv-syntax-attr-value: hsl(350deg 40% 70%);--mdv-syntax-operator: hsl(40deg 90% 60%);--mdv-syntax-variable: hsl(40deg 90% 60%);--mdv-syntax-property: hsl(350deg 40% 70%);--mdv-syntax-builtin: hsl(75deg 70% 60%);--mdv-syntax-regex: #e90;--mdv-syntax-deleted: red;--mdv-syntax-inserted: hsl(75deg 70% 60%)}}.mdv-root .token.comment,.mdv-root .token.prolog,.mdv-root .token.doctype,.mdv-root .token.cdata{font-style:italic;color:var(--mdv-syntax-comment)}.mdv-root .token.punctuation{color:var(--mdv-syntax-punctuation)}.mdv-root .token.namespace{opacity:.7}.mdv-root .token.property,.mdv-root .token.symbol{color:var(--mdv-syntax-property)}.mdv-root .token.boolean,.mdv-root .token.number,.mdv-root .token.constant{color:var(--mdv-syntax-number)}.mdv-root .token.selector,.mdv-root .token.string,.mdv-root .token.char,.mdv-root .token.attr-value{color:var(--mdv-syntax-string)}.mdv-root .token.atrule,.mdv-root .token.keyword,.mdv-root .token.important{color:var(--mdv-syntax-keyword)}.mdv-root .token.operator,.mdv-root .token.entity{color:var(--mdv-syntax-operator)}.mdv-root .token.url{color:var(--mdv-syntax-string)}.mdv-root .token.builtin{color:var(--mdv-syntax-builtin)}.mdv-root .token.function{color:var(--mdv-syntax-function)}.mdv-root .token.class-name{color:var(--mdv-syntax-class-name)}.mdv-root .token.regex{color:var(--mdv-syntax-regex)}.mdv-root .token.tag{color:var(--mdv-syntax-tag)}.mdv-root .token.attr-name{color:var(--mdv-syntax-attr-name)}.mdv-root .token.variable{color:var(--mdv-syntax-variable)}.mdv-root .token.deleted{color:var(--mdv-syntax-deleted)}.mdv-root .token.inserted{color:var(--mdv-syntax-inserted)}.mdv-root .token.important,.mdv-root .token.bold{font-weight:700}.mdv-root .token.italic{font-style:italic}
+:root[data-style=business]{--mdv-font-body: "Aptos", "Calibri", "Helvetica Neue", helvetica, arial, system-ui, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";--mdv-font-heading: "Aptos Display", "Aptos", "Calibri", "Helvetica Neue", helvetica, arial, system-ui, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC", sans-serif;--mdv-font-code: var(--mdv-font-mono)}:root[data-style=technical]{--mdv-font-body: var(--mdv-font-sans);--mdv-font-heading: var(--mdv-font-sans);--mdv-font-code: var(--mdv-font-mono)}:root[data-style=academic]{--mdv-font-body: "Charter", "Bitstream Charter", "Sitka Text", cambria, "Liberation Serif", georgia, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Noto Serif CJK SC";--mdv-font-heading: "Charter", "Bitstream Charter", "Sitka Text", cambria, "Liberation Serif", georgia, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Noto Serif CJK SC";--mdv-font-code: var(--mdv-font-mono)}:root[data-style=palatino]{--mdv-font-body: "Palatino", "Palatino Linotype", "Book Antiqua", "URW Palladio L", georgia, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Noto Serif CJK SC";--mdv-font-heading: "Palatino", "Palatino Linotype", "Book Antiqua", "URW Palladio L", georgia, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Noto Serif CJK SC";--mdv-font-code: var(--mdv-font-mono)}:root[data-style=heiti]{--mdv-font-body: "Heiti SC", "黑体", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", sans-serif, system-ui, "Apple Color Emoji", "Segoe UI Emoji";--mdv-font-heading: "Heiti SC", "黑体", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", sans-serif, system-ui;--mdv-font-code: var(--mdv-font-mono)}:root[data-style=mixed]{--mdv-font-body: -apple-system, blinkmacsystemfont, "Segoe UI", helvetica, arial, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", "Noto Sans CJK SC", "PingFang SC", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";--mdv-font-heading: -apple-system, blinkmacsystemfont, "Segoe UI", helvetica, arial, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", "Noto Sans CJK SC", "PingFang SC", sans-serif;--mdv-font-code: var(--mdv-font-mono)}:root[data-style=typewriter]{--mdv-font-body: "Courier Prime", "American Typewriter", "Courier New", courier, var(--mdv-font-mono), "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC";--mdv-font-heading: "Courier Prime", "American Typewriter", "Courier New", courier, var(--mdv-font-mono), "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC";--mdv-font-code: var(--mdv-font-mono)}:root[data-style=handwritten]{--mdv-font-body: "Caveat", "Bradley Hand", "Segoe Script", "Ink Free", "Marker Felt", "Comic Sans MS", cursive, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC";--mdv-font-heading: "Caveat", "Bradley Hand", "Segoe Script", "Ink Free", "Marker Felt", "Comic Sans MS", cursive, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC";--mdv-font-code: var(--mdv-font-mono)}
+html,body{margin:0;background-color:var(--mdv-color-bg)}html{--mdv-toc-width: 0;--mdv-gutter-left-offset: 0;--mdv-content-max: 800px}.mdv-root{box-sizing:border-box;margin-block:0;font-family:var(--mdv-font-body);font-size:calc(16px * var(--mdv-zoom, 1));line-height:1.6;color:var(--mdv-color-text);background-color:var(--mdv-color-bg)}.mdv-root .mdv-content{inline-size:min(100%,var(--mdv-content-max, 800px));margin-inline:auto;padding-block:2rem;padding-inline:1.5rem}.mdv-root *:not(:where(pre.mermaid *)),.mdv-root *:not(:where(pre.mermaid *)):before,.mdv-root *:not(:where(pre.mermaid *)):after{box-sizing:inherit}.mdv-root h1:not(:where(pre.mermaid *)),.mdv-root h2:not(:where(pre.mermaid *)),.mdv-root h3:not(:where(pre.mermaid *)),.mdv-root h4:not(:where(pre.mermaid *)),.mdv-root h5:not(:where(pre.mermaid *)),.mdv-root h6:not(:where(pre.mermaid *)){position:relative;margin-block:1.5em .5em;font-family:var(--mdv-font-heading);font-weight:600;line-height:1.25}.mdv-root h1:not(:where(pre.mermaid *)){font-size:2em}.mdv-root h2:not(:where(pre.mermaid *)){padding-block-end:.3em;font-size:1.5em;border-block-end:1px solid var(--mdv-color-border)}.mdv-root h3:not(:where(pre.mermaid *)){font-size:1.25em}.mdv-root h4:not(:where(pre.mermaid *)){font-size:1em}.mdv-root h5:not(:where(pre.mermaid *)){font-size:.875em}.mdv-root h6:not(:where(pre.mermaid *)){font-size:.85em;color:var(--mdv-color-text-muted)}.mdv-root p:not(:where(pre.mermaid *)),.mdv-root ul:not(:where(pre.mermaid *)),.mdv-root ol:not(:where(pre.mermaid *)),.mdv-root blockquote:not(:where(pre.mermaid *)){margin-block:0 1em}.mdv-root ul:not(:where(pre.mermaid *)),.mdv-root ol:not(:where(pre.mermaid *)){padding-inline-start:2em}.mdv-root li:not(:where(pre.mermaid *))+li:not(:where(pre.mermaid *)){margin-block-start:.25em}.mdv-root ol:not(:where(pre.mermaid *)) ol:not(:where(pre.mermaid *)){list-style-type:lower-roman}.mdv-root ol:not(:where(pre.mermaid *)) ol:not(:where(pre.mermaid *)) ol:not(:where(pre.mermaid *)){list-style-type:lower-alpha}.mdv-root blockquote:not(:where(pre.mermaid *)){margin-inline-start:0;padding-inline-start:1em;color:var(--mdv-color-text-muted);border-inline-start:.25em solid var(--mdv-color-border)}.mdv-root a:not(:where(pre.mermaid *)){color:var(--mdv-color-accent);text-decoration:none}.mdv-root a:not(:where(pre.mermaid *)):hover{text-decoration:underline}.mdv-root code:not(:where(pre.mermaid *)){padding-block:.2em;padding-inline:.4em;font-family:var(--mdv-font-code);font-size:85%;background-color:var(--mdv-color-code-inline-bg);border-radius:var(--mdv-radius-md)}.mdv-root pre:not(:where(pre.mermaid *)){position:relative;overflow:auto;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-code);font-size:85%;line-height:1.45;background-color:var(--mdv-color-surface);border-radius:var(--mdv-radius-md)}.mdv-root .mdv-code-block>pre:not(:where(pre.mermaid *)){padding-block-start:2em}.mdv-root pre:not(:where(pre.mermaid *)) code:not(:where(pre.mermaid *)){padding:0;font-size:100%;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;background-color:transparent;border-radius:0}.mdv-root .mdv-code-block{position:relative;display:block}.mdv-root ol+.mdv-code-block:has(+ol),.mdv-root ol+.mdv-code-block:has(+ul),.mdv-root ul+.mdv-code-block:has(+ol),.mdv-root ul+.mdv-code-block:has(+ul),.mdv-root ol+pre:not(.mermaid):has(+ol),.mdv-root ol+pre:not(.mermaid):has(+ul),.mdv-root ul+pre:not(.mermaid):has(+ol),.mdv-root ul+pre:not(.mermaid):has(+ul){margin-inline-start:2em}.mdv-root .mdv-code-block[data-lang]:before{position:absolute;z-index:1;inset-block-start:.5em;inset-inline-end:.5em;content:attr(data-lang);pointer-events:none;font-family:var(--mdv-font-sans);font-size:11px;font-weight:500;line-height:1;color:var(--mdv-color-text-muted);letter-spacing:.02em;text-transform:none}.mdv-root .mdv-code-block>.mdv-code-copy{position:absolute;inset-block-end:.5em;inset-inline-end:.5em;display:inline-flex;align-items:center;justify-content:center;inline-size:28px;block-size:28px;padding:0;color:var(--mdv-color-text-muted);cursor:pointer;background-color:var(--mdv-color-bg);border:1px solid var(--mdv-color-border);border-radius:var(--mdv-radius-md);opacity:0;transition:opacity var(--mdv-duration-fast) ease,color var(--mdv-duration-fast) ease,background-color var(--mdv-duration-fast) ease}.mdv-root .mdv-code-block:hover>.mdv-code-copy,.mdv-root .mdv-code-block>.mdv-code-copy:focus-visible{opacity:1}.mdv-root .mdv-code-block>.mdv-code-copy:hover{color:var(--mdv-color-text);background-color:var(--mdv-color-surface-hover)}.mdv-root .mdv-code-block>.mdv-code-copy:focus-visible{outline:2px solid var(--mdv-color-focus-ring);outline-offset:2px}.mdv-root .mdv-code-block>.mdv-code-copy.is-copied{color:var(--mdv-color-accent);border-color:var(--mdv-color-accent)}.mdv-root .mdv-code-block>.mdv-code-copy.is-failed{color:var(--mdv-color-danger);border-color:var(--mdv-color-danger)}.mdv-root .mdv-code-block>.mdv-code-copy svg{display:block}@media (hover: none){.mdv-root .mdv-code-block>.mdv-code-copy{opacity:1}}[data-wrap-code=off] .mdv-root pre:not(:where(pre.mermaid *)) code:not(:where(pre.mermaid *)){white-space:pre;overflow-wrap:normal;word-break:normal}.mdv-root table:not(:where(pre.mermaid *)){display:block;overflow:auto;margin-block-end:1em;border-collapse:collapse;border-spacing:0}.mdv-root table:not(:where(pre.mermaid *)) th:not(:where(pre.mermaid *)),.mdv-root table:not(:where(pre.mermaid *)) td:not(:where(pre.mermaid *)){padding-block:.4em;padding-inline:.75em;border:1px solid var(--mdv-color-border)}.mdv-root table:not(:where(pre.mermaid *)) th:not(:where(pre.mermaid *)){font-weight:600}.mdv-root tbody:not(:where(pre.mermaid *)) tr:not(:where(pre.mermaid *)):nth-child(2n){background-color:var(--mdv-color-table-stripe)}.mdv-root hr:not(:where(pre.mermaid *)){block-size:1px;margin-block:1.5em;background-color:var(--mdv-color-border);border:0}.mdv-root img:not(:where(pre.mermaid *)){max-inline-size:100%;block-size:auto}.mdv-root svg.mdv-inline-svg{max-inline-size:100%;block-size:auto}.mdv-root .mdv-broken-image{display:inline-flex;flex-direction:column;gap:var(--mdv-space-1);align-items:center;max-inline-size:100%;padding-block:var(--mdv-space-3);padding-inline:var(--mdv-space-4);font-family:var(--mdv-font-sans);color:var(--mdv-color-text-muted);text-align:center;vertical-align:middle;background-color:var(--mdv-color-surface);border:1px dashed var(--mdv-color-border);border-radius:var(--mdv-radius-md)}.mdv-root .mdv-broken-image__icon{display:inline-flex;color:var(--mdv-color-text-muted)}.mdv-root .mdv-broken-image__label{font-size:.85em;font-weight:600}.mdv-root .mdv-broken-image__alt{font-size:.85em;font-style:italic}.mdv-root .mdv-broken-image__url{max-inline-size:100%;overflow-wrap:anywhere;font-family:var(--mdv-font-code, monospace);font-size:.75em;opacity:.85}.mdv-root .mdv-heading-anchor{position:absolute;inset-inline-end:100%;display:inline-block;padding-inline-end:.25em;font-family:inherit;font-size:inherit;font-style:inherit;font-weight:inherit;line-height:inherit;color:#e5e7eb;text-decoration:none;vertical-align:baseline;background:transparent;opacity:0;transition:opacity var(--mdv-duration-fast) ease}.mdv-root .mdv-heading-anchor:hover{opacity:1}.mdv-root .mdv-heading-anchor:hover,.mdv-root .mdv-heading-anchor:focus,.mdv-root .mdv-heading-anchor:active,.mdv-root .mdv-heading-anchor:visited{color:#e5e7eb;text-decoration:none;background:transparent;outline:none}.mdv-root .mdv-heading-anchor:focus-visible{outline:2px solid var(--mdv-color-focus-ring);outline-offset:2px}[data-theme=dark] .mdv-root .mdv-heading-anchor{color:#3f3f46}.mdv-root h1:hover .mdv-heading-anchor,.mdv-root h2:hover .mdv-heading-anchor,.mdv-root h3:hover .mdv-heading-anchor,.mdv-root h4:hover .mdv-heading-anchor,.mdv-root h5:hover .mdv-heading-anchor,.mdv-root h6:hover .mdv-heading-anchor{opacity:1}[data-theme=dark] .mdv-root .mdv-heading-anchor:hover,[data-theme=dark] .mdv-root .mdv-heading-anchor:focus,[data-theme=dark] .mdv-root .mdv-heading-anchor:active,[data-theme=dark] .mdv-root .mdv-heading-anchor:visited{color:#3f3f46}.mdv-root .md-task-list-item{list-style:none;padding-inline-start:0;margin-inline-start:-1.25em}.mdv-root .md-task-marker{display:inline-block;inline-size:14px;block-size:14px;margin-inline-end:.5em;vertical-align:-2px;background-color:transparent;border:1px solid var(--mdv-color-border);border-radius:3px}.mdv-root .md-task-marker--checked{position:relative;background-color:var(--mdv-color-accent);border-color:var(--mdv-color-accent)}.mdv-root .md-task-marker--checked:after{position:absolute;inset-block-start:1px;inset-inline-start:4px;inline-size:4px;block-size:8px;content:"";border-block-end:2px solid var(--mdv-color-accent-contrast);border-inline-end:2px solid var(--mdv-color-accent-contrast);transform:rotate(45deg)}.mdv-root mark:not(:where(pre.mermaid *)){padding-inline:.15em;color:inherit;background-color:var(--mdv-color-mark-bg);border-radius:2px}.mdv-root ins:not(:where(pre.mermaid *)){text-decoration:underline;text-decoration-color:currentcolor}.mdv-root kbd:not(:where(pre.mermaid *)){padding-block:.1em;padding-inline:.4em;font-family:var(--mdv-font-code);font-size:.85em;background-color:var(--mdv-color-surface);border:1px solid var(--mdv-color-border);border-radius:3px}.mdv-root sub:not(:where(pre.mermaid *)),.mdv-root sup:not(:where(pre.mermaid *)){font-size:.75em;line-height:0}.mdv-root sub:not(:where(pre.mermaid *)){vertical-align:sub}.mdv-root sup:not(:where(pre.mermaid *)){vertical-align:super}.mdv-root abbr:not(:where(pre.mermaid *))[title]{cursor:help;text-decoration:underline dotted}.mdv-root dl:not(:where(pre.mermaid *)){margin-block:0 1em}.mdv-root dt:not(:where(pre.mermaid *)){margin-block-start:.5em;font-weight:600}.mdv-root dd:not(:where(pre.mermaid *)){margin-block-start:.25em;margin-inline-start:1.5em}.mdv-root details:not(:where(pre.mermaid *)){margin-block:1em}.mdv-root summary:not(:where(pre.mermaid *)){font-weight:600;cursor:pointer}.mdv-root .footnotes{padding-block-start:1em;margin-block-start:2em;font-size:.9em;color:var(--mdv-color-text-muted);border-block-start:1px solid var(--mdv-color-border)}.mdv-root .footnotes-sep{display:none}.mdv-root .footnotes-list{padding-inline-start:0;margin-block:0;list-style:none}.mdv-root .footnote-item{padding-inline-start:0}.mdv-root .footnote-item>p:not(:where(pre.mermaid *)){margin-block:0 .5em}.mdv-root .footnote-backref{color:var(--mdv-color-accent);text-decoration:none}.mdv-root .footnote-backref:hover{text-decoration:none}.mdv-root .md-container{padding-block:.5em;padding-inline:1.25em;margin-block:1em;border-inline-start:4px solid var(--mdv-color-border);border-radius:var(--mdv-radius-md)}.mdv-root .md-container>:first-child{margin-block-start:0}.mdv-root .md-container>:last-child{margin-block-end:0}.mdv-root .md-container:before{display:inline-flex;margin-inline-end:.4em;font-weight:600}.mdv-root .md-container__title{display:inline-block;margin:0 0 .5em;font-weight:600}.mdv-root .md-container:not(:has(.md-container__title))>:first-child{margin-block-start:.5em}.mdv-root .md-container--warning{background-color:var(--mdv-color-warning-bg);border-inline-start-color:var(--mdv-color-warning-border)}.mdv-root .md-container--warning:before{content:"⚠️"}.mdv-root .md-container--info{background-color:var(--mdv-color-info-bg);border-inline-start-color:var(--mdv-color-info-border)}.mdv-root .md-container--info:before{content:"ℹ️"}.mdv-root .md-container--tip{background-color:var(--mdv-color-tip-bg);border-inline-start-color:var(--mdv-color-tip-border)}.mdv-root .md-container--tip:before{content:"💡"}.mdv-root .md-container--danger{background-color:var(--mdv-color-danger-bg);border-inline-start-color:var(--mdv-color-danger)}.mdv-root .md-container--danger:before{content:"🚨"}.mdv-root .md-container--note{background-color:var(--mdv-color-note-bg);border-inline-start-color:var(--mdv-color-text-muted)}.mdv-root .md-container--note:before{content:"📝"}.mdv-root .mdv-frontmatter>summary:not(:where(pre.mermaid *)){font-weight:400}.mdv-root .mdv-footnote-highlight{padding-block:4px;padding-inline:8px;margin-block:-4px;margin-inline:-8px;border-radius:var(--mdv-radius-md);box-shadow:0 0 0 2px var(--mdv-color-accent);transition:box-shadow var(--mdv-duration-fast) ease}
+.mdv-root *:not(pre.mermaid *){box-sizing:border-box}.mdv-root pre.mermaid[data-processed=true]{margin-block:1.5rem;padding:0;font-family:initial;line-height:initial;letter-spacing:initial;text-align:center;background:none;cursor:zoom-in}.mdv-root pre.mermaid[data-processed=true] svg{display:block;max-inline-size:100%;block-size:auto;margin-inline:auto}.mdv-root .mdv-mermaid-error{margin-block:.5em 0;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-body);text-align:start;background-color:var(--mdv-color-danger-bg, rgb(255 103 103 / .08));border:1px solid var(--mdv-color-danger, #ff6767);border-radius:var(--mdv-radius-md, 6px);cursor:default}.mdv-root .mdv-mermaid-error pre{margin-block:.5em 0;padding:0;font-family:var(--mdv-font-code, monospace);font-size:.85em;white-space:pre-wrap;background:none}
+.mdv-root pre.mdv-graphviz[data-processed=true]{margin-block:1.5rem;padding:0;font-family:initial;line-height:initial;letter-spacing:initial;text-align:center;background:none;cursor:zoom-in}.mdv-root pre.mdv-graphviz[data-processed=true] svg{display:block;max-inline-size:100%;block-size:auto;margin-inline:auto}.mdv-root .mdv-graphviz-error{margin-block:.5em 0;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-body);text-align:start;background-color:var(--mdv-color-danger-bg, rgb(255 103 103 / .08));border:1px solid var(--mdv-color-danger, #ff6767);border-radius:var(--mdv-radius-md, 6px);cursor:default}.mdv-root .mdv-graphviz-error pre{margin-block:.5em 0;padding:0;font-family:var(--mdv-font-code, monospace);font-size:.85em;white-space:pre-wrap;background:none}
+.mdv-root pre.mdv-vega[data-processed=true],.mdv-root pre.mdv-vega-lite[data-processed=true]{margin-block:1.5rem;padding:0;font-family:initial;line-height:initial;letter-spacing:initial;text-align:center;background:none;cursor:zoom-in}.mdv-root pre.mdv-vega[data-processed=true] svg,.mdv-root pre.mdv-vega-lite[data-processed=true] svg{display:block;max-inline-size:100%;block-size:auto;margin-inline:auto}.mdv-root .mdv-vega-error,.mdv-root .mdv-vega-lite-error{margin-block:.5em 0;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-body);text-align:start;background-color:var(--mdv-color-danger-bg, rgb(255 103 103 / .08));border:1px solid var(--mdv-color-danger, #ff6767);border-radius:var(--mdv-radius-md, 6px);cursor:default}.mdv-root .mdv-vega-error pre,.mdv-root .mdv-vega-lite-error pre{margin-block:.5em 0;padding:0;font-family:var(--mdv-font-code, monospace);font-size:.85em;white-space:pre-wrap;background:none}
+.mdv-root span.mdv-math-inline{display:inline-block;overflow:visible;color:var(--mdv-color-text);padding-inline-end:.3em;font-family:var(--mdv-font-code, monospace)}.mdv-root span.mdv-math-inline[data-processed=true]{font-family:inherit}.mdv-root pre.mdv-math-block{display:block;margin-block:1.5rem;padding:0;padding-inline-end:.5em;overflow:visible;font-family:var(--mdv-font-code, monospace);font-size:1.1em;line-height:1.4;color:var(--mdv-color-text);text-align:center;background:none}.mdv-root pre.mdv-math-block[data-processed=true]{font-family:inherit;cursor:zoom-in}.mdv-root div.mdv-math-mathml{display:block;margin-block:1.5rem;overflow:visible;font-size:1.1em;color:var(--mdv-color-text);text-align:center}.mdv-root div.mdv-math-mathml[data-processed=true]{cursor:zoom-in}.mdv-root span.mdv-math-inline svg{display:inline-block;max-inline-size:100%;block-size:auto;overflow:visible}.mdv-root pre.mdv-math-block svg,.mdv-root div.mdv-math-mathml svg{display:block;max-inline-size:100%;block-size:auto;margin-inline:auto}.mdv-root mjx-container{overflow:visible;font-family:inherit;color:inherit}.mdv-root mjx-container[display=true]{display:block;margin-inline:auto}.mdv-root span.mdv-math-inline:empty,.mdv-root pre.mdv-math-block:empty,.mdv-root div.mdv-math-mathml:empty{display:none}.mdv-root .mdv-math-error{margin-block:.5em 0;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-body);text-align:start;background-color:var(--mdv-color-danger-bg, rgb(255 103 103 / .08));border:1px solid var(--mdv-color-danger, #ff6767);border-radius:var(--mdv-radius-md, 6px);cursor:default}.mdv-root .mdv-math-error pre{margin-block:.5em 0;padding:0;font-family:var(--mdv-font-code, monospace);font-size:.85em;white-space:pre-wrap;background:none}
+@media print{@page{size:a4 portrait}.viewer,.viewer.has-sidebar{display:block;padding-inline:0!important;padding-block:0!important;min-block-size:0;--mdv-toc-width: 0 !important;--mdv-gutter-left-offset: 0 !important}.viewer>*:not(#mdv-root){display:none!important}.gutter,.toolbar,.menu,.submenu,.overlay,.toc,nav.toc,.resize-handle,.anchor{display:none!important}.mdv-heading-anchor,.mdv-code-copy{display:none!important}.mdv-root,#mdv-root{inline-size:auto}.mdv-content{--mdv-content-max: none;inline-size:100%!important;max-inline-size:none!important;margin-inline:0!important}}
+
+/* I-25 export-only: click-to-zoom неработоспособен в самодостаточном файле
+   (нет SW/JS), поэтому возвращаем диаграммам/формулам обычный курсор. */
+.mdv-root .mdv-mermaid[data-processed='true'],
+.mdv-root pre.mermaid[data-processed='true'],
+.mdv-root pre.mdv-graphviz[data-processed='true'],
+.mdv-root pre.mdv-vega[data-processed='true'],
+.mdv-root pre.mdv-vega-lite[data-processed='true'],
+.mdv-root pre.mdv-math-block[data-processed='true'],
+.mdv-root div.mdv-math-mathml[data-processed='true'],
+.mdv-root .mdv-mermaid[data-processed='true'] svg,
+.mdv-root pre.mermaid[data-processed='true'] svg,
+.mdv-root pre.mdv-graphviz[data-processed='true'] svg,
+.mdv-root pre.mdv-vega[data-processed='true'] svg,
+.mdv-root pre.mdv-vega-lite[data-processed='true'] svg,
+.mdv-root pre.mdv-math-block[data-processed='true'] svg,
+.mdv-root div.mdv-math-mathml[data-processed='true'] svg {
+  cursor: default !important;
+}
+</style>
+</head>
+<body>
+<article class="mdv-root"><div class="mdv-content"><h1 id="expo-projekt-létrehozása-és-a-projektstruktúra-megismerése"><code>Expo projekt</code> létrehozása és a projektstruktúra megismerése.</h1>
+<p>Az Expo segítségével néhány perc alatt létrehozhatunk egy működő React Native projektet. A létrehozott projekt már tartalmazza a legfontosabb konfigurációkat, a szükséges függőségeket és egy kezdő alkalmazást, amely azonnal futtatható telefonon vagy emulátoron.</p>
+<p>Ebben a fejezetben megismerjük:</p>
+<ul>
+<li>új Expo projekt létrehozását,</li>
+<li>a projekt indítását,</li>
+<li>a projekt mappaszerkezetét,</li>
+<li>a legfontosabb fájlok szerepét,</li>
+<li>valamint a fejlesztés során használt alapvető parancsokat.</li>
+</ul>
+<hr>
+<h1 id="előfeltételek">Előfeltételek</h1>
+<p>A projekt létrehozása előtt legyen telepítve:</p>
+<ul>
+<li>Node.js (LTS)</li>
+<li>npm</li>
+<li>Visual Studio Code</li>
+<li>Expo Go (telefonon)</li>
+</ul>
+<p>Ellenőrzés:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Bash"><pre data-mdv-highlighted="1" data-lang="Bash"><code class="language-bash"><span class="token function">node</span> <span class="token parameter variable">-v</span>
+<span class="token function">npm</span> <span class="token parameter variable">-v</span>
+</code></pre></div>
+<p>Példa:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">v22.10.0
+10.9.0
+</code></pre></div>
+<hr>
+<h1 id="új-expo-projekt-létrehozása">Új Expo projekt létrehozása</h1>
+<p>A legegyszerűbb módszer:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Bash"><pre data-mdv-highlighted="1" data-lang="Bash"><code class="language-bash">npx create-expo-app HelloReactNative
+</code></pre></div>
+<h3 id="mi-történik-ilyenkor">Mi történik ilyenkor?</h3>
+<ol>
+<li>Az <code>npx</code> letölti a projektlétrehozó eszközt.</li>
+<li>Elkészíti a projekt mappáját.</li>
+<li>Telepíti az összes szükséges csomagot.</li>
+<li>Létrehozza az alapértelmezett alkalmazást.</li>
+</ol>
+<p>A folyamat végén valami hasonló üzenetet kapunk:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">✔ Project ready!
+
+To run your project:
+
+cd HelloReactNative
+npm start
+</code></pre></div>
+<hr>
+<h1 id="belépés-a-projektbe">Belépés a projektbe</h1>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Bash"><pre data-mdv-highlighted="1" data-lang="Bash"><code class="language-bash"><span class="token builtin class-name">cd</span> HelloReactNative
+</code></pre></div>
+<p>Ezután már a projekt könyvtárában dolgozunk.</p>
+<hr>
+<h1 id="projekt-megnyitása-vs-code-ban">Projekt megnyitása VS Code-ban</h1>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Bash"><pre data-mdv-highlighted="1" data-lang="Bash"><code class="language-bash">code <span class="token builtin class-name">.</span>
+</code></pre></div>
+<p>A <code>.</code> az aktuális mappát jelenti.</p>
+<p>Ha a <code>code</code> parancs nem működik:</p>
+<ul>
+<li><code>Ctrl + Shift + P</code></li>
+<li><code>Shell Command</code></li>
+<li><code>Install 'code' command in PATH</code></li>
+</ul>
+<hr>
+<h1 id="fejlesztői-szerver-indítása">Fejlesztői szerver indítása</h1>
+<p>Expo esetén:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Bash"><pre data-mdv-highlighted="1" data-lang="Bash"><code class="language-bash"><span class="token function">npm</span> start
+</code></pre></div>
+<p>vagy</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Bash"><pre data-mdv-highlighted="1" data-lang="Bash"><code class="language-bash">npx expo start
+</code></pre></div>
+<p>Ekkor elindul:</p>
+<ul>
+<li>Metro Bundler</li>
+<li>Expo Developer Tools</li>
+<li>QR-kód megjelenítése</li>
+</ul>
+<p>Példa:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Metro waiting on exp://192.168.1.20:8081
+</code></pre></div>
+<p>Telefonon az Expo Go alkalmazással beolvasható a QR-kód.</p>
+<hr>
+<h1 id="az-első-projektstruktúra">Az első projektstruktúra</h1>
+<p>A modern Expo projekt általában így néz ki:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">HelloReactNative/
+│
+├── app/
+├── assets/
+├── node_modules/
+├── .gitignore
+├── app.json
+├── package.json
+├── package-lock.json
+├── babel.config.js
+├── tsconfig.json (ha TypeScript)
+└── README.md
+</code></pre></div>
+<p>Nem minden fájl jelenik meg minden projektben, de a legfontosabb elemek ugyanazok.</p>
+<hr>
+<h1 id="a-projekt-felépítése">A projekt felépítése</h1>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Projekt
+│
+├── Forráskód
+├── Erőforrások
+├── Függőségek
+├── Konfiguráció
+└── Dokumentáció
+</code></pre></div>
+<p>Minden mappának külön szerepe van.</p>
+<hr>
+<h1 id="az-app-mappa">Az <code>app</code> mappa</h1>
+<p>Ez a projekt legfontosabb része.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">app/
+├── index.tsx
+└── _layout.tsx
+</code></pre></div>
+<p>Itt találhatók az alkalmazás képernyői.</p>
+<h3 id="indextsx"><code>index.tsx</code></h3>
+<p>Ez az alapértelmezett kezdőoldal.</p>
+<p>Példa:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React TSX"><pre data-mdv-highlighted="1" data-lang="React TSX"><code class="language-tsx"><span class="token keyword">import</span> <span class="token imports"><span class="token punctuation">{</span> <span class="token maybe-class-name">Text</span><span class="token punctuation">,</span> <span class="token maybe-class-name">View</span> <span class="token punctuation">}</span></span> <span class="token keyword">from</span> <span class="token string">'react-native'</span><span class="token punctuation">;</span>
+
+<span class="token keyword">export</span> <span class="token keyword">default</span> <span class="token keyword">function</span> <span class="token function">Index</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> <span class="token punctuation">(</span>
+        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">View</span></span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
+            </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">Text</span></span><span class="token punctuation">&gt;</span></span><span class="token plain-text">Hello Expo!</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span><span class="token class-name">Text</span></span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
+        </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span><span class="token class-name">View</span></span><span class="token punctuation">&gt;</span></span>
+    <span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>Ez jelenik meg induláskor.</p>
+<hr>
+<h1 id="az-layouttsx">Az <code>_layout.tsx</code></h1>
+<p>Ez kezeli a navigáció alapstruktúráját.</p>
+<p>Példa:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React TSX"><pre data-mdv-highlighted="1" data-lang="React TSX"><code class="language-tsx"><span class="token keyword">import</span> <span class="token imports"><span class="token punctuation">{</span> <span class="token maybe-class-name">Stack</span> <span class="token punctuation">}</span></span> <span class="token keyword">from</span> <span class="token string">'expo-router'</span><span class="token punctuation">;</span>
+
+<span class="token keyword">export</span> <span class="token keyword">default</span> <span class="token keyword">function</span> <span class="token function">Layout</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">Stack</span></span> <span class="token punctuation">/&gt;</span></span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>Ez határozza meg a képernyők közötti navigációt.</p>
+<hr>
+<h1 id="az-assets-mappa">Az <code>assets</code> mappa</h1>
+<p>Ide kerülnek a statikus fájlok.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">assets/
+├── images/
+├── icon.png
+├── splash.png
+└── adaptive-icon.png
+</code></pre></div>
+<p>Tipikus tartalom:</p>
+<ul>
+<li>ikonok</li>
+<li>képek</li>
+<li>splash screen</li>
+<li>betűtípusok</li>
+</ul>
+<hr>
+<h1 id="kép-használata">Kép használata</h1>
+<p>Példa:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React TSX"><pre data-mdv-highlighted="1" data-lang="React TSX"><code class="language-tsx"><span class="token keyword">import</span> <span class="token imports"><span class="token punctuation">{</span> <span class="token maybe-class-name">Image</span> <span class="token punctuation">}</span></span> <span class="token keyword">from</span> <span class="token string">'react-native'</span><span class="token punctuation">;</span>
+
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">Image</span></span> <span class="token attr-name">source</span><span class="token script language-javascript"><span class="token script-punctuation punctuation">=</span><span class="token punctuation">{</span><span class="token keyword">require</span><span class="token punctuation">(</span><span class="token string">'../assets/images/logo.png'</span><span class="token punctuation">)</span><span class="token punctuation">}</span></span> <span class="token punctuation">/&gt;</span></span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>A <code>require()</code> helyi fájlt tölt be.</p>
+<hr>
+<h1 id="a-node-modules-mappa">A <code>node_modules</code> mappa</h1>
+<p>Ez tartalmazza az összes telepített csomagot.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">node_modules/
+├── react
+├── react-native
+├── expo
+└── ...
+</code></pre></div>
+<p>Fontos tudni:</p>
+<ul>
+<li>automatikusan jön létre,</li>
+<li>nem szerkesztjük,</li>
+<li>Git-be általában nem kerül.</li>
+</ul>
+<p>Ezért szerepel a <code>.gitignore</code> fájlban.</p>
+<hr>
+<h1 id="a-packagejson">A <code>package.json</code></h1>
+<p>Ez a projekt egyik legfontosabb fájlja.</p>
+<p>Példa:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JSON"><pre data-mdv-highlighted="1" data-lang="JSON"><code class="language-json"><span class="token punctuation">{</span>
+    <span class="token property">"name"</span><span class="token operator">:</span> <span class="token string">"HelloReactNative"</span><span class="token punctuation">,</span>
+    <span class="token property">"version"</span><span class="token operator">:</span> <span class="token string">"1.0.0"</span><span class="token punctuation">,</span>
+    <span class="token property">"scripts"</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+        <span class="token property">"start"</span><span class="token operator">:</span> <span class="token string">"expo start"</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>Feladata:</p>
+<ul>
+<li>projekt neve</li>
+<li>verzió</li>
+<li>függőségek</li>
+<li>futtatható parancsok</li>
+</ul>
+<hr>
+<h1 id="a-scripts-rész">A <code>scripts</code> rész</h1>
+<p>Példa:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JSON"><pre data-mdv-highlighted="1" data-lang="JSON"><code class="language-json"><span class="token property">"scripts"</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+  <span class="token property">"start"</span><span class="token operator">:</span> <span class="token string">"expo start"</span><span class="token punctuation">,</span>
+  <span class="token property">"android"</span><span class="token operator">:</span> <span class="token string">"expo run:android"</span><span class="token punctuation">,</span>
+  <span class="token property">"ios"</span><span class="token operator">:</span> <span class="token string">"expo run:ios"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>Így használhatjuk:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Bash"><pre data-mdv-highlighted="1" data-lang="Bash"><code class="language-bash"><span class="token function">npm</span> start
+<span class="token function">npm</span> run android
+</code></pre></div>
+<hr>
+<h1 id="a-package-lockjson">A <code>package-lock.json</code></h1>
+<p>Ez automatikusan készül.</p>
+<p>Feladata:</p>
+<ul>
+<li>pontos csomagverziók rögzítése,</li>
+<li>ugyanazon környezet biztosítása minden fejlesztő számára.</li>
+</ul>
+<p>Általában nem szerkesztjük kézzel.</p>
+<hr>
+<h1 id="az-appjson">Az <code>app.json</code></h1>
+<p>Ez az Expo konfigurációs fájlja.</p>
+<p>Példa:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JSON"><pre data-mdv-highlighted="1" data-lang="JSON"><code class="language-json"><span class="token punctuation">{</span>
+    <span class="token property">"expo"</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+        <span class="token property">"name"</span><span class="token operator">:</span> <span class="token string">"HelloReactNative"</span><span class="token punctuation">,</span>
+        <span class="token property">"slug"</span><span class="token operator">:</span> <span class="token string">"helloreactnative"</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>Itt állítható be például:</p>
+<ul>
+<li>alkalmazás neve</li>
+<li>ikon</li>
+<li>splash screen</li>
+<li>verzió</li>
+<li>orientáció</li>
+</ul>
+<hr>
+<h1 id="a-babelconfigjs">A <code>babel.config.js</code></h1>
+<p>A Babel felelős a JavaScript átalakításáért.</p>
+<p>Példa:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-javascript">module<span class="token punctuation">.</span><span class="token method-variable function-variable method function property-access">exports</span> <span class="token operator">=</span> <span class="token keyword">function</span> <span class="token punctuation">(</span><span class="token parameter">api</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    api<span class="token punctuation">.</span><span class="token method function property-access">cache</span><span class="token punctuation">(</span><span class="token boolean">true</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token keyword control-flow">return</span> <span class="token punctuation">{</span>
+        <span class="token literal-property property">presets</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">'babel-preset-expo'</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+    <span class="token punctuation">}</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Erre a React Native fordítási folyamata miatt van szükség.</p>
+<hr>
+<h1 id="a-tsconfigjson">A <code>tsconfig.json</code></h1>
+<p>Ha TypeScript projektet készítünk, megjelenik ez a fájl.</p>
+<p>Példa:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JSON"><pre data-mdv-highlighted="1" data-lang="JSON"><code class="language-json"><span class="token punctuation">{</span>
+    <span class="token property">"extends"</span><span class="token operator">:</span> <span class="token string">"expo/tsconfig.base"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>Ez tartalmazza a TypeScript beállításait.</p>
+<hr>
+<h1 id="a-gitignore">A <code>.gitignore</code></h1>
+<p>Példa:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">node_modules/
+.expo/
+dist/
+</code></pre></div>
+<p>Megakadályozza, hogy ezek a fájlok bekerüljenek a Git tárolóba.</p>
+<hr>
+<h1 id="az-első-alkalmazás-futása">Az első alkalmazás futása</h1>
+<p>Indítás:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Bash"><pre data-mdv-highlighted="1" data-lang="Bash"><code class="language-bash"><span class="token function">npm</span> start
+</code></pre></div>
+<p>A folyamat:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">VS Code
+    │
+    ▼
+Metro Bundler
+    │
+    ▼
+QR-kód
+    │
+    ▼
+Expo Go
+    │
+    ▼
+Alkalmazás
+</code></pre></div>
+<p>Mentés után automatikusan frissül.</p>
+<hr>
+<h1 id="első-módosítás">Első módosítás</h1>
+<p>Nyissuk meg:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">app/index.tsx
+</code></pre></div>
+<p>Módosítsuk:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React TSX"><pre data-mdv-highlighted="1" data-lang="React TSX"><code class="language-tsx"><span class="token keyword">import</span> <span class="token imports"><span class="token punctuation">{</span> <span class="token maybe-class-name">Text</span><span class="token punctuation">,</span> <span class="token maybe-class-name">View</span> <span class="token punctuation">}</span></span> <span class="token keyword">from</span> <span class="token string">'react-native'</span><span class="token punctuation">;</span>
+
+<span class="token keyword">export</span> <span class="token keyword">default</span> <span class="token keyword">function</span> <span class="token function">Index</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> <span class="token punctuation">(</span>
+        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">View</span></span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
+            </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">Text</span></span><span class="token punctuation">&gt;</span></span><span class="token plain-text">Első React Native alkalmazásom</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span><span class="token class-name">Text</span></span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
+        </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span><span class="token class-name">View</span></span><span class="token punctuation">&gt;</span></span>
+    <span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>Mentés után a telefonon azonnal megjelenik az új szöveg.</p>
+<hr>
+<h1 id="fontos-parancsok">Fontos parancsok</h1>
+<h3 id="projekt-létrehozása">Projekt létrehozása</h3>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Bash"><pre data-mdv-highlighted="1" data-lang="Bash"><code class="language-bash">npx create-expo-app HelloReactNative
+</code></pre></div>
+<h3 id="belépés">Belépés</h3>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Bash"><pre data-mdv-highlighted="1" data-lang="Bash"><code class="language-bash"><span class="token builtin class-name">cd</span> HelloReactNative
+</code></pre></div>
+<h3 id="vs-code">VS Code</h3>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Bash"><pre data-mdv-highlighted="1" data-lang="Bash"><code class="language-bash">code <span class="token builtin class-name">.</span>
+</code></pre></div>
+<h3 id="indítás">Indítás</h3>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Bash"><pre data-mdv-highlighted="1" data-lang="Bash"><code class="language-bash"><span class="token function">npm</span> start
+</code></pre></div>
+<h3 id="függőségek-telepítése">Függőségek telepítése</h3>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Bash"><pre data-mdv-highlighted="1" data-lang="Bash"><code class="language-bash"><span class="token function">npm</span> <span class="token function">install</span>
+</code></pre></div>
+<hr>
+<h1 id="a-projekt-felépítésének-áttekintése">A projekt felépítésének áttekintése</h1>
+<table>
+<thead>
+<tr>
+<th>Elem</th>
+<th>Szerepe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>app/</code></td>
+<td>Képernyők és oldalak</td>
+</tr>
+<tr>
+<td><code>assets/</code></td>
+<td>Képek és ikonok</td>
+</tr>
+<tr>
+<td><code>node_modules/</code></td>
+<td>Telepített csomagok</td>
+</tr>
+<tr>
+<td><code>package.json</code></td>
+<td>Projekt beállításai</td>
+</tr>
+<tr>
+<td><code>app.json</code></td>
+<td>Expo konfiguráció</td>
+</tr>
+<tr>
+<td><code>babel.config.js</code></td>
+<td>Babel beállítás</td>
+</tr>
+<tr>
+<td><code>.gitignore</code></td>
+<td>Git kizárások</td>
+</tr>
+<tr>
+<td><code>package-lock.json</code></td>
+<td>Csomagverziók</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h1 id="gyakori-hibák">Gyakori hibák</h1>
+<h2 id="npx-nem-található"><code>npx</code> nem található</h2>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">'npx' is not recognized...
+</code></pre></div>
+<p>Megoldás:</p>
+<ul>
+<li>Node.js újratelepítése</li>
+<li>terminál újraindítása</li>
+</ul>
+<hr>
+<h2 id="code-nem-működik"><code>code</code> nem működik</h2>
+<p>Telepítsük a PATH parancsot a VS Code-ból.</p>
+<hr>
+<h2 id="qr-kód-nem-működik">QR-kód nem működik</h2>
+<p>Ellenőrizzük:</p>
+<ul>
+<li>ugyanazon Wi-Fi hálózat,</li>
+<li>Expo Go frissítése,</li>
+<li>Metro újraindítása.</li>
+</ul>
+<hr>
+<h1 id="összefoglalás">Összefoglalás</h1>
+<p>Egy Expo projekt létrehozása a <code>npx create-expo-app</code> paranccsal történik, amely automatikusan elkészíti a szükséges mappákat és konfigurációs fájlokat. A projekt legfontosabb része az <code>app</code> mappa, ahol a képernyők találhatók, míg az <code>assets</code> a statikus erőforrásokat, a <code>package.json</code> pedig a projekt függőségeit és parancsait kezeli. A fejlesztői szerver az <code>npm start</code> paranccsal indítható, és az Expo Go segítségével az alkalmazás azonnal kipróbálható telefonon.</p>
+<hr>
+<h1 id="gyakorló-kérdések">Gyakorló kérdések</h1>
+<ol>
+<li>Melyik paranccsal hozható létre új Expo projekt?</li>
+<li>Mi a szerepe az <code>app</code> mappának?</li>
+<li>Mire szolgál az <code>assets</code> mappa?</li>
+<li>Miért nem szerkesztjük a <code>node_modules</code> mappát?</li>
+<li>Milyen információkat tartalmaz a <code>package.json</code>?</li>
+<li>Mire való az <code>app.json</code> fájl?</li>
+<li>Mi a <code>babel.config.js</code> feladata?</li>
+<li>Melyik fájl kezeli a navigáció alapstruktúráját?</li>
+<li>Miért fontos a <code>.gitignore</code>?</li>
+<li>Melyik paranccsal indítható el a fejlesztői szerver?</li>
+</ol>
+<h1 id="gyakorlati-feladatok">Gyakorlati feladatok</h1>
+<h3 id="1-új-projekt-létrehozása">1. Új projekt létrehozása</h3>
+<p>Hozz létre egy <code>MyFirstExpoApp</code> nevű projektet az <code>npx create-expo-app</code> paranccsal.</p>
+<h3 id="2-projekt-megnyitása">2. Projekt megnyitása</h3>
+<p>Nyisd meg a projektet VS Code-ban, majd keresd meg az <code>app/index.tsx</code> fájlt.</p>
+<h3 id="3-első-módosítás">3. Első módosítás</h3>
+<p>Írd át a kezdőképernyő szövegét <code>Hello Expo!</code> helyett <code>Első React Native alkalmazásom</code> szövegre, majd figyeld meg a Hot Reload működését.</p>
+<h3 id="4-projektstruktúra-feltérképezése">4. Projektstruktúra feltérképezése</h3>
+<p>Készíts egy listát arról, hogy milyen fájlok és mappák találhatók a projekt gyökerében, és írd melléjük röviden a szerepüket.</p>
+<h3 id="5-új-erőforrás-hozzáadása">5. Új erőforrás hozzáadása</h3>
+<p>Helyezz el egy képfájlt az <code>assets/images</code> mappában, majd jelenítsd meg azt az <code>app/index.tsx</code> képernyőn az <code>Image</code> komponens segítségével.</p>
+</div></article>
+</body>
+</html>

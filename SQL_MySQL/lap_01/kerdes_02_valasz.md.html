@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-style="technical" data-wrap-code="on" style="--mdv-content-max: 1750px;">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>kerdes_02_valasz.md</title>
+<style>
+:root{--mdv-space-1: 4px;--mdv-space-2: 8px;--mdv-space-3: 12px;--mdv-space-4: 16px;--mdv-space-5: 20px;--mdv-space-6: 24px;--mdv-space-8: 32px;--mdv-font-sans: system-ui, -apple-system, blinkmacsystemfont, "Segoe UI", "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK JP", "Noto Sans CJK KR", "PingFang SC", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";--mdv-font-serif: "Iowan Old Style", "Palatino Linotype", palatino, "URW Palladio L", georgia, cambria, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK SC", "Noto Serif CJK JP";--mdv-font-mono: ui-monospace, sfmono-regular, "SF Mono", menlo, consolas, "Liberation Mono", "Courier New", monospace, "Noto Sans Mono CJK SC", fangsong, stfangsong;--mdv-font-body: var(--mdv-font-sans);--mdv-font-heading: var(--mdv-font-sans);--mdv-font-code: var(--mdv-font-mono);--mdv-radius-sm: 4px;--mdv-radius-md: 6px;--mdv-radius-lg: 12px;--mdv-radius-pill: 999px;--mdv-duration-fast: .12s}:root,:root[data-theme=light]{--mdv-color-bg: #fff;--mdv-color-text: #1f2937;--mdv-color-text-muted: #4b5563;--mdv-color-surface: #f3f4f6;--mdv-color-surface-hover: #e5e7eb;--mdv-color-border: #e5e7eb;--mdv-color-code-inline-bg: #e4e7eb;--mdv-color-table-stripe: #f8f9fa;--mdv-color-menu-bg: #f3f4f6;--mdv-color-icon: #dadee3;--mdv-color-icon-active: #bcc2cb;--mdv-color-icon-bg: #f4f5f6;--mdv-color-icon-bg-active: color-mix(in srgb, #f4f5f6 78%, transparent);--mdv-color-toc-bg: #f3f4f6;--mdv-color-accent: #3949ab;--mdv-color-accent-hover: #303f9f;--mdv-color-accent-contrast: #fff;--mdv-color-accent-soft: #e8eaf6;--mdv-color-danger: #dc2626;--mdv-color-danger-contrast: #fff;--mdv-color-focus-ring: #3949ab;--mdv-color-mark-bg: rgb(255 240 138 / .7);--mdv-color-warning-bg: #fff7ed;--mdv-color-warning-border: #f59e0b;--mdv-color-info-bg: #e8eaf6;--mdv-color-info-border: #3949ab;--mdv-color-tip-bg: #ecfdf5;--mdv-color-tip-border: #10b981;--mdv-color-danger-bg: #fef2f2;--mdv-color-note-bg: #f3f4f6}@media screen{:root[data-theme=dark]{--mdv-color-bg: #101013;--mdv-color-toc-bg: #06080a;--mdv-color-text: #e5e7eb;--mdv-color-text-muted: #9ca3af;--mdv-color-surface: #262626;--mdv-color-surface-hover: #3f3f46;--mdv-color-border: #3f3f46;--mdv-color-code-inline-bg: #3a3a42;--mdv-color-table-stripe: #262626;--mdv-color-menu-bg: #1e1e1e;--mdv-color-icon: #4b5563;--mdv-color-icon-active: #6b7280;--mdv-color-icon-bg: #2a2a30;--mdv-color-icon-bg-active: color-mix(in srgb, #2a2a30 78%, transparent);--mdv-color-accent: #7986cb;--mdv-color-accent-hover: #9fa8da;--mdv-color-accent-contrast: #1e1e1e;--mdv-color-accent-soft: #2c2f4a;--mdv-color-danger: #ef4444;--mdv-color-danger-contrast: #000;--mdv-color-focus-ring: #9fa8da;--mdv-color-mark-bg: rgb(250 204 21 / .35);--mdv-color-warning-bg: #3a2e15;--mdv-color-warning-border: #d97706;--mdv-color-info-bg: #252b48;--mdv-color-info-border: #7986cb;--mdv-color-tip-bg: #15331f;--mdv-color-tip-border: #34d399;--mdv-color-danger-bg: #4a1c1c;--mdv-color-note-bg: #26262e}}
+:root,:root[data-theme=light]{--mdv-syntax-comment: slategray;--mdv-syntax-punctuation: #999;--mdv-syntax-keyword: #07a;--mdv-syntax-string: #690;--mdv-syntax-number: #905;--mdv-syntax-function: #dd4a68;--mdv-syntax-class-name: #dd4a68;--mdv-syntax-tag: #905;--mdv-syntax-attr-name: #690;--mdv-syntax-attr-value: #07a;--mdv-syntax-operator: #9a6e3a;--mdv-syntax-variable: #e90;--mdv-syntax-property: #905;--mdv-syntax-builtin: #690;--mdv-syntax-regex: #e90;--mdv-syntax-deleted: #905;--mdv-syntax-inserted: #690}@media screen{:root[data-theme=dark]{--mdv-syntax-comment: hsl(30deg 20% 50%);--mdv-syntax-punctuation: inherit;--mdv-syntax-keyword: hsl(350deg 40% 70%);--mdv-syntax-string: hsl(75deg 70% 60%);--mdv-syntax-number: hsl(350deg 40% 70%);--mdv-syntax-function: inherit;--mdv-syntax-class-name: inherit;--mdv-syntax-tag: hsl(350deg 40% 70%);--mdv-syntax-attr-name: hsl(75deg 70% 60%);--mdv-syntax-attr-value: hsl(350deg 40% 70%);--mdv-syntax-operator: hsl(40deg 90% 60%);--mdv-syntax-variable: hsl(40deg 90% 60%);--mdv-syntax-property: hsl(350deg 40% 70%);--mdv-syntax-builtin: hsl(75deg 70% 60%);--mdv-syntax-regex: #e90;--mdv-syntax-deleted: red;--mdv-syntax-inserted: hsl(75deg 70% 60%)}}.mdv-root .token.comment,.mdv-root .token.prolog,.mdv-root .token.doctype,.mdv-root .token.cdata{font-style:italic;color:var(--mdv-syntax-comment)}.mdv-root .token.punctuation{color:var(--mdv-syntax-punctuation)}.mdv-root .token.namespace{opacity:.7}.mdv-root .token.property,.mdv-root .token.symbol{color:var(--mdv-syntax-property)}.mdv-root .token.boolean,.mdv-root .token.number,.mdv-root .token.constant{color:var(--mdv-syntax-number)}.mdv-root .token.selector,.mdv-root .token.string,.mdv-root .token.char,.mdv-root .token.attr-value{color:var(--mdv-syntax-string)}.mdv-root .token.atrule,.mdv-root .token.keyword,.mdv-root .token.important{color:var(--mdv-syntax-keyword)}.mdv-root .token.operator,.mdv-root .token.entity{color:var(--mdv-syntax-operator)}.mdv-root .token.url{color:var(--mdv-syntax-string)}.mdv-root .token.builtin{color:var(--mdv-syntax-builtin)}.mdv-root .token.function{color:var(--mdv-syntax-function)}.mdv-root .token.class-name{color:var(--mdv-syntax-class-name)}.mdv-root .token.regex{color:var(--mdv-syntax-regex)}.mdv-root .token.tag{color:var(--mdv-syntax-tag)}.mdv-root .token.attr-name{color:var(--mdv-syntax-attr-name)}.mdv-root .token.variable{color:var(--mdv-syntax-variable)}.mdv-root .token.deleted{color:var(--mdv-syntax-deleted)}.mdv-root .token.inserted{color:var(--mdv-syntax-inserted)}.mdv-root .token.important,.mdv-root .token.bold{font-weight:700}.mdv-root .token.italic{font-style:italic}
+:root[data-style=business]{--mdv-font-body: "Aptos", "Calibri", "Helvetica Neue", helvetica, arial, system-ui, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";--mdv-font-heading: "Aptos Display", "Aptos", "Calibri", "Helvetica Neue", helvetica, arial, system-ui, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC", sans-serif;--mdv-font-code: var(--mdv-font-mono)}:root[data-style=technical]{--mdv-font-body: var(--mdv-font-sans);--mdv-font-heading: var(--mdv-font-sans);--mdv-font-code: var(--mdv-font-mono)}:root[data-style=academic]{--mdv-font-body: "Charter", "Bitstream Charter", "Sitka Text", cambria, "Liberation Serif", georgia, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Noto Serif CJK SC";--mdv-font-heading: "Charter", "Bitstream Charter", "Sitka Text", cambria, "Liberation Serif", georgia, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Noto Serif CJK SC";--mdv-font-code: var(--mdv-font-mono)}:root[data-style=palatino]{--mdv-font-body: "Palatino", "Palatino Linotype", "Book Antiqua", "URW Palladio L", georgia, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Noto Serif CJK SC";--mdv-font-heading: "Palatino", "Palatino Linotype", "Book Antiqua", "URW Palladio L", georgia, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Noto Serif CJK SC";--mdv-font-code: var(--mdv-font-mono)}:root[data-style=heiti]{--mdv-font-body: "Heiti SC", "黑体", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", sans-serif, system-ui, "Apple Color Emoji", "Segoe UI Emoji";--mdv-font-heading: "Heiti SC", "黑体", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", sans-serif, system-ui;--mdv-font-code: var(--mdv-font-mono)}:root[data-style=mixed]{--mdv-font-body: -apple-system, blinkmacsystemfont, "Segoe UI", helvetica, arial, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", "Noto Sans CJK SC", "PingFang SC", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";--mdv-font-heading: -apple-system, blinkmacsystemfont, "Segoe UI", helvetica, arial, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", "Noto Sans CJK SC", "PingFang SC", sans-serif;--mdv-font-code: var(--mdv-font-mono)}:root[data-style=typewriter]{--mdv-font-body: "Courier Prime", "American Typewriter", "Courier New", courier, var(--mdv-font-mono), "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC";--mdv-font-heading: "Courier Prime", "American Typewriter", "Courier New", courier, var(--mdv-font-mono), "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC";--mdv-font-code: var(--mdv-font-mono)}:root[data-style=handwritten]{--mdv-font-body: "Caveat", "Bradley Hand", "Segoe Script", "Ink Free", "Marker Felt", "Comic Sans MS", cursive, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC";--mdv-font-heading: "Caveat", "Bradley Hand", "Segoe Script", "Ink Free", "Marker Felt", "Comic Sans MS", cursive, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC";--mdv-font-code: var(--mdv-font-mono)}
+html,body{margin:0;background-color:var(--mdv-color-bg)}html{--mdv-toc-width: 0;--mdv-gutter-left-offset: 0;--mdv-content-max: 800px}.mdv-root{box-sizing:border-box;margin-block:0;font-family:var(--mdv-font-body);font-size:calc(16px * var(--mdv-zoom, 1));line-height:1.6;color:var(--mdv-color-text);background-color:var(--mdv-color-bg)}.mdv-root .mdv-content{inline-size:min(100%,var(--mdv-content-max, 800px));margin-inline:auto;padding-block:2rem;padding-inline:1.5rem}.mdv-root *:not(:where(pre.mermaid *)),.mdv-root *:not(:where(pre.mermaid *)):before,.mdv-root *:not(:where(pre.mermaid *)):after{box-sizing:inherit}.mdv-root h1:not(:where(pre.mermaid *)),.mdv-root h2:not(:where(pre.mermaid *)),.mdv-root h3:not(:where(pre.mermaid *)),.mdv-root h4:not(:where(pre.mermaid *)),.mdv-root h5:not(:where(pre.mermaid *)),.mdv-root h6:not(:where(pre.mermaid *)){position:relative;margin-block:1.5em .5em;font-family:var(--mdv-font-heading);font-weight:600;line-height:1.25}.mdv-root h1:not(:where(pre.mermaid *)){font-size:2em}.mdv-root h2:not(:where(pre.mermaid *)){padding-block-end:.3em;font-size:1.5em;border-block-end:1px solid var(--mdv-color-border)}.mdv-root h3:not(:where(pre.mermaid *)){font-size:1.25em}.mdv-root h4:not(:where(pre.mermaid *)){font-size:1em}.mdv-root h5:not(:where(pre.mermaid *)){font-size:.875em}.mdv-root h6:not(:where(pre.mermaid *)){font-size:.85em;color:var(--mdv-color-text-muted)}.mdv-root p:not(:where(pre.mermaid *)),.mdv-root ul:not(:where(pre.mermaid *)),.mdv-root ol:not(:where(pre.mermaid *)),.mdv-root blockquote:not(:where(pre.mermaid *)){margin-block:0 1em}.mdv-root ul:not(:where(pre.mermaid *)),.mdv-root ol:not(:where(pre.mermaid *)){padding-inline-start:2em}.mdv-root li:not(:where(pre.mermaid *))+li:not(:where(pre.mermaid *)){margin-block-start:.25em}.mdv-root ol:not(:where(pre.mermaid *)) ol:not(:where(pre.mermaid *)){list-style-type:lower-roman}.mdv-root ol:not(:where(pre.mermaid *)) ol:not(:where(pre.mermaid *)) ol:not(:where(pre.mermaid *)){list-style-type:lower-alpha}.mdv-root blockquote:not(:where(pre.mermaid *)){margin-inline-start:0;padding-inline-start:1em;color:var(--mdv-color-text-muted);border-inline-start:.25em solid var(--mdv-color-border)}.mdv-root a:not(:where(pre.mermaid *)){color:var(--mdv-color-accent);text-decoration:none}.mdv-root a:not(:where(pre.mermaid *)):hover{text-decoration:underline}.mdv-root code:not(:where(pre.mermaid *)){padding-block:.2em;padding-inline:.4em;font-family:var(--mdv-font-code);font-size:85%;background-color:var(--mdv-color-code-inline-bg);border-radius:var(--mdv-radius-md)}.mdv-root pre:not(:where(pre.mermaid *)){position:relative;overflow:auto;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-code);font-size:85%;line-height:1.45;background-color:var(--mdv-color-surface);border-radius:var(--mdv-radius-md)}.mdv-root .mdv-code-block>pre:not(:where(pre.mermaid *)){padding-block-start:2em}.mdv-root pre:not(:where(pre.mermaid *)) code:not(:where(pre.mermaid *)){padding:0;font-size:100%;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;background-color:transparent;border-radius:0}.mdv-root .mdv-code-block{position:relative;display:block}.mdv-root ol+.mdv-code-block:has(+ol),.mdv-root ol+.mdv-code-block:has(+ul),.mdv-root ul+.mdv-code-block:has(+ol),.mdv-root ul+.mdv-code-block:has(+ul),.mdv-root ol+pre:not(.mermaid):has(+ol),.mdv-root ol+pre:not(.mermaid):has(+ul),.mdv-root ul+pre:not(.mermaid):has(+ol),.mdv-root ul+pre:not(.mermaid):has(+ul){margin-inline-start:2em}.mdv-root .mdv-code-block[data-lang]:before{position:absolute;z-index:1;inset-block-start:.5em;inset-inline-end:.5em;content:attr(data-lang);pointer-events:none;font-family:var(--mdv-font-sans);font-size:11px;font-weight:500;line-height:1;color:var(--mdv-color-text-muted);letter-spacing:.02em;text-transform:none}.mdv-root .mdv-code-block>.mdv-code-copy{position:absolute;inset-block-end:.5em;inset-inline-end:.5em;display:inline-flex;align-items:center;justify-content:center;inline-size:28px;block-size:28px;padding:0;color:var(--mdv-color-text-muted);cursor:pointer;background-color:var(--mdv-color-bg);border:1px solid var(--mdv-color-border);border-radius:var(--mdv-radius-md);opacity:0;transition:opacity var(--mdv-duration-fast) ease,color var(--mdv-duration-fast) ease,background-color var(--mdv-duration-fast) ease}.mdv-root .mdv-code-block:hover>.mdv-code-copy,.mdv-root .mdv-code-block>.mdv-code-copy:focus-visible{opacity:1}.mdv-root .mdv-code-block>.mdv-code-copy:hover{color:var(--mdv-color-text);background-color:var(--mdv-color-surface-hover)}.mdv-root .mdv-code-block>.mdv-code-copy:focus-visible{outline:2px solid var(--mdv-color-focus-ring);outline-offset:2px}.mdv-root .mdv-code-block>.mdv-code-copy.is-copied{color:var(--mdv-color-accent);border-color:var(--mdv-color-accent)}.mdv-root .mdv-code-block>.mdv-code-copy.is-failed{color:var(--mdv-color-danger);border-color:var(--mdv-color-danger)}.mdv-root .mdv-code-block>.mdv-code-copy svg{display:block}@media (hover: none){.mdv-root .mdv-code-block>.mdv-code-copy{opacity:1}}[data-wrap-code=off] .mdv-root pre:not(:where(pre.mermaid *)) code:not(:where(pre.mermaid *)){white-space:pre;overflow-wrap:normal;word-break:normal}.mdv-root table:not(:where(pre.mermaid *)){display:block;overflow:auto;margin-block-end:1em;border-collapse:collapse;border-spacing:0}.mdv-root table:not(:where(pre.mermaid *)) th:not(:where(pre.mermaid *)),.mdv-root table:not(:where(pre.mermaid *)) td:not(:where(pre.mermaid *)){padding-block:.4em;padding-inline:.75em;border:1px solid var(--mdv-color-border)}.mdv-root table:not(:where(pre.mermaid *)) th:not(:where(pre.mermaid *)){font-weight:600}.mdv-root tbody:not(:where(pre.mermaid *)) tr:not(:where(pre.mermaid *)):nth-child(2n){background-color:var(--mdv-color-table-stripe)}.mdv-root hr:not(:where(pre.mermaid *)){block-size:1px;margin-block:1.5em;background-color:var(--mdv-color-border);border:0}.mdv-root img:not(:where(pre.mermaid *)){max-inline-size:100%;block-size:auto}.mdv-root svg.mdv-inline-svg{max-inline-size:100%;block-size:auto}.mdv-root .mdv-broken-image{display:inline-flex;flex-direction:column;gap:var(--mdv-space-1);align-items:center;max-inline-size:100%;padding-block:var(--mdv-space-3);padding-inline:var(--mdv-space-4);font-family:var(--mdv-font-sans);color:var(--mdv-color-text-muted);text-align:center;vertical-align:middle;background-color:var(--mdv-color-surface);border:1px dashed var(--mdv-color-border);border-radius:var(--mdv-radius-md)}.mdv-root .mdv-broken-image__icon{display:inline-flex;color:var(--mdv-color-text-muted)}.mdv-root .mdv-broken-image__label{font-size:.85em;font-weight:600}.mdv-root .mdv-broken-image__alt{font-size:.85em;font-style:italic}.mdv-root .mdv-broken-image__url{max-inline-size:100%;overflow-wrap:anywhere;font-family:var(--mdv-font-code, monospace);font-size:.75em;opacity:.85}.mdv-root .mdv-heading-anchor{position:absolute;inset-inline-end:100%;display:inline-block;padding-inline-end:.25em;font-family:inherit;font-size:inherit;font-style:inherit;font-weight:inherit;line-height:inherit;color:#e5e7eb;text-decoration:none;vertical-align:baseline;background:transparent;opacity:0;transition:opacity var(--mdv-duration-fast) ease}.mdv-root .mdv-heading-anchor:hover{opacity:1}.mdv-root .mdv-heading-anchor:hover,.mdv-root .mdv-heading-anchor:focus,.mdv-root .mdv-heading-anchor:active,.mdv-root .mdv-heading-anchor:visited{color:#e5e7eb;text-decoration:none;background:transparent;outline:none}.mdv-root .mdv-heading-anchor:focus-visible{outline:2px solid var(--mdv-color-focus-ring);outline-offset:2px}[data-theme=dark] .mdv-root .mdv-heading-anchor{color:#3f3f46}.mdv-root h1:hover .mdv-heading-anchor,.mdv-root h2:hover .mdv-heading-anchor,.mdv-root h3:hover .mdv-heading-anchor,.mdv-root h4:hover .mdv-heading-anchor,.mdv-root h5:hover .mdv-heading-anchor,.mdv-root h6:hover .mdv-heading-anchor{opacity:1}[data-theme=dark] .mdv-root .mdv-heading-anchor:hover,[data-theme=dark] .mdv-root .mdv-heading-anchor:focus,[data-theme=dark] .mdv-root .mdv-heading-anchor:active,[data-theme=dark] .mdv-root .mdv-heading-anchor:visited{color:#3f3f46}.mdv-root .md-task-list-item{list-style:none;padding-inline-start:0;margin-inline-start:-1.25em}.mdv-root .md-task-marker{display:inline-block;inline-size:14px;block-size:14px;margin-inline-end:.5em;vertical-align:-2px;background-color:transparent;border:1px solid var(--mdv-color-border);border-radius:3px}.mdv-root .md-task-marker--checked{position:relative;background-color:var(--mdv-color-accent);border-color:var(--mdv-color-accent)}.mdv-root .md-task-marker--checked:after{position:absolute;inset-block-start:1px;inset-inline-start:4px;inline-size:4px;block-size:8px;content:"";border-block-end:2px solid var(--mdv-color-accent-contrast);border-inline-end:2px solid var(--mdv-color-accent-contrast);transform:rotate(45deg)}.mdv-root mark:not(:where(pre.mermaid *)){padding-inline:.15em;color:inherit;background-color:var(--mdv-color-mark-bg);border-radius:2px}.mdv-root ins:not(:where(pre.mermaid *)){text-decoration:underline;text-decoration-color:currentcolor}.mdv-root kbd:not(:where(pre.mermaid *)){padding-block:.1em;padding-inline:.4em;font-family:var(--mdv-font-code);font-size:.85em;background-color:var(--mdv-color-surface);border:1px solid var(--mdv-color-border);border-radius:3px}.mdv-root sub:not(:where(pre.mermaid *)),.mdv-root sup:not(:where(pre.mermaid *)){font-size:.75em;line-height:0}.mdv-root sub:not(:where(pre.mermaid *)){vertical-align:sub}.mdv-root sup:not(:where(pre.mermaid *)){vertical-align:super}.mdv-root abbr:not(:where(pre.mermaid *))[title]{cursor:help;text-decoration:underline dotted}.mdv-root dl:not(:where(pre.mermaid *)){margin-block:0 1em}.mdv-root dt:not(:where(pre.mermaid *)){margin-block-start:.5em;font-weight:600}.mdv-root dd:not(:where(pre.mermaid *)){margin-block-start:.25em;margin-inline-start:1.5em}.mdv-root details:not(:where(pre.mermaid *)){margin-block:1em}.mdv-root summary:not(:where(pre.mermaid *)){font-weight:600;cursor:pointer}.mdv-root .footnotes{padding-block-start:1em;margin-block-start:2em;font-size:.9em;color:var(--mdv-color-text-muted);border-block-start:1px solid var(--mdv-color-border)}.mdv-root .footnotes-sep{display:none}.mdv-root .footnotes-list{padding-inline-start:0;margin-block:0;list-style:none}.mdv-root .footnote-item{padding-inline-start:0}.mdv-root .footnote-item>p:not(:where(pre.mermaid *)){margin-block:0 .5em}.mdv-root .footnote-backref{color:var(--mdv-color-accent);text-decoration:none}.mdv-root .footnote-backref:hover{text-decoration:none}.mdv-root .md-container{padding-block:.5em;padding-inline:1.25em;margin-block:1em;border-inline-start:4px solid var(--mdv-color-border);border-radius:var(--mdv-radius-md)}.mdv-root .md-container>:first-child{margin-block-start:0}.mdv-root .md-container>:last-child{margin-block-end:0}.mdv-root .md-container:before{display:inline-flex;margin-inline-end:.4em;font-weight:600}.mdv-root .md-container__title{display:inline-block;margin:0 0 .5em;font-weight:600}.mdv-root .md-container:not(:has(.md-container__title))>:first-child{margin-block-start:.5em}.mdv-root .md-container--warning{background-color:var(--mdv-color-warning-bg);border-inline-start-color:var(--mdv-color-warning-border)}.mdv-root .md-container--warning:before{content:"⚠️"}.mdv-root .md-container--info{background-color:var(--mdv-color-info-bg);border-inline-start-color:var(--mdv-color-info-border)}.mdv-root .md-container--info:before{content:"ℹ️"}.mdv-root .md-container--tip{background-color:var(--mdv-color-tip-bg);border-inline-start-color:var(--mdv-color-tip-border)}.mdv-root .md-container--tip:before{content:"💡"}.mdv-root .md-container--danger{background-color:var(--mdv-color-danger-bg);border-inline-start-color:var(--mdv-color-danger)}.mdv-root .md-container--danger:before{content:"🚨"}.mdv-root .md-container--note{background-color:var(--mdv-color-note-bg);border-inline-start-color:var(--mdv-color-text-muted)}.mdv-root .md-container--note:before{content:"📝"}.mdv-root .mdv-frontmatter>summary:not(:where(pre.mermaid *)){font-weight:400}.mdv-root .mdv-footnote-highlight{padding-block:4px;padding-inline:8px;margin-block:-4px;margin-inline:-8px;border-radius:var(--mdv-radius-md);box-shadow:0 0 0 2px var(--mdv-color-accent);transition:box-shadow var(--mdv-duration-fast) ease}
+.mdv-root *:not(pre.mermaid *){box-sizing:border-box}.mdv-root pre.mermaid[data-processed=true]{margin-block:1.5rem;padding:0;font-family:initial;line-height:initial;letter-spacing:initial;text-align:center;background:none;cursor:zoom-in}.mdv-root pre.mermaid[data-processed=true] svg{display:block;max-inline-size:100%;block-size:auto;margin-inline:auto}.mdv-root .mdv-mermaid-error{margin-block:.5em 0;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-body);text-align:start;background-color:var(--mdv-color-danger-bg, rgb(255 103 103 / .08));border:1px solid var(--mdv-color-danger, #ff6767);border-radius:var(--mdv-radius-md, 6px);cursor:default}.mdv-root .mdv-mermaid-error pre{margin-block:.5em 0;padding:0;font-family:var(--mdv-font-code, monospace);font-size:.85em;white-space:pre-wrap;background:none}
+.mdv-root pre.mdv-graphviz[data-processed=true]{margin-block:1.5rem;padding:0;font-family:initial;line-height:initial;letter-spacing:initial;text-align:center;background:none;cursor:zoom-in}.mdv-root pre.mdv-graphviz[data-processed=true] svg{display:block;max-inline-size:100%;block-size:auto;margin-inline:auto}.mdv-root .mdv-graphviz-error{margin-block:.5em 0;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-body);text-align:start;background-color:var(--mdv-color-danger-bg, rgb(255 103 103 / .08));border:1px solid var(--mdv-color-danger, #ff6767);border-radius:var(--mdv-radius-md, 6px);cursor:default}.mdv-root .mdv-graphviz-error pre{margin-block:.5em 0;padding:0;font-family:var(--mdv-font-code, monospace);font-size:.85em;white-space:pre-wrap;background:none}
+.mdv-root pre.mdv-vega[data-processed=true],.mdv-root pre.mdv-vega-lite[data-processed=true]{margin-block:1.5rem;padding:0;font-family:initial;line-height:initial;letter-spacing:initial;text-align:center;background:none;cursor:zoom-in}.mdv-root pre.mdv-vega[data-processed=true] svg,.mdv-root pre.mdv-vega-lite[data-processed=true] svg{display:block;max-inline-size:100%;block-size:auto;margin-inline:auto}.mdv-root .mdv-vega-error,.mdv-root .mdv-vega-lite-error{margin-block:.5em 0;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-body);text-align:start;background-color:var(--mdv-color-danger-bg, rgb(255 103 103 / .08));border:1px solid var(--mdv-color-danger, #ff6767);border-radius:var(--mdv-radius-md, 6px);cursor:default}.mdv-root .mdv-vega-error pre,.mdv-root .mdv-vega-lite-error pre{margin-block:.5em 0;padding:0;font-family:var(--mdv-font-code, monospace);font-size:.85em;white-space:pre-wrap;background:none}
+.mdv-root span.mdv-math-inline{display:inline-block;overflow:visible;color:var(--mdv-color-text);padding-inline-end:.3em;font-family:var(--mdv-font-code, monospace)}.mdv-root span.mdv-math-inline[data-processed=true]{font-family:inherit}.mdv-root pre.mdv-math-block{display:block;margin-block:1.5rem;padding:0;padding-inline-end:.5em;overflow:visible;font-family:var(--mdv-font-code, monospace);font-size:1.1em;line-height:1.4;color:var(--mdv-color-text);text-align:center;background:none}.mdv-root pre.mdv-math-block[data-processed=true]{font-family:inherit;cursor:zoom-in}.mdv-root div.mdv-math-mathml{display:block;margin-block:1.5rem;overflow:visible;font-size:1.1em;color:var(--mdv-color-text);text-align:center}.mdv-root div.mdv-math-mathml[data-processed=true]{cursor:zoom-in}.mdv-root span.mdv-math-inline svg{display:inline-block;max-inline-size:100%;block-size:auto;overflow:visible}.mdv-root pre.mdv-math-block svg,.mdv-root div.mdv-math-mathml svg{display:block;max-inline-size:100%;block-size:auto;margin-inline:auto}.mdv-root mjx-container{overflow:visible;font-family:inherit;color:inherit}.mdv-root mjx-container[display=true]{display:block;margin-inline:auto}.mdv-root span.mdv-math-inline:empty,.mdv-root pre.mdv-math-block:empty,.mdv-root div.mdv-math-mathml:empty{display:none}.mdv-root .mdv-math-error{margin-block:.5em 0;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-body);text-align:start;background-color:var(--mdv-color-danger-bg, rgb(255 103 103 / .08));border:1px solid var(--mdv-color-danger, #ff6767);border-radius:var(--mdv-radius-md, 6px);cursor:default}.mdv-root .mdv-math-error pre{margin-block:.5em 0;padding:0;font-family:var(--mdv-font-code, monospace);font-size:.85em;white-space:pre-wrap;background:none}
+@media print{@page{size:a4 portrait}.viewer,.viewer.has-sidebar{display:block;padding-inline:0!important;padding-block:0!important;min-block-size:0;--mdv-toc-width: 0 !important;--mdv-gutter-left-offset: 0 !important}.viewer>*:not(#mdv-root){display:none!important}.gutter,.toolbar,.menu,.submenu,.overlay,.toc,nav.toc,.resize-handle,.anchor{display:none!important}.mdv-heading-anchor,.mdv-code-copy{display:none!important}.mdv-root,#mdv-root{inline-size:auto}.mdv-content{--mdv-content-max: none;inline-size:100%!important;max-inline-size:none!important;margin-inline:0!important}}
+
+/* I-25 export-only: click-to-zoom неработоспособен в самодостаточном файле
+   (нет SW/JS), поэтому возвращаем диаграммам/формулам обычный курсор. */
+.mdv-root .mdv-mermaid[data-processed='true'],
+.mdv-root pre.mermaid[data-processed='true'],
+.mdv-root pre.mdv-graphviz[data-processed='true'],
+.mdv-root pre.mdv-vega[data-processed='true'],
+.mdv-root pre.mdv-vega-lite[data-processed='true'],
+.mdv-root pre.mdv-math-block[data-processed='true'],
+.mdv-root div.mdv-math-mathml[data-processed='true'],
+.mdv-root .mdv-mermaid[data-processed='true'] svg,
+.mdv-root pre.mermaid[data-processed='true'] svg,
+.mdv-root pre.mdv-graphviz[data-processed='true'] svg,
+.mdv-root pre.mdv-vega[data-processed='true'] svg,
+.mdv-root pre.mdv-vega-lite[data-processed='true'] svg,
+.mdv-root pre.mdv-math-block[data-processed='true'] svg,
+.mdv-root div.mdv-math-mathml[data-processed='true'] svg {
+  cursor: default !important;
+}
+</style>
+</head>
+<body>
+<article class="mdv-root"><div class="mdv-content"><h1 id="mi-a-relációs-adatbázis-fogalma">Mi a <code>relációs adatbázis</code> fogalma?</h1>
+<p>A <strong>relációs adatbázis</strong> olyan adatbázis-modell, amely az adatokat <strong>táblákban (relációkban)</strong> tárolja. A táblák sorokból és oszlopokból állnak, és egymással kulcsok segítségével kapcsolatba hozhatók. Ez a modell biztosítja, hogy az adatok rendezettek, könnyen kereshetők és hatékonyan kezelhetők legyenek.</p>
+<p>A relációs adatbázisok működésének alapját <strong>Edgar F. Codd</strong> dolgozta ki 1970-ben. Ma a legismertebb relációs adatbázis-kezelők közé tartozik a <strong>MySQL</strong>, <strong>PostgreSQL</strong>, <strong>SQLite</strong>, <strong>Microsoft SQL Server</strong> és az <strong>Oracle Database</strong>.</p>
+<hr>
+<h1 id="a-relációs-adatbázis-alapfogalmai">A relációs adatbázis alapfogalmai</h1>
+<h2 id="tábla-table">Tábla (Table)</h2>
+<p>A tábla egy adott típusú adatok gyűjteménye.</p>
+<p>Például egy könyvesboltban lehet egy <code>konyvek</code> nevű tábla.</p>
+<table>
+<thead>
+<tr>
+<th>id</th>
+<th>cim</th>
+<th>szerzo</th>
+<th>ar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>SQL alapok</td>
+<td>Kovács Anna</td>
+<td>4500</td>
+</tr>
+<tr>
+<td>2</td>
+<td>MySQL kezdőknek</td>
+<td>Nagy Béla</td>
+<td>5200</td>
+</tr>
+</tbody>
+</table>
+<p>Ebben a táblában minden sor egy könyvet ír le.</p>
+<hr>
+<h2 id="sor-row">Sor (Row)</h2>
+<p>A sor (rekord) egyetlen objektum összes adatát tartalmazza.</p>
+<p>Például:</p>
+<table>
+<thead>
+<tr>
+<th>id</th>
+<th>cim</th>
+<th>szerzo</th>
+<th>ar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>SQL alapok</td>
+<td>Kovács Anna</td>
+<td>4500</td>
+</tr>
+</tbody>
+</table>
+<p>Ez a sor egyetlen könyvet reprezentál.</p>
+<hr>
+<h2 id="oszlop-column">Oszlop (Column)</h2>
+<p>Az oszlop egy tulajdonságot ír le.</p>
+<table>
+<thead>
+<tr>
+<th>Oszlop</th>
+<th>Jelentés</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>Egyedi azonosító</td>
+</tr>
+<tr>
+<td><code>cim</code></td>
+<td>Könyv címe</td>
+</tr>
+<tr>
+<td><code>szerzo</code></td>
+<td>Szerző neve</td>
+</tr>
+<tr>
+<td><code>ar</code></td>
+<td>Ár</td>
+</tr>
+</tbody>
+</table>
+<p>Az oszlopok adattípusa előre meghatározott.</p>
+<hr>
+<h1 id="miért-relációs">Miért “relációs”?</h1>
+<p>A “relációs” szó arra utal, hogy a táblák <strong>kapcsolatban (relációban)</strong> állhatnak egymással.</p>
+<p>Például:</p>
+<h3 id="vásárlók">Vásárlók</h3>
+<table>
+<thead>
+<tr>
+<th>id</th>
+<th>nev</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Anna</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Béla</td>
+</tr>
+</tbody>
+</table>
+<h3 id="rendelések">Rendelések</h3>
+<table>
+<thead>
+<tr>
+<th>id</th>
+<th>vasarlo_id</th>
+<th>osszeg</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>12000</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2</td>
+<td>5400</td>
+</tr>
+</tbody>
+</table>
+<p>A <code>vasarlo_id</code> összekapcsolja a két táblát.</p>
+<ul>
+<li>Anna rendelése: 12000 Ft</li>
+<li>Béla rendelése: 5400 Ft</li>
+</ul>
+<hr>
+<h1 id="hogyan-kapcsolódnak-a-táblák">Hogyan kapcsolódnak a táblák?</h1>
+<p>A kapcsolatokat kulcsok hozzák létre.</p>
+<table>
+<thead>
+<tr>
+<th>Kulcs</th>
+<th>Feladat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Primary Key</td>
+<td>Egyedileg azonosít egy sort</td>
+</tr>
+<tr>
+<td>Foreign Key</td>
+<td>Egy másik tábla kulcsára hivatkozik</td>
+</tr>
+</tbody>
+</table>
+<h3 id="példa">Példa</h3>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Vásárlók
+---------
+id = 1
+
+Rendelések
+-----------
+vasarlo_id = 1
+</code></pre></div>
+<p>Ez azt jelenti, hogy a rendelés az első vásárlóhoz tartozik.</p>
+<hr>
+<h1 id="a-relációs-adatbázis-előnyei">A relációs adatbázis előnyei</h1>
+<h2 id="1-nincs-felesleges-adatismétlés">1. Nincs felesleges adatismétlés</h2>
+<p>A vásárló nevét elég egyszer eltárolni.</p>
+<p>Nem kell minden rendelésnél újra beírni.</p>
+<h2 id="rossz-megoldás">Rossz megoldás</h2>
+<table>
+<thead>
+<tr>
+<th>rendelés</th>
+<th>vásárló</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Anna</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Anna</td>
+</tr>
+</tbody>
+</table>
+<h2 id="jó-megoldás">Jó megoldás</h2>
+<table>
+<thead>
+<tr>
+<th>Vásárlók</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Anna</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Rendelések</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>vásarlo_id = 1</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="2-könnyű-keresés">2. Könnyű keresés</h2>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="SQL"><pre data-mdv-highlighted="1" data-lang="SQL"><code class="language-sql"><span class="token keyword">SELECT</span> <span class="token operator">*</span> <span class="token keyword">FROM</span> rendelesek
+<span class="token keyword">WHERE</span> vasarlo_id <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Az SQL gyorsan megtalálja Anna összes rendelését.</p>
+<hr>
+<h2 id="3-adatintegritás">3. Adatintegritás</h2>
+<p>A kapcsolatok megakadályozhatják a hibás adatokat.</p>
+<p>Például nem lehet olyan rendelést létrehozni, amely nem létező vásárlóra hivatkozik.</p>
+<hr>
+<h1 id="egyszerű-er-diagram">Egyszerű ER-diagram</h1>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">+-------------+          +--------------+
+| Vásárlók    |          | Rendelések   |
++-------------+          +--------------+
+| id (PK)     |&lt;--------&gt;| vasarlo_id FK|
+| nev         |          | osszeg       |
++-------------+          +--------------+
+</code></pre></div>
+<ul>
+<li><strong>PK</strong> = Primary Key</li>
+<li><strong>FK</strong> = Foreign Key</li>
+</ul>
+<hr>
+<h1 id="hol-használják">Hol használják?</h1>
+<p>Szinte minden üzleti rendszer relációs adatbázist használ.</p>
+<ul>
+<li>Webáruházak</li>
+<li>Banki rendszerek</li>
+<li>Kórházi nyilvántartások</li>
+<li>Iskolai rendszerek</li>
+<li>Könyvtárak</li>
+<li>Céges nyilvántartások</li>
+</ul>
+<hr>
+<h1 id="valós-példa-könyvesbolt">Valós példa: könyvesbolt</h1>
+<p>Egy könyvesbolt adatbázisa több táblából állhat.</p>
+<table>
+<thead>
+<tr>
+<th>Tábla</th>
+<th>Mit tárol?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>konyvek</code></td>
+<td>Könyvek</td>
+</tr>
+<tr>
+<td><code>szerzok</code></td>
+<td>Szerzők</td>
+</tr>
+<tr>
+<td><code>vasarlok</code></td>
+<td>Vásárlók</td>
+</tr>
+<tr>
+<td><code>rendelesek</code></td>
+<td>Rendelések</td>
+</tr>
+<tr>
+<td><code>kategoriak</code></td>
+<td>Könyvkategóriák</td>
+</tr>
+</tbody>
+</table>
+<p>A táblák kulcsok segítségével kapcsolódnak egymáshoz.</p>
+<hr>
+<h1 id="gyakori-hibák-kezdőként">Gyakori hibák kezdőként</h1>
+<table>
+<thead>
+<tr>
+<th>Hiba</th>
+<th>Miért probléma?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ugyanazt az adatot több helyen tárolni</td>
+<td>Nehéz frissíteni</td>
+</tr>
+<tr>
+<td>Nincs elsődleges kulcs</td>
+<td>Nem lehet egyértelműen azonosítani a sorokat</td>
+</tr>
+<tr>
+<td>Rossz kapcsolat a táblák között</td>
+<td>Hibás lekérdezések</td>
+</tr>
+<tr>
+<td>Nem megfelelő adattípus</td>
+<td>Lassabb vagy hibás működés</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h1 id="összefoglalás">Összefoglalás</h1>
+<table>
+<thead>
+<tr>
+<th>Fogalom</th>
+<th>Jelentés</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Relációs adatbázis</td>
+<td>Táblákban tárolt, kapcsolatokkal összekötött adatok</td>
+</tr>
+<tr>
+<td>Tábla</td>
+<td>Azonos típusú adatok gyűjteménye</td>
+</tr>
+<tr>
+<td>Sor</td>
+<td>Egy rekord</td>
+</tr>
+<tr>
+<td>Oszlop</td>
+<td>Egy tulajdonság</td>
+</tr>
+<tr>
+<td>Primary Key</td>
+<td>Egyedi azonosító</td>
+</tr>
+<tr>
+<td>Foreign Key</td>
+<td>Kapcsolat két tábla között</td>
+</tr>
+</tbody>
+</table>
+<p>A relációs adatbázisok legnagyobb előnye, hogy az adatokat logikusan, ismétlés nélkül és biztonságosan lehet tárolni, miközben az SQL segítségével gyorsan lekérdezhetők és módosíthatók.</p>
+<hr>
+<h1 id="ellenőrző-kérdések">Ellenőrző kérdések</h1>
+<h2 id="alap-kérdések">Alap kérdések</h2>
+<ol>
+<li>Mit nevezünk relációs adatbázisnak?</li>
+<li>Miért nevezik “relációsnak” ezt az adatbázis-modellt?</li>
+<li>Mi a különbség a tábla, a sor és az oszlop között?</li>
+<li>Mire szolgál a Primary Key?</li>
+<li>Mire szolgál a Foreign Key?</li>
+<li>Milyen előnye van annak, hogy a táblák kapcsolatban állnak egymással?</li>
+</ol>
+<h2 id="gondolkodtató-kérdések">Gondolkodtató kérdések</h2>
+<ol start="7">
+<li>Mi történhet, ha egy rendelés olyan vásárlóra hivatkozik, aki nem létezik?</li>
+<li>Miért jobb a vásárló nevét csak egyszer eltárolni?</li>
+<li>Milyen táblákból állhatna egy iskola adatbázisa?</li>
+<li>Miért fontos az adatintegritás?</li>
+</ol>
+<hr>
+<h1 id="gyakorlati-feladatok">Gyakorlati feladatok</h1>
+<h2 id="1-feladat-táblák-azonosítása">1. feladat – Táblák azonosítása</h2>
+<p>Egy mozi adatbázisában a következő adatokat kell tárolni:</p>
+<ul>
+<li>filmek</li>
+<li>nézők</li>
+<li>jegyek</li>
+<li>vetítések</li>
+</ul>
+<p><strong>Feladat:</strong> Írd le, hány táblát hoznál létre, és nevezd meg őket.</p>
+<hr>
+<h2 id="2-feladat-sor-vagy-oszlop">2. feladat – Sor vagy oszlop?</h2>
+<p>Döntsd el, hogy az alábbiak sorok vagy oszlopok.</p>
+<table>
+<thead>
+<tr>
+<th>Elem</th>
+<th>Sor vagy oszlop?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cim</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ar</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>SQL alapok</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>4500</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="3-feladat-kapcsolatok-felismerése">3. feladat – Kapcsolatok felismerése</h2>
+<p>Egészítsd ki a kapcsolatot.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Vásárlók
+---------
+id
+
+Rendelések
+----------
+__________
+</code></pre></div>
+<p>Melyik mező kapcsolja össze a két táblát?</p>
+<hr>
+<h2 id="4-feladat-saját-adatbázis-tervezése">4. feladat – Saját adatbázis tervezése</h2>
+<p>Tervezz egy egyszerű adatbázist egy videojáték-kölcsönző számára.</p>
+<p>Legalább három táblát hozz létre, és írd le, milyen adatokat tárolnál bennük.</p>
+<hr>
+<h1 id="kódolási-feladatok-mysql">Kódolási feladatok (MySQL)</h1>
+<h2 id="1-feladat-adatbázis-létrehozása">1. feladat – Adatbázis létrehozása</h2>
+<p>Hozz létre egy <code>konyvesbolt</code> nevű adatbázist.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="SQL"><pre data-mdv-highlighted="1" data-lang="SQL"><code class="language-sql"><span class="token comment">-- Ide írd a megoldást</span>
+</code></pre></div>
+<hr>
+<h2 id="2-feladat-tábla-létrehozása">2. feladat – Tábla létrehozása</h2>
+<p>Készíts egy <code>konyvek</code> táblát az alábbi mezőkkel:</p>
+<ul>
+<li><code>id</code></li>
+<li><code>cim</code></li>
+<li><code>szerzo</code></li>
+<li><code>ar</code></li>
+</ul>
+<p>Az <code>id</code> legyen elsődleges kulcs.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="SQL"><pre data-mdv-highlighted="1" data-lang="SQL"><code class="language-sql"><span class="token comment">-- Ide írd a megoldást</span>
+</code></pre></div>
+<hr>
+<h2 id="3-feladat-kapcsolódó-táblák">3. feladat – Kapcsolódó táblák</h2>
+<p>Készíts két táblát:</p>
+<ul>
+<li><code>vasarlok</code></li>
+<li><code>rendelesek</code></li>
+</ul>
+<p>A <code>rendelesek</code> táblában szerepeljen egy <code>vasarlo_id</code>, amely a <code>vasarlok</code> tábla <code>id</code> mezőjére hivatkozik.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="SQL"><pre data-mdv-highlighted="1" data-lang="SQL"><code class="language-sql"><span class="token comment">-- Ide írd a megoldást</span>
+</code></pre></div>
+<hr>
+<h2 id="4-hibakeresés">4. Hibakeresés</h2>
+<p>Az alábbi SQL-kódban több hiba is található.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="SQL"><pre data-mdv-highlighted="1" data-lang="SQL"><code class="language-sql"><span class="token keyword">CREATE</span> <span class="token keyword">TABLE</span> vasarlok <span class="token punctuation">(</span>
+    id <span class="token keyword">INT</span><span class="token punctuation">,</span>
+    nev <span class="token keyword">VARCHAR</span><span class="token punctuation">,</span>
+    <span class="token keyword">PRIMARY</span> <span class="token keyword">KEY</span> id
+<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p><strong>Feladat:</strong> Javítsd ki a hibákat úgy, hogy a tábla helyesen létrejöjjön MySQL-ben.</p>
+<hr>
+<h1 id="mini-projekt">Mini projekt</h1>
+<p>Készíts papíron vagy MySQL Workbench-ben egy <strong>könyvtári adatbázis</strong> tervét.</p>
+<p>A projekt tartalmazza:</p>
+<ul>
+<li><code>konyvek</code> tábla</li>
+<li><code>szerzok</code> tábla</li>
+<li><code>kolcsonzesek</code> tábla</li>
+<li>megfelelő Primary Key-ek</li>
+<li>legalább egy Foreign Key kapcsolat</li>
+</ul>
+<p>Rajzold fel egyszerű ER-diagramként is a táblák közötti kapcsolatokat.</p>
+</div></article>
+</body>
+</html>

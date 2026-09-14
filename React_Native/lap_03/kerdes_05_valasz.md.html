@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-style="technical" data-wrap-code="on" style="--mdv-content-max: 1750px;">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>kerdes_05_valasz.md</title>
+<style>
+:root{--mdv-space-1: 4px;--mdv-space-2: 8px;--mdv-space-3: 12px;--mdv-space-4: 16px;--mdv-space-5: 20px;--mdv-space-6: 24px;--mdv-space-8: 32px;--mdv-font-sans: system-ui, -apple-system, blinkmacsystemfont, "Segoe UI", "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK JP", "Noto Sans CJK KR", "PingFang SC", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";--mdv-font-serif: "Iowan Old Style", "Palatino Linotype", palatino, "URW Palladio L", georgia, cambria, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK SC", "Noto Serif CJK JP";--mdv-font-mono: ui-monospace, sfmono-regular, "SF Mono", menlo, consolas, "Liberation Mono", "Courier New", monospace, "Noto Sans Mono CJK SC", fangsong, stfangsong;--mdv-font-body: var(--mdv-font-sans);--mdv-font-heading: var(--mdv-font-sans);--mdv-font-code: var(--mdv-font-mono);--mdv-radius-sm: 4px;--mdv-radius-md: 6px;--mdv-radius-lg: 12px;--mdv-radius-pill: 999px;--mdv-duration-fast: .12s}:root,:root[data-theme=light]{--mdv-color-bg: #fff;--mdv-color-text: #1f2937;--mdv-color-text-muted: #4b5563;--mdv-color-surface: #f3f4f6;--mdv-color-surface-hover: #e5e7eb;--mdv-color-border: #e5e7eb;--mdv-color-code-inline-bg: #e4e7eb;--mdv-color-table-stripe: #f8f9fa;--mdv-color-menu-bg: #f3f4f6;--mdv-color-icon: #dadee3;--mdv-color-icon-active: #bcc2cb;--mdv-color-icon-bg: #f4f5f6;--mdv-color-icon-bg-active: color-mix(in srgb, #f4f5f6 78%, transparent);--mdv-color-toc-bg: #f3f4f6;--mdv-color-accent: #3949ab;--mdv-color-accent-hover: #303f9f;--mdv-color-accent-contrast: #fff;--mdv-color-accent-soft: #e8eaf6;--mdv-color-danger: #dc2626;--mdv-color-danger-contrast: #fff;--mdv-color-focus-ring: #3949ab;--mdv-color-mark-bg: rgb(255 240 138 / .7);--mdv-color-warning-bg: #fff7ed;--mdv-color-warning-border: #f59e0b;--mdv-color-info-bg: #e8eaf6;--mdv-color-info-border: #3949ab;--mdv-color-tip-bg: #ecfdf5;--mdv-color-tip-border: #10b981;--mdv-color-danger-bg: #fef2f2;--mdv-color-note-bg: #f3f4f6}@media screen{:root[data-theme=dark]{--mdv-color-bg: #101013;--mdv-color-toc-bg: #06080a;--mdv-color-text: #e5e7eb;--mdv-color-text-muted: #9ca3af;--mdv-color-surface: #262626;--mdv-color-surface-hover: #3f3f46;--mdv-color-border: #3f3f46;--mdv-color-code-inline-bg: #3a3a42;--mdv-color-table-stripe: #262626;--mdv-color-menu-bg: #1e1e1e;--mdv-color-icon: #4b5563;--mdv-color-icon-active: #6b7280;--mdv-color-icon-bg: #2a2a30;--mdv-color-icon-bg-active: color-mix(in srgb, #2a2a30 78%, transparent);--mdv-color-accent: #7986cb;--mdv-color-accent-hover: #9fa8da;--mdv-color-accent-contrast: #1e1e1e;--mdv-color-accent-soft: #2c2f4a;--mdv-color-danger: #ef4444;--mdv-color-danger-contrast: #000;--mdv-color-focus-ring: #9fa8da;--mdv-color-mark-bg: rgb(250 204 21 / .35);--mdv-color-warning-bg: #3a2e15;--mdv-color-warning-border: #d97706;--mdv-color-info-bg: #252b48;--mdv-color-info-border: #7986cb;--mdv-color-tip-bg: #15331f;--mdv-color-tip-border: #34d399;--mdv-color-danger-bg: #4a1c1c;--mdv-color-note-bg: #26262e}}
+:root,:root[data-theme=light]{--mdv-syntax-comment: slategray;--mdv-syntax-punctuation: #999;--mdv-syntax-keyword: #07a;--mdv-syntax-string: #690;--mdv-syntax-number: #905;--mdv-syntax-function: #dd4a68;--mdv-syntax-class-name: #dd4a68;--mdv-syntax-tag: #905;--mdv-syntax-attr-name: #690;--mdv-syntax-attr-value: #07a;--mdv-syntax-operator: #9a6e3a;--mdv-syntax-variable: #e90;--mdv-syntax-property: #905;--mdv-syntax-builtin: #690;--mdv-syntax-regex: #e90;--mdv-syntax-deleted: #905;--mdv-syntax-inserted: #690}@media screen{:root[data-theme=dark]{--mdv-syntax-comment: hsl(30deg 20% 50%);--mdv-syntax-punctuation: inherit;--mdv-syntax-keyword: hsl(350deg 40% 70%);--mdv-syntax-string: hsl(75deg 70% 60%);--mdv-syntax-number: hsl(350deg 40% 70%);--mdv-syntax-function: inherit;--mdv-syntax-class-name: inherit;--mdv-syntax-tag: hsl(350deg 40% 70%);--mdv-syntax-attr-name: hsl(75deg 70% 60%);--mdv-syntax-attr-value: hsl(350deg 40% 70%);--mdv-syntax-operator: hsl(40deg 90% 60%);--mdv-syntax-variable: hsl(40deg 90% 60%);--mdv-syntax-property: hsl(350deg 40% 70%);--mdv-syntax-builtin: hsl(75deg 70% 60%);--mdv-syntax-regex: #e90;--mdv-syntax-deleted: red;--mdv-syntax-inserted: hsl(75deg 70% 60%)}}.mdv-root .token.comment,.mdv-root .token.prolog,.mdv-root .token.doctype,.mdv-root .token.cdata{font-style:italic;color:var(--mdv-syntax-comment)}.mdv-root .token.punctuation{color:var(--mdv-syntax-punctuation)}.mdv-root .token.namespace{opacity:.7}.mdv-root .token.property,.mdv-root .token.symbol{color:var(--mdv-syntax-property)}.mdv-root .token.boolean,.mdv-root .token.number,.mdv-root .token.constant{color:var(--mdv-syntax-number)}.mdv-root .token.selector,.mdv-root .token.string,.mdv-root .token.char,.mdv-root .token.attr-value{color:var(--mdv-syntax-string)}.mdv-root .token.atrule,.mdv-root .token.keyword,.mdv-root .token.important{color:var(--mdv-syntax-keyword)}.mdv-root .token.operator,.mdv-root .token.entity{color:var(--mdv-syntax-operator)}.mdv-root .token.url{color:var(--mdv-syntax-string)}.mdv-root .token.builtin{color:var(--mdv-syntax-builtin)}.mdv-root .token.function{color:var(--mdv-syntax-function)}.mdv-root .token.class-name{color:var(--mdv-syntax-class-name)}.mdv-root .token.regex{color:var(--mdv-syntax-regex)}.mdv-root .token.tag{color:var(--mdv-syntax-tag)}.mdv-root .token.attr-name{color:var(--mdv-syntax-attr-name)}.mdv-root .token.variable{color:var(--mdv-syntax-variable)}.mdv-root .token.deleted{color:var(--mdv-syntax-deleted)}.mdv-root .token.inserted{color:var(--mdv-syntax-inserted)}.mdv-root .token.important,.mdv-root .token.bold{font-weight:700}.mdv-root .token.italic{font-style:italic}
+:root[data-style=business]{--mdv-font-body: "Aptos", "Calibri", "Helvetica Neue", helvetica, arial, system-ui, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";--mdv-font-heading: "Aptos Display", "Aptos", "Calibri", "Helvetica Neue", helvetica, arial, system-ui, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC", sans-serif;--mdv-font-code: var(--mdv-font-mono)}:root[data-style=technical]{--mdv-font-body: var(--mdv-font-sans);--mdv-font-heading: var(--mdv-font-sans);--mdv-font-code: var(--mdv-font-mono)}:root[data-style=academic]{--mdv-font-body: "Charter", "Bitstream Charter", "Sitka Text", cambria, "Liberation Serif", georgia, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Noto Serif CJK SC";--mdv-font-heading: "Charter", "Bitstream Charter", "Sitka Text", cambria, "Liberation Serif", georgia, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Noto Serif CJK SC";--mdv-font-code: var(--mdv-font-mono)}:root[data-style=palatino]{--mdv-font-body: "Palatino", "Palatino Linotype", "Book Antiqua", "URW Palladio L", georgia, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Noto Serif CJK SC";--mdv-font-heading: "Palatino", "Palatino Linotype", "Book Antiqua", "URW Palladio L", georgia, serif, "Songti SC", simsun, stsong, "Hiragino Mincho ProN", "Noto Serif CJK SC";--mdv-font-code: var(--mdv-font-mono)}:root[data-style=heiti]{--mdv-font-body: "Heiti SC", "黑体", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", sans-serif, system-ui, "Apple Color Emoji", "Segoe UI Emoji";--mdv-font-heading: "Heiti SC", "黑体", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", sans-serif, system-ui;--mdv-font-code: var(--mdv-font-mono)}:root[data-style=mixed]{--mdv-font-body: -apple-system, blinkmacsystemfont, "Segoe UI", helvetica, arial, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", "Noto Sans CJK SC", "PingFang SC", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";--mdv-font-heading: -apple-system, blinkmacsystemfont, "Segoe UI", helvetica, arial, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", "Noto Sans CJK SC", "PingFang SC", sans-serif;--mdv-font-code: var(--mdv-font-mono)}:root[data-style=typewriter]{--mdv-font-body: "Courier Prime", "American Typewriter", "Courier New", courier, var(--mdv-font-mono), "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC";--mdv-font-heading: "Courier Prime", "American Typewriter", "Courier New", courier, var(--mdv-font-mono), "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC";--mdv-font-code: var(--mdv-font-mono)}:root[data-style=handwritten]{--mdv-font-body: "Caveat", "Bradley Hand", "Segoe Script", "Ink Free", "Marker Felt", "Comic Sans MS", cursive, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC";--mdv-font-heading: "Caveat", "Bradley Hand", "Segoe Script", "Ink Free", "Marker Felt", "Comic Sans MS", cursive, "Heiti SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "PingFang SC";--mdv-font-code: var(--mdv-font-mono)}
+html,body{margin:0;background-color:var(--mdv-color-bg)}html{--mdv-toc-width: 0;--mdv-gutter-left-offset: 0;--mdv-content-max: 800px}.mdv-root{box-sizing:border-box;margin-block:0;font-family:var(--mdv-font-body);font-size:calc(16px * var(--mdv-zoom, 1));line-height:1.6;color:var(--mdv-color-text);background-color:var(--mdv-color-bg)}.mdv-root .mdv-content{inline-size:min(100%,var(--mdv-content-max, 800px));margin-inline:auto;padding-block:2rem;padding-inline:1.5rem}.mdv-root *:not(:where(pre.mermaid *)),.mdv-root *:not(:where(pre.mermaid *)):before,.mdv-root *:not(:where(pre.mermaid *)):after{box-sizing:inherit}.mdv-root h1:not(:where(pre.mermaid *)),.mdv-root h2:not(:where(pre.mermaid *)),.mdv-root h3:not(:where(pre.mermaid *)),.mdv-root h4:not(:where(pre.mermaid *)),.mdv-root h5:not(:where(pre.mermaid *)),.mdv-root h6:not(:where(pre.mermaid *)){position:relative;margin-block:1.5em .5em;font-family:var(--mdv-font-heading);font-weight:600;line-height:1.25}.mdv-root h1:not(:where(pre.mermaid *)){font-size:2em}.mdv-root h2:not(:where(pre.mermaid *)){padding-block-end:.3em;font-size:1.5em;border-block-end:1px solid var(--mdv-color-border)}.mdv-root h3:not(:where(pre.mermaid *)){font-size:1.25em}.mdv-root h4:not(:where(pre.mermaid *)){font-size:1em}.mdv-root h5:not(:where(pre.mermaid *)){font-size:.875em}.mdv-root h6:not(:where(pre.mermaid *)){font-size:.85em;color:var(--mdv-color-text-muted)}.mdv-root p:not(:where(pre.mermaid *)),.mdv-root ul:not(:where(pre.mermaid *)),.mdv-root ol:not(:where(pre.mermaid *)),.mdv-root blockquote:not(:where(pre.mermaid *)){margin-block:0 1em}.mdv-root ul:not(:where(pre.mermaid *)),.mdv-root ol:not(:where(pre.mermaid *)){padding-inline-start:2em}.mdv-root li:not(:where(pre.mermaid *))+li:not(:where(pre.mermaid *)){margin-block-start:.25em}.mdv-root ol:not(:where(pre.mermaid *)) ol:not(:where(pre.mermaid *)){list-style-type:lower-roman}.mdv-root ol:not(:where(pre.mermaid *)) ol:not(:where(pre.mermaid *)) ol:not(:where(pre.mermaid *)){list-style-type:lower-alpha}.mdv-root blockquote:not(:where(pre.mermaid *)){margin-inline-start:0;padding-inline-start:1em;color:var(--mdv-color-text-muted);border-inline-start:.25em solid var(--mdv-color-border)}.mdv-root a:not(:where(pre.mermaid *)){color:var(--mdv-color-accent);text-decoration:none}.mdv-root a:not(:where(pre.mermaid *)):hover{text-decoration:underline}.mdv-root code:not(:where(pre.mermaid *)){padding-block:.2em;padding-inline:.4em;font-family:var(--mdv-font-code);font-size:85%;background-color:var(--mdv-color-code-inline-bg);border-radius:var(--mdv-radius-md)}.mdv-root pre:not(:where(pre.mermaid *)){position:relative;overflow:auto;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-code);font-size:85%;line-height:1.45;background-color:var(--mdv-color-surface);border-radius:var(--mdv-radius-md)}.mdv-root .mdv-code-block>pre:not(:where(pre.mermaid *)){padding-block-start:2em}.mdv-root pre:not(:where(pre.mermaid *)) code:not(:where(pre.mermaid *)){padding:0;font-size:100%;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;background-color:transparent;border-radius:0}.mdv-root .mdv-code-block{position:relative;display:block}.mdv-root ol+.mdv-code-block:has(+ol),.mdv-root ol+.mdv-code-block:has(+ul),.mdv-root ul+.mdv-code-block:has(+ol),.mdv-root ul+.mdv-code-block:has(+ul),.mdv-root ol+pre:not(.mermaid):has(+ol),.mdv-root ol+pre:not(.mermaid):has(+ul),.mdv-root ul+pre:not(.mermaid):has(+ol),.mdv-root ul+pre:not(.mermaid):has(+ul){margin-inline-start:2em}.mdv-root .mdv-code-block[data-lang]:before{position:absolute;z-index:1;inset-block-start:.5em;inset-inline-end:.5em;content:attr(data-lang);pointer-events:none;font-family:var(--mdv-font-sans);font-size:11px;font-weight:500;line-height:1;color:var(--mdv-color-text-muted);letter-spacing:.02em;text-transform:none}.mdv-root .mdv-code-block>.mdv-code-copy{position:absolute;inset-block-end:.5em;inset-inline-end:.5em;display:inline-flex;align-items:center;justify-content:center;inline-size:28px;block-size:28px;padding:0;color:var(--mdv-color-text-muted);cursor:pointer;background-color:var(--mdv-color-bg);border:1px solid var(--mdv-color-border);border-radius:var(--mdv-radius-md);opacity:0;transition:opacity var(--mdv-duration-fast) ease,color var(--mdv-duration-fast) ease,background-color var(--mdv-duration-fast) ease}.mdv-root .mdv-code-block:hover>.mdv-code-copy,.mdv-root .mdv-code-block>.mdv-code-copy:focus-visible{opacity:1}.mdv-root .mdv-code-block>.mdv-code-copy:hover{color:var(--mdv-color-text);background-color:var(--mdv-color-surface-hover)}.mdv-root .mdv-code-block>.mdv-code-copy:focus-visible{outline:2px solid var(--mdv-color-focus-ring);outline-offset:2px}.mdv-root .mdv-code-block>.mdv-code-copy.is-copied{color:var(--mdv-color-accent);border-color:var(--mdv-color-accent)}.mdv-root .mdv-code-block>.mdv-code-copy.is-failed{color:var(--mdv-color-danger);border-color:var(--mdv-color-danger)}.mdv-root .mdv-code-block>.mdv-code-copy svg{display:block}@media (hover: none){.mdv-root .mdv-code-block>.mdv-code-copy{opacity:1}}[data-wrap-code=off] .mdv-root pre:not(:where(pre.mermaid *)) code:not(:where(pre.mermaid *)){white-space:pre;overflow-wrap:normal;word-break:normal}.mdv-root table:not(:where(pre.mermaid *)){display:block;overflow:auto;margin-block-end:1em;border-collapse:collapse;border-spacing:0}.mdv-root table:not(:where(pre.mermaid *)) th:not(:where(pre.mermaid *)),.mdv-root table:not(:where(pre.mermaid *)) td:not(:where(pre.mermaid *)){padding-block:.4em;padding-inline:.75em;border:1px solid var(--mdv-color-border)}.mdv-root table:not(:where(pre.mermaid *)) th:not(:where(pre.mermaid *)){font-weight:600}.mdv-root tbody:not(:where(pre.mermaid *)) tr:not(:where(pre.mermaid *)):nth-child(2n){background-color:var(--mdv-color-table-stripe)}.mdv-root hr:not(:where(pre.mermaid *)){block-size:1px;margin-block:1.5em;background-color:var(--mdv-color-border);border:0}.mdv-root img:not(:where(pre.mermaid *)){max-inline-size:100%;block-size:auto}.mdv-root svg.mdv-inline-svg{max-inline-size:100%;block-size:auto}.mdv-root .mdv-broken-image{display:inline-flex;flex-direction:column;gap:var(--mdv-space-1);align-items:center;max-inline-size:100%;padding-block:var(--mdv-space-3);padding-inline:var(--mdv-space-4);font-family:var(--mdv-font-sans);color:var(--mdv-color-text-muted);text-align:center;vertical-align:middle;background-color:var(--mdv-color-surface);border:1px dashed var(--mdv-color-border);border-radius:var(--mdv-radius-md)}.mdv-root .mdv-broken-image__icon{display:inline-flex;color:var(--mdv-color-text-muted)}.mdv-root .mdv-broken-image__label{font-size:.85em;font-weight:600}.mdv-root .mdv-broken-image__alt{font-size:.85em;font-style:italic}.mdv-root .mdv-broken-image__url{max-inline-size:100%;overflow-wrap:anywhere;font-family:var(--mdv-font-code, monospace);font-size:.75em;opacity:.85}.mdv-root .mdv-heading-anchor{position:absolute;inset-inline-end:100%;display:inline-block;padding-inline-end:.25em;font-family:inherit;font-size:inherit;font-style:inherit;font-weight:inherit;line-height:inherit;color:#e5e7eb;text-decoration:none;vertical-align:baseline;background:transparent;opacity:0;transition:opacity var(--mdv-duration-fast) ease}.mdv-root .mdv-heading-anchor:hover{opacity:1}.mdv-root .mdv-heading-anchor:hover,.mdv-root .mdv-heading-anchor:focus,.mdv-root .mdv-heading-anchor:active,.mdv-root .mdv-heading-anchor:visited{color:#e5e7eb;text-decoration:none;background:transparent;outline:none}.mdv-root .mdv-heading-anchor:focus-visible{outline:2px solid var(--mdv-color-focus-ring);outline-offset:2px}[data-theme=dark] .mdv-root .mdv-heading-anchor{color:#3f3f46}.mdv-root h1:hover .mdv-heading-anchor,.mdv-root h2:hover .mdv-heading-anchor,.mdv-root h3:hover .mdv-heading-anchor,.mdv-root h4:hover .mdv-heading-anchor,.mdv-root h5:hover .mdv-heading-anchor,.mdv-root h6:hover .mdv-heading-anchor{opacity:1}[data-theme=dark] .mdv-root .mdv-heading-anchor:hover,[data-theme=dark] .mdv-root .mdv-heading-anchor:focus,[data-theme=dark] .mdv-root .mdv-heading-anchor:active,[data-theme=dark] .mdv-root .mdv-heading-anchor:visited{color:#3f3f46}.mdv-root .md-task-list-item{list-style:none;padding-inline-start:0;margin-inline-start:-1.25em}.mdv-root .md-task-marker{display:inline-block;inline-size:14px;block-size:14px;margin-inline-end:.5em;vertical-align:-2px;background-color:transparent;border:1px solid var(--mdv-color-border);border-radius:3px}.mdv-root .md-task-marker--checked{position:relative;background-color:var(--mdv-color-accent);border-color:var(--mdv-color-accent)}.mdv-root .md-task-marker--checked:after{position:absolute;inset-block-start:1px;inset-inline-start:4px;inline-size:4px;block-size:8px;content:"";border-block-end:2px solid var(--mdv-color-accent-contrast);border-inline-end:2px solid var(--mdv-color-accent-contrast);transform:rotate(45deg)}.mdv-root mark:not(:where(pre.mermaid *)){padding-inline:.15em;color:inherit;background-color:var(--mdv-color-mark-bg);border-radius:2px}.mdv-root ins:not(:where(pre.mermaid *)){text-decoration:underline;text-decoration-color:currentcolor}.mdv-root kbd:not(:where(pre.mermaid *)){padding-block:.1em;padding-inline:.4em;font-family:var(--mdv-font-code);font-size:.85em;background-color:var(--mdv-color-surface);border:1px solid var(--mdv-color-border);border-radius:3px}.mdv-root sub:not(:where(pre.mermaid *)),.mdv-root sup:not(:where(pre.mermaid *)){font-size:.75em;line-height:0}.mdv-root sub:not(:where(pre.mermaid *)){vertical-align:sub}.mdv-root sup:not(:where(pre.mermaid *)){vertical-align:super}.mdv-root abbr:not(:where(pre.mermaid *))[title]{cursor:help;text-decoration:underline dotted}.mdv-root dl:not(:where(pre.mermaid *)){margin-block:0 1em}.mdv-root dt:not(:where(pre.mermaid *)){margin-block-start:.5em;font-weight:600}.mdv-root dd:not(:where(pre.mermaid *)){margin-block-start:.25em;margin-inline-start:1.5em}.mdv-root details:not(:where(pre.mermaid *)){margin-block:1em}.mdv-root summary:not(:where(pre.mermaid *)){font-weight:600;cursor:pointer}.mdv-root .footnotes{padding-block-start:1em;margin-block-start:2em;font-size:.9em;color:var(--mdv-color-text-muted);border-block-start:1px solid var(--mdv-color-border)}.mdv-root .footnotes-sep{display:none}.mdv-root .footnotes-list{padding-inline-start:0;margin-block:0;list-style:none}.mdv-root .footnote-item{padding-inline-start:0}.mdv-root .footnote-item>p:not(:where(pre.mermaid *)){margin-block:0 .5em}.mdv-root .footnote-backref{color:var(--mdv-color-accent);text-decoration:none}.mdv-root .footnote-backref:hover{text-decoration:none}.mdv-root .md-container{padding-block:.5em;padding-inline:1.25em;margin-block:1em;border-inline-start:4px solid var(--mdv-color-border);border-radius:var(--mdv-radius-md)}.mdv-root .md-container>:first-child{margin-block-start:0}.mdv-root .md-container>:last-child{margin-block-end:0}.mdv-root .md-container:before{display:inline-flex;margin-inline-end:.4em;font-weight:600}.mdv-root .md-container__title{display:inline-block;margin:0 0 .5em;font-weight:600}.mdv-root .md-container:not(:has(.md-container__title))>:first-child{margin-block-start:.5em}.mdv-root .md-container--warning{background-color:var(--mdv-color-warning-bg);border-inline-start-color:var(--mdv-color-warning-border)}.mdv-root .md-container--warning:before{content:"⚠️"}.mdv-root .md-container--info{background-color:var(--mdv-color-info-bg);border-inline-start-color:var(--mdv-color-info-border)}.mdv-root .md-container--info:before{content:"ℹ️"}.mdv-root .md-container--tip{background-color:var(--mdv-color-tip-bg);border-inline-start-color:var(--mdv-color-tip-border)}.mdv-root .md-container--tip:before{content:"💡"}.mdv-root .md-container--danger{background-color:var(--mdv-color-danger-bg);border-inline-start-color:var(--mdv-color-danger)}.mdv-root .md-container--danger:before{content:"🚨"}.mdv-root .md-container--note{background-color:var(--mdv-color-note-bg);border-inline-start-color:var(--mdv-color-text-muted)}.mdv-root .md-container--note:before{content:"📝"}.mdv-root .mdv-frontmatter>summary:not(:where(pre.mermaid *)){font-weight:400}.mdv-root .mdv-footnote-highlight{padding-block:4px;padding-inline:8px;margin-block:-4px;margin-inline:-8px;border-radius:var(--mdv-radius-md);box-shadow:0 0 0 2px var(--mdv-color-accent);transition:box-shadow var(--mdv-duration-fast) ease}
+.mdv-root *:not(pre.mermaid *){box-sizing:border-box}.mdv-root pre.mermaid[data-processed=true]{margin-block:1.5rem;padding:0;font-family:initial;line-height:initial;letter-spacing:initial;text-align:center;background:none;cursor:zoom-in}.mdv-root pre.mermaid[data-processed=true] svg{display:block;max-inline-size:100%;block-size:auto;margin-inline:auto}.mdv-root .mdv-mermaid-error{margin-block:.5em 0;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-body);text-align:start;background-color:var(--mdv-color-danger-bg, rgb(255 103 103 / .08));border:1px solid var(--mdv-color-danger, #ff6767);border-radius:var(--mdv-radius-md, 6px);cursor:default}.mdv-root .mdv-mermaid-error pre{margin-block:.5em 0;padding:0;font-family:var(--mdv-font-code, monospace);font-size:.85em;white-space:pre-wrap;background:none}
+.mdv-root pre.mdv-graphviz[data-processed=true]{margin-block:1.5rem;padding:0;font-family:initial;line-height:initial;letter-spacing:initial;text-align:center;background:none;cursor:zoom-in}.mdv-root pre.mdv-graphviz[data-processed=true] svg{display:block;max-inline-size:100%;block-size:auto;margin-inline:auto}.mdv-root .mdv-graphviz-error{margin-block:.5em 0;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-body);text-align:start;background-color:var(--mdv-color-danger-bg, rgb(255 103 103 / .08));border:1px solid var(--mdv-color-danger, #ff6767);border-radius:var(--mdv-radius-md, 6px);cursor:default}.mdv-root .mdv-graphviz-error pre{margin-block:.5em 0;padding:0;font-family:var(--mdv-font-code, monospace);font-size:.85em;white-space:pre-wrap;background:none}
+.mdv-root pre.mdv-vega[data-processed=true],.mdv-root pre.mdv-vega-lite[data-processed=true]{margin-block:1.5rem;padding:0;font-family:initial;line-height:initial;letter-spacing:initial;text-align:center;background:none;cursor:zoom-in}.mdv-root pre.mdv-vega[data-processed=true] svg,.mdv-root pre.mdv-vega-lite[data-processed=true] svg{display:block;max-inline-size:100%;block-size:auto;margin-inline:auto}.mdv-root .mdv-vega-error,.mdv-root .mdv-vega-lite-error{margin-block:.5em 0;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-body);text-align:start;background-color:var(--mdv-color-danger-bg, rgb(255 103 103 / .08));border:1px solid var(--mdv-color-danger, #ff6767);border-radius:var(--mdv-radius-md, 6px);cursor:default}.mdv-root .mdv-vega-error pre,.mdv-root .mdv-vega-lite-error pre{margin-block:.5em 0;padding:0;font-family:var(--mdv-font-code, monospace);font-size:.85em;white-space:pre-wrap;background:none}
+.mdv-root span.mdv-math-inline{display:inline-block;overflow:visible;color:var(--mdv-color-text);padding-inline-end:.3em;font-family:var(--mdv-font-code, monospace)}.mdv-root span.mdv-math-inline[data-processed=true]{font-family:inherit}.mdv-root pre.mdv-math-block{display:block;margin-block:1.5rem;padding:0;padding-inline-end:.5em;overflow:visible;font-family:var(--mdv-font-code, monospace);font-size:1.1em;line-height:1.4;color:var(--mdv-color-text);text-align:center;background:none}.mdv-root pre.mdv-math-block[data-processed=true]{font-family:inherit;cursor:zoom-in}.mdv-root div.mdv-math-mathml{display:block;margin-block:1.5rem;overflow:visible;font-size:1.1em;color:var(--mdv-color-text);text-align:center}.mdv-root div.mdv-math-mathml[data-processed=true]{cursor:zoom-in}.mdv-root span.mdv-math-inline svg{display:inline-block;max-inline-size:100%;block-size:auto;overflow:visible}.mdv-root pre.mdv-math-block svg,.mdv-root div.mdv-math-mathml svg{display:block;max-inline-size:100%;block-size:auto;margin-inline:auto}.mdv-root mjx-container{overflow:visible;font-family:inherit;color:inherit}.mdv-root mjx-container[display=true]{display:block;margin-inline:auto}.mdv-root span.mdv-math-inline:empty,.mdv-root pre.mdv-math-block:empty,.mdv-root div.mdv-math-mathml:empty{display:none}.mdv-root .mdv-math-error{margin-block:.5em 0;padding-block:1em;padding-inline:1em;font-family:var(--mdv-font-body);text-align:start;background-color:var(--mdv-color-danger-bg, rgb(255 103 103 / .08));border:1px solid var(--mdv-color-danger, #ff6767);border-radius:var(--mdv-radius-md, 6px);cursor:default}.mdv-root .mdv-math-error pre{margin-block:.5em 0;padding:0;font-family:var(--mdv-font-code, monospace);font-size:.85em;white-space:pre-wrap;background:none}
+@media print{@page{size:a4 portrait}.viewer,.viewer.has-sidebar{display:block;padding-inline:0!important;padding-block:0!important;min-block-size:0;--mdv-toc-width: 0 !important;--mdv-gutter-left-offset: 0 !important}.viewer>*:not(#mdv-root){display:none!important}.gutter,.toolbar,.menu,.submenu,.overlay,.toc,nav.toc,.resize-handle,.anchor{display:none!important}.mdv-heading-anchor,.mdv-code-copy{display:none!important}.mdv-root,#mdv-root{inline-size:auto}.mdv-content{--mdv-content-max: none;inline-size:100%!important;max-inline-size:none!important;margin-inline:0!important}}
+
+/* I-25 export-only: click-to-zoom неработоспособен в самодостаточном файле
+   (нет SW/JS), поэтому возвращаем диаграммам/формулам обычный курсор. */
+.mdv-root .mdv-mermaid[data-processed='true'],
+.mdv-root pre.mermaid[data-processed='true'],
+.mdv-root pre.mdv-graphviz[data-processed='true'],
+.mdv-root pre.mdv-vega[data-processed='true'],
+.mdv-root pre.mdv-vega-lite[data-processed='true'],
+.mdv-root pre.mdv-math-block[data-processed='true'],
+.mdv-root div.mdv-math-mathml[data-processed='true'],
+.mdv-root .mdv-mermaid[data-processed='true'] svg,
+.mdv-root pre.mermaid[data-processed='true'] svg,
+.mdv-root pre.mdv-graphviz[data-processed='true'] svg,
+.mdv-root pre.mdv-vega[data-processed='true'] svg,
+.mdv-root pre.mdv-vega-lite[data-processed='true'] svg,
+.mdv-root pre.mdv-math-block[data-processed='true'] svg,
+.mdv-root div.mdv-math-mathml[data-processed='true'] svg {
+  cursor: default !important;
+}
+</style>
+</head>
+<body>
+<article class="mdv-root"><div class="mdv-content"><h1 id="react-native-usememo"><code>React Native</code> – <code>useMemo</code></h1>
+<p>A <code>useMemo</code> a React egyik optimalizálásra használható hookja.</p>
+<p>Segítségével egy <strong>számítás eredményét megőrizhetjük</strong>, és a számítást csak akkor kell újra elvégezni, amikor a megadott függőségek valamelyike megváltozik.</p>
+<p>Egyszerűen:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">useMemo
+   ↓
+számítás
+   ↓
+eredmény eltárolása
+   ↓
+csak szükség esetén újraszámítás
+</code></pre></div>
+<p>A <code>useMemo</code> fő célja tehát a <strong>felesleges számítások elkerülése</strong>.</p>
+<hr>
+<h1 id="1-miért-van-szükség-usememo-ra">1. Miért van szükség <code>useMemo</code>-ra?</h1>
+<p>A React komponensek újrarenderelődhetnek.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React TSX"><pre data-mdv-highlighted="1" data-lang="React TSX"><code class="language-tsx"><span class="token keyword">const</span> <span class="token punctuation">[</span>count<span class="token punctuation">,</span> setCount<span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token function">useState</span><span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Ha meghívjuk:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React TSX"><pre data-mdv-highlighted="1" data-lang="React TSX"><code class="language-tsx"><span class="token function">setCount</span><span class="token punctuation">(</span><span class="token punctuation">(</span>prev<span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> prev <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>a komponens újrarenderelődik.</p>
+<p>Egy újrarenderelés során a komponensben található számítások is újra végrehajtódhatnak.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React TSX"><pre data-mdv-highlighted="1" data-lang="React TSX"><code class="language-tsx"><span class="token keyword">const</span> result <span class="token operator">=</span> <span class="token function">calculateSomething</span><span class="token punctuation">(</span>items<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Ha a <code>calculateSomething()</code> hosszú ideig tart, akkor minden rendereléskor újra lefuthat.</p>
+<p>Ez felesleges lehet, ha az <code>items</code> közben nem változott.</p>
+<p>A <code>useMemo</code> ebben segíthet.</p>
+<hr>
+<h1 id="2-a-usememo-alapvető-szintaxisa">2. A <code>useMemo</code> alapvető szintaxisa</h1>
+<p>A <code>useMemo</code> használata:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React TSX"><pre data-mdv-highlighted="1" data-lang="React TSX"><code class="language-tsx"><span class="token keyword">const</span> value <span class="token operator">=</span> <span class="token function">useMemo</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> számítás<span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">,</span> <span class="token punctuation">[</span>dependencies<span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React TSX"><pre data-mdv-highlighted="1" data-lang="React TSX"><code class="language-tsx"><span class="token keyword">const</span> result <span class="token operator">=</span> <span class="token function">useMemo</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> <span class="token number">10</span> <span class="token operator">*</span> <span class="token number">20</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Az eredmény:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">200
+</code></pre></div>
+<p>A React megőrzi ezt az eredményt.</p>
+<hr>
+<h1 id="3-a-usememo-importálása">3. A <code>useMemo</code> importálása</h1>
+<p>A <code>useMemo</code> a React része:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React TSX"><pre data-mdv-highlighted="1" data-lang="React TSX"><code class="language-tsx"><span class="token keyword">import</span> <span class="token imports"><span class="token punctuation">{</span> useMemo <span class="token punctuation">}</span></span> <span class="token keyword">from</span> <span class="token string">'react'</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Ha több hookot is használunk:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React TSX"><pre data-mdv-highlighted="1" data-lang="React TSX"><code class="language-tsx"><span class="token keyword">import</span> <span class="token imports"><span class="token punctuation">{</span> useState<span class="token punctuation">,</span> useEffect<span class="token punctuation">,</span> useMemo <span class="token punctuation">}</span></span> <span class="token keyword">from</span> <span class="token string">'react'</span><span class="token punctuation">;</span>
+</code></pre></div>
+<hr>
+<h1 id="4-egyszerű-példa">4. Egyszerű példa</h1>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React TSX"><pre data-mdv-highlighted="1" data-lang="React TSX"><code class="language-tsx"><span class="token keyword">import</span> <span class="token imports"><span class="token punctuation">{</span> useMemo <span class="token punctuation">}</span></span> <span class="token keyword">from</span> <span class="token string">'react'</span><span class="token punctuation">;</span>
+<span class="token keyword">import</span> <span class="token imports"><span class="token punctuation">{</span> <span class="token maybe-class-name">View</span><span class="token punctuation">,</span> <span class="token maybe-class-name">Text</span> <span class="token punctuation">}</span></span> <span class="token keyword">from</span> <span class="token string">'react-native'</span><span class="token punctuation">;</span>
+
+<span class="token keyword">export</span> <span class="token keyword">default</span> <span class="token keyword">function</span> <span class="token function">App</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">const</span> result <span class="token operator">=</span> <span class="token function">useMemo</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token punctuation">{</span>
+        <span class="token keyword">return</span> <span class="token number">10</span> <span class="token operator">*</span> <span class="token number">20</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">return</span> <span class="token punctuation">(</span>
+        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">View</span></span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
+            </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">Text</span></span><span class="token punctuation">&gt;</span></span><span class="token plain-text">Eredmény: </span><span class="token punctuation">{</span>result<span class="token punctuation">}</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span><span class="token class-name">Text</span></span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
+        </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span><span class="token class-name">View</span></span><span class="token punctuation">&gt;</span></span>
+    <span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>A képernyőn:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Eredmény: 200
+</code></pre></div>
+<p>jelenik meg.</p>
+<hr>
+<h1 id="5-mit-jelent-a-dependency-array">5. Mit jelent a dependency array?</h1>
+<p>A <code>useMemo</code> második paramétere egy dependency array.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React TSX"><pre data-mdv-highlighted="1" data-lang="React TSX"><code class="language-tsx"><span class="token keyword">const</span> result <span class="token operator">=</span> <span class="token function">useMemo</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> count <span class="token operator">*</span> <span class="token number">10</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">,</span> <span class="token punctuation">[</span>count<span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Azt mondjuk ezzel:</p>
+<blockquote>
+<p>A számítás eredményét csak akkor kell újraszámolni, ha a <code>count</code> megváltozik.</p>
+</blockquote>
+<hr>
+<h1 id="6-usememo-és-usestate">6. <code>useMemo</code> és <code>useState</code></h1>
+<p>A <code>useMemo</code> gyakran együtt használható a <code>useState</code>-tel.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React TSX"><pre data-mdv-highlighted="1" data-lang="React TSX"><code class="language-tsx"><span class="token keyword">import</span> <span class="token imports"><span class="token punctuation">{</span> useMemo<span class="token punctuation">,</span> useState <span class="token punctuation">}</span></span> <span class="token keyword">from</span> <span class="token string">'react'</span><span class="token punctuation">;</span>
+
+<span class="token keyword">import</span> <span class="token imports"><span class="token punctuation">{</span> <span class="token maybe-class-name">View</span><span class="token punctuation">,</span> <span class="token maybe-class-name">Text</span><span class="token punctuation">,</span> <span class="token maybe-class-name">Pressable</span> <span class="token punctuation">}</span></span> <span class="token keyword">from</span> <span class="token string">'react-native'</span><span class="token punctuation">;</span>
+
+<span class="token keyword">export</span> <span class="token keyword">default</span> <span class="token keyword">function</span> <span class="token function">App</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">const</span> <span class="token punctuation">[</span>count<span class="token punctuation">,</span> setCount<span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token function">useState</span><span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">const</span> doubleCount <span class="token operator">=</span> <span class="token function">useMemo</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token punctuation">{</span>
+        <span class="token keyword">return</span> count <span class="token operator">*</span> <span class="token number">2</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span> <span class="token punctuation">[</span>count<span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">return</span> <span class="token punctuation">(</span>
+        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">View</span></span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
+            </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">Text</span></span><span class="token punctuation">&gt;</span></span><span class="token plain-text">Count: </span><span class="token punctuation">{</span>count<span class="token punctuation">}</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span><span class="token class-name">Text</span></span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
+
+            </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">Text</span></span><span class="token punctuation">&gt;</span></span><span class="token plain-text">Kétszeres: </span><span class="token punctuation">{</span>doubleCount<span class="token punctuation">}</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span><span class="token class-name">Text</span></span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
+
+            </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">Pressable</span></span>
+                <span class="token attr-name">onPress</span><span class="token script language-javascript"><span class="token script-punctuation punctuation">=</span><span class="token punctuation">{</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token punctuation">{</span>
+                    <span class="token function">setCount</span><span class="token punctuation">(</span><span class="token punctuation">(</span>prev<span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> prev <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+                <span class="token punctuation">}</span><span class="token punctuation">}</span></span>
+            <span class="token punctuation">&gt;</span></span><span class="token plain-text">
+                </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">Text</span></span><span class="token punctuation">&gt;</span></span><span class="token plain-text">Növelés</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span><span class="token class-name">Text</span></span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
+            </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span><span class="token class-name">Pressable</span></span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
+        </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span><span class="token class-name">View</span></span><span class="token punctuation">&gt;</span></span>
+    <span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>Kezdetben:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Count: 0
+Kétszeres: 0
+</code></pre></div>
+<p>Gombnyomás után:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Count: 1
+Kétszeres: 2
+</code></pre></div>
+<p>Újabb gombnyomás után:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Count: 2
+Kétszeres: 4
+</code></pre></div>
+<hr>
+<h1 id="7-mi-történik-a-háttérben">7. Mi történik a háttérben?</h1>
+<p>A program:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React TSX"><pre data-mdv-highlighted="1" data-lang="React TSX"><code class="language-tsx"><span class="token keyword">const</span> doubleCount <span class="token operator">=</span> <span class="token function">useMemo</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> count <span class="token operator">*</span> <span class="token number">2</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">,</span> <span class="token punctuation">[</span>count<span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Kezdetben:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">count = 0
+      ↓
+számítás
+      ↓
+0
+</code></pre></div>
+<p>Ha <code>count</code> 1 lesz:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">count = 1
+      ↓
+dependency megváltozott
+      ↓
+új számítás
+      ↓
+2
+</code></pre></div>
+<p>Ha egy másik state változik, de a <code>count</code> nem:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">másik state változik
+      ↓
+új render
+      ↓
+count nem változott
+      ↓
+korábbi eredmény használata
+</code></pre></div>
+<p>Ez a <code>useMemo</code> egyik legfontosabb tulajdonsága.</p>
+<hr>
+<h1 id="8-mi-történik-usememo-nélkül">8. Mi történik <code>useMemo</code> nélkül?</h1>
+<p>Tegyük fel, hogy van egy drága számítás:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React TSX"><pre data-mdv-highlighted="1" data-lang="React TSX"><code class="language-tsx"><span class="token keyword">const</span> result <span class="token operator">=</span> <span class="token function">expensiveCalculation</span><span class="token punctuation">(</span>items<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Minden rendereléskor:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">render
+  ↓
+expensiveCalculation()
+  ↓
+eredmény
+</code></pre></div>
+<p>Ha a komponens gyakran renderelődik, a számítás is sokszor lefuthat.</p>
+<hr>
+<h1 id="9-ugyanez-usememo-segítségével">9. Ugyanez <code>useMemo</code> segítségével</h1>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React TSX"><pre data-mdv-highlighted="1" data-lang="React TSX"><code class="language-tsx"><span class="token keyword">const</span> result <span class="token operator">=</span> <span class="token function">useMemo</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> <span class="token function">expensiveCalculation</span><span class="token punctuation">(</span>items<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">,</span> <span class="token punctuation">[</span>items<span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Ekkor:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">items megváltozik
+      ↓
+számítás
+      ↓
+eredmény eltárolása
+</code></pre></div>
+<p>Ha csak egy másik state változik:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">másik state változik
+      ↓
+render
+      ↓
+items nem változott
+      ↓
+korábbi eredmény
+</code></pre></div>
+<hr>
+<h1 id="10-fontos-a-usememo-nem-gyorsít-fel-mindent">10. Fontos: a <code>useMemo</code> nem gyorsít fel mindent</h1>
+<p>A <code>useMemo</code> használata nem jelenti automatikusan azt, hogy az alkalmazás gyorsabb lesz.</p>
+<p>Egy nagyon egyszerű számításnál:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React TSX"><pre data-mdv-highlighted="1" data-lang="React TSX"><code class="language-tsx"><span class="token keyword">const</span> result <span class="token operator">=</span> <span class="token function">useMemo</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> <span class="token number">2</span> <span class="token operator">+</span> <span class="token number">2</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>a <code>useMemo</code> valószínűleg teljesen felesleges.</p>
+<p>A <code>2 + 2</code> kiszámítása önmagában rendkívül gyors.</p>
+<p>Ilyenkor egyszerűbb:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React TSX"><pre data-mdv-highlighted="1" data-lang="React TSX"><code class="language-tsx"><span class="token keyword">const</span> result <span class="token operator">=</span> <span class="token number">2</span> <span class="token operator">+</span> <span class="token number">2</span><span class="token punctuation">;</span>
+</code></pre></div>
+<hr>
+<h1 id="11-mikor-lehet-hasznos-a-usememo">11. Mikor lehet hasznos a <code>useMemo</code>?</h1>
+<p>A <code>useMemo</code> akkor lehet hasznos, ha egy számítás:</p>
+<ul>
+<li>sok adatot dolgoz fel,</li>
+<li>nagy tömböt szűr,</li>
+<li>nagy tömböt rendez,</li>
+<li>összetett számítást végez,</li>
+<li>sokszor újrarenderelődő komponensben található,</li>
+<li>és a bemeneti adatok gyakran változatlanok.</li>
+</ul>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">10 elem
+→ általában nincs szükség optimalizálásra
+
+10 000 elem
+→ már lehet értelme a memoizálásnak
+</code></pre></div>
+<hr>
+<h1 id="12-tömb-szűrése">12. Tömb szűrése</h1>
+<p>Egy gyakori példa a lista szűrése.</p>
+<p>Legyen:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React TSX"><pre data-mdv-highlighted="1" data-lang="React TSX"><code class="language-tsx"><span class="token keyword">const</span> users <span class="token operator">=</span> <span class="token punctuation">[</span>
+    <span class="token punctuation">{</span>
+        id<span class="token operator">:</span> <span class="token number">1</span><span class="token punctuation">,</span>
+        name<span class="token operator">:</span> <span class="token string">'Péter'</span><span class="token punctuation">,</span>
+        active<span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token punctuation">{</span>
+        id<span class="token operator">:</span> <span class="token number">2</span><span class="token punctuation">,</span>
+        name<span class="token operator">:</span> <span class="token string">'Anna'</span><span class="token punctuation">,</span>
+        active<span class="token operator">:</span> <span class="token boolean">false</span><span class="token punctuation">,</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token punctuation">{</span>
+        id<span class="token operator">:</span> <span class="token number">3</span><span class="token punctuation">,</span>
+        name<span class="token operator">:</span> <span class="token string">'János'</span><span class="token punctuation">,</span>
+        active<span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+<span class="token punctuation">]</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Az aktív felhasználók:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React TSX"><pre data-mdv-highlighted="1" data-lang="React TSX"><code class="language-tsx"><span class="token keyword">const</span> activeUsers <span class="token operator">=</span> users<span class="token punctuation">.</span><span class="token method function property-access">filter</span><span class="token punctuation">(</span><span class="token punctuation">(</span>user<span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> user<span class="token punctuation">.</span><span class="token property-access">active</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Ha ez egy nagy lista, a szűrés minden rendereléskor újra lefuthat.</p>
+<p><code>useMemo</code> segítségével:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React TSX"><pre data-mdv-highlighted="1" data-lang="React TSX"><code class="language-tsx"><span class="token keyword">const</span> activeUsers <span class="token operator">=</span> <span class="token function">useMemo</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> users<span class="token punctuation">.</span><span class="token method function property-access">filter</span><span class="token punctuation">(</span><span class="token punctuation">(</span>user<span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> user<span class="token punctuation">.</span><span class="token property-access">active</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">,</span> <span class="token punctuation">[</span>users<span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<hr>
+<h1 id="13-lista-szűrése-keresési-mezővel">13. Lista szűrése keresési mezővel</h1>
+<p>Ez React Native alkalmazásokban nagyon gyakori.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React TSX"><pre data-mdv-highlighted="1" data-lang="React TSX"><code class="language-tsx"><span class="token keyword">import</span> <span class="token imports"><span class="token punctuation">{</span> useMemo<span class="token punctuation">,</span> useState <span class="token punctuation">}</span></span> <span class="token keyword">from</span> <span class="token string">'react'</span><span class="token punctuation">;</span>
+
+<span class="token keyword">import</span> <span class="token imports"><span class="token punctuation">{</span> <span class="token maybe-class-name">View</span><span class="token punctuation">,</span> <span class="token maybe-class-name">Text</span><span class="token punctuation">,</span> <span class="token maybe-class-name">TextInput</span> <span class="token punctuation">}</span></span> <span class="token keyword">from</span> <span class="token string">'react-native'</span><span class="token punctuation">;</span>
+
+<span class="token keyword">export</span> <span class="token keyword">default</span> <span class="token keyword">function</span> <span class="token function">App</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">const</span> <span class="token punctuation">[</span>search<span class="token punctuation">,</span> setSearch<span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token function">useState</span><span class="token punctuation">(</span><span class="token string">''</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">const</span> users <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token string">'Péter'</span><span class="token punctuation">,</span> <span class="token string">'Anna'</span><span class="token punctuation">,</span> <span class="token string">'János'</span><span class="token punctuation">,</span> <span class="token string">'Katalin'</span><span class="token punctuation">,</span> <span class="token string">'András'</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">const</span> filteredUsers <span class="token operator">=</span> <span class="token function">useMemo</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token punctuation">{</span>
+        <span class="token keyword">return</span> users<span class="token punctuation">.</span><span class="token method function property-access">filter</span><span class="token punctuation">(</span><span class="token punctuation">(</span>user<span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span>
+            user<span class="token punctuation">.</span><span class="token method function property-access">toLowerCase</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token method function property-access">includes</span><span class="token punctuation">(</span>search<span class="token punctuation">.</span><span class="token method function property-access">toLowerCase</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+        <span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span> <span class="token punctuation">[</span>users<span class="token punctuation">,</span> search<span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">return</span> <span class="token punctuation">(</span>
+        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">View</span></span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
+            </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">TextInput</span></span>
+                <span class="token attr-name">value</span><span class="token script language-javascript"><span class="token script-punctuation punctuation">=</span><span class="token punctuation">{</span>search<span class="token punctuation">}</span></span>
+                <span class="token attr-name">onChangeText</span><span class="token script language-javascript"><span class="token script-punctuation punctuation">=</span><span class="token punctuation">{</span>setSearch<span class="token punctuation">}</span></span>
+                <span class="token attr-name">placeholder</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Keresés<span class="token punctuation">"</span></span>
+            <span class="token punctuation">/&gt;</span></span><span class="token plain-text">
+
+            </span><span class="token punctuation">{</span>filteredUsers<span class="token punctuation">.</span><span class="token method function property-access">map</span><span class="token punctuation">(</span><span class="token punctuation">(</span>user<span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token punctuation">(</span>
+                <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">Text</span></span> <span class="token attr-name">key</span><span class="token script language-javascript"><span class="token script-punctuation punctuation">=</span><span class="token punctuation">{</span>user<span class="token punctuation">}</span></span><span class="token punctuation">&gt;</span></span><span class="token punctuation">{</span>user<span class="token punctuation">}</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span><span class="token class-name">Text</span></span><span class="token punctuation">&gt;</span></span>
+            <span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">}</span><span class="token plain-text">
+        </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span><span class="token class-name">View</span></span><span class="token punctuation">&gt;</span></span>
+    <span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>Ha a keresés:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">an
+</code></pre></div>
+<p>akkor például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Anna
+András
+</code></pre></div>
+<p>maradhat a listában.</p>
+<hr>
+<h1 id="14-miért-van-szükség-a-search-dependency-re">14. Miért van szükség a <code>search</code> dependency-re?</h1>
+<p>A számítás:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React TSX"><pre data-mdv-highlighted="1" data-lang="React TSX"><code class="language-tsx">users<span class="token punctuation">.</span><span class="token method function property-access">filter</span><span class="token punctuation">(</span><span class="token spread operator">...</span><span class="token punctuation">)</span>
+</code></pre></div>
+<p>a <code>search</code> értékétől függ.</p>
+<p>Ezért:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React TSX"><pre data-mdv-highlighted="1" data-lang="React TSX"><code class="language-tsx"><span class="token punctuation">[</span>users<span class="token punctuation">,</span> search<span class="token punctuation">]</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>szerepel a dependency array-ben.</p>
+<p>Ha a <code>search</code> változik:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">search = "a"
+</code></pre></div>
+<p>majd:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">search = "an"
+</code></pre></div>
+<p>akkor újra kell számítani a szűrt listát.</p>
+<hr>
+<h1 id="15-tömb-rendezése">15. Tömb rendezése</h1>
+<p>A <code>useMemo</code> rendezéshez is használható.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React TSX"><pre data-mdv-highlighted="1" data-lang="React TSX"><code class="language-tsx"><span class="token keyword">const</span> sortedUsers <span class="token operator">=</span> <span class="token function">useMemo</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> <span class="token punctuation">[</span><span class="token spread operator">...</span>users<span class="token punctuation">]</span><span class="token punctuation">.</span><span class="token method function property-access">sort</span><span class="token punctuation">(</span><span class="token punctuation">(</span>a<span class="token punctuation">,</span> b<span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> a<span class="token punctuation">.</span><span class="token property-access">name</span><span class="token punctuation">.</span><span class="token method function property-access">localeCompare</span><span class="token punctuation">(</span>b<span class="token punctuation">.</span><span class="token property-access">name</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">,</span> <span class="token punctuation">[</span>users<span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Fontos, hogy ne módosítsuk közvetlenül az eredeti tömböt.</p>
+<p>Nem ajánlott:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React TSX"><pre data-mdv-highlighted="1" data-lang="React TSX"><code class="language-tsx">users<span class="token punctuation">.</span><span class="token method function property-access">sort</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Helyette:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React TSX"><pre data-mdv-highlighted="1" data-lang="React TSX"><code class="language-tsx"><span class="token punctuation">[</span><span class="token spread operator">...</span>users<span class="token punctuation">]</span><span class="token punctuation">.</span><span class="token method function property-access">sort</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>A spread operátor létrehoz egy új tömböt.</p>
+<hr>
+<h1 id="16-keresés-és-rendezés-együtt">16. Keresés és rendezés együtt</h1>
+<p>Összetettebb esetben:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React TSX"><pre data-mdv-highlighted="1" data-lang="React TSX"><code class="language-tsx"><span class="token keyword">const</span> result <span class="token operator">=</span> <span class="token function">useMemo</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> <span class="token punctuation">[</span><span class="token spread operator">...</span>users<span class="token punctuation">]</span>
+        <span class="token punctuation">.</span><span class="token method function property-access">filter</span><span class="token punctuation">(</span><span class="token punctuation">(</span>user<span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span>
+            user<span class="token punctuation">.</span><span class="token property-access">name</span><span class="token punctuation">.</span><span class="token method function property-access">toLowerCase</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token method function property-access">includes</span><span class="token punctuation">(</span>search<span class="token punctuation">.</span><span class="token method function property-access">toLowerCase</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+        <span class="token punctuation">)</span>
+        <span class="token punctuation">.</span><span class="token method function property-access">sort</span><span class="token punctuation">(</span><span class="token punctuation">(</span>a<span class="token punctuation">,</span> b<span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> a<span class="token punctuation">.</span><span class="token property-access">name</span><span class="token punctuation">.</span><span class="token method function property-access">localeCompare</span><span class="token punctuation">(</span>b<span class="token punctuation">.</span><span class="token property-access">name</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">,</span> <span class="token punctuation">[</span>users<span class="token punctuation">,</span> search<span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>A folyamat:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">users
+  ↓
+filter()
+  ↓
+search alapján szűrés
+  ↓
+sort()
+  ↓
+név szerinti rendezés
+  ↓
+result
+</code></pre></div>
+<hr>
+<h1 id="17-usememo-objektum-létrehozására">17. <code>useMemo</code> objektum létrehozására</h1>
+<p>A <code>useMemo</code> nemcsak számítási eredményre használható.</p>
+<p>Objektumot is memoizálhatunk.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React TSX"><pre data-mdv-highlighted="1" data-lang="React TSX"><code class="language-tsx"><span class="token keyword">const</span> userInfo <span class="token operator">=</span> <span class="token function">useMemo</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> <span class="token punctuation">{</span>
+        name<span class="token operator">:</span> <span class="token string">'Péter'</span><span class="token punctuation">,</span>
+        age<span class="token operator">:</span> <span class="token number">30</span><span class="token punctuation">,</span>
+    <span class="token punctuation">}</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Az objektum referenciaértéke megmarad.</p>
+<p>Ez bizonyos esetekben fontos lehet, amikor egy objektumot egy másik komponensnek adunk át.</p>
+<hr>
+<h1 id="18-miért-fontos-az-objektum-referenciaértéke">18. Miért fontos az objektum referenciaértéke?</h1>
+<p>JavaScriptben két külön objektum:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React TSX"><pre data-mdv-highlighted="1" data-lang="React TSX"><code class="language-tsx"><span class="token keyword">const</span> a <span class="token operator">=</span> <span class="token punctuation">{</span> name<span class="token operator">:</span> <span class="token string">'Péter'</span> <span class="token punctuation">}</span><span class="token punctuation">;</span>
+<span class="token keyword">const</span> b <span class="token operator">=</span> <span class="token punctuation">{</span> name<span class="token operator">:</span> <span class="token string">'Péter'</span> <span class="token punctuation">}</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>nem ugyanaz a referencia.</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React TSX"><pre data-mdv-highlighted="1" data-lang="React TSX"><code class="language-tsx">a <span class="token operator">===</span> b<span class="token punctuation">;</span>
+</code></pre></div>
+<p>eredménye:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">false
+</code></pre></div>
+<p>Minden rendereléskor egy új objektum létrehozása ezért problémát okozhat olyan esetekben, ahol a referencia stabilitása számít.</p>
+<p>A <code>useMemo</code> segítségével:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React TSX"><pre data-mdv-highlighted="1" data-lang="React TSX"><code class="language-tsx"><span class="token keyword">const</span> userInfo <span class="token operator">=</span> <span class="token function">useMemo</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> <span class="token punctuation">{</span>
+        name<span class="token operator">:</span> <span class="token string">'Péter'</span><span class="token punctuation">,</span>
+        age<span class="token operator">:</span> <span class="token number">30</span><span class="token punctuation">,</span>
+    <span class="token punctuation">}</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>az objektum referenciája stabil maradhat a dependency-k változásáig.</p>
+<hr>
+<h1 id="19-usememo-és-komponensek">19. <code>useMemo</code> és komponensek</h1>
+<p>Tegyük fel, hogy van egy gyermekkomponens:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React TSX"><pre data-mdv-highlighted="1" data-lang="React TSX"><code class="language-tsx"><span class="token keyword">function</span> <span class="token function">UserCard</span><span class="token punctuation">(</span><span class="token punctuation">{</span> user <span class="token punctuation">}</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">Text</span></span><span class="token punctuation">&gt;</span></span><span class="token punctuation">{</span>user<span class="token punctuation">.</span><span class="token property-access">name</span><span class="token punctuation">}</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span><span class="token class-name">Text</span></span><span class="token punctuation">&gt;</span></span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>A szülő komponensben:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React TSX"><pre data-mdv-highlighted="1" data-lang="React TSX"><code class="language-tsx"><span class="token keyword">const</span> user <span class="token operator">=</span> <span class="token punctuation">{</span>
+    name<span class="token operator">:</span> <span class="token string">'Péter'</span><span class="token punctuation">,</span>
+    age<span class="token operator">:</span> <span class="token number">30</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Minden rendereléskor új objektum jöhet létre.</p>
+<p>Bizonyos helyzetekben ezt memoizálhatjuk:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React TSX"><pre data-mdv-highlighted="1" data-lang="React TSX"><code class="language-tsx"><span class="token keyword">const</span> user <span class="token operator">=</span> <span class="token function">useMemo</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> <span class="token punctuation">{</span>
+        name<span class="token operator">:</span> <span class="token string">'Péter'</span><span class="token punctuation">,</span>
+        age<span class="token operator">:</span> <span class="token number">30</span><span class="token punctuation">,</span>
+    <span class="token punctuation">}</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Ez különösen akkor lehet érdekes, ha a gyermekkomponens memoizált.</p>
+<hr>
+<h1 id="20-usememo-és-reactmemo">20. <code>useMemo</code> és <code>React.memo</code></h1>
+<p>A két fogalom gyakran együtt jelenik meg.</p>
+<p>A <code>React.memo</code> egy komponens újrarenderelésének elkerülésében segíthet.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React TSX"><pre data-mdv-highlighted="1" data-lang="React TSX"><code class="language-tsx"><span class="token keyword">const</span> <span class="token maybe-class-name">UserCard</span> <span class="token operator">=</span> <span class="token maybe-class-name">React</span><span class="token punctuation">.</span><span class="token method function property-access">memo</span><span class="token punctuation">(</span><span class="token keyword">function</span> <span class="token function">UserCard</span><span class="token punctuation">(</span><span class="token punctuation">{</span> user <span class="token punctuation">}</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">Text</span></span><span class="token punctuation">&gt;</span></span><span class="token punctuation">{</span>user<span class="token punctuation">.</span><span class="token property-access">name</span><span class="token punctuation">}</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span><span class="token class-name">Text</span></span><span class="token punctuation">&gt;</span></span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>A szülőben:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React TSX"><pre data-mdv-highlighted="1" data-lang="React TSX"><code class="language-tsx"><span class="token keyword">const</span> user <span class="token operator">=</span> <span class="token function">useMemo</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> <span class="token punctuation">{</span>
+        name<span class="token operator">:</span> <span class="token string">'Péter'</span><span class="token punctuation">,</span>
+    <span class="token punctuation">}</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>A <code>useMemo</code> itt a propként átadott objektum referenciaértékét segíthet stabilan tartani.</p>
+<hr>
+<h1 id="21-usememo-és-usecallback-kapcsolata">21. <code>useMemo</code> és <code>useCallback</code> kapcsolata</h1>
+<p>A két hook hasonló célú, de nem ugyanazt memoizálja.</p>
+<h3 id="usememo"><code>useMemo</code></h3>
+<p>Egy <strong>értéket</strong> memoizál:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React TSX"><pre data-mdv-highlighted="1" data-lang="React TSX"><code class="language-tsx"><span class="token keyword">const</span> result <span class="token operator">=</span> <span class="token function">useMemo</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> <span class="token function">calculate</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">,</span> <span class="token punctuation">[</span>dependency<span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<h3 id="usecallback"><code>useCallback</code></h3>
+<p>Egy <strong>függvényt</strong> memoizál:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React TSX"><pre data-mdv-highlighted="1" data-lang="React TSX"><code class="language-tsx"><span class="token keyword">const</span> handlePress <span class="token operator">=</span> <span class="token function">useCallback</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token punctuation">{</span>
+    <span class="token comment">// ...</span>
+<span class="token punctuation">}</span><span class="token punctuation">,</span> <span class="token punctuation">[</span>dependency<span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Egyszerűen:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">useMemo
+   ↓
+érték
+</code></pre></div>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">useCallback
+   ↓
+függvény
+</code></pre></div>
+<hr>
+<h1 id="22-usememo-és-usecallback-összehasonlítása">22. <code>useMemo</code> és <code>useCallback</code> összehasonlítása</h1>
+<table>
+<thead>
+<tr>
+<th>Hook</th>
+<th>Mit memoizál?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>useMemo</code></td>
+<td>Értéket</td>
+</tr>
+<tr>
+<td><code>useCallback</code></td>
+<td>Függvényt</td>
+</tr>
+</tbody>
+</table>
+<p>Példa:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React TSX"><pre data-mdv-highlighted="1" data-lang="React TSX"><code class="language-tsx"><span class="token keyword">const</span> total <span class="token operator">=</span> <span class="token function">useMemo</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> price <span class="token operator">*</span> quantity<span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">,</span> <span class="token punctuation">[</span>price<span class="token punctuation">,</span> quantity<span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Függvény esetén:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React TSX"><pre data-mdv-highlighted="1" data-lang="React TSX"><code class="language-tsx"><span class="token keyword">const</span> handlePress <span class="token operator">=</span> <span class="token function">useCallback</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token punctuation">{</span>
+    <span class="token console class-name">console</span><span class="token punctuation">.</span><span class="token method function property-access">log</span><span class="token punctuation">(</span><span class="token string">'Pressed'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<hr>
+<h1 id="23-a-usememo-nem-ugyanaz-mint-a-useeffect">23. A <code>useMemo</code> nem ugyanaz, mint a <code>useEffect</code></h1>
+<p>A két hook célja teljesen eltérő.</p>
+<h3 id="usememo-1"><code>useMemo</code></h3>
+<p>Számítás eredményének memoizálása:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React TSX"><pre data-mdv-highlighted="1" data-lang="React TSX"><code class="language-tsx"><span class="token keyword">const</span> result <span class="token operator">=</span> <span class="token function">useMemo</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> <span class="token function">expensiveCalculation</span><span class="token punctuation">(</span>data<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">,</span> <span class="token punctuation">[</span>data<span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<h3 id="useeffect"><code>useEffect</code></h3>
+<p>Mellékhatás végrehajtása:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React TSX"><pre data-mdv-highlighted="1" data-lang="React TSX"><code class="language-tsx"><span class="token function">useEffect</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token punctuation">{</span>
+    <span class="token function">fetchData</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Egyszerűen:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">useMemo
+   ↓
+számítás
+   ↓
+eredmény
+</code></pre></div>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">useEffect
+   ↓
+side effect
+   ↓
+API / timer / esemény
+</code></pre></div>
+<hr>
+<h1 id="24-ne-használjunk-usememo-t-mellékhatásra">24. Ne használjunk <code>useMemo</code>-t mellékhatásra</h1>
+<p>Nem erre való:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React TSX"><pre data-mdv-highlighted="1" data-lang="React TSX"><code class="language-tsx"><span class="token keyword">const</span> result <span class="token operator">=</span> <span class="token function">useMemo</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token punctuation">{</span>
+    <span class="token function">fetchData</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>A <code>useMemo</code> nem side effectek kezelésére szolgál.</p>
+<p>Erre:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React TSX"><pre data-mdv-highlighted="1" data-lang="React TSX"><code class="language-tsx"><span class="token function">useEffect</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token punctuation">{</span>
+    <span class="token function">fetchData</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>használjunk.</p>
+<hr>
+<h1 id="25-usememo-nem-adatbázis-vagy-cache">25. <code>useMemo</code> nem adatbázis vagy cache</h1>
+<p>A <code>useMemo</code> nem egy általános célú adattároló.</p>
+<p>Nem azért használjuk, hogy:</p>
+<ul>
+<li>adatokat tartósan tároljunk,</li>
+<li>adatbázist helyettesítsünk,</li>
+<li>API-válaszokat tároljunk,</li>
+<li>alkalmazásállapotot kezeljünk.</li>
+</ul>
+<p>Erre más megoldások használhatók.</p>
+<p>A <code>useMemo</code> célja:</p>
+<blockquote>
+<p>Egy számítás eredményének újrahasznosítása addig, amíg a függőségei nem változnak.</p>
+</blockquote>
+<hr>
+<h1 id="26-fontos-a-usememo-optimalizáció">26. Fontos: a <code>useMemo</code> optimalizáció</h1>
+<p>A <code>useMemo</code> elsősorban <strong>teljesítmény-optimalizálási eszköz</strong>.</p>
+<p>Nem szükséges minden számítást:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React TSX"><pre data-mdv-highlighted="1" data-lang="React TSX"><code class="language-tsx"><span class="token function">useMemo</span><span class="token punctuation">(</span><span class="token spread operator">...</span><span class="token punctuation">)</span>
+</code></pre></div>
+<p>segítségével megoldani.</p>
+<p>Egyszerű számítás:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React TSX"><pre data-mdv-highlighted="1" data-lang="React TSX"><code class="language-tsx"><span class="token keyword">const</span> total <span class="token operator">=</span> price <span class="token operator">*</span> quantity<span class="token punctuation">;</span>
+</code></pre></div>
+<p>Általában teljesen megfelelő.</p>
+<p>Bonyolultabb számítás:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React TSX"><pre data-mdv-highlighted="1" data-lang="React TSX"><code class="language-tsx"><span class="token keyword">const</span> result <span class="token operator">=</span> <span class="token function">useMemo</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> <span class="token function">expensiveCalculation</span><span class="token punctuation">(</span>data<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">,</span> <span class="token punctuation">[</span>data<span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Itt már lehet értelme.</p>
+<hr>
+<h1 id="27-példa-nagy-lista-feldolgozására">27. Példa nagy lista feldolgozására</h1>
+<p>Tegyük fel, hogy több ezer termékünk van:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React TSX"><pre data-mdv-highlighted="1" data-lang="React TSX"><code class="language-tsx"><span class="token keyword">const</span> products <span class="token operator">=</span> <span class="token punctuation">[</span>
+    <span class="token comment">// több ezer elem</span>
+<span class="token punctuation">]</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>És csak az aktív termékeket szeretnénk megjeleníteni:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React TSX"><pre data-mdv-highlighted="1" data-lang="React TSX"><code class="language-tsx"><span class="token keyword">const</span> activeProducts <span class="token operator">=</span> <span class="token function">useMemo</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> products<span class="token punctuation">.</span><span class="token method function property-access">filter</span><span class="token punctuation">(</span><span class="token punctuation">(</span>product<span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> product<span class="token punctuation">.</span><span class="token property-access">active</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">,</span> <span class="token punctuation">[</span>products<span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>A szűrés eredménye csak akkor kerül újraszámításra, ha:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">products
+   ↓
+megváltozik
+</code></pre></div>
+<p>Ha egy teljesen más state változik:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">másik state
+   ↓
+render
+   ↓
+products változatlan
+   ↓
+korábbi eredmény használata
+</code></pre></div>
+<hr>
+<h1 id="28-fontos-probléma-új-tömb-minden-rendereléskor">28. Fontos probléma – új tömb minden rendereléskor</h1>
+<p>Figyeljünk erre:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React TSX"><pre data-mdv-highlighted="1" data-lang="React TSX"><code class="language-tsx"><span class="token keyword">const</span> products <span class="token operator">=</span> <span class="token punctuation">[</span>
+  <span class="token spread operator">...</span>
+<span class="token punctuation">]</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Ha ez közvetlenül a komponens belsejében található, minden rendereléskor új tömb jöhet létre.</p>
+<p>Ez azt jelenti, hogy:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React TSX"><pre data-mdv-highlighted="1" data-lang="React TSX"><code class="language-tsx"><span class="token punctuation">[</span>products<span class="token punctuation">]</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>dependency esetén a referencia is változhat.</p>
+<p>Ha az adat valóban statikus, érdemes lehet a komponensen kívül létrehozni:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React TSX"><pre data-mdv-highlighted="1" data-lang="React TSX"><code class="language-tsx"><span class="token keyword">const</span> products <span class="token operator">=</span> <span class="token punctuation">[</span>
+    <span class="token comment">// ...</span>
+<span class="token punctuation">]</span><span class="token punctuation">;</span>
+
+<span class="token keyword">export</span> <span class="token keyword">default</span> <span class="token keyword">function</span> <span class="token function">App</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token comment">// ...</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>Így nem jön létre minden rendereléskor új tömb.</p>
+<hr>
+<h1 id="29-usememo-egy-számított-értékkel">29. <code>useMemo</code> egy számított értékkel</h1>
+<p>Egyszerű példa:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React TSX"><pre data-mdv-highlighted="1" data-lang="React TSX"><code class="language-tsx"><span class="token keyword">const</span> <span class="token punctuation">[</span>price<span class="token punctuation">,</span> setPrice<span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token function">useState</span><span class="token punctuation">(</span><span class="token number">100</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">const</span> <span class="token punctuation">[</span>quantity<span class="token punctuation">,</span> setQuantity<span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token function">useState</span><span class="token punctuation">(</span><span class="token number">2</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token keyword">const</span> total <span class="token operator">=</span> <span class="token function">useMemo</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> price <span class="token operator">*</span> quantity<span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">,</span> <span class="token punctuation">[</span>price<span class="token punctuation">,</span> quantity<span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Kezdetben:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Ár: 100
+Mennyiség: 2
+Összesen: 200
+</code></pre></div>
+<p>Ha a mennyiség 3 lesz:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Ár: 100
+Mennyiség: 3
+Összesen: 300
+</code></pre></div>
+<p>A számítás azért fut újra, mert:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">quantity
+   ↓
+megváltozott
+</code></pre></div>
+<hr>
+<h1 id="30-gyakori-hiba-rossz-dependency">30. Gyakori hiba – rossz dependency</h1>
+<p>Helytelen:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React TSX"><pre data-mdv-highlighted="1" data-lang="React TSX"><code class="language-tsx"><span class="token keyword">const</span> total <span class="token operator">=</span> <span class="token function">useMemo</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> price <span class="token operator">*</span> quantity<span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">,</span> <span class="token punctuation">[</span>price<span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>A számítás használja:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">price
+quantity
+</code></pre></div>
+<p>ezért mindkettőnek szerepelnie kell:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React TSX"><pre data-mdv-highlighted="1" data-lang="React TSX"><code class="language-tsx"><span class="token keyword">const</span> total <span class="token operator">=</span> <span class="token function">useMemo</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> price <span class="token operator">*</span> quantity<span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">,</span> <span class="token punctuation">[</span>price<span class="token punctuation">,</span> quantity<span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<hr>
+<h1 id="31-gyakori-hiba-túl-sok-usememo">31. Gyakori hiba – túl sok <code>useMemo</code></h1>
+<p>Nem kell minden változót memoizálni.</p>
+<p>Például ez felesleges lehet:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React TSX"><pre data-mdv-highlighted="1" data-lang="React TSX"><code class="language-tsx"><span class="token keyword">const</span> name <span class="token operator">=</span> <span class="token function">useMemo</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> <span class="token string">'Péter'</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Egyszerűbb:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React TSX"><pre data-mdv-highlighted="1" data-lang="React TSX"><code class="language-tsx"><span class="token keyword">const</span> name <span class="token operator">=</span> <span class="token string">'Péter'</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Ugyanígy:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React TSX"><pre data-mdv-highlighted="1" data-lang="React TSX"><code class="language-tsx"><span class="token keyword">const</span> result <span class="token operator">=</span> <span class="token function">useMemo</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> <span class="token number">2</span> <span class="token operator">+</span> <span class="token number">2</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>helyett:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React TSX"><pre data-mdv-highlighted="1" data-lang="React TSX"><code class="language-tsx"><span class="token keyword">const</span> result <span class="token operator">=</span> <span class="token number">2</span> <span class="token operator">+</span> <span class="token number">2</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>A <code>useMemo</code> önmagában is jár bizonyos kezelési költséggel, ezért csak indokolt esetben használjuk.</p>
+<hr>
+<h1 id="32-gyakori-hiba-usememo-használata-side-effectre">32. Gyakori hiba – <code>useMemo</code> használata side effectre</h1>
+<p>Helytelen:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React TSX"><pre data-mdv-highlighted="1" data-lang="React TSX"><code class="language-tsx"><span class="token keyword">const</span> data <span class="token operator">=</span> <span class="token function">useMemo</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token punctuation">{</span>
+    <span class="token function">fetch</span><span class="token punctuation">(</span><span class="token string">'/api/users'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Helyes:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React TSX"><pre data-mdv-highlighted="1" data-lang="React TSX"><code class="language-tsx"><span class="token function">useEffect</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token punctuation">{</span>
+    <span class="token function">fetch</span><span class="token punctuation">(</span><span class="token string">'/api/users'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>A különbség:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">useMemo → érték kiszámítása
+useEffect → mellékhatás
+</code></pre></div>
+<hr>
+<h1 id="33-gyakori-hiba-a-dependency-k-figyelmen-kívül-hagyása">33. Gyakori hiba – a dependency-k figyelmen kívül hagyása</h1>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React TSX"><pre data-mdv-highlighted="1" data-lang="React TSX"><code class="language-tsx"><span class="token keyword">const</span> result <span class="token operator">=</span> <span class="token function">useMemo</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> price <span class="token operator">*</span> quantity<span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Ez hibás logikát eredményezhet, mert a számítás használja:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">price
+quantity
+</code></pre></div>
+<p>de a dependency array üres.</p>
+<p>Helyesen:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React TSX"><pre data-mdv-highlighted="1" data-lang="React TSX"><code class="language-tsx"><span class="token keyword">const</span> result <span class="token operator">=</span> <span class="token function">useMemo</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> price <span class="token operator">*</span> quantity<span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">,</span> <span class="token punctuation">[</span>price<span class="token punctuation">,</span> quantity<span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<hr>
+<h1 id="34-teljes-react-native-példa-keresés">34. Teljes React Native példa – keresés</h1>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React TSX"><pre data-mdv-highlighted="1" data-lang="React TSX"><code class="language-tsx"><span class="token keyword">import</span> <span class="token imports"><span class="token punctuation">{</span> useMemo<span class="token punctuation">,</span> useState <span class="token punctuation">}</span></span> <span class="token keyword">from</span> <span class="token string">'react'</span><span class="token punctuation">;</span>
+
+<span class="token keyword">import</span> <span class="token imports"><span class="token punctuation">{</span> <span class="token maybe-class-name">View</span><span class="token punctuation">,</span> <span class="token maybe-class-name">Text</span><span class="token punctuation">,</span> <span class="token maybe-class-name">TextInput</span><span class="token punctuation">,</span> <span class="token maybe-class-name">FlatList</span><span class="token punctuation">,</span> <span class="token maybe-class-name">StyleSheet</span> <span class="token punctuation">}</span></span> <span class="token keyword">from</span> <span class="token string">'react-native'</span><span class="token punctuation">;</span>
+
+<span class="token keyword">const</span> users <span class="token operator">=</span> <span class="token punctuation">[</span>
+    <span class="token punctuation">{</span>
+        id<span class="token operator">:</span> <span class="token string">'1'</span><span class="token punctuation">,</span>
+        name<span class="token operator">:</span> <span class="token string">'Péter'</span><span class="token punctuation">,</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token punctuation">{</span>
+        id<span class="token operator">:</span> <span class="token string">'2'</span><span class="token punctuation">,</span>
+        name<span class="token operator">:</span> <span class="token string">'Anna'</span><span class="token punctuation">,</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token punctuation">{</span>
+        id<span class="token operator">:</span> <span class="token string">'3'</span><span class="token punctuation">,</span>
+        name<span class="token operator">:</span> <span class="token string">'János'</span><span class="token punctuation">,</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token punctuation">{</span>
+        id<span class="token operator">:</span> <span class="token string">'4'</span><span class="token punctuation">,</span>
+        name<span class="token operator">:</span> <span class="token string">'Katalin'</span><span class="token punctuation">,</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token punctuation">{</span>
+        id<span class="token operator">:</span> <span class="token string">'5'</span><span class="token punctuation">,</span>
+        name<span class="token operator">:</span> <span class="token string">'András'</span><span class="token punctuation">,</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+<span class="token punctuation">]</span><span class="token punctuation">;</span>
+
+<span class="token keyword">export</span> <span class="token keyword">default</span> <span class="token keyword">function</span> <span class="token function">App</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">const</span> <span class="token punctuation">[</span>search<span class="token punctuation">,</span> setSearch<span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token function">useState</span><span class="token punctuation">(</span><span class="token string">''</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">const</span> filteredUsers <span class="token operator">=</span> <span class="token function">useMemo</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token punctuation">{</span>
+        <span class="token keyword">return</span> users<span class="token punctuation">.</span><span class="token method function property-access">filter</span><span class="token punctuation">(</span><span class="token punctuation">(</span>user<span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span>
+            user<span class="token punctuation">.</span><span class="token property-access">name</span><span class="token punctuation">.</span><span class="token method function property-access">toLowerCase</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token method function property-access">includes</span><span class="token punctuation">(</span>search<span class="token punctuation">.</span><span class="token method function property-access">toLowerCase</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+        <span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span> <span class="token punctuation">[</span>search<span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">return</span> <span class="token punctuation">(</span>
+        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">View</span></span> <span class="token attr-name">style</span><span class="token script language-javascript"><span class="token script-punctuation punctuation">=</span><span class="token punctuation">{</span>styles<span class="token punctuation">.</span><span class="token property-access">container</span><span class="token punctuation">}</span></span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
+            </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">Text</span></span> <span class="token attr-name">style</span><span class="token script language-javascript"><span class="token script-punctuation punctuation">=</span><span class="token punctuation">{</span>styles<span class="token punctuation">.</span><span class="token property-access">title</span><span class="token punctuation">}</span></span><span class="token punctuation">&gt;</span></span><span class="token plain-text">Felhasználók</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span><span class="token class-name">Text</span></span><span class="token punctuation">&gt;</span></span><span class="token plain-text">
+
+            </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">TextInput</span></span>
+                <span class="token attr-name">style</span><span class="token script language-javascript"><span class="token script-punctuation punctuation">=</span><span class="token punctuation">{</span>styles<span class="token punctuation">.</span><span class="token property-access">input</span><span class="token punctuation">}</span></span>
+                <span class="token attr-name">value</span><span class="token script language-javascript"><span class="token script-punctuation punctuation">=</span><span class="token punctuation">{</span>search<span class="token punctuation">}</span></span>
+                <span class="token attr-name">onChangeText</span><span class="token script language-javascript"><span class="token script-punctuation punctuation">=</span><span class="token punctuation">{</span>setSearch<span class="token punctuation">}</span></span>
+                <span class="token attr-name">placeholder</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Keresés...<span class="token punctuation">"</span></span>
+            <span class="token punctuation">/&gt;</span></span><span class="token plain-text">
+
+            </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">FlatList</span></span>
+                <span class="token attr-name">data</span><span class="token script language-javascript"><span class="token script-punctuation punctuation">=</span><span class="token punctuation">{</span>filteredUsers<span class="token punctuation">}</span></span>
+                <span class="token attr-name">keyExtractor</span><span class="token script language-javascript"><span class="token script-punctuation punctuation">=</span><span class="token punctuation">{</span><span class="token punctuation">(</span>item<span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> item<span class="token punctuation">.</span><span class="token property-access">id</span><span class="token punctuation">}</span></span>
+                <span class="token attr-name">renderItem</span><span class="token script language-javascript"><span class="token script-punctuation punctuation">=</span><span class="token punctuation">{</span><span class="token punctuation">(</span><span class="token punctuation">{</span> item <span class="token punctuation">}</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token punctuation">(</span>
+                    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">Text</span></span> <span class="token attr-name">style</span><span class="token script language-javascript"><span class="token script-punctuation punctuation">=</span><span class="token punctuation">{</span>styles<span class="token punctuation">.</span><span class="token property-access">item</span><span class="token punctuation">}</span></span><span class="token punctuation">&gt;</span></span><span class="token punctuation">{</span>item<span class="token punctuation">.</span><span class="token property-access">name</span><span class="token punctuation">}</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span><span class="token class-name">Text</span></span><span class="token punctuation">&gt;</span></span>
+                <span class="token punctuation">)</span><span class="token punctuation">}</span></span>
+            <span class="token punctuation">/&gt;</span></span><span class="token plain-text">
+        </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span><span class="token class-name">View</span></span><span class="token punctuation">&gt;</span></span>
+    <span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword">const</span> styles <span class="token operator">=</span> <span class="token maybe-class-name">StyleSheet</span><span class="token punctuation">.</span><span class="token method function property-access">create</span><span class="token punctuation">(</span><span class="token punctuation">{</span>
+    container<span class="token operator">:</span> <span class="token punctuation">{</span>
+        flex<span class="token operator">:</span> <span class="token number">1</span><span class="token punctuation">,</span>
+        padding<span class="token operator">:</span> <span class="token number">20</span><span class="token punctuation">,</span>
+        paddingTop<span class="token operator">:</span> <span class="token number">60</span><span class="token punctuation">,</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+
+    title<span class="token operator">:</span> <span class="token punctuation">{</span>
+        fontSize<span class="token operator">:</span> <span class="token number">28</span><span class="token punctuation">,</span>
+        marginBottom<span class="token operator">:</span> <span class="token number">20</span><span class="token punctuation">,</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+
+    input<span class="token operator">:</span> <span class="token punctuation">{</span>
+        borderWidth<span class="token operator">:</span> <span class="token number">1</span><span class="token punctuation">,</span>
+        borderRadius<span class="token operator">:</span> <span class="token number">8</span><span class="token punctuation">,</span>
+        padding<span class="token operator">:</span> <span class="token number">12</span><span class="token punctuation">,</span>
+        marginBottom<span class="token operator">:</span> <span class="token number">20</span><span class="token punctuation">,</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+
+    item<span class="token operator">:</span> <span class="token punctuation">{</span>
+        fontSize<span class="token operator">:</span> <span class="token number">18</span><span class="token punctuation">,</span>
+        paddingVertical<span class="token operator">:</span> <span class="token number">10</span><span class="token punctuation">,</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>A keresési folyamat:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Felhasználó gépel
+       ↓
+setSearch()
+       ↓
+search megváltozik
+       ↓
+új render
+       ↓
+useMemo dependency megváltozott
+       ↓
+filter()
+       ↓
+új lista
+       ↓
+FlatList
+       ↓
+frissített eredmény
+</code></pre></div>
+<hr>
+<h1 id="35-usememo-és-flatlist">35. <code>useMemo</code> és <code>FlatList</code></h1>
+<p>Nagyobb listák esetén különösen fontos a felesleges számítások csökkentése.</p>
+<p>A <code>FlatList</code> önmagában is optimalizált listakomponens, de a lista előállítása során végzett drága számítások optimalizálásában a <code>useMemo</code> segíthet.</p>
+<p>Például:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React TSX"><pre data-mdv-highlighted="1" data-lang="React TSX"><code class="language-tsx"><span class="token keyword">const</span> filteredProducts <span class="token operator">=</span> <span class="token function">useMemo</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> products
+        <span class="token punctuation">.</span><span class="token method function property-access">filter</span><span class="token punctuation">(</span><span class="token punctuation">(</span>product<span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> product<span class="token punctuation">.</span><span class="token property-access">active</span><span class="token punctuation">)</span>
+        <span class="token punctuation">.</span><span class="token method function property-access">sort</span><span class="token punctuation">(</span><span class="token punctuation">(</span>a<span class="token punctuation">,</span> b<span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> a<span class="token punctuation">.</span><span class="token property-access">name</span><span class="token punctuation">.</span><span class="token method function property-access">localeCompare</span><span class="token punctuation">(</span>b<span class="token punctuation">.</span><span class="token property-access">name</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">,</span> <span class="token punctuation">[</span>products<span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Ezután:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React TSX"><pre data-mdv-highlighted="1" data-lang="React TSX"><code class="language-tsx"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">FlatList</span></span>
+    <span class="token attr-name">data</span><span class="token script language-javascript"><span class="token script-punctuation punctuation">=</span><span class="token punctuation">{</span>filteredProducts<span class="token punctuation">}</span></span>
+    <span class="token attr-name">renderItem</span><span class="token script language-javascript"><span class="token script-punctuation punctuation">=</span><span class="token punctuation">{</span>renderProduct<span class="token punctuation">}</span></span>
+<span class="token punctuation">/&gt;</span></span>
+</code></pre></div>
+<hr>
+<h1 id="36-usememo-és-teljesítmény">36. <code>useMemo</code> és teljesítmény</h1>
+<p>Egy React Native alkalmazásban a teljesítmény szempontjából fontos lehet:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Felesleges renderelés
+        ↓
+Felesleges számítás
+        ↓
+CPU-terhelés
+        ↓
+lassabb alkalmazás
+</code></pre></div>
+<p>A <code>useMemo</code> bizonyos esetekben ezt csökkentheti:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Felesleges renderelés
+        ↓
+useMemo
+        ↓
+korábbi számítási eredmény
+        ↓
+kevesebb számítás
+</code></pre></div>
+<p>Fontos azonban, hogy a <code>useMemo</code> csak egy eszköz az optimalizálásra.</p>
+<hr>
+<h1 id="37-usememo-röviden">37. <code>useMemo</code> röviden</h1>
+<p>A <code>useMemo</code> egy számítás eredményét memoizálja.</p>
+<p>Alapvető formája:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React TSX"><pre data-mdv-highlighted="1" data-lang="React TSX"><code class="language-tsx"><span class="token keyword">const</span> result <span class="token operator">=</span> <span class="token function">useMemo</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> <span class="token function">calculateSomething</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">,</span> <span class="token punctuation">[</span>dependency<span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>A dependency változásakor:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">dependency változik
+       ↓
+számítás újra lefut
+       ↓
+új eredmény
+</code></pre></div>
+<p>Ha nem változik:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">dependency nem változik
+       ↓
+korábbi eredmény
+</code></pre></div>
+<hr>
+<h1 id="38-összefoglalás">38. Összefoglalás</h1>
+<p>A <code>useMemo</code> segítségével egy számítás eredményét megőrizhetjük.</p>
+<p>Legfontosabb célja:</p>
+<blockquote>
+<p><strong>A felesleges újraszámítások elkerülése.</strong></p>
+</blockquote>
+<p>Alapvető használata:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React TSX"><pre data-mdv-highlighted="1" data-lang="React TSX"><code class="language-tsx"><span class="token keyword">const</span> result <span class="token operator">=</span> <span class="token function">useMemo</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> <span class="token function">expensiveCalculation</span><span class="token punctuation">(</span>data<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">,</span> <span class="token punctuation">[</span>data<span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>A <code>useMemo</code> különösen hasznos lehet:</p>
+<ul>
+<li>nagy tömbök szűrésénél,</li>
+<li>nagy tömbök rendezésénél,</li>
+<li>összetett számításoknál,</li>
+<li>számított értékeknél,</li>
+<li>stabil objektumreferencia létrehozásánál,</li>
+<li>teljesítmény-optimalizálásnál.</li>
+</ul>
+<p>A <code>useMemo</code> nem:</p>
+<ul>
+<li>state-kezelő,</li>
+<li>API-kérő mechanizmus,</li>
+<li>side effect kezelő,</li>
+<li>adatbázis,</li>
+<li>általános célú cache.</li>
+</ul>
+<p>A legfontosabb különbségek:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">useState
+   ↓
+állapot tárolása
+   ↓
+változás → render
+</code></pre></div>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">useEffect
+   ↓
+side effect
+   ↓
+API / timer / külső művelet
+</code></pre></div>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">useRef
+   ↓
+érték / referencia megőrzése
+   ↓
+változás → nincs automatikus render
+</code></pre></div>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">useMemo
+   ↓
+számítási eredmény memoizálása
+   ↓
+dependency változásakor újraszámítás
+</code></pre></div>
+<hr>
+<h1 id="39-ellenőrző-kérdések">39. Ellenőrző kérdések</h1>
+<ol>
+<li>Mi a <code>useMemo</code> célja?</li>
+<li>Mit jelent a memoizálás?</li>
+<li>Hogyan importáljuk a <code>useMemo</code> hookot?</li>
+<li>Mi a <code>useMemo</code> alapvető szintaxisa?</li>
+<li>Mi a dependency array szerepe?</li>
+<li>Mikor számolja újra a <code>useMemo</code> a tárolt értéket?</li>
+<li>Mi történik, ha egy másik state változik, de a <code>useMemo</code> dependency-jei nem változnak?</li>
+<li>Miért lehet hasznos nagy tömbök szűrésénél?</li>
+<li>Mi a különbség a <code>useMemo</code> és a <code>useEffect</code> között?</li>
+<li>Mi a különbség a <code>useMemo</code> és a <code>useCallback</code> között?</li>
+<li>Miért nem érdemes minden változót <code>useMemo</code> segítségével létrehozni?</li>
+<li>Miért fontos a megfelelő dependency-k megadása?</li>
+<li>Mire használható a <code>useMemo</code> React Native alkalmazásokban?</li>
+<li>Okoz-e a <code>useMemo</code> automatikusan újrarenderelést?</li>
+</ol>
+<hr>
+<h1 id="40-gyakorlati-feladatok">40. Gyakorlati feladatok</h1>
+<h2 id="1-egyszerű-számítás">1. Egyszerű számítás</h2>
+<p>Hozz létre két state-et:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React TSX"><pre data-mdv-highlighted="1" data-lang="React TSX"><code class="language-tsx"><span class="token keyword">const</span> <span class="token punctuation">[</span>price<span class="token punctuation">,</span> setPrice<span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token function">useState</span><span class="token punctuation">(</span><span class="token number">100</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">const</span> <span class="token punctuation">[</span>quantity<span class="token punctuation">,</span> setQuantity<span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token function">useState</span><span class="token punctuation">(</span><span class="token number">2</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p><code>useMemo</code> segítségével számítsd ki a végösszeget.</p>
+<p>A képernyőn jelenjen meg:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Ár: 100 Ft
+Mennyiség: 2
+Összesen: 200 Ft
+</code></pre></div>
+<hr>
+<h2 id="2-tömb-szűrése">2. Tömb szűrése</h2>
+<p>Hozz létre egy legalább 20 elemből álló felhasználói listát.</p>
+<p>Készíts egy keresőmezőt.</p>
+<p><code>useMemo</code> segítségével csak azokat a felhasználókat jelenítsd meg, akiknek a neve tartalmazza a keresett szöveget.</p>
+<hr>
+<h2 id="3-tömb-rendezése">3. Tömb rendezése</h2>
+<p>Hozz létre egy terméklistát.</p>
+<p><code>useMemo</code> segítségével rendezd a termékeket:</p>
+<ul>
+<li>név szerint,</li>
+<li>ár szerint növekvő sorrendben.</li>
+</ul>
+<hr>
+<h2 id="4-szűrés-és-rendezés-együtt">4. Szűrés és rendezés együtt</h2>
+<p>Készíts egy terméklistát.</p>
+<p>A felhasználó tudjon:</p>
+<ul>
+<li>név alapján keresni,</li>
+<li>csak aktív termékeket megjeleníteni,</li>
+<li>ár szerint rendezni.</li>
+</ul>
+<p>A szűrési és rendezési műveletet <code>useMemo</code> segítségével kezeld.</p>
+<hr>
+<h2 id="5-hibakeresés">5. Hibakeresés</h2>
+<p>Vizsgáld meg az alábbi kódot:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React TSX"><pre data-mdv-highlighted="1" data-lang="React TSX"><code class="language-tsx"><span class="token keyword">const</span> total <span class="token operator">=</span> <span class="token function">useMemo</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> price <span class="token operator">*</span> quantity<span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Magyarázd meg:</p>
+<ul>
+<li>mi a probléma,</li>
+<li>melyik dependency hiányzik,</li>
+<li>hogyan javítanád.</li>
+</ul>
+<hr>
+<h2 id="6-usememo-vagy-nem">6. <code>useMemo</code> vagy nem?</h2>
+<p>Döntsd el, hogy szükséges-e <code>useMemo</code> az alábbi esetekben:</p>
+<h3 id="a">A)</h3>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React TSX"><pre data-mdv-highlighted="1" data-lang="React TSX"><code class="language-tsx"><span class="token keyword">const</span> result <span class="token operator">=</span> <span class="token number">2</span> <span class="token operator">+</span> <span class="token number">2</span><span class="token punctuation">;</span>
+</code></pre></div>
+<h3 id="b">B)</h3>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React TSX"><pre data-mdv-highlighted="1" data-lang="React TSX"><code class="language-tsx"><span class="token keyword">const</span> total <span class="token operator">=</span> price <span class="token operator">*</span> quantity<span class="token punctuation">;</span>
+</code></pre></div>
+<h3 id="c">C)</h3>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React TSX"><pre data-mdv-highlighted="1" data-lang="React TSX"><code class="language-tsx"><span class="token keyword">const</span> filteredUsers <span class="token operator">=</span> users<span class="token punctuation">.</span><span class="token method function property-access">filter</span><span class="token punctuation">(</span><span class="token punctuation">(</span>user<span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> user<span class="token punctuation">.</span><span class="token property-access">active</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<h3 id="d">D)</h3>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="React TSX"><pre data-mdv-highlighted="1" data-lang="React TSX"><code class="language-tsx"><span class="token keyword">const</span> result <span class="token operator">=</span> <span class="token function">veryExpensiveCalculation</span><span class="token punctuation">(</span>thousandsOfItems<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>Indokold a döntésedet.</p>
+<hr>
+<h2 id="7-usememo-és-usecallback">7. <code>useMemo</code> és <code>useCallback</code></h2>
+<p>Készíts egy példát, amelyben:</p>
+<ul>
+<li><code>useMemo</code> segítségével kiszámítasz egy értéket,</li>
+<li><code>useCallback</code> segítségével memoizálsz egy függvényt.</li>
+</ul>
+<p>Írd le, hogy miért más a két hook feladata.</p>
+<hr>
+<h2 id="8-teljes-gyakorlati-feladat">8. Teljes gyakorlati feladat</h2>
+<p>Készíts egy React Native termékkereső alkalmazást.</p>
+<p>Legyen benne:</p>
+<ul>
+<li>terméklista,</li>
+<li>keresőmező,</li>
+<li>aktív/inaktív szűrés,</li>
+<li>ár szerinti rendezés,</li>
+<li><code>FlatList</code>,</li>
+<li><code>useState</code>,</li>
+<li><code>useMemo</code>.</li>
+</ul>
+<p>A <code>useMemo</code> feladata legyen a szűrt és rendezett lista előállítása.</p>
+<p>A kívánt folyamat:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1"><pre data-mdv-highlighted="1"><code class="language-text">Terméklista
+     ↓
+Keresési feltétel
+     ↓
+Aktív/inaktív szűrés
+     ↓
+Rendezés
+     ↓
+useMemo
+     ↓
+FlatList
+</code></pre></div>
+<p>A cél annak megértése, hogy a <code>useMemo</code> <strong>nem az állapot kezelésére szolgál, hanem a számított eredmények felesleges újraszámításának csökkentésére</strong>.</p>
+</div></article>
+</body>
+</html>
